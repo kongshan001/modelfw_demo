@@ -1,0 +1,40 @@
+{
+  "format": "foliage-forge/v1",
+  "generator": "Foliage Forge · 植造工坊 (clean-room)",
+  "type": "rock",
+  "preset": "苔岩",
+  "seed": 7119,
+  "lod": 0,
+  "params": {
+    "size": 1.2,
+    "cuts": 7,
+    "moss": 0.82,
+    "snow": 0.04,
+    "rockColor": "#7d817a",
+    "groundCover": 0.68,
+    "leafSize": 0.1,
+    "leafColor": "#6f9a52",
+    "flowerColor": "#e9dd9a",
+    "flowerAmount": 0.2,
+    "wind": 0.25
+  },
+  "stats": {
+    "triangles": 1462,
+    "meshes": 11,
+    "bounds": {
+      "min": [
+        -1.7261645793914795,
+        0,
+        -1.8833272457122803
+      ],
+      "max": [
+        1.2754828929901123,
+        1.1905776262283325,
+        1.7831631898880005
+      ],
+      "height": 1.191,
+      "width": 3.666
+    }
+  },
+  "exportedAt": "2026-11-28T16:58:46.456Z"
+}

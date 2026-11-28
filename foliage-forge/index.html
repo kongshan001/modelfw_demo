@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>植造工坊 · Foliage Forge</title>
+  <meta name="description" content="一键生成风格化低模植物：分枝树、竹与草、灌木与花、岩石与地被。净室原创。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f1b16'/%3E%3Cpath d='M20 33V17' stroke='%23c9ef7f' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 23C12 23 8 17.5 7.5 10c7.5.4 12.5 4.8 12.5 12.5Z' fill='%23c9ef7f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="brandbar">
+      <div class="brand">
+        <svg class="leafmark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 36V18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M20 23C11 23 6.5 17 6 9c8.5.4 14 5.4 14 14Z" fill="currentColor" opacity=".92"/>
+          <path d="M20 19c8.6-.7 13.5-6.5 14-14-8.6.5-13.7 5.2-14 14Z" fill="currentColor" opacity=".55"/>
+        </svg>
+        <div class="brandText">
+          <h1>植造工坊</h1>
+          <p>FOLIAGE FORGE · 一键风格化植物</p>
+        </div>
+      </div>
+      <div class="brandMeta">
+        <span class="badge" title="代码、几何与配色均为原创；仅参考抽象功能">净室原创</span>
+        <span class="badge dim">WebGL2 · three r180</span>
+        <button id="btnHelp" class="iconbtn" aria-label="操作说明">?</button>
+      </div>
+    </header>
+
+    <aside class="panel">
+      <div class="typeTabs" role="tablist" aria-label="植物类别">
+        <button class="typeTab is-on" data-type="tree" role="tab">分枝树</button>
+        <button class="typeTab" data-type="bamboo" role="tab">竹 / 草</button>
+        <button class="typeTab" data-type="bush" role="tab">灌木 / 花</button>
+        <button class="typeTab" data-type="rock" role="tab">岩石 / 地被</button>
+      </div>
+
+      <section class="block">
+        <div class="blockHead">
+          <span class="eyebrow">预设</span>
+          <span id="presetHint" class="muted small">选择风格起点</span>
+        </div>
+        <div id="presets" class="presets"></div>
+      </section>
+
+      <section class="block seedBlock">
+        <span class="eyebrow">种子</span>
+        <div class="seedRow">
+          <input id="seedInput" type="number" min="1" max="999999" step="1" value="10241" aria-label="随机种子">
+          <button id="btnSeed" class="iconbtn" title="换一个种子">⟳</button>
+        </div>
+        <div class="primaryRow">
+          <button id="btnGenerate" class="btn primary">生成</button>
+          <button id="btnRandom" class="btn accent">随机一套</button>
+        </div>
+      </section>
+
+      <section class="block paramsBlock">
+        <div class="blockHead">
+          <span class="eyebrow">参数 · 实时更新</span>
+          <span id="paramHint" class="muted small">拖动即重建</span>
+        </div>
+        <div id="paramGroups" class="paramGroups"></div>
+      </section>
+
+      <section class="block exportBlock">
+        <div class="blockHead">
+          <span class="eyebrow">导出</span>
+          <span id="exportHint" class="muted small">LOD0 · 米制</span>
+        </div>
+        <div class="row2">
+          <button id="btnGlbMerged" class="btn">GLB · 合并</button>
+          <button id="btnGlbParts" class="btn">GLB · 分部件</button>
+        </div>
+        <button id="btnJson" class="btn subtleFull">JSON + seed</button>
+      </section>
+
+      <div class="panelFoot">
+        <button id="btnReset" class="linkbtn">重置参数</button>
+        <span>·</span>
+        <button id="btnCleanGallery" class="linkbtn">清空画廊</button>
+        <span class="muted">·</span>
+        <span class="muted">原创算法 / 无外部贴图</span>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <canvas id="view" aria-label="植物 3D 预览"></canvas>
+
+      <div class="hud" id="hud">
+        <div class="hudRow"><b id="statFps">–</b><span>FPS</span></div>
+        <div class="hudRow"><b id="statTris">–</b><span>三角面</span></div>
+        <div class="hudRow"><b id="statCalls">–</b><span>draw calls</span></div>
+        <div class="hudRow"><b id="statLod">LOD0</b><span id="statPlant">–</span></div>
+      </div>
+
+      <div class="stageTag">
+        <span id="stageTitle">春榉</span>
+        <span id="stageMeta">seed 10241 · 分枝树</span>
+      </div>
+
+      <div class="viewToolbar">
+        <div class="segmented" id="lodButtons" role="group" aria-label="LOD">
+          <button data-lod="0" class="is-on">LOD0</button>
+          <button data-lod="1">LOD1</button>
+          <button data-lod="2">LOD2</button>
+        </div>
+        <label class="switch" title="根据相机距离自动切换 LOD"><input type="checkbox" id="autoLod"><span>自动</span></label>
+        <button id="btnOutline" class="tool on" title="深度描边">描边</button>
+        <button id="btnRotate" class="tool" title="自动旋转">自动旋转</button>
+        <button id="btnResetView" class="tool" title="回到默认机位">复位视角</button>
+      </div>
+
+      <div class="gallery" id="galleryPanel">
+        <div class="galleryHead">
+          <div>
+            <div class="eyebrow">画廊</div>
+            <div class="muted small">本次会话 · 点击恢复</div>
+          </div>
+          <button id="btnClearGallery" class="iconbtn small" title="清空画廊">×</button>
+        </div>
+        <div id="galleryRows" class="galleryRows"></div>
+      </div>
+
+      <div class="orbitHint">拖拽旋转 · 滚轮缩放</div>
+      <div id="toast" class="toast" role="status"></div>
+
+      <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <div class="modalCard">
+          <h2 id="helpTitle">快速上手</h2>
+          <ul>
+            <li><b>生成 / 随机</b>：生成沿用当前种子与参数；随机一套会换种子与配色。</li>
+            <li><b>参数</b>：面板中的滑块拖动即重建，种子控制结构随机。</li>
+            <li><b>LOD</b>：LOD0 最完整，LOD1 / LOD2 降低叶量与枝干分段；勾选“自动”按距离切换。</li>
+            <li><b>导出</b>：GLB（合并 / 分部件）与 JSON 均直接下载；单位米，Y 轴向上，可直接导入 Godot 4.x。</li>
+            <li><b>风格</b>：低模、叶卡、4 阶明暗与色板量化；描边为预览后处理，不写入 GLB。</li>
+          </ul>
+          <p class="muted small">参考视频与工具仅提供功能层启发；本项目未复制其代码、模型、贴图、预设或 UI。three.js 为 MIT。</p>
+          <button id="btnCloseHelp" class="btn">知道了</button>
+        </div>
+      </div>
+
+      <div id="fallback" class="fallback hidden">
+        <div class="fallbackCard">
+          <h2>需要 WebGL2</h2>
+          <p>当前浏览器或显卡未提供 WebGL2 上下文，无法运行实时生成器。</p>
+          <ul>
+            <li>建议使用最新版 Chrome / Edge / Firefox / Safari，并开启硬件加速。</li>
+            <li>若在远程桌面或虚拟机中，请启用 GPU 直通或尝试本机浏览器。</li>
+            <li>导出物仍可在 Godot 4.6 中查看（见 <code>godot-preview/</code>）。</li>
+          </ul>
+          <p class="muted" id="fallbackDetail"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

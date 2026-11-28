@@ -1,0 +1,58 @@
+{
+  "measuredAt": "2026-11-28T17:10:40.484Z",
+  "note": "Headful Chromium, --disable-frame-rate-limit --disable-gpu-vsync. FPS is calculated from rAF in-app.",
+  "runs": {
+    "1280x720": {
+      "width": 1280,
+      "height": 720,
+      "samples": [
+        309,
+        210,
+        242,
+        231,
+        245,
+        242
+      ],
+      "median": 242,
+      "mean": 246.5,
+      "renderInfo": {
+        "triangles": 17288,
+        "calls": 24
+      },
+      "plantTriangles": 6432,
+      "lod": 0,
+      "outline": true
+    },
+    "1920x1080": {
+      "width": 1920,
+      "height": 1080,
+      "samples": [
+        302,
+        118,
+        112,
+        115,
+        116,
+        111
+      ],
+      "median": 116,
+      "mean": 145.7,
+      "renderInfo": {
+        "triangles": 17288,
+        "calls": 24
+      },
+      "plantTriangles": 6432,
+      "lod": 0,
+      "outline": true
+    }
+  },
+  "gpu": {
+    "webgl2": true,
+    "vendor": "Google Inc. (Intel Inc.)",
+    "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+    "pixelRatio": 1,
+    "size": {
+      "width": 944,
+      "height": 658
+    }
+  }
+}

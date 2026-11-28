@@ -1,0 +1,42 @@
+{
+  "format": "foliage-forge/v1",
+  "generator": "Foliage Forge · 植造工坊 (clean-room)",
+  "type": "tree",
+  "preset": "春榉",
+  "seed": 10241,
+  "lod": 0,
+  "params": {
+    "height": 2.9,
+    "levels": 4,
+    "branchAngle": 36,
+    "bend": 0.38,
+    "thickness": 0.17,
+    "leafDensity": 0.84,
+    "leafSize": 0.2,
+    "leafColor": "#6f9e4c",
+    "flowerColor": "#f2a7c3",
+    "flowerAmount": 0,
+    "wind": 0.45,
+    "barkColor": "#5b4636",
+    "weep": 0
+  },
+  "stats": {
+    "triangles": 6432,
+    "meshes": 7,
+    "bounds": {
+      "min": [
+        -1.0427746772766113,
+        -0.05468970909714699,
+        -1.4525179862976074
+      ],
+      "max": [
+        1.6394932270050049,
+        2.8453102111816406,
+        1.2028629779815674
+      ],
+      "height": 2.9,
+      "width": 2.682
+    }
+  },
+  "exportedAt": "2026-11-28T17:15:12.435Z"
+}

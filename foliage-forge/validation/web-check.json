@@ -1,0 +1,443 @@
+{
+  "startedAt": "2026-11-28T17:14:44.942Z",
+  "url": "http://127.0.0.1:8722/index.html",
+  "checks": [
+    {
+      "name": "WebGL2 context available",
+      "ok": true,
+      "detail": "{\"webgl2\":true,\"vendor\":\"Google Inc. (Intel Inc.)\",\"renderer\":\"ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)\",\"pixelRatio\":1,\"size\":{\"width\":1584,\"height\":1018}}"
+    },
+    {
+      "name": "initial tree generated",
+      "ok": true,
+      "detail": "6432 tris"
+    },
+    {
+      "name": "initial gallery entry",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "initial height normalized",
+      "ok": true,
+      "detail": "2.9 m"
+    },
+    {
+      "name": "preset tree[0] 春榉",
+      "ok": true,
+      "detail": "6432 tris, h=2.9"
+    },
+    {
+      "name": "preset tree[1] 赤枫",
+      "ok": true,
+      "detail": "15390 tris, h=2.5"
+    },
+    {
+      "name": "preset tree[2] 垂柳",
+      "ok": true,
+      "detail": "6252 tris, h=3.3"
+    },
+    {
+      "name": "preset bamboo[0] 青玉竹",
+      "ok": true,
+      "detail": "4746 tris, h=2.4"
+    },
+    {
+      "name": "preset bamboo[1] 芦雪",
+      "ok": true,
+      "detail": "3954 tris, h=1.7"
+    },
+    {
+      "name": "preset bamboo[2] 金穗芒",
+      "ok": true,
+      "detail": "4644 tris, h=1.35"
+    },
+    {
+      "name": "preset bush[0] 绣球",
+      "ok": true,
+      "detail": "6672 tris, h=1"
+    },
+    {
+      "name": "preset bush[1] 野莓",
+      "ok": true,
+      "detail": "6124 tris, h=0.72"
+    },
+    {
+      "name": "preset bush[2] 金铃",
+      "ok": true,
+      "detail": "5272 tris, h=1.25"
+    },
+    {
+      "name": "preset rock[0] 苔岩",
+      "ok": true,
+      "detail": "1462 tris, h=1.191"
+    },
+    {
+      "name": "preset rock[1] 雪冠石",
+      "ok": true,
+      "detail": "836 tris, h=1.35"
+    },
+    {
+      "name": "preset rock[2] 裂岩",
+      "ok": true,
+      "detail": "1490 tris, h=1.02"
+    },
+    {
+      "name": "UI height slider rebuilds geometry",
+      "ok": true,
+      "detail": "param=3.6, bounds=3.6"
+    },
+    {
+      "name": "leaf density reduces triangles",
+      "ok": true,
+      "detail": "6432 → 4290"
+    },
+    {
+      "name": "leaf color + wind inputs applied",
+      "ok": true,
+      "detail": "{\"leafColor\":\"#c46f4a\",\"wind\":1}"
+    },
+    {
+      "name": "randomize changes seed and regenerates",
+      "ok": true,
+      "detail": "seed 10241 → 190283"
+    },
+    {
+      "name": "generate button works",
+      "ok": true,
+      "detail": "17638 tris"
+    },
+    {
+      "name": "LOD0 > LOD1 > LOD2 triangles",
+      "ok": true,
+      "detail": "6432 / 4154 / 2308"
+    },
+    {
+      "name": "outline toggle off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auto LOD switches when camera far",
+      "ok": true,
+      "detail": "LOD2"
+    },
+    {
+      "name": "gallery holds generated entries",
+      "ok": true,
+      "detail": "9 entries"
+    },
+    {
+      "name": "gallery renders thumbnails",
+      "ok": true,
+      "detail": "9 thumbs"
+    },
+    {
+      "name": "GLB merged downloads",
+      "ok": true,
+      "detail": "504464 bytes, 6432 tris"
+    },
+    {
+      "name": "GLB merged has materials + double-sided leaves",
+      "ok": true,
+      "detail": "Bark,Leaf_A,Leaf_B,Leaf_C"
+    },
+    {
+      "name": "GLB merged no external textures",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GLB parts downloads",
+      "ok": true,
+      "detail": "468996 bytes, 6432 tris"
+    },
+    {
+      "name": "GLB parts has materials + double-sided leaves",
+      "ok": true,
+      "detail": "Bark,Leaf_A,Leaf_B,Leaf_C"
+    },
+    {
+      "name": "GLB parts no external textures",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "merged vs parts node counts",
+      "ok": true,
+      "detail": "merged=2, parts=8"
+    },
+    {
+      "name": "JSON + seed downloads",
+      "ok": true,
+      "detail": "seed=10241"
+    },
+    {
+      "name": "screenshot foliage-forge-tree-1920x1080.png",
+      "ok": true,
+      "detail": "1710397 bytes"
+    },
+    {
+      "name": "screenshot foliage-forge-bamboo-1920x1080.png",
+      "ok": true,
+      "detail": "1698181 bytes"
+    },
+    {
+      "name": "screenshot foliage-forge-bush-1920x1080.png",
+      "ok": true,
+      "detail": "1810845 bytes"
+    },
+    {
+      "name": "screenshot foliage-forge-rock-1920x1080.png",
+      "ok": true,
+      "detail": "1621038 bytes"
+    },
+    {
+      "name": "portrait responsive layout",
+      "ok": true,
+      "detail": "{\"aspect\":true,\"stageWidth\":1080,\"appWidth\":1080}"
+    },
+    {
+      "name": "screenshot foliage-forge-portrait-bush-1080x1920.png",
+      "ok": true,
+      "detail": "1250285 bytes"
+    },
+    {
+      "name": "screenshot foliage-forge-portrait-panel-1080x1920.png",
+      "ok": true,
+      "detail": "972750 bytes"
+    },
+    {
+      "name": "FPS recorded at 1920×1080",
+      "ok": true,
+      "detail": "26.5 fps"
+    },
+    {
+      "name": "FPS recorded at 1280×720",
+      "ok": true,
+      "detail": "24.3 fps"
+    },
+    {
+      "name": "10s MP4 created",
+      "ok": true,
+      "detail": "2738897 bytes"
+    },
+    {
+      "name": "10s GIF created",
+      "ok": true,
+      "detail": "10068913 bytes"
+    }
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "gpu": {
+    "webgl2": true,
+    "vendor": "Google Inc. (Intel Inc.)",
+    "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+    "pixelRatio": 1,
+    "size": {
+      "width": 1584,
+      "height": 1018
+    }
+  },
+  "fps": {
+    "desktop1920_outline": {
+      "samples": [
+        29,
+        25,
+        25,
+        29,
+        26,
+        25
+      ],
+      "mean": 26.5,
+      "min": 25,
+      "max": 29
+    },
+    "desktop1920_noOutline": {
+      "samples": [
+        24,
+        24,
+        24,
+        25
+      ],
+      "mean": 24.3,
+      "min": 24,
+      "max": 25
+    },
+    "desktop1280_outline": {
+      "samples": [
+        32,
+        24,
+        24,
+        21,
+        21,
+        24
+      ],
+      "mean": 24.3,
+      "min": 21,
+      "max": 32
+    },
+    "renderInfo": {
+      "triangles": 17288,
+      "calls": 24
+    },
+    "rebuildMs": 118.1,
+    "note": "Headless Chromium (channel chromium) on the host GPU; real desktop Chrome may differ."
+  },
+  "exports": {
+    "preset_tree": {
+      "seed": 10241,
+      "triangles": 6432,
+      "height": 2.9
+    },
+    "preset_bamboo": {
+      "seed": 5219,
+      "triangles": 4746,
+      "height": 2.4
+    },
+    "preset_bush": {
+      "seed": 6241,
+      "triangles": 6672,
+      "height": 1
+    },
+    "preset_rock": {
+      "seed": 7119,
+      "triangles": 1462,
+      "height": 1.191
+    },
+    "merged": {
+      "file": "playwright-tree-merged.glb",
+      "bytes": 504464,
+      "version": 2,
+      "total": 504464,
+      "nodes": [
+        "FoliageForge_tree_10241_LOD0_export",
+        "FoliageForge_Merged"
+      ],
+      "meshCount": 1,
+      "primitives": 4,
+      "triangles": 6432,
+      "materials": [
+        "Bark",
+        "Leaf_A",
+        "Leaf_B",
+        "Leaf_C"
+      ],
+      "images": 0,
+      "textures": 0,
+      "doubleSided": [
+        "Leaf_A",
+        "Leaf_B",
+        "Leaf_C"
+      ],
+      "meta": {
+        "mode": "merged",
+        "bytes": 504464,
+        "name": "foliage-tree-10241-lod0-merged.glb",
+        "type": "tree",
+        "seed": 10241,
+        "lod": 0,
+        "stats": {
+          "triangles": 6432,
+          "meshes": 7
+        }
+      }
+    },
+    "parts": {
+      "file": "playwright-tree-parts.glb",
+      "bytes": 468996,
+      "version": 2,
+      "total": 468996,
+      "nodes": [
+        "FoliageForge_tree_10241_LOD0_export",
+        "Trunk",
+        "Branch_L1",
+        "Branch_L2",
+        "Branch_L3",
+        "Leaves_A",
+        "Leaves_B",
+        "Leaves_C"
+      ],
+      "meshCount": 7,
+      "primitives": 7,
+      "triangles": 6432,
+      "materials": [
+        "Bark",
+        "Leaf_A",
+        "Leaf_B",
+        "Leaf_C"
+      ],
+      "images": 0,
+      "textures": 0,
+      "doubleSided": [
+        "Leaf_A",
+        "Leaf_B",
+        "Leaf_C"
+      ],
+      "meta": {
+        "mode": "parts",
+        "bytes": 468996,
+        "name": "foliage-tree-10241-lod0-parts.glb",
+        "type": "tree",
+        "seed": 10241,
+        "lod": 0,
+        "stats": {
+          "triangles": 6432,
+          "meshes": 7
+        }
+      }
+    },
+    "json": {
+      "file": "playwright-seed.json",
+      "bytes": 854,
+      "seed": 10241
+    }
+  },
+  "screenshots": [
+    {
+      "file": "shots/foliage-forge-tree-1920x1080.png",
+      "bytes": 1710397
+    },
+    {
+      "file": "shots/foliage-forge-bamboo-1920x1080.png",
+      "bytes": 1698181
+    },
+    {
+      "file": "shots/foliage-forge-bush-1920x1080.png",
+      "bytes": 1810845
+    },
+    {
+      "file": "shots/foliage-forge-rock-1920x1080.png",
+      "bytes": 1621038
+    },
+    {
+      "file": "shots/foliage-forge-portrait-bush-1080x1920.png",
+      "bytes": 1250285
+    },
+    {
+      "file": "shots/foliage-forge-portrait-panel-1080x1920.png",
+      "bytes": 972750
+    },
+    {
+      "file": "godot-showcase-1280x720.png",
+      "bytes": 283455
+    }
+  ],
+  "video": {
+    "raw": "/Users/ks_128/Documents/modelfw_demo/foliage-forge/validation/video-raw/page@b6122c4cb87101f49ef11437a76ed8fd.webm",
+    "duration": 17.4,
+    "mp4": {
+      "file": "verify-10s.mp4",
+      "bytes": 2738897
+    },
+    "gif": {
+      "file": "verify-10s.gif",
+      "bytes": 10068913
+    },
+    "note": "Automated headless evidence video; the deliverable media/ video is captured headful by tests/capture-video.mjs."
+  },
+  "passed": true,
+  "finishedAt": "2026-11-28T17:16:28.349Z"
+}

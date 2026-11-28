@@ -1,0 +1,53 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:59:12 | INFO: Data are loaded, start creating Blender stuff
+00:59:12 | INFO: Blender create Mesh node 0
+00:59:12 | INFO: glTF import finished in 0.08s
+FILE tree-chunju-lod0-merged.glb
+  objects 1 ['FoliageForge_Merged']
+  triangles 6432 vertices 19296
+  dimensions_xyz (2.6823, 2.6554, 2.9)
+  min_y -1.2029 max_y 1.4525
+  materials ['Bark', 'Leaf_A', 'Leaf_B', 'Leaf_C']
+  uv_layers [] color_attributes []
+  object_scales [('FoliageForge_Merged', (1.0, 1.0, 1.0))]
+00:59:12 | INFO: Data are loaded, start creating Blender stuff
+00:59:12 | INFO: Blender create Mesh node 0
+00:59:12 | INFO: Blender create Mesh node 1
+00:59:12 | INFO: Blender create Mesh node 2
+00:59:12 | INFO: Blender create Mesh node 3
+00:59:12 | INFO: Blender create Mesh node 4
+00:59:12 | INFO: glTF import finished in 0.03s
+FILE bamboo-qingyu-lod0-parts.glb
+  objects 5 ['Culms', 'Nodes', 'Leaves_A', 'Leaves_B', 'Leaves_C']
+  triangles 4746 vertices 14238
+  dimensions_xyz (1.4185, 1.3517, 2.4)
+  min_y -0.7001 max_y 0.6516
+  materials ['Culm', 'Leaf_A', 'Leaf_B', 'Leaf_C', 'Node']
+  uv_layers [] color_attributes []
+  object_scales [('Culms', (1.0, 1.0, 1.0)), ('Nodes', (1.0, 1.0, 1.0)), ('Leaves_A', (1.0, 1.0, 1.0)), ('Leaves_B', (1.0, 1.0, 1.0))]
+00:59:13 | INFO: Data are loaded, start creating Blender stuff
+00:59:13 | INFO: Blender create Mesh node 0
+00:59:13 | INFO: glTF import finished in 0.03s
+FILE bush-xiuqiu-lod0-merged.glb
+  objects 1 ['FoliageForge_Merged']
+  triangles 6672 vertices 20016
+  dimensions_xyz (1.3774, 1.4201, 1.0)
+  min_y -0.7506 max_y 0.6695
+  materials ['Flower_Center', 'Flower_Petal', 'Flower_Petal_B', 'Leaf_A', 'Leaf_B', 'Leaf_C', 'Stem']
+  uv_layers [] color_attributes []
+  object_scales [('FoliageForge_Merged', (1.0, 1.0, 1.0))]
+00:59:13 | INFO: Data are loaded, start creating Blender stuff
+00:59:13 | INFO: Blender create Mesh node 0
+00:59:13 | INFO: glTF import finished in 0.01s
+FILE rock-taiyan-lod0-merged.glb
+  objects 1 ['FoliageForge_Merged']
+  triangles 1462 vertices 4386
+  dimensions_xyz (3.0016, 3.6665, 1.1906)
+  min_y -1.7832 max_y 1.8833
+  materials ['Flower_Center', 'Flower_Petal', 'Flower_Petal_B', 'Leaf_A', 'Leaf_B', 'Leaf_C', 'Moss', 'Rock', 'Snow']
+  uv_layers [] color_attributes []
+  object_scales [('FoliageForge_Merged', (1.0, 1.0, 1.0))]
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:58:48)
+
+Blender quit

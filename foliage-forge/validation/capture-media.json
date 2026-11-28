@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-11-28T17:12:17.206Z",
+  "results": [
+    {
+      "file": "foliage-forge-tree-1920x1080.png",
+      "fps": 60,
+      "triangles": 6432,
+      "size": "1920x1080"
+    },
+    {
+      "file": "foliage-forge-bamboo-1920x1080.png",
+      "fps": 60,
+      "triangles": 4746,
+      "size": "1920x1080"
+    },
+    {
+      "file": "foliage-forge-bush-1920x1080.png",
+      "fps": 58,
+      "triangles": 6672,
+      "size": "1920x1080"
+    },
+    {
+      "file": "foliage-forge-rock-1920x1080.png",
+      "fps": 60,
+      "triangles": 1462,
+      "size": "1920x1080"
+    },
+    {
+      "file": "foliage-forge-portrait-bush-1080x1920.png",
+      "fps": 60,
+      "triangles": 6672,
+      "size": "1080x1920"
+    },
+    {
+      "file": "foliage-forge-portrait-panel-1080x1920.png",
+      "fps": 60,
+      "triangles": 6672,
+      "size": "1080x1920"
+    }
+  ]
+}

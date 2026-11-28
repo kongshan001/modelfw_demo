@@ -1,0 +1,6 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+IMPORT_OK tree-chunju-lod0-merged.glb | meshes=1 surfaces=4 tris=6432 verts=19296 size=(2.682268, 2.9, 2.655381) uv=false materials=["Bark", "Leaf_A", "Leaf_B", "Leaf_C"]
+IMPORT_OK bamboo-qingyu-lod0-parts.glb | meshes=5 surfaces=5 tris=4746 verts=14238 size=(1.418549, 2.4, 1.351679) uv=false materials=["Culm", "Leaf_A", "Leaf_B", "Leaf_C", "Node"]
+IMPORT_OK bush-xiuqiu-lod0-merged.glb | meshes=1 surfaces=7 tris=6672 verts=20016 size=(1.377429, 1.0, 1.420137) uv=false materials=["Flower_Center", "Flower_Petal", "Flower_Petal_B", "Leaf_A", "Leaf_B", "Leaf_C", "Stem"]
+IMPORT_OK rock-taiyan-lod0-merged.glb | meshes=1 surfaces=9 tris=1462 verts=4386 size=(3.001647, 1.190578, 3.666491) uv=false materials=["Flower_Center", "Flower_Petal", "Flower_Petal_B", "Leaf_A", "Leaf_B", "Leaf_C", "Moss", "Rock", "Snow"]

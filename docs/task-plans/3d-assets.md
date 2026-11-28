@@ -2,6 +2,16 @@
 
 ## 进行中
 
+## T-20261129-001 · 原创“一键风格化植物”生成器（净室复刻）
+- 来源: 飞书消息（B 站《一键生成风格化植物——Ai游戏的好伙伴V2.0》，https://b23.tv/QRF0D5e，2026-11-29，274s，UP 地编A_YYe阿业；参考 repo `koerye/foliage-mass-prototype`，**非商业许可**）
+- 类型: 3d-asset（程序化植被生成 / 工具）
+- 目标: 净室复刻抽象体验：一键生成/参数/预设/随机/实时 3D 预览/GLB 导出/LOD；树/竹/灌木/草/花/岩石至少 4 类；**不复制参考代码/资产/预设**
+- 交付: `foliage-forge/` 单页 Web（Three.js 本地依赖，无外部 CDN）+ GLB + Godot 导入预览 + 截图/GIF/MP4 + README/TECH/CREDITS
+- 约束: 原创代码/资产；参考仅抽象功能；非商业工具不可复用；three.js MIT 署名；Godot 4.6 GL Compatibility；30fps
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261129-001/result.md
+
 ## T-20261127-012 · 修动捕走路穿模（T-004 follow-up）
 - 线程: T-20261127-004（Blender 动捕实测）
 - 父任务: T-20261127-004（done）

@@ -1,0 +1,11 @@
+{
+  "galleryRestore": {
+    "note": "See gallery-restore.json for the positive restore test (selecting a different thumbnail). The first attempt clicked the newest thumbnail while it was already active, so no state change was expected.",
+    "evidence": "gallery-restore.json"
+  },
+  "helpOpen": true,
+  "helpClosed": true,
+  "fallbackVisible": true,
+  "fallbackText": "需要 WebGL2 / 当前浏览器或显卡未提供 WebGL2 上下文，无法运行实时生成器。 / 建议使用最新版 Chrome、Edge、Firefox 或 Safari，并开启硬件加速。 / 导出物仍可在 Godot 4.6 中查看。",
+  "fallbackScreenshot": "fallback-webgl2.png"
+}

@@ -1,0 +1,45 @@
+{
+  "desktop1920_outline": {
+    "samples": [
+      29,
+      25,
+      25,
+      29,
+      26,
+      25
+    ],
+    "mean": 26.5,
+    "min": 25,
+    "max": 29
+  },
+  "desktop1920_noOutline": {
+    "samples": [
+      24,
+      24,
+      24,
+      25
+    ],
+    "mean": 24.3,
+    "min": 24,
+    "max": 25
+  },
+  "desktop1280_outline": {
+    "samples": [
+      32,
+      24,
+      24,
+      21,
+      21,
+      24
+    ],
+    "mean": 24.3,
+    "min": 21,
+    "max": 32
+  },
+  "renderInfo": {
+    "triangles": 17288,
+    "calls": 24
+  },
+  "rebuildMs": 118.1,
+  "note": "Headless Chromium (channel chromium) on the host GPU; real desktop Chrome may differ."
+}
