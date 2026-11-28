@@ -2,6 +2,68 @@
 
 ## 进行中
 
+## T-20261128-005 · 原创修仙 auto-battler 独立美术复评
+- 线程: T-20261128-001（原创修仙竖屏自动战斗）
+- 父任务: T-20261128-004（QA）
+- 类型: game-demo（美术复评）
+- 目标: 对照 T-20261128-001 brief 与参考图的抽象语言，判断原创 chibi 角色/UI/场景/VFX 是否达标；PASS/REJECT
+- 交付: `godot-cultivation-autobattler/docs/art-review-final-T-20261128-005.md`；证据
+- 约束: 不改代码/资产；竖屏目标尺寸审查
+- 指派: game-art-director worker（dispatcher）
+- 状态: queued
+
+## T-20261128-004 · 原创修仙 auto-battler QA 验收
+- 线程: T-20261128-001（原创修仙竖屏自动战斗）
+- 父任务: T-20261128-003（实现）
+- 类型: game-demo（QA 验收）
+- 目标: 独立验收核心循环/托管/自动/倍速/三卡/关卡/境界/战力/计时/胜负、竖屏 UI、性能/console/smoke；PASS/REJECT
+- 交付: `godot-cultivation-autobattler/docs/qa-T-20261128-004.md`；可复现证据
+- 约束: 不改美术/实现；真实 GPU
+- 指派: game-qa-lead worker（dispatcher）
+- 状态: queued
+
+## T-20261128-003 · 原创修仙 auto-battler 可玩 vertical slice
+- 线程: T-20261128-001（原创修仙竖屏自动战斗）
+- 父任务: T-20261128-002（美术/UI）
+- 类型: game-demo（竖屏自动战斗实现）
+- 目标: 用 T-002 美术资产实现竖屏 3 人小队自动战斗：自动索敌/技能/受击/飘字/血条、敌人波次+Boss、关卡/境界/战力/计时、托管/自动/倍速、底部三卡、胜负/重开；Godot 4.6
+- 交付: `godot-cultivation-autobattler/` 可玩项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
+- 约束: 按 brief 核心循环；原创；竖屏 1080×2400/720×1600；Intel 30fps+；不改其他项目
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+
+## T-20261128-002 · 原创修仙 auto-battler 美术/UI pass
+- 线程: T-20261128-001（原创修仙竖屏自动战斗）
+- 父任务: T-20261128-001（brief）
+- 类型: game-demo（美术实现）
+- 目标: 按 brief 产出原创 chibi 角色（3）、敌人/Boss、竖屏 UI/HUD/三卡、场景/VFX；Godot 可导入；1080×2400/720×1600
+- 交付: `godot-cultivation-autobattler/` 美术资产/预览；截图/GIF；docs/CREDITS
+- 约束: 原创 chibi/UI/场景；不复制参考游戏角色/UI/素材/品牌；Godot 4.6
+- 指派: game-artist worker（dispatcher）
+- 状态: queued
+
+## T-20261128-001 · 原创修仙竖屏自动战斗 · 玩法/界面 brief
+- 来源: 飞书消息（用户附图：竖屏修仙 auto-battle RPG；回复“需要”做原创类似 demo）
+- 类型: game-demo（策划 brief / 竖屏自动战斗）
+- 目标: 基于参考图拆解，产出原创修仙题材竖屏 3 人小队自动战斗 vertical slice 规格：核心循环、屏幕流、3 角色+敌人/Boss、托管/自动/倍速、关卡/境界/战力/计时、底部卡牌、MVP 范围、验收、原创/IP 边界
+- 交付: `docs/design/cultivation-autobattler-brief.md`；不改代码/资产
+- 约束: 不复制参考游戏角色/UI/素材/品牌；只做抽象机制；竖屏 9:19.5；MVP 可落地
+- 指派: game-designer worker（dispatcher）
+- 状态: running
+
+## T-20261127-023 · Legionfall 性能压力测试（T-018 follow-up）
+- 线程: T-20261127-018（Legionfall）
+- 父任务: T-20261127-020（美术 pass）
+- 类型: game-demo（性能压测 / 3D RTS+TD）
+- 目标: 在美术 pass 后做压力测试：单位/敌人/塔/VFX/波次/传送门规模递增；720p/1080p 的 FPS/帧时间/draw calls/CPU/内存；找 30fps 最大稳定规模与瓶颈；对比 T-018 基线
+- 交付: `godot-legion-td/tools/stress_legion_td.gd` + `docs/stress_T-20261127-023.md` + JSON/CSV/图表/截图；媒体
+- 约束: 不改玩法/数值/美术方向；只加压测工具/场景；真实 GPU；Intel HD 6000；如实报告低帧/瓶颈
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 结论: **720p 只有基线 ~36.5–45.7fps；压力场景全部跌破 30**。100 单位 10.7 / 500 单位 2.0；8 塔+20 敌人+10 单位 20.4；max build 16.8；VFX 6.7；UI 5.2（HUD off 13.8）。瓶颈：~7.8 dc/单位、O(n²) 分离 500 单位 262ms、UI 全量重绘；物理 0。短测上限 20 单位/3 塔可到 31.9/36.4，但 8s 持续跌破；热漂移致 1080 基线从 39→22.4，发表数据用两个 fresh 进程。
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261127-023/result.md
+- 产出记录: /Users/ks_128/.cc-connect/tasks/done/T-20261127-023/result.md
+
 ## T-20261127-022 · Legionfall 美术升级独立复评（T-018 follow-up）
 - 线程: T-20261127-018（Legionfall）
 - 父任务: T-20261127-021（QA）
