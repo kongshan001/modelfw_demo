@@ -10,8 +10,10 @@
 - 交付: `godot-cultivation-autobattler/docs/art-review-final-T-20261128-005.md`；证据
 - 约束: 不改代码/资产；竖屏目标尺寸审查
 - 指派: game-art-director worker（dispatcher）
-- 状态: queued
-- 备注: T-004 QA 结论 REJECT（P1 VFX 池生命周期）；建议先修复 P1 再复评，避免基于静态/残留特效签样
+- 状态: done
+- 结论: **REJECT（不可外放）· 6.8/10**；P0 `QA-P1-VFX-01` 未修（每次开局 VFX 冻结/永不过期，本轮独立复现）；P1 单位叠压/名牌碰撞、沈/Boss/熔壳蜥/炭傀明度分离、hit_spark 172×104px 非余烬语言、标题 Logo 硬矩形底。原创余烬/墨/印方向与三主角/Boss 造型成立。
+- 验证: 1080×2400/720×1600/25%/4× 审查；L* Δ（沈 +10.7/Boss +7.8/炭傀 +0.7）；剪影 IoU 0.630–0.742；文本对比 5.1–16.6:1；12+9 帧抽帧；`qa_probe_vfx.gd` 复跑 `after_title_enter_vfx_active=0`；两张复评对照图已发飞书。
+- 备注: 报告 `godot-cultivation-autobattler/docs/art-review-final-T-20261128-005.md`；证据 `docs/art_review_T-20261128-005/`；P0 修复+4 项 P1 后复审，预计 7.5–7.8。参考图附件缺失，像素级 IP 近似 NOT ASSESSED。
 
 ## T-20261128-004 · 原创修仙 auto-battler QA 验收
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）
