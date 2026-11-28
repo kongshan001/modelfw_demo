@@ -40,7 +40,10 @@
 - 交付: `godot-cultivation-autobattler/` 美术资产/预览；截图/GIF；docs/CREDITS
 - 约束: 原创 chibi/UI/场景；不复制参考游戏角色/UI/素材/品牌；Godot 4.6
 - 指派: game-artist worker（dispatcher）
-- 状态: queued
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261128-002/result.md
+- 验证: `ART_ASSETS_OK checks=120`；真实 GPU Intel HD 6000（OpenGL 4.1）1080×2400 截图；GIF 8s/12fps
+- 备注: 720 真机锚点与性能属 T-003/T-004；风格待 T-005 独立复评；T-20261128-003 以本 pass 资产为输入
 
 ## T-20261128-001 · 原创修仙竖屏自动战斗 · 玩法/界面 brief
 - 来源: 飞书消息（用户附图：竖屏修仙 auto-battle RPG；回复“需要”做原创类似 demo）

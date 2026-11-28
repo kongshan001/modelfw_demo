@@ -1,0 +1,31 @@
+; Engine configuration file.
+; 《拾烬行》 art preview · Godot 4.6 · portrait 1080x2400
+config_version=5
+
+[application]
+config/name="拾烬行 · 美术预览"
+run/main_scene="res://scenes/art_preview.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=2400
+window/size/window_width_override=540
+window/size/window_height_override=1200
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+window/vsync/vsync_mode=0
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.03, 0.035, 0.04, 1)
+textures/canvas_textures/default_texture_filter=1
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=true
