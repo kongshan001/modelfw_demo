@@ -1,0 +1,17 @@
+{
+  "id": "stage_1_7",
+  "name": "1-7",
+  "display_name": "长明炉道",
+  "time_limit_sec": 90,
+  "ally_ids": ["shen", "cen", "sang"],
+  "wave_ids": ["w1", "w2", "w3", "w4", "boss"],
+  "boss_id": "chilu",
+  "victory_rule": "all_waves_and_boss_dead",
+  "defeat_rule": "timeout_with_enemies_or_all_allies_down",
+  "best_time_key": "shijinxing_best_time_1_7",
+  "seed": 20261128,
+  "power_ally_display": 12480,
+  "power_enemy_display": 9760,
+  "realm_ally": "炼气七层",
+  "realm_enemy": "蚀灵 · 炼气六层"
+}

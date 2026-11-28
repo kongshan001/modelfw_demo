@@ -30,7 +30,10 @@
 - 交付: `godot-cultivation-autobattler/` 可玩项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
 - 约束: 按 brief 核心循环；原创；竖屏 1080×2400/720×1600；Intel 30fps+；不改其他项目
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261128-003/result.md
+- 验证: `CULTIVATION_SMOKE_OK` 111 checks（真实 GPU Intel HD 6000）；自动 5/5 胜 77.87–78.53s；720×1600 avg 113.5 FPS / P95 13.52ms，1080×2400 avg 75.6 / P95 20.39ms；0 console ERROR；11 张截图 + 2 MP4 + GIF
+- 备注: 相对 brief 调整 ATK 150/260/115、Boss HP 8500（已记录，未按单变量）；draw calls ~188；1080 单帧 28.4；T-004 QA / T-005 复评未做
 
 ## T-20261128-002 · 原创修仙 auto-battler 美术/UI pass
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）

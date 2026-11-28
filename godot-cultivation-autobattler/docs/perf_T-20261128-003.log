@@ -1,0 +1,7 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+PERF 720x1600 frames=909 avg_fps=113.5 p95_ms=13.52 min_fps=41.6 dc_avg=188.3 dc_max=207
+PERF 1080x2400 frames=605 avg_fps=75.6 p95_ms=20.39 min_fps=28.4 dc_avg=186.6 dc_max=199
+PERF_FPS_720=113.5
+PERF_OK

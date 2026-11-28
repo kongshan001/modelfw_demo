@@ -1,4 +1,4 @@
-# CREDITS · 《拾烬行》原创美术预览（T-20261128-002）
+# CREDITS · 《拾烬行》（T-20261128-002 美术 / T-20261128-003 工程）
 
 本目录所有图像资产均为**原创程序化生成**，由本仓库 `tools/art_gen/` 中的
 Pillow + NumPy 脚本从基本图形、渐变与噪声生成；没有使用、描摹、图生图或
@@ -42,3 +42,20 @@ Pillow + NumPy 脚本从基本图形、渐变与噪声生成；没有使用、�
 
 完整尺寸/帧数/锚点/9-slice 见 `assets/art/atlas/manifest.json` 与
 `docs/ART_MANIFEST.md`。若发现任何资产无法追溯到本仓库生成器，不得进入构建。
+
+## T-20261128-003 · 可玩 vertical slice（工程接入）
+
+- **角色**：game-engineer worker；只做玩法/数据/UI 接线/验收工具/证据。
+- **不新增图像资产**：角色/敌人/Boss/场景/UI/VFX/图集全部沿用 T-002（生成器与来源见上文）。
+  未使用、描摹、图生图或拼贴参考游戏素材。
+- **字体**：沿用 OFL Noto Sans/Serif SC 子集（The Noto Project Authors，OFL 1.1）；
+  T-003 因新增运行时文案，在 `tools/art_gen/build_fonts.py` 增加补充字符并重跑子集，
+  当前 531 字形；许可文件未变（`assets/fonts/OFL-*.txt`）。
+- **代码与数据**：`scripts/battle_sim.gd`、`scripts/battle.gd`、`data/*.json`、`scenes/battle.tscn`、
+  `tools/*.gd` 均为本项目原创；无第三方运行时依赖。
+- **工具**：Godot 4.6（headless + 真实 GPU）、ffmpeg（MP4/GIF 编码）、fontTools（字体子集）、
+  Pillow（截图裁剪/尺寸检查）；未使用参考游戏资产。
+- **音频**：无（P1）。
+- **参考图**：仍仅用于抽象信息层级分析；仓库/构建/证据中无参考游戏图片。
+- **许可/商标**：发布前由 owner 完成商标检索；本 pass 不改变 T-002 的原创声明。
+

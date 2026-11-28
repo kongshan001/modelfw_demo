@@ -1,0 +1,57 @@
+{
+  "_source": "original wave timeline, brief §4.3; times are sim seconds at x1",
+  "waves": [
+    {
+      "id": "w1",
+      "number": 1,
+      "at_sec": 0.0,
+      "telegraph_sec": 1.0,
+      "spawns": [
+        {"enemy_id": "gray_nightmare", "count": 3, "slots_norm": [[0.30, 0.445], [0.50, 0.425], [0.70, 0.445]], "interval_sec": 0.0}
+      ]
+    },
+    {
+      "id": "w2",
+      "number": 2,
+      "at_sec": 12.0,
+      "telegraph_sec": 1.0,
+      "spawns": [
+        {"enemy_id": "gray_nightmare", "count": 2, "slots_norm": [[0.38, 0.455], [0.62, 0.455]], "interval_sec": 0.0},
+        {"enemy_id": "vein_spider", "count": 2, "slots_norm": [[0.28, 0.375], [0.72, 0.375]], "interval_sec": 0.0}
+      ]
+    },
+    {
+      "id": "w3",
+      "number": 3,
+      "at_sec": 26.0,
+      "telegraph_sec": 1.0,
+      "spawns": [
+        {"enemy_id": "molten_lizard", "count": 1, "slots_norm": [[0.50, 0.470]], "interval_sec": 0.0},
+        {"enemy_id": "gray_nightmare", "count": 2, "slots_norm": [[0.34, 0.435], [0.66, 0.435]], "interval_sec": 0.0},
+        {"enemy_id": "charcoal_puppet", "count": 1, "slots_norm": [[0.80, 0.465]], "interval_sec": 0.0}
+      ]
+    },
+    {
+      "id": "w4",
+      "number": 4,
+      "at_sec": 40.0,
+      "telegraph_sec": 1.0,
+      "spawns": [
+        {"enemy_id": "vein_spider", "count": 2, "slots_norm": [[0.32, 0.375], [0.68, 0.375]], "interval_sec": 0.0},
+        {"enemy_id": "charcoal_puppet", "count": 2, "slots_norm": [[0.44, 0.470], [0.57, 0.470]], "interval_sec": 0.4},
+        {"enemy_id": "gray_nightmare", "count": 1, "slots_norm": [[0.50, 0.430]], "interval_sec": 0.0}
+      ]
+    },
+    {
+      "id": "boss",
+      "number": 5,
+      "at_sec": 52.0,
+      "telegraph_sec": 1.2,
+      "boss": true,
+      "label": "boss",
+      "spawns": [
+        {"enemy_id": "chilu", "count": 1, "slots_norm": [[0.50, 0.375]], "interval_sec": 0.0}
+      ]
+    }
+  ]
+}

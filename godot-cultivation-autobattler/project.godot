@@ -1,11 +1,12 @@
 ; Engine configuration file.
-; 《拾烬行》 art preview · Godot 4.6 · portrait 1080x2400
+; 《拾烬行》一炉不熄 · playable vertical slice · Godot 4.6 · portrait 1080x2400
 config_version=5
 
 [application]
-config/name="拾烬行 · 美术预览"
-run/main_scene="res://scenes/art_preview.tscn"
+config/name="拾烬行 · 一炉不熄"
+run/main_scene="res://scenes/battle.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [display]

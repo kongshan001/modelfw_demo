@@ -1,0 +1,57 @@
+{
+  "_source": "original skill data, brief §3.2; auto_policy is greedy_on_cd for MVP",
+  "skills": [
+    {
+      "id": "jinbi",
+      "owner_id": "shen",
+      "display_name": "烬壁",
+      "cooldown_sec": 12.0,
+      "cast_sec": 0.3,
+      "range_m": 0.0,
+      "target_rule": "self",
+      "auto_policy": "greedy_on_cd",
+      "effects": [
+        {"type": "shield", "value": 900, "duration_sec": 4.0},
+        {"type": "taunt", "radius_m": 5.0, "duration_sec": 2.5},
+        {"type": "damage_reduction", "value": 0.3, "duration_sec": 3.0}
+      ],
+      "vfx": "shield_hex",
+      "icon": "res://assets/art/ui/icons/guard.png",
+      "ui_desc": "护盾 900 · 5m 嘲讽 2.5s · 减伤 30%"
+    },
+    {
+      "id": "liuhuofu",
+      "owner_id": "cen",
+      "display_name": "流火符",
+      "cooldown_sec": 9.0,
+      "cast_sec": 0.3,
+      "range_m": 7.0,
+      "target_rule": "densest_cluster",
+      "auto_policy": "greedy_on_cd",
+      "effects": [
+        {"type": "damage", "value": 420, "radius_m": 3.0, "max_targets": 3},
+        {"type": "burn", "dps": 60, "duration_sec": 3.0, "ignore_armor": true}
+      ],
+      "vfx": "talisman_fire",
+      "icon": "res://assets/art/ui/icons/talisman.png",
+      "ui_desc": "3m 内最多 3 敌 各 420 · 灼烧 60/s×3s"
+    },
+    {
+      "id": "huichun",
+      "owner_id": "sang",
+      "display_name": "回春引",
+      "cooldown_sec": 14.0,
+      "cast_sec": 0.3,
+      "range_m": 6.0,
+      "target_rule": "lowest_hp_ally",
+      "auto_policy": "greedy_on_cd",
+      "effects": [
+        {"type": "heal", "value": 700, "clear_burn": true},
+        {"type": "shield_if_full", "value": 350, "duration_sec": 4.0}
+      ],
+      "vfx": "heal_petals",
+      "icon": "res://assets/art/ui/icons/heal.png",
+      "ui_desc": "治疗最低 HP 队友 700 · 清除灼烧 · 满血转 350 护盾"
+    }
+  ]
+}

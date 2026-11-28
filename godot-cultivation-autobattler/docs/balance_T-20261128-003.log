@@ -1,0 +1,9 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+RUN 1 seed=20261128 result=victory reason=clear time=77.87 surv=3 kills=19 skills=20 dmg=23452 heal=1251 summon=2
+RUN 2 seed=20261129 result=victory reason=clear time=77.87 surv=3 kills=19 skills=20 dmg=24051 heal=1256 summon=2
+RUN 3 seed=20261130 result=victory reason=clear time=78.53 surv=3 kills=19 skills=20 dmg=23779 heal=1258 summon=2
+RUN 4 seed=20261131 result=victory reason=clear time=78.53 surv=3 kills=19 skills=20 dmg=23786 heal=1263 summon=2
+RUN 5 seed=20261132 result=victory reason=clear time=77.87 surv=3 kills=19 skills=20 dmg=23527 heal=1261 summon=2
+BALANCE_SUMMARY wins=5/5 durations=[77.8666666666648, 77.8666666666648, 78.5333333333314, 78.5333333333314, 77.8666666666648]
+BALANCE_DONE

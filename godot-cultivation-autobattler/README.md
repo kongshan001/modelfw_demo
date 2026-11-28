@@ -1,78 +1,151 @@
-# 《拾烬行》· 原创修仙竖屏自动战斗 · 美术 pass（T-20261128-002）
+# 《拾烬行》· 一炉不熄
 
-> 任务：把 T-20261128-001 的玩法/界面 brief 变成**原创可导入美术资产**。
-> 状态：**美术预览 pass，供 T-20261128-003（engineer）接入；未做玩法、未做 QA、未自我批准风格。**
-> 引擎：Godot 4.6（GL Compatibility）· 竖屏 1080×2400 / 720×1600。
-> 参考图仅用于抽象信息层级分析；仓库内**没有**参考游戏图片/角色/UI/素材/品牌。
+原创修仙竖屏 3 人小队自动战斗 **vertical slice** · T-20261128-003
+（父任务：T-20261128-001 brief / T-20261128-002 美术·UI）
 
-## 结果
+> **状态**：P0 可玩；独立 QA（T-004）与美术总监复评（T-005）未进行；本文不自批。
+> **引擎**：Godot 4.6 · GL Compatibility · 竖屏 1080×2400 设计 / 720×1600 已验证。
+> **素材**：全部来自 T-002 原创程序化美术；字体为 OFL Noto 子集；仓库无参考游戏图片/UI/角色/品牌。
+> **范围**：1 关 1-7「长明炉道」；3 角色；4 杂兵 + Boss；1 条 90s 时间轴；不做联网/聊天后端/1-8/养成。
 
-| 交付 | 内容 |
+## 1. 结果
+
+| 模块 | 内容 |
 | --- | --- |
-| 3 角色 | 沈砚秋（宗主/护阵）、岑灼（符修/远程）、桑小满（药修/辅助）；512px × 4 idle + 4 attack、立绘/头像/卡面、宗主印 |
-| 4 杂兵 + Boss | 灰魇、蚀脉蛛、熔壳蜥、炭傀；噬脉傀·赤炉 768px（idle/cast）+ 头像 |
-| 竖屏 HUD | 顶部境界/战力/关卡/计时/Boss 血条；战报条、托管/自动/×2/返回、三张牌位卡 |
-| 场景 | 熄脉地宫·长明炉道，1080×2400 三层（背景/炉环火盆/前景灰烬） |
-| VFX | 8 组 × 8 帧 256px：剑弧/符火/治疗/护盾/受击/死亡/预警/引信 |
-| 图集 | `atlas_battle_2048.png`、`atlas_ui_1024.png`、`manifest.json` |
-| 预览 | `scenes/art_preview.tscn` + 真实 GPU 截图 + 8 秒 GIF/MP4 |
-| 文档 | `docs/ART_MANIFEST.md`、`docs/迭代记录.md`、`CREDITS.md` |
+| 战斗 | 3 名角色自动索敌/移动/普攻/技能/受击/死亡；4 杂兵（灰魇/蚀脉蛛/熔壳蜥/炭傀）+ Boss 噬脉傀·赤炉；4 波 + Boss（0/12/26/40/52s）；Boss 50% 召 2 灰魇 + 20% 攻速；90s 上限 |
+| 操作 | 自动 ON/OFF；托管（强制自动 + 胜利 3s 连续再战 + 失败停）；×1/×2；返回山门；点卡手动施放（自动 OFF 时）；失焦暂停；F3 显示 FPS |
+| 界面 | 顶部关卡/境界/战力/计时/Boss 血条；中部战斗；战报条；托管/自动/倍速/返回；三张牌位卡（头像/Lv/星级/HP/定位/技能冷却环/宗主印）；标题/胜利/失败/下一关占位 |
+| 表现 | 8 组技能/受击/死亡/预警 VFX（对象池）；飘字池 8；血条/护盾条；目标环；Boss 预警；屏幕震动 ≤3px；草稿级无音频 |
+| 数值 | 默认自动 5/5 胜，77.87–78.53s（x1，固定种子 20261128–20261132）；单局 45–90s；失败可超时/全灭 |
+| 适配 | 1080×2400 设计；真实 720×1600 SubViewport（size_2d_override=1080×2400）截图；UI 审计 0 溢出、0 文本截断、按钮 ≥88×88 |
+| 性能 | Intel HD 6000 / OpenGL 4.1：**720×1600 平均 113.5 FPS，P95 13.52ms，最低 41.6**；1080×2400 平均 75.6，P95 20.39ms，最低 28.4（单帧），draw calls ~188 |
+| 稳定性 | headless / 真实 GPU 启动 0 ERROR；真实 GPU smoke 111 项全过，末行 `CULTIVATION_SMOKE_OK` |
+| 证据 | 11 张竖屏截图（9×1080×2400 + 2×720×1600）、2 个 MP4（12s/13s）、1 个 GIF（13s）、5 份日志 |
 
-## 打开与验证
-
-```bash
-godot --path godot-cultivation-autobattler          # 1080x2400 美术预览（540x1200 窗口）
-godot --path godot-cultivation-autobattler -s tools/screenshot_art.gd   # 01–05 截图
-godot --path godot-cultivation-autobattler -s tools/gif_art.gd          # GIF 帧
-python3 tools/verify_assets.py                      # 资产 smoke：ART_ASSETS_OK checks=120
-```
-
-生成资产（全部原创程序化）：
+## 2. 打开与操作
 
 ```bash
-cd godot-cultivation-autobattler/tools/art_gen
-python3 build_fonts.py      # OFL Noto 子集
-python3 chibi.py            # 3 角色 WIP 表
-python3 enemies.py          # 4 敌 + Boss
-python3 bg.py               # 三层场景
-python3 ui.py               # UI/图标/Logo/结算
-python3 vfx.py              # 8 组 VFX
-python3 build_assets.py     # 角色帧表/头像/立绘/图集/ manifest
-python3 board.py            # 全资产板 + 剪影/25% 自检
+# 仓库根目录
+godot --path godot-cultivation-autobattler
+# 指定窗口尺寸（设计画布仍为 1080×2400）
+godot --path godot-cultivation-autobattler --resolution 720x1600
+godot --path godot-cultivation-autobattler --resolution 1080x2400
 ```
 
-## 证据（`docs/shots/`）
+- 默认窗口 540×1200（1080×2400 的 2× 下采样，便于笔记本观看）；竖屏锁定。
+- 标题：点「下地宫 · 1-7」开始；默认自动 ON / 托管 OFF / ×1。
+- 点「自动」关掉后，点角色卡释放技能（冷却好才生效；无合法目标/冷却中/倒地有 toast）。
+- 点「托管」= 强制自动 + 胜利后 3s 倒计时再战；期间「返回山门」可取消连续再战。
+- 点「×1/×2」切换战斗/计时/冷却速度；点「返回」立即回标题（MVP 无战斗内撤退确认）。
+- 失焦自动暂停战斗与托管倒计时；按 F3 显示实时 FPS。
+- 结算：再战 / 返回山门；「下一关 · 试玩版止步 1-7」为禁用占位，不可点。
 
-- `01_gameplay_1080x2400.png`：展示用战斗 HUD（3 角色 + 4 敌 + Boss + VFX + 三卡）
-- `02_gameplay_alt_1080x2400.png`：另一时间点
-- `03_gameplay_720x1600.png`：720 等比缩放可读性证据（真实锚点适配由 engineer 做）
-- `04_gameplay_1080x2340.png`：9:19.5 安全区裁切检查
-- `05_gameplay_25pct_270x600.png`：25% 缩略
-- `06_art_board_1080x2400.png`：角色/敌人/Boss/UI/VFX/图集全览
-- `07_silhouette_and_25pct.png`：纯黑剪影 + 25% 自检
-- `art_preview_8s.gif` / `.mp4`：程序化摆动 + VFX + 计时/冷却动画
+## 3. 验证命令与结果
 
-## 目录与所有权
+```bash
+# 1) 启动无 ERROR（headless / 真实 GPU 各一次，日志已存）
+godot --headless --path godot-cultivation-autobattler --quit-after 600
+godot --path godot-cultivation-autobattler --quit-after 600
+
+# 2) 验收 smoke（真实 GPU；末行必须为 CULTIVATION_SMOKE_OK）
+godot --path godot-cultivation-autobattler -s tools/smoke_cultivation.gd
+
+# 3) 自动数值跑测（5 局固定种子）
+godot --headless --path godot-cultivation-autobattler -s tools/balance_sim.gd
+
+# 4) 真实 GPU 性能（720×1600 / 1080×2400 offscreen SubViewport）
+godot --path godot-cultivation-autobattler -s tools/perf_battle.gd
+
+# 5) 重新生成截图 / 视频帧（可选）
+godot --path godot-cultivation-autobattler -s tools/screenshot_battle.gd
+godot --path godot-cultivation-autobattler -s tools/gif_battle.gd
+```
+
+实测（2026-11-28，Intel HD 6000 / OpenGL 4.1 / Godot 4.6）：
+
+- `CULTIVATION_SMOKE_OK`，111 checks；覆盖索敌/移动/普攻/技能/灼烧/护盾/治疗/死亡/波次/Boss 50% 召唤/胜负/超时/全灭/托管/自动/倍速/重开/倒地卡/三卡/UI 状态/布局。
+- 5/5 自动胜：77.87 / 77.87 / 78.53 / 78.53 / 77.87s。
+- 720×1600：avg **113.5 FPS**、P95 **13.52ms**、min **41.6**、draw calls 188.3（max 207）。
+- 1080×2400：avg **75.6 FPS**、P95 **20.39ms**、min **28.4**（单帧）、draw calls 186.6（max 199）。
+- `docs/smoke_T-20261128-003.log`、`docs/balance_T-20261128-003.log`、`docs/perf_T-20261128-003.log`、`docs/console_{headless,gpu}_T-20261128-003.log`。
+
+> 性能口径：真实 GPU 的 offscreen SubViewport，720/1080 视口内为 1080×2400 设计画布（与游戏 canvas_items 拉伸一致）；项目默认窗口 540×1200。draw calls 高于 brief 提案的 ≤80（~188），但帧率达标；见 §7。
+
+## 4. 截图 / 视频（`docs/shots/`）
+
+| 文件 | 内容 |
+| --- | --- |
+| `01_title_1080x2400.png` | 标题、原创 Logo、下地宫、手动点卡提示 |
+| `02_battle_w1_1080x2400.png` | 第 1 波灰魇 ×3、自动战斗、飘字 |
+| `03_battle_w3_1080x2400.png` | 第 3 波熔壳蜥/炭傀/灰魇、治疗/灼烧/预警 |
+| `04_boss_wake_1080x2400.png` | Boss 登场、顶部 Boss 血条、完整剪影 |
+| `05_boss_telegraph_1080x2400.png` | Boss「熔核坠」1.8s 预警 + 团战 |
+| `06_victory_1080x2400.png` | 胜利结算：通关时间、炉火时计、存活、再战/返回山门 |
+| `07_defeat_1080x2400.png` | 超时失败 + 下一关占位（Boss 仍在场） |
+| `08_manual_cast_1080x2400.png` | 自动 OFF、手动点岑灼卡释放流火符、冷却 9s |
+| `09_battle_w3_720x1600.png` | 真实 720×1600 第 3 波（无溢出/无截断） |
+| `10_boss_wake_720x1600.png` | 真实 720×1600 Boss 登场 |
+| `11_trust_result_1080x2400.png` | 托管 ON 的胜利：3s 自动再战倒计时 |
+| `battle_intro_12s.mp4` | x1 12s：自动 OFF → 手动点卡（540×1200） |
+| `battle_boss_13s.mp4` | x2 13s：Boss 登场 → 50% 召唤 → 胜利（540×1200） |
+| `battle_boss_13s.gif` | 同 Boss 段 GIF（432×960，4.2MB） |
+
+T-002 的美术预览截图/GIF（`01_gameplay_*`、`06_art_board_*`、`art_preview_8s.*`）仍在同目录，仅作美术 pass 证据。
+
+> 证据口径：截图/GIF 使用固定种子 + 脚本时间点或调试触发（用于稳定取景），不代表每局都在同一秒数结束；自动胜率/时长以 §3 的 5 局日志与 T-004 QA 为准。`battle_boss_13s.mp4` 是连续实际战斗到胜利（t≈78.4s）；手动点卡由 capture 脚本在目标进入 7m 时触发，画面不显示鼠标指针。
+
+## 5. 目录与所有权
 
 ```
-art_preview.tscn / scripts/art_preview.gd   # 美术预览合成（非玩法实现）
-assets/art/{chars,enemies,boss,bg,ui,vfx,atlas}
-assets/fonts/                               # OFL Noto 子集
-tools/art_gen/                              # 程序化生成器（本项目原创）
-tools/{screenshot_art,gif_art}.gd           # 真实 GPU 证据工具
-tools/verify_assets.py
-docs/{ART_MANIFEST.md,迭代记录.md} + docs/shots
+data/                    units / skills / waves / stage / ui_text（全部可热改）
+scenes/battle.tscn       P0 主场景（标题+战斗+结算）
+scripts/battle_sim.gd    无渲染确定性模拟（RefCounted）
+scripts/battle.gd        视图/HUD/输入/标题/结算/对象池/capture hooks
+tools/smoke_cultivation.gd   验收 smoke（111 checks）
+tools/balance_sim.gd         5 局自动跑测
+tools/perf_battle.gd         真实 GPU FPS/draw calls
+tools/screenshot_battle.gd   1080/720 截图
+tools/gif_battle.gd          2 段视频帧
+assets/art/…             T-002 原创美术（未改动方向）
+assets/fonts/…           OFL Noto 子集（T-003 扩到 531 字形）
+docs/                    ART_MANIFEST、TECH、迭代记录、证据日志、shots
 ```
 
-- 本 pass 只改美术/UI/场景/VFX 与预览脚本；**不改玩法/数值/AI/经济**。
-- T-003 engineer 接手 `scenes/`、`scripts/`（做正式战斗场景时可复用本预览的布局参数）、
-  `data/`、性能；T-004 QA 独立验收；T-005 美术总监独立复评。
-- `art_preview.gd` 的布局是 1080 设计稿的绝对坐标；正式实现请按
-  `docs/ART_MANIFEST.md` §6 锚点化，勿直接当战斗场景。
+- **engineer（T-003）**：`scenes/`、`scripts/`、`data/`、`tools/`、README/TECH/迭代记录/证据日志、字体的文案子集扩充。未改 T-002 美术方向。
+- **artist（T-002）**：`assets/art/`、原 ART_MANIFEST、美术截图；本 pass 未重画。
+- **QA（T-004）**：独立验收；本 README 与截图不作为放行依据。
+- **美术总监（T-005）**：独立复评；本 pass 未自我批准风格。
 
-## 已知缺口
+## 6. 数值与规则（摘要）
 
-- 720/9:19.5 的真实锚点适配、性能实测（720p ≥30 FPS）未做。
-- 攻击预警/受击/死亡时序只给资产与规范，需 engineer 接入。
-- 音频 P1；聊天 P1（本 pass 用系统战报替代，未做假聊天）。
-- 风格未自批；商标未检索。
+- 时间轴：W1 0s / W2 12s / W3 26s / W4 40s / Boss 52s；每波 1.0s（Boss 1.2s）地面预警。
+- 我方：沈砚秋（护阵/前排）HP 4200、ATK 150、护甲 15%、CD 12s 烬壁；岑灼（符修/远程）HP 2600、ATK 260、CD 9s 流火符；桑小满（药修/辅助）HP 3000、ATK 115、CD 14s 回春引。
+- 敌方：灰魇 450/55、蚀脉蛛 600/80（4–6.5m 风筝 + 0.4s 前摇弹道）、熔壳蜥 1800/120/20% 护甲、炭傀 500/1.2s 引信 260 AoE；Boss **8500**/180/15% 护甲，熔核坠 520 + 4s 80/s 火地，脉爆 320 + 击退，50% 召 2 灰魇 + 20% 攻速。
+- 伤害：单类型灵伤，护甲百分比减伤，灼烧无视护甲，±5% 种子随机，无暴击；治疗/护盾/嘲讽/减伤按 brief。
+- **相对 brief 的数值调整（为满足 5/5、55–85s）**：三名角色 ATK 由 120/210/90 调为 150/260/115；Boss HP 由 10000 调为 8500。其余 HP/攻速/波次/CD 保持 brief。详见 `docs/TECH.md` §8 与 `docs/balance_T-20261128-003.log`。
+- 设计取舍：桑小满的普攻为灵矢伤害，回春引负责治疗（brief §3.3 的“优先治疗”以技能目标体现），以保持 brief §7.2 的 ~50 HPS 目标；受击采用火花+飘字+血条同步，未做 0.15s 硬直/0.08s 闪白。
+
+## 7. 已知缺口 / 风险（不隐藏）
+
+1. **QA/美术复评未做**：本 pass 只做工程自测；不能替代 T-004/T-005。
+2. **1080×2400 的单帧最低 28.4 FPS**：平均 75.6、P95 20.39ms 达标，但存在一次慢帧；720 最低 41.6。draw calls ~188 高于 brief 提案 ≤80。
+3. **音频 P1 未做**；聊天/1-8/×3/养成/排行榜均未做；没有手动暂停按钮（只有失焦暂停）。
+4. **9:19.5（1080×2340）** 未单独截图：项目用 `stretch/aspect=keep`，会以 ≤14px 留边完整显示，不裁切；720×1600 与 1080×2400 已做真实视口证据。
+5. **下一关** 是禁用占位，不可点击；返回山门/返回按钮为 MVP 直接放弃本局，无二次确认。
+6. **结算图** 使用 `ui_panel_ink` 9-slice + 代码排版，没有使用 T-002 的 `ui_overlay_victory/defeat.png`，因为后两者已烘焙“通关 01:12”固定文字；图标/字体仍来自 T-002/OFL。
+7. **字体子集** 已扩到 531 字形；新增中文文案必须重跑 `tools/art_gen/build_fonts.py`，否则会回退系统字体。
+8. **H2 手动收益**（比自动快 ≥3s）未做 5 人测试；“押阵”差异目前只验证了操作语义与冷却/目标合法性，未验证人类 timing 收益。
+9. **标题 Logo 的深色矩形底** 为 T-002 资产自带；未在 T-003 重绘。
+10. **受击硬直/闪白** 未实现（见 §6 设计取舍）；如需 brief 的逐帧规格，由美术/QA 复评后补。
+
+## 8. 下一步
+
+- **T-004 QA**：按 brief A1–A12 独立验收；重点：托管/自动/倍速语义、三卡信息、重开无残留、720/1080 可读性、5 次自动胜率、draw calls 与慢帧归因。
+- **T-005 美术总监**：独立复评 VFX 遮挡、Boss 剪影、卡面/标题、25% 缩略与 IP 近似。
+- **P1**（另排）：音频（1 BGM + 4 SFX）、真实 1-8、本地假聊天、战斗内暂停/撤退、低特效开关。
+- **owner**：商标检索；参考图/品牌边界复核。
+
+---
+
+*T-20261128-003 · game-engineer worker · 2026-11-28*
+*输入：`docs/design/cultivation-autobattler-brief.md`（T-001）、T-002 美术资产与 manifest。*

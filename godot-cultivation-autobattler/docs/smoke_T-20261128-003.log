@@ -1,0 +1,121 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+SMOKE PASS | boot: title screen active
+SMOKE PASS | boot: title layer visible
+SMOKE PASS | boot: result closed
+SMOKE PASS | boot: three ally cards built
+SMOKE PASS | boot: captain seal on shen
+SMOKE PASS | boot: no captain seal on cen
+SMOKE PASS | boot: no captain seal on sang
+SMOKE PASS | title layout: no overflow
+SMOKE PASS | title layout: no text truncation
+SMOKE PASS | portrait: 720x1600 is exact 2/3 of 1080x2400
+SMOKE PASS | auto: battle screen entered
+SMOKE PASS | auto: timer starts 01:30
+SMOKE PASS | auto: default auto ON / trust OFF
+SMOKE PASS | auto: button labels
+SMOKE PASS | auto: speed label x1
+SMOKE PASS | auto: boss bar hidden before boss
+SMOKE PASS | auto: card shen starts full HP
+SMOKE PASS | auto: card cen starts full HP
+SMOKE PASS | auto: card sang starts full HP
+SMOKE PASS | battle layout: bounds/readability
+SMOKE PASS | auto: manual cast blocked while auto ON
+SMOKE PASS | auto: wave 1 spawned three enemies
+SMOKE PASS | auto: wave 1 enemies alive at 3s
+SMOKE PASS | auto: allies advance from formation
+SMOKE PASS | auto: allies acquire targets
+SMOKE PASS | auto: sim time advances at x1
+SMOKE PASS | auto: damage dealt
+SMOKE PASS | auto: skills auto-cast (greedy)
+SMOKE PASS | auto: enemies killed
+SMOKE PASS | auto: liuhuofu applies burn
+SMOKE PASS | ui: shen card shows cooldown
+SMOKE PASS | ui: timer counts down
+SMOKE PASS | battle layout after HUD updates
+SMOKE PASS | manual: auto OFF label
+SMOKE PASS | manual: liuhuofu rejects no-target at t0
+SMOKE PASS | manual: jinbi casts at t0
+SMOKE PASS | manual: cooldown text after cast
+SMOKE PASS | manual: jinbi shield applied after cast time
+SMOKE PASS | manual: card tap casts huichun
+SMOKE PASS | manual: sang cooldown text
+SMOKE PASS | manual: tap on cooldown shows toast
+SMOKE PASS | manual: no auto casts while auto OFF
+SMOKE PASS | auto toggle: back ON
+SMOKE PASS | trust: forces auto ON
+SMOKE PASS | trust: label 托管中
+SMOKE PASS | trust: auto tap exits trust+auto
+SMOKE PASS | speed: x1 advances 1s per real second
+SMOKE PASS | speed: x2 selected
+SMOKE PASS | speed: x2 advances 2s per real second
+SMOKE PASS | speed: back to x1
+SMOKE PASS | manual layout: bounds/readability
+SMOKE PASS | wave: reaches boss spawn window
+SMOKE PASS | boss: spawned at 52s wave
+SMOKE PASS | boss: HUD bar visible
+SMOKE PASS | boss: HUD name
+SMOKE PASS | boss: alive before test damage
+SMOKE PASS | boss: core phase triggers at 50%
+SMOKE PASS | boss: summons two adds
+SMOKE PASS | victory: trust armed before result
+SMOKE PASS | victory: result overlay opens
+SMOKE PASS | victory: title
+SMOKE PASS | victory: clear time shown
+SMOKE PASS | victory+trust: 3s countdown visible
+SMOKE PASS | victory: next-stage placeholder visible
+SMOKE PASS | result layout: bounds/readability
+SMOKE PASS | victory: battle timer frozen at result
+SMOKE PASS | trust: auto-restart after countdown
+SMOKE PASS | trust: restarted run is fresh
+SMOKE PASS | trust: remains ON across auto restart
+SMOKE PASS | trust: can be turned off after restart
+SMOKE PASS | defeat: timeout reaches result
+SMOKE PASS | defeat: title
+SMOKE PASS | defeat: timeout reason
+SMOKE PASS | defeat: no trust auto-restart
+SMOKE PASS | defeat layout: bounds/readability
+SMOKE PASS | retry: overlay closed, HUD back
+SMOKE PASS | retry: timer reset
+SMOKE PASS | retry: no leftover enemies
+SMOKE PASS | retry: all allies alive
+SMOKE PASS | retry: boss bar hidden
+SMOKE PASS | retry: card shen reset
+SMOKE PASS | retry: card cen reset
+SMOKE PASS | retry: card sang reset
+SMOKE PASS | death: shen card marked down
+SMOKE PASS | death: card shows 倒地
+SMOKE PASS | death: card HP zero
+SMOKE PASS | wave: w1 gray nightmares spawned
+SMOKE PASS | wave: w2 spiders spawned
+SMOKE PASS | wave: w3 elite+puppet spawned
+SMOKE PASS | wave: boss spawned at 52s
+SMOKE PASS | boss sim: 50% summons two adds
+SMOKE PASS | death sim: enemy available
+SMOKE PASS | death sim: unit_died event emitted
+SMOKE PASS | death sim: dead unit not targetable/alive
+SMOKE PASS | defeat sim: all allies down -> wipe defeat
+SMOKE RUN | seed=20261128 result=victory time=77.87 skills=20 dmg=23452 summon=2
+SMOKE PASS | balance run 1 settled
+SMOKE PASS | balance run 1 has skills/damage
+SMOKE RUN | seed=20261129 result=victory time=77.87 skills=20 dmg=24051 summon=2
+SMOKE PASS | balance run 2 settled
+SMOKE PASS | balance run 2 has skills/damage
+SMOKE RUN | seed=20261130 result=victory time=78.53 skills=20 dmg=23779 summon=2
+SMOKE PASS | balance run 3 settled
+SMOKE PASS | balance run 3 has skills/damage
+SMOKE RUN | seed=20261131 result=victory time=78.53 skills=20 dmg=23786 summon=2
+SMOKE PASS | balance run 4 settled
+SMOKE PASS | balance run 4 has skills/damage
+SMOKE RUN | seed=20261132 result=victory time=77.87 skills=20 dmg=23527 summon=2
+SMOKE PASS | balance run 5 settled
+SMOKE PASS | balance run 5 has skills/damage
+SMOKE PASS | balance: auto wins >=4/5
+SMOKE PASS | balance: durations recorded
+SMOKE PASS | balance: every win 45-90s
+SMOKE PASS | balance: median 55-85s
+SMOKE PASS | title: return from battle
+SMOKE PASS | title layout final
+SMOKE_CHECKS 111
+CULTIVATION_SMOKE_OK
