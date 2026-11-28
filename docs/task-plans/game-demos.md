@@ -49,7 +49,7 @@
 - 交付: `docs/design/cultivation-autobattler-brief.md`；不改代码/资产
 - 约束: 不复制参考游戏角色/UI/素材/品牌；只做抽象机制；竖屏 9:19.5；MVP 可落地
 - 指派: game-designer worker（dispatcher）
-- 状态: running
+- 状态: done
 
 ## T-20261127-023 · Legionfall 性能压力测试（T-018 follow-up）
 - 线程: T-20261127-018（Legionfall）
