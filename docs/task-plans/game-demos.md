@@ -11,16 +11,20 @@
 - 约束: 不改代码/资产；竖屏目标尺寸审查
 - 指派: game-art-director worker（dispatcher）
 - 状态: queued
+- 备注: T-004 QA 结论 REJECT（P1 VFX 池生命周期）；建议先修复 P1 再复评，避免基于静态/残留特效签样
 
 ## T-20261128-004 · 原创修仙 auto-battler QA 验收
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）
 - 父任务: T-20261128-003（实现）
 - 类型: game-demo（QA 验收）
 - 目标: 独立验收核心循环/托管/自动/倍速/三卡/关卡/境界/战力/计时/胜负、竖屏 UI、性能/console/smoke；PASS/REJECT
-- 交付: `godot-cultivation-autobattler/docs/qa-T-20261128-004.md`；可复现证据
+- 交付: `godot-cultivation-autobattler/docs/qa-T-20261128-004.md`；`tools/qa_acceptance.gd`、`tools/qa_probe_vfx.gd`；日志/截图 `docs/qa_T-20261128-004/`
 - 约束: 不改美术/实现；真实 GPU
 - 指派: game-qa-lead worker（dispatcher）
-- 状态: queued
+- 状态: done
+- 结论: **REJECT（不可放行）**；P1 `QA-P1-VFX-01` VFX 池生命周期（开局后 `vfx_active` 清空不回填，VFX 冻结首帧/永不过期），需 engineer 修复后复测
+- 验证: `QA_ACCEPTANCE_OK` 122 checks（真实 GUI/实时托管/暂停/重开）；`CULTIVATION_SMOKE_OK` 111；自动 5/5 胜 77.87–78.53s；720 avg 112.0 / P95 14.15ms，1080 avg 77.0 / P95 19.41ms（稳定轮）；0 console ERROR；1080/720/9:19.5 布局通过
+- 备注: 其余 P2：飘字 34/40 低于 A8 总阈值（与 §4.4 冲突）；1080 高负载单帧 8.9 / draw calls ~188；T-005 待 P1 修复后复评
 
 ## T-20261128-003 · 原创修仙 auto-battler 可玩 vertical slice
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）
@@ -33,7 +37,7 @@
 - 状态: done
 - 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261128-003/result.md
 - 验证: `CULTIVATION_SMOKE_OK` 111 checks（真实 GPU Intel HD 6000）；自动 5/5 胜 77.87–78.53s；720×1600 avg 113.5 FPS / P95 13.52ms，1080×2400 avg 75.6 / P95 20.39ms；0 console ERROR；11 张截图 + 2 MP4 + GIF
-- 备注: 相对 brief 调整 ATK 150/260/115、Boss HP 8500（已记录，未按单变量）；draw calls ~188；1080 单帧 28.4；T-004 QA / T-005 复评未做
+- 备注: 相对 brief 调整 ATK 150/260/115、Boss HP 8500（已记录，未按单变量）；draw calls ~188；1080 单帧 28.4；T-004 QA 已完成（REJECT：P1 VFX 池生命周期）；T-005 待复评
 
 ## T-20261128-002 · 原创修仙 auto-battler 美术/UI pass
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）
