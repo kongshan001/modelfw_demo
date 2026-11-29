@@ -10,7 +10,7 @@
 - 约束: **复制不移动**；不包含第三方 IP/私有/无许可；保留来源/许可；不改游戏运行时引用；去重但保留项目内副本；资产需确实可复用
 - 指派: game-artist worker（dispatcher）
 - 状态: done
-- 产出: `game-assets/`（13 资产 / 39.0 MiB payload / MANIFEST + CREDITS + 2 张拼版 + GIF）；`game-assets/tools/{import_asset,render_previews,make_preview_sheets}.py`；sync include + agent-routing/playbook 共享库规则；`import_asset.py verify` 全绿、Blender 13/13、Godot 4.6 headless 2/2、0 `.import`、0 密钥
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261129-005/result.md
 
 ## T-20261129-001 · 原创“一键风格化植物”生成器（净室复刻）
 - 来源: 飞书消息（B 站《一键生成风格化植物——Ai游戏的好伙伴V2.0》，https://b23.tv/QRF0D5e，2026-11-29，274s，UP 地编A_YYe阿业；参考 repo `koerye/foliage-mass-prototype`，**非商业许可**）
