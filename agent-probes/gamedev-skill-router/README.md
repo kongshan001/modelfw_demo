@@ -13,9 +13,9 @@ T-20261129-006 的盲测工程：验证“79 个游戏开发技能 vendor 全量
 |---|---|
 | ![router overview](../../docs/shots/gamedev-skill-router-hero.png) | ![active set](../../docs/shots/gamedev-skill-router-active.png) |
 
-| 三个盲测 | three.js 实际运行 |
-|---|---|
-| ![blind tests](../../docs/shots/gamedev-skill-router-blindtest.png) | ![three.js GLB + OrbitControls](../../docs/shots/gamedev-skill-router-threejs.png) |
+![三个盲测](../../docs/shots/gamedev-skill-router-blindtest.png)
+
+three.js 实际运行截图：[docs/shots/gamedev-skill-router-threejs.png](../../docs/shots/gamedev-skill-router-threejs.png)
 
 ![三张概览 GIF](../../docs/shots/gamedev-skill-router-demo.gif)
 
