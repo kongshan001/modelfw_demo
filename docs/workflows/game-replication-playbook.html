@@ -599,7 +599,7 @@ footer{border-top:1px solid var(--line);padding:22px clamp(18px,5vw,56px) 40px;m
       gate:'headless 0 ERROR + smoke 通过；无每单位 Node（大规模）',
       fail:'逻辑/视图耦合；无固定步长；只用 Node 堆单位',
       cmds:['godot --headless --path <proj> --quit-after 600','godot --headless --path <proj> -s tools/smoke_*.gd','godot --path <proj> -s tools/perf_*.gd'] },
-    { id:'s5', n:'STAGE 5', t:'真实 GPU 证据/QA', d:'P95 / dc / console / 回归', role:'game-qa-lead',
+    { id:'s5', n:'STAGE 5', t:'GPU 证据/QA', d:'P95 / dc / console / 回归', role:'game-qa-lead',
       input:'构建、brief、验收矩阵', output:'QA 报告、截图/GIF、FPS/P95/dc、PASS/REJECT',
       gate:'P0 全关；无回归；0 console；P95 达标',
       fail:'只看平均 FPS；截图 FPS 当性能；QA 改代码',
