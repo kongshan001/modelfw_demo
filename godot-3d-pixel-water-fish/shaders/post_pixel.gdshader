@@ -10,7 +10,7 @@ shader_type canvas_item;
 uniform sampler2D world_tex : filter_nearest, repeat_disable;
 
 uniform float levels = 12.0;
-uniform float dither = 0.2;
+uniform float dither = 0.10;
 uniform float outline = 1.0;
 uniform float palette_on = 0.0;
 uniform float debug_mode = 0.0;
@@ -25,19 +25,44 @@ void fragment() {
 	vec3 raw = texture(world_tex, uv).rgb;
 	vec3 col = raw;
 
-	// 屏幕颜色边缘：亮度差 + 色度差，1 像素宽。
+	// 屏幕颜色边缘：3×3 Sobel（亮度 + 色度），并抑制孤立点/棋盘噪声。
+	// 旧版“中心 vs 四邻”会把 1px 碎光/泡沫/草尖四侧描黑，形成十字脏点；
+	// Sobel 的 3×3 加权把单像素对比压到 1/4，再做各向同性抑制。
 	float de = 0.0;
 	float edge_raw = 0.0;
 	if (outline > 0.001) {
-		vec3 cl = texture(world_tex, uv - vec2(px.x, 0.0)).rgb;
-		vec3 cr = texture(world_tex, uv + vec2(px.x, 0.0)).rgb;
-		vec3 cu = texture(world_tex, uv - vec2(0.0, px.y)).rgb;
-		vec3 cd = texture(world_tex, uv + vec2(0.0, px.y)).rgb;
+		vec3 c_ul = texture(world_tex, uv + px * vec2(-1.0, -1.0)).rgb;
+		vec3 c_u  = texture(world_tex, uv + px * vec2( 0.0, -1.0)).rgb;
+		vec3 c_ur = texture(world_tex, uv + px * vec2( 1.0, -1.0)).rgb;
+		vec3 c_l  = texture(world_tex, uv + px * vec2(-1.0,  0.0)).rgb;
+		vec3 c_r  = texture(world_tex, uv + px * vec2( 1.0,  0.0)).rgb;
+		vec3 c_ll = texture(world_tex, uv + px * vec2(-1.0,  1.0)).rgb;
+		vec3 c_d  = texture(world_tex, uv + px * vec2( 0.0,  1.0)).rgb;
+		vec3 c_lr = texture(world_tex, uv + px * vec2( 1.0,  1.0)).rgb;
 		float l0 = luma(raw);
-		float lmax = max(abs(luma(cl) - l0), max(abs(luma(cr) - l0), max(abs(luma(cu) - l0), abs(luma(cd) - l0))));
-		float cmax = max(length(cl - raw), max(length(cr - raw), max(length(cu - raw), length(cd - raw))));
-		edge_raw = max(lmax, cmax * 0.2);
-		de = smoothstep(0.11, 0.34, edge_raw);
+		float l_u = luma(c_u);
+		float l_d = luma(c_d);
+		float l_l = luma(c_l);
+		float l_r = luma(c_r);
+		float l_ul = luma(c_ul);
+		float l_ur = luma(c_ur);
+		float l_ll = luma(c_ll);
+		float l_lr = luma(c_lr);
+		float gx = (l_ur + 2.0 * l_r + l_lr) - (l_ul + 2.0 * l_l + l_ll);
+		float gy = (l_ll + 2.0 * l_d + l_lr) - (l_ul + 2.0 * l_u + l_ur);
+		float le = sqrt(gx * gx + gy * gy) * 0.25;
+		vec3 cx = (c_ur + 2.0 * c_r + c_lr) - (c_ul + 2.0 * c_l + c_ll);
+		vec3 cy = (c_ll + 2.0 * c_d + c_lr) - (c_ul + 2.0 * c_u + c_ur);
+		float ce = max(length(cx), length(cy)) * 0.25;
+		// 中心与四邻的最小差：孤立点/棋盘四邻都与中心不同 → 抑制；
+		// 1D 边缘沿边方向至少有一对邻居与中心相近 → 保留。
+		float lext = min(min(abs(l0 - l_l), abs(l0 - l_r)), min(abs(l0 - l_u), abs(l0 - l_d)));
+		float cext = min(min(length(raw - c_l), length(raw - c_r)), min(length(raw - c_u), length(raw - c_d)));
+		float lratio = lext / max(le, 0.001);
+		float cratio = cext / max(ce, 0.001);
+		float iso = smoothstep(0.55, 1.05, max(lratio, cratio));
+		edge_raw = max(le, ce * 0.35) * (1.0 - iso * 0.92);
+		de = smoothstep(0.13, 0.34, edge_raw);
 	}
 
 	if (debug_mode > 0.5 && debug_mode < 1.5) {
