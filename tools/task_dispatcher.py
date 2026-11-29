@@ -271,6 +271,8 @@ def run_task(task_path: Path):
                     "`cc-connect send --image <绝对路径> --video <绝对路径>` "
                     "发送 1–3 个代表性附件到当前飞书会话（不要发中间产物）；"
                     "文本摘要由 runner 统一发送。\n"
+                    "项目 README.md 必须包含「效果展示」区：1–3 张关键截图 + 1 个 GIF（或视频链接），"
+                    "用相对路径嵌入；没有 GIF 时从 MP4 转 GIF；不要只写文件路径。\n"
                     "最终 result 文本末尾必须附一行 `关键 skills / 工具：...`："
                     "列出本次实际使用的 Claude Skill 名称（没有就写“未调用 Skill”）、"
                     "你的 agent 角色、以及关键工具/验证手段（如 yt-dlp 抽帧、Godot headless、"
