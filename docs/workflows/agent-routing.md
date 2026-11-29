@@ -1,0 +1,171 @@
+# 主 Agent 消息路由 / 子任务派发工作流
+
+> 版本：2026-11-29 · 适用：飞书 / cc-connect → `modelfw_demo` 仓库
+>
+> 目标：cc-connect 是单会话串行桥；主 Agent 只做「解析 → 建单 → 入队 → 回执」，长任务交给 detached worker 并行执行。
+
+## 1. 架构
+
+```text
+飞书 / cc-connect 消息
+        │
+        ▼
+主 Agent（路由 turn，60s 内结束）
+  ├─ 解析目标 / 约束 / 交付 / 链接
+  ├─ 分类（game-demo / 3d-asset / docs-research / infra / inbox）
+  ├─ 判断线程（新任务 or follow-up）
+  ├─ 写 docs/task-plans/<category>.md 任务记录
+  ├─ TaskCreate（运行态）
+  ├─ 写 /tmp/task_<id>.json
+  └─ python3 tools/task_dispatcher.py enqueue --file ...
+        │
+        ▼
+dispatcher daemon（~/.cc-connect/tasks）
+  ├─ pending → running（最多 3 个并行，CC_TASK_WORKERS）
+  ├─ 依赖检查 depends_on（done + git.json published）
+  └─ 启动 detached `claude -p --agent <role>` worker
+        │
+        ▼
+worker（独立上下文）
+  ├─ 实现 / 验证 / 截图 / GIF / MP4
+  ├─ 写 result.md；cc-connect send 媒体
+  └─ git_publisher 按 commit_paths add → commit → push
+        │
+        ▼
+feishu 结果摘要（含 关键 skills / 工具 + 媒体）
+```
+
+## 2. 文件地图
+
+| 路径 | 作用 |
+| --- | --- |
+| `CLAUDE.md` | 项目级路由规则、角色分工、结果/README/提交要求 |
+| `docs/task-routing.md` | 完整路由协议、任务 JSON 字段、失败/并发规则 |
+| `docs/workflows/agent-routing.md` | 本总览（架构/文件/命令） |
+| `docs/task-plans/{game-demos,3d-assets,research-docs,infra,inbox}.md` | 任务规划与状态 |
+| `tools/task_dispatcher.py` | 排队、依赖、detached worker、结果通知 |
+| `tools/git_publisher.py` | 按 `commit_paths` 提交/推送 |
+| `tools/task_monitor.py` | 队列/worker/Git 发布巡检（可选） |
+| `.claude/agents/game-*.md` | 角色 agent 定义（策划/美术总监/美术/程序/QA/红队） |
+| `.claude/skills/team-task-routing/SKILL.md` | 主 Agent 路由 skill（本工作流的可执行版） |
+| `~/.cc-connect/tasks/{pending,running,done,failed}` | 队列与结果（不在仓库，可能含会话信息） |
+
+## 3. 分类与角色
+
+| 类型 | 规划文件 | 默认角色 |
+| --- | --- | --- |
+| 游戏原型 / Godot / Three.js | `docs/task-plans/game-demos.md` | `game-engineer` |
+| 3D 建模 / 骨骼 / 蒙皮 / 动画 / 渲染 | `docs/task-plans/3d-assets.md` | `game-engineer` / `game-artist` |
+| 技术文档 / 视频拆解 / 调研 / 交互 HTML | `docs/task-plans/research-docs.md` | `general-purpose` |
+| 环境 / 工具 / MCP / 部署 / Git | `docs/task-plans/infra.md` | `general-purpose` |
+| 不确定 / 需澄清 | `docs/task-plans/inbox.md` | 先纯文本澄清 |
+
+角色流水线（视觉/游戏任务）：
+
+```text
+game-designer 规格 → game-art-director brief → game-artist 实现
+→ game-engineer 技术/性能 → game-qa-lead 验收 → game-art-director 独立复评
+```
+
+- 一个任务一个角色；禁止实现者自审美术/自签 QA。
+- 一个大功能拆成多个有依赖的任务；不要一个 worker 同时做美术+程序+QA。
+
+## 4. 主 Agent 执行步骤
+
+1. **解析**：目标、约束、交付物、链接、相关文件、是否需要原创/许可证边界。
+2. **分类**：落到上表；不确定放 `inbox.md` 并问一个纯文本问题。
+3. **判线程**：
+   - 新独立目标 → 新 `T-YYYYMMDD-NNN`；
+   - 补充 / 重试 / 修 bug / 复测 / 文档沉淀 → 续父任务线程：
+     - 父任务下加 `- 后续:`；
+     - 子任务写 `- 线程:` / `- 父任务:`；
+     - task JSON 带 `parent` / `followup_of` / `root_task` / `context_paths`；
+     - 失败重试要基于残留工程续跑，不重写可用部分。
+4. **写 task JSON**：自包含 prompt，包含参考、目标、范围、约束、验收、媒体、原创/许可证边界。
+5. **enqueue** → **立即回执**，结束 turn；不要在主会话等 worker。
+6. 后续状态查询只读 `task_dispatcher.py list/status`，不重复汇总。
+
+## 5. 任务 JSON 模板
+
+```json
+{
+  "category": "game-demo",
+  "cwd": "<repo>",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-YYYYMMDD-NNN",
+  "title": "短标题",
+  "agent": "game-engineer",
+  "model": "deepseek-flash",
+  "parent": "T-...",
+  "followup_of": "T-...",
+  "root_task": "T-...",
+  "depends_on": ["T-..."],
+  "context_paths": ["project/docs/TECH.md", "project/docs/迭代记录.md"],
+  "commit_paths": ["project/", "docs/task-plans/game-demos.md"],
+  "prompt": "目标、参考、范围、验收、媒体、原创/许可证、失败处理"
+}
+```
+
+- 新任务省略 `parent` / `followup_of` / `root_task` / `depends_on`。
+- `commit_paths` 至少覆盖：项目目录、`docs/task-plans/*.md`；有截图/QA/压测/经验文档时也要覆盖，避免工作区尾巴。
+- `notify: true` 时 runner 会通过 `cc-connect send` 发结果摘要。
+
+## 6. 队列、依赖与重试
+
+| 目录 | 含义 |
+| --- | --- |
+| `~/.cc-connect/tasks/pending` | 待启动 |
+| `running` | 执行中 |
+| `done` | 完成且已发布 Git（`git.json status=published/no_changes/skipped`） |
+| `failed` | 失败/中断；保留 `result.md` 与残留工程，可续跑 |
+
+- 默认最多 3 个并行 worker；`CC_TASK_WORKERS` 调整需重启 daemon。
+- `depends_on` 只有父任务 done + Git 发布后才会启动；适合“brief → 实现 → QA → 复评”链。
+- 失败重试：新建 retry 子任务，parent 指向 failed 任务，prompt 要求盘点残留、先可运行再补功能；后续任务依赖改为 retry 任务。
+- 失败不要无声消失：result 必须写最后完成状态、已落盘文件、可复现命令、下一步。
+
+## 7. 结果、媒体、skills、README
+
+每个 worker 结果必须包含：
+
+1. **结论先行**：做了什么、验证结果、风险/未完成。
+2. **媒体**：视觉/游戏/3D 任务用 `cc-connect send --image/--video` 发 1–3 个代表性附件；纯代码/调研有图也发。
+3. **关键 skills / 工具**：一行，实际使用的 Claude Skill、agent 角色、关键工具/验证手段（1–5 条，禁止编造）；dispatcher 会提取并保留在飞书摘要。
+4. **README 效果展示**：项目 `README.md` 必须有「效果展示」：1–3 张关键截图 + 1 个 GIF（或视频链接），相对路径；没有 GIF 时从 MP4 转 GIF；不要只列路径。
+5. **验收证据**：smoke/真实 GPU 截图/console/FPS/QA 报告，按任务类型。
+
+## 8. Git 发布
+
+- daemon 在任务 done 后调用 `tools/git_publisher.py`：
+  `git add --ignore-errors -- <commit_paths>` → commit → `git push origin <current-branch>`。
+- 只 add 声明路径；不 force；不动无关工作区。
+- 公开仓库：`modelfw_demo`（PUBLIC，`feat/ai-slice`），提交前确认无密钥/会话 ID。
+- 关联归档：
+  - `game_task`：游戏代码/资产快照（手动同步，不自动跟随每次任务）；
+  - `modelfw-tasks`：任务台账/记录（手动 `tools/sync.py` 同步）。
+- 任务完成后做一次 `git status` 尾巴检查；若产物在 `commit_paths` 外，补提交。
+
+## 9. 常用命令
+
+```bash
+# 入队 / 查看
+python3 tools/task_dispatcher.py enqueue --file /tmp/task_<id>.json
+python3 tools/task_dispatcher.py list
+python3 tools/task_dispatcher.py status <id>
+
+# Git 发布
+python3 tools/git_publisher.py status
+python3 tools/git_publisher.py publish-all
+
+# 队列巡检（可选）
+python3 tools/task_monitor.py --force
+```
+
+## 10. 已知边界
+
+- 主 Agent 不直接实现长任务；但路由机制维护、纯问答、状态查询可直接处理。
+- `~/.cc-connect/tasks` 可能含飞书会话/用户 ID，**不直接入库**；任务台账用脱敏同步。
+- 公开仓库提交前必须扫描 token/私钥/会话 ID。
+- 生成式工具/资产的许可证要单独记录；非商业许可的工具不得用于商业项目。
+- 依赖 worker 的视觉质量必须由 `game-art-director` / `game-qa-lead` 独立验收，不能自签。

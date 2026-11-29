@@ -1,5 +1,7 @@
 # 飞书消息任务路由协议
 
+> 架构 / 文件地图 / 命令总览：[docs/workflows/agent-routing.md](workflows/agent-routing.md)
+
 > 主 Agent 只做「分类 → 建单 → 派 subagent → 汇总」；具体实现由 subagent 完成。
 
 ## 0. 路由 turn 预算（硬约束）
