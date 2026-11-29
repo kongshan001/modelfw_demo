@@ -215,6 +215,7 @@ dispatcher 会以 `claude -p --agent <agent>` 启动，worker 的系统提示就
   `tools/git_publisher.py` daemon 在任务 done 后串行执行：
   `git add --ignore-errors -- <commit_paths>` → commit → `git push origin <current-branch>`。
   只提交声明路径；不 force；不碰无关工作区。远端 `origin`，当前分支 `feat/ai-slice`。
+  **最终归档**：`game_task`（PUBLIC）——代码/资产/工作流/任务文档统一同步；`modelfw-tasks` 已废弃/归档。
   状态：`python3 tools/git_publisher.py status`；手动补发：`publish-all`。
 - **多个 worker 并发**：git 操作用 `~/.cc-connect/tasks/git.lock` 串行；push 失败会写
   `git.json` 并通知飞书，需人工处理冲突；不要自动 force push。

@@ -57,6 +57,7 @@ python3 tools/task_dispatcher.py status <id>
 - cc-connect 只负责桥接与 `cc-connect send`；真正的并行执行者是 Claude Code 的 headless worker。
 - Git 发布：`python3 tools/git_publisher.py status` / `publish-all`；daemon 由 enqueue 自动拉起。
   远端：`origin`（https://github.com/kongshan001/modelfw_demo.git），当前分支 `feat/ai-slice`。
+  **最终归档**：代码/资产/工作流/任务文档统一同步到 `game_task`（PUBLIC）；`modelfw-tasks` 已废弃/归档，不再更新。
 
 ### 视觉/游戏任务的角色分工（必须）
 

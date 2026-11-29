@@ -140,11 +140,11 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 - daemon 在任务 done 后调用 `tools/git_publisher.py`：
   `git add --ignore-errors -- <commit_paths>` → commit → `git push origin <current-branch>`。
 - 只 add 声明路径；不 force；不动无关工作区。
-- 公开仓库：`modelfw_demo`（PUBLIC，`feat/ai-slice`），提交前确认无密钥/会话 ID。
-- 关联归档：
-  - `game_task`：游戏代码/资产快照（手动同步，不自动跟随每次任务）；
-  - `modelfw-tasks`：任务台账/记录（手动 `tools/sync.py` 同步）。
-- 任务完成后做一次 `git status` 尾巴检查；若产物在 `commit_paths` 外，补提交。
+- 工作/发布源：`modelfw_demo`（PUBLIC，`feat/ai-slice`），提交前确认无密钥/会话 ID。
+- **最终归档：`game_task`（PUBLIC，唯一最终归档）**：代码/资产/工作流/任务文档统一同步到这里；
+  `tools/sync_game_task.py` 负责从 `modelfw_demo` 的 tracked HEAD 生成快照并推送。
+- `modelfw-tasks` **已废弃/归档**，不再更新；任务记录统一进 `game_task`。
+- 任务完成后做一次 `git status` 尾巴检查；若产物在 `commit_paths` 外，补提交；收尾/批次完成时运行 `game_task` 同步。
 
 ## 9. 常用命令
 
