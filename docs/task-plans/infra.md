@@ -10,7 +10,7 @@
 - 约束: 只写文档；引用真实 task ID/指标；区分事实/推断；不复制 IP；不编造；HTML 无外链 CDN
 - 指派: general-purpose worker（dispatcher）
 - 依赖: T-20261129-003（等 game_task sync 脚本就绪）
-- 状态: running
+- 状态: done
 
 ## T-20261129-003 · 统一归档同步到 game_task（最终归档）
 - 来源: 飞书消息（2026-11-29，“最终都提交到 game_task 就好，modelfw-tasks 可以废弃”）
