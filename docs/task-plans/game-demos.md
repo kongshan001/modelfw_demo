@@ -2,6 +2,59 @@
 
 ## 进行中
 
+## T-20261129-011 · 修仙宗门 Hub 独立美术复评
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261129-010（QA）
+- 类型: game-demo（美术复评）
+- 目标: 对照 brief 与参考图抽象语言，判断 2.5D 宗门 Hub 的原创 chibi/场景/UI/VFX 是否达到可外放；PASS/REJECT
+- 交付: `godot-cultivation-sect-hub/docs/art-review-final-T-20261129-011.md`；证据
+- 约束: 不改代码/资产；竖屏目标尺寸
+- 指派: game-art-director worker（dispatcher）
+- 状态: queued
+
+## T-20261129-010 · 修仙宗门 Hub QA 验收
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261129-009（实现）
+- 类型: game-demo（QA 验收）
+- 目标: 独立验收 Hub：建筑/NPC/讨伐/导航/资源/任务/聊天交互、无死按钮、竖屏无溢出、30fps、console/smoke、原创/IP；PASS/REJECT
+- 交付: `godot-cultivation-sect-hub/docs/qa-T-20261129-010.md`；可复现证据
+- 约束: 不改美术/实现；真实 GPU
+- 指派: game-qa-lead worker（dispatcher）
+- 状态: queued
+
+## T-20261129-009 · 修仙宗门 Hub 可玩实现
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261129-008（美术/UI）
+- 类型: game-demo（2.5D Hub 实现）
+- 目标: 用 T-008 资产实现单屏宗门 Hub：建筑/NPC 点击、资源/境界/战力、任务横幅、讨伐入口、底部 4 导航、活动收纳、聊天收起；无死按钮；竖屏 30fps
+- 交付: `godot-cultivation-sect-hub/` 可玩项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
+- 约束: 按 brief；不做充值/七日/抽卡/完整养成；原创；Godot 4.6 GL Compatibility
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+
+## T-20261129-008 · 修仙宗门 Hub 美术/UI pass
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261129-007（brief）
+- 类型: game-demo（美术实现）
+- 目标: 按 brief 产出原创 2.5D Q 版宗门 Hub 美术/UI：单屏等轴场景、3–5 建筑、锦鲤池/祭坛/石灯、6–8 弟子/NPC、UI 图标/面板/导航、VFX；Godot 可导入预览
+- 交付: `godot-cultivation-sect-hub/` 美术资产/`preview.tscn`；截图/GIF；docs/CREDITS
+- 约束: 原创 chibi/场景/UI；不复制参考游戏角色/UI/素材/品牌；竖屏 1080×2400/720×1600；不写玩法逻辑
+- 指派: game-artist worker（dispatcher）
+- 状态: queued
+
+## T-20261129-007 · 原创修仙宗门 Hub · 玩法/界面 brief
+- 来源: 飞书消息（2026-11-29，用户附图：2.5D 修仙宗门经营/放置 RPG 主城 Hub；回复“need”确认做原创类似 demo）
+- 类型: game-demo（2.5D 宗门 Hub / 策划 brief）
+- 目标: 基于参考图拆解，产出原创修仙宗门 Hub vertical slice 的玩法/界面 brief：等轴 2.5D 场景、3–5 建筑、6–10 弟子/NPC、任务/讨伐入口、资源/境界/战力、底部导航、聊天；明确 MVP、交互、UI 减法、验收、原创/IP 边界
+- 交付: `docs/design/cultivation-sect-hub-brief.md`（结论先行、线框/交互图/资产与验收清单）；不改代码/资产
+- 约束: 不复制参考游戏角色/UI/素材/品牌；只抽象布局/氛围；竖屏 1080×2400/720×1600；与 T-20261128 auto-battler 分开；MVP 可落地
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261129-007/result.md
+- 结论: **brief 已交付（待独立评审，未自批）**：单屏 2.5D Hub、5 建筑、8 可交互 NPC（P0 不加环境弟子）、1 条 3 步任务链、1 个讨伐占位、4 等权导航、1 个事务收纳、可收起本地聊天；顶部恰好 5 项；红点最多 3 个；含 20 个 Hub 交互 seed/评分/top 3/playtest/kill/否决；明确 UI 减法与参考图 IP 边界。
+- 验证: 10 项必含内容 + 线框/交互表/资产清单/数据字段/验收/artist-engineer 交接均有；Markdown 表格/fence 自检通过；本任务只新增 brief 文档并更新本记录，未改代码/资产；无图片/GIF/视频产出（纯文档任务，未发媒体）。
+- 备注: 后续 T-20261129-008 美术/009 实现/010 QA/011 美术复评已排队；brief 推荐 P0 讨伐占位、3 渲 2、玩家固定（P1 行走）；P0 若工期紧可按 §10.7 将顾砺/陶九降为背景/P1 环境弟子（8→6）。
+
 ## T-20261128-005 · 原创修仙 auto-battler 独立美术复评
 - 线程: T-20261128-001（原创修仙竖屏自动战斗）
 - 父任务: T-20261128-004（QA）
