@@ -2,6 +2,16 @@
 
 ## 进行中
 
+## T-20261129-004 · 游戏复刻工作流 Playbook（案例/工具/最佳实践）
+- 来源: 飞书消息（2026-11-29，“把当前游戏复刻工作流整理并提交，特别是最佳实践案例经验与关联工具也同步整理”）
+- 类型: infra（工作流 / 知识沉淀）
+- 目标: 汇总 `docs/experience`、task plans、项目 README/TECH/迭代记录、工具链，产出可执行 playbook：阶段/角色/gates、8–12 个最佳实践/失败/重试案例、工具矩阵/命令/许可/坑、checklists/模板；md + 交互 HTML
+- 交付: `docs/workflows/game-replication-playbook.md` + `.html` + `agent-routing.md` 链接 + 截图；提交并同步 game_task
+- 约束: 只写文档；引用真实 task ID/指标；区分事实/推断；不复制 IP；不编造；HTML 无外链 CDN
+- 指派: general-purpose worker（dispatcher）
+- 依赖: T-20261129-003（等 game_task sync 脚本就绪）
+- 状态: running
+
 ## T-20261129-003 · 统一归档同步到 game_task（最终归档）
 - 来源: 飞书消息（2026-11-29，“最终都提交到 game_task 就好，modelfw-tasks 可以废弃”）
 - 类型: infra（Git 归档 / 工作流同步）

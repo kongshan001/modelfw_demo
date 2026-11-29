@@ -42,6 +42,7 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 | `CLAUDE.md` | 项目级路由规则、角色分工、结果/README/提交要求 |
 | `docs/task-routing.md` | 完整路由协议、任务 JSON 字段、失败/并发规则 |
 | `docs/workflows/agent-routing.md` | 本总览（架构/文件/命令） |
+| `docs/workflows/game-replication-playbook.md` / `.html` | 游戏复刻 playbook：8 阶段流水线、角色门禁、11 个案例、工具矩阵、checklists、指标；交互版可筛选/排序 |
 | `docs/task-plans/{game-demos,3d-assets,research-docs,infra,inbox}.md` | 任务规划与状态 |
 | `tools/task_dispatcher.py` | 排队、依赖、detached worker、结果通知 |
 | `tools/git_publisher.py` | 按 `commit_paths` 提交/推送 |
@@ -69,6 +70,7 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 
 - 一个任务一个角色；禁止实现者自审美术/自签 QA。
 - 一个大功能拆成多个有依赖的任务；不要一个 worker 同时做美术+程序+QA。
+- 复刻类任务先读 [`game-replication-playbook.md`](game-replication-playbook.md)：8 阶段、P0–P2 brief、QA/复评门禁、工具矩阵与失败/重试案例；交互版见 [`game-replication-playbook.html`](game-replication-playbook.html)。
 
 ## 4. 主 Agent 执行步骤
 
