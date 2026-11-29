@@ -2,6 +2,15 @@
 
 ## 进行中
 
+## T-20261129-003 · 统一归档同步到 game_task（最终归档）
+- 来源: 飞书消息（2026-11-29，“最终都提交到 game_task 就好，modelfw-tasks 可以废弃”）
+- 类型: infra（Git 归档 / 工作流同步）
+- 目标: 把 `modelfw_demo` 当前 tracked HEAD 的代码/资产/工作流/任务文档快照到 `game_task`；更新 README/MANIFEST；新增可复用 sync 脚本；`modelfw-tasks` 已废弃/归档
+- 交付: `game_task` 同步 commit + README/MANIFEST + `tools/sync_game_task.py`；本任务计划/结果
+- 约束: 只同步 tracked；排除 bench/harness/cpp/product-scout/ark-examples/缓存/私有；不 force；公开；无密钥；不复制第三方 IP；大文件检查
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+
 ## T-20261129-002 · 补齐所有任务 README 效果展示（图/GIF）
 - 来源: 飞书消息（2026-11-29，“每个任务目录下的README.md中应该补充gif和图的展示效果”）
 - 类型: infra（文档/展示规范）
