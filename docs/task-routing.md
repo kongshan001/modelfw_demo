@@ -179,6 +179,7 @@ dispatcher 会以 `claude -p --agent <agent>` 启动，worker 的系统提示就
 - 做了什么
 - 改了哪些文件
 - 跑了什么命令/结果
+- 关键 skills / 工具（实际 Skill、agent 角色、关键验证工具）
 - 未解决/风险
 请端到端完成并自测；不要只给计划；不要再派 subagent。
 ```
@@ -191,6 +192,9 @@ dispatcher 会以 `claude -p --agent <agent>` 启动，worker 的系统提示就
 - **视觉类任务必须发媒体**：游戏/3D/模型/界面/特效完成后，worker 用
   `cc-connect send --image/--video <绝对路径>` 发 1–3 个代表性附件（截图/GIF/视频），
   不要只发代码路径。纯代码/调研任务若生成了截图，也应发送。
+- **结果必须带 skills**：worker 在 result 文本末尾写一行
+  `关键 skills / 工具：<Claude Skill 名称 | agent 角色 | 关键工具/验证手段>`；
+  dispatcher 会提取并在飞书摘要末尾保留（即使正文被截断）。只列实际用到的 1–5 条，禁止编造。
 - 失败/阻塞：说明原因、已完成部分、下一步；任务标记 `blocked`。
 
 ## 6. 并发、生命周期与限制

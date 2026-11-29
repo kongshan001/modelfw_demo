@@ -30,6 +30,9 @@
    **视觉类任务（游戏/3D/模型/界面/特效）必须附效果图、GIF 或视频**：
    worker 完成时用 `cc-connect send --image/--video <绝对路径>` 发 1–3 个代表性附件，
    再让 runner 发文本摘要；纯代码/调研任务如果生成了截图也应发送。
+   **结果格式**：worker 的 result 文本与飞书结果回复必须带一行
+   `关键 skills / 工具：...`（实际 Skill、agent 角色、关键工具/验证手段，1–5 条，禁止编造）；
+   dispatcher 会提取并保留在摘要末尾。
    **自动提交/推送**：`tools/git_publisher.py` 会按 task JSON 的 `commit_paths`
    把产出提交并 push 到 `origin` 当前分支（只 add 声明路径，不 force，不动无关工作区）。
    `commit_paths` 至少包含项目目录/文档 + 对应 `docs/task-plans/*.md`。

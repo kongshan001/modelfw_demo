@@ -25,6 +25,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -112,15 +113,33 @@ def ensure_daemon():
     return proc.pid
 
 
+SKILL_LINE_RE = re.compile(
+    r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?"
+    r"(?:关键\s*)?skills?(?:\s*/\s*(?:工具|tools?))?"
+    r"(?:\*\*)?\s*[:：]\s*(.+)$"
+)
+
+
+def extract_skills(text: str) -> str:
+    """Pull the worker's `关键 skills / 工具:` line out of its result text."""
+    if not text:
+        return ""
+    m = SKILL_LINE_RE.search(text)
+    return m.group(1).strip()[:400] if m else ""
+
+
 def notify(task, status, result, result_path):
     if not task.get("notify", True):
         return
     icon = "✓" if status == "done" else "✗"
     title = task.get("title") or task.get("id", "task")
     body = (result or "").strip()
-    if len(body) > 1200:
-        body = body[:1200] + "…"
-    text = f"[{task.get('id','?')}] {icon} {title}\n{body}\n结果: {result_path}"
+    if len(body) > 1100:
+        body = body[:1100] + "…"
+    skills = extract_skills(result)
+    role = task.get("agent") or "未指定"
+    meta = f"角色: {role}\n关键 skills / 工具: {skills or '未记录'}"
+    text = f"[{task.get('id','?')}] {icon} {title}\n{body}\n{meta}\n结果: {result_path}"
     cmd = ["cc-connect", "send", "-m", text]
     project = task.get("cc_project") or ""
     if project:
@@ -251,7 +270,11 @@ def run_task(task_path: Path):
                     "若任务产出图片/GIF/视频，完成后必须用 "
                     "`cc-connect send --image <绝对路径> --video <绝对路径>` "
                     "发送 1–3 个代表性附件到当前飞书会话（不要发中间产物）；"
-                    "文本摘要由 runner 统一发送。\n\n"
+                    "文本摘要由 runner 统一发送。\n"
+                    "最终 result 文本末尾必须附一行 `关键 skills / 工具：...`："
+                    "列出本次实际使用的 Claude Skill 名称（没有就写“未调用 Skill”）、"
+                    "你的 agent 角色、以及关键工具/验证手段（如 yt-dlp 抽帧、Godot headless、"
+                    "ffmpeg、像素采样、Blender、git）。只写实际用到的 1–5 条，不要编造。\n\n"
                     + context_block(task) + "\n\n" + prompt
                 )
                 cmd = [
