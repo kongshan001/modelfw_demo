@@ -33,10 +33,12 @@ func _run() -> void:
 	sv.add_child(holder)
 	game = load("res://scenes/main.tscn").instantiate()
 	holder.add_child(game)
+	# T-033: keep the T-026 2D evidence pack reproducible.
 	await process_frame
 	await process_frame
 	await process_frame
 
+	game.debug_set_view_mode("2d")
 	game.debug_shop_scene()
 	await _settle(5)
 	await _shot("01_shop.png")

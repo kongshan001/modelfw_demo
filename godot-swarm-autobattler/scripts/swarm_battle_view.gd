@@ -23,6 +23,7 @@ const FX_GOLD := Color("#ffd88a")
 
 var battle = null
 var is_preview := true
+var render_enabled := true
 var running := false
 var paused := false
 var manual := false
@@ -265,18 +266,19 @@ func set_battle(b, preview: bool) -> void:
 		_unit_buffer[idx + 14] = 0.0
 		_unit_buffer[idx + 15] = float((1 if gold else 0) + s * 2)
 	_unit_mm.buffer = _unit_buffer
-	# spawn gates: 4 rings + sparks, read as "units pour out of the gates"
-	for s in 2:
-		var gx := 46.0 if s == 0 else Battle.ARENA.x - 46.0
-		for gy in [70.0, 240.0]:
-			_spawn_fx(4, Vector2(gx, gy), Vector2.ZERO, s, 1.4, 0.34)
-			for k in 6:
-				var ang := TAU * float(k) / 6.0 + float(s)
-				_spawn_fx(0, Vector2(gx, gy) + Vector2(cos(ang), sin(ang)) * 12.0,
-					Vector2(cos(ang), sin(ang)) * 22.0, s, 0.55, 0.28)
-	_tick_anim(0.0)
-	_update_units_visual(1.0)
-	_drain_fx(0.0)
+	if render_enabled:
+		# spawn gates: 4 rings + sparks, read as "units pour out of the gates"
+		for s in 2:
+			var gx := 46.0 if s == 0 else Battle.ARENA.x - 46.0
+			for gy in [70.0, 240.0]:
+				_spawn_fx(4, Vector2(gx, gy), Vector2.ZERO, s, 1.4, 0.34)
+				for k in 6:
+					var ang := TAU * float(k) / 6.0 + float(s)
+					_spawn_fx(0, Vector2(gx, gy) + Vector2(cos(ang), sin(ang)) * 12.0,
+						Vector2(cos(ang), sin(ang)) * 22.0, s, 0.55, 0.28)
+		_tick_anim(0.0)
+		_update_units_visual(1.0)
+		_drain_fx(0.0)
 
 
 func _unit_color(i: int) -> Color:
@@ -284,7 +286,7 @@ func _unit_color(i: int) -> Color:
 
 
 func _tick_anim(dt: float) -> void:
-	if battle == null or _n == 0:
+	if not render_enabled or battle == null or _n == 0:
 		return
 	_anim_clock += dt
 	for i in _n:
@@ -347,7 +349,7 @@ func _frame_for(i: int) -> int:
 
 
 func _update_units_visual(interp: float) -> void:
-	if battle == null:
+	if not render_enabled or battle == null:
 		return
 	var n: int = mini(_applied_count, battle.pos.size())
 	if _unit_buffer.size() != n * 16:
@@ -442,15 +444,20 @@ func _spawn_fx(kind: int, a: Vector2, b: Vector2, team: int, scale: float, life:
 func _drain_fx(delta: float) -> void:
 	if battle != null and not is_preview:
 		var events: Array = battle.drain_fx(110)
-		for ev in events:
-			var k := String(ev.get("k", "hit"))
-			var a: Vector2 = ev.get("a", Vector2.ZERO)
-			var b: Vector2 = ev.get("b", Vector2.ZERO)
-			var team := int(ev.get("team", 0))
-			if k == "shot":
-				_spawn_fx(1, a, b, team, 1.0, 0.16)
-			else:
-				_spawn_fx(0, a, Vector2.ZERO, team, 1.0, 0.12)
+		if render_enabled:
+			for ev in events:
+				var k := String(ev.get("k", "hit"))
+				var a: Vector2 = ev.get("a", Vector2.ZERO)
+				var b: Vector2 = ev.get("b", Vector2.ZERO)
+				var team := int(ev.get("team", 0))
+				if k == "shot":
+					_spawn_fx(1, a, b, team, 1.0, 0.16)
+				else:
+					_spawn_fx(0, a, Vector2.ZERO, team, 1.0, 0.12)
+	if not render_enabled:
+		_fx_active = 0
+		_fx_mmi.visible = false
+		return
 	# Paused combat is a still frame: no need to rewrite 1000 FX every frame.
 	if paused and not (battle != null and battle.finished):
 		_fx_mmi.visible = _fx_active > 0
@@ -518,7 +525,7 @@ func _drain_fx(delta: float) -> void:
 
 
 func _spawn_victory() -> void:
-	if _victory_fired:
+	if not render_enabled or _victory_fired:
 		return
 	_victory_fired = true
 	var center := Vector2(Battle.ARENA.x * 0.5, Battle.ARENA.y * 0.5)
@@ -557,6 +564,11 @@ func _process(delta: float) -> void:
 			_spawn_victory()
 			emit_signal("battle_finished", battle.result)
 	if not manual:
+		if not render_enabled:
+			# 3D mode: the 2D view still drains battle FX events so the queue
+			# cannot grow, but skips all unit/FX buffer work.
+			_drain_fx(delta)
+			return
 		_anim_accum += delta
 		if _anim_accum >= 0.05:
 			var adt := minf(_anim_accum, 0.15)
@@ -587,8 +599,9 @@ func advance_manual(real_dt: float) -> void:
 		_sim_ms_sum += total_ms
 		_sim_frames += steps
 	alpha = 1.0 if (paused or battle.finished) else clampf(accumulator / _sim_step, 0.0, 1.0)
-	_tick_anim(real_dt)
-	_update_units_visual(alpha)
+	if render_enabled:
+		_tick_anim(real_dt)
+		_update_units_visual(alpha)
 	_drain_fx(real_dt)
 	if battle.finished and running:
 		running = false
@@ -612,30 +625,70 @@ func debug_advance(seconds: float) -> void:
 		_sim_frames += steps
 	accumulator = 0.0
 	alpha = 1.0
-	# A fast-forward is not a live frame: reset per-unit damage/attack deltas so
-	# the capture shows charged attackers instead of a full-screen white flash.
-	for i in _n:
-		_flash[i] = 0.0
-		_prev_hp[i] = battle.hp[i] if i < battle.hp.size() else 0.0
-		_prev_cd[i] = battle.cooldown[i] if i < battle.cooldown.size() else 0.0
-		_atk_t[i] = -1.0
-	var charged := 0
-	for i in _n:
-		if charged >= 700:
-			break
-		if int(battle.alive[i]) == 1 and float(battle.cooldown[i]) < 0.12 and int(battle.target[i]) >= 0:
-			_atk_t[i] = 0.09
-			charged += 1
-	_tick_anim(0.0)
-	_update_units_visual(1.0)
-	_drain_fx(0.0)
-	_drain_fx(0.04)
-	_drain_fx(0.04)
+	if render_enabled:
+		# A fast-forward is not a live frame: reset per-unit damage/attack deltas so
+		# the capture shows charged attackers instead of a full-screen white flash.
+		for i in _n:
+			_flash[i] = 0.0
+			_prev_hp[i] = battle.hp[i] if i < battle.hp.size() else 0.0
+			_prev_cd[i] = battle.cooldown[i] if i < battle.cooldown.size() else 0.0
+			_atk_t[i] = -1.0
+		var charged := 0
+		for i in _n:
+			if charged >= 700:
+				break
+			if int(battle.alive[i]) == 1 and float(battle.cooldown[i]) < 0.12 and int(battle.target[i]) >= 0:
+				_atk_t[i] = 0.09
+				charged += 1
+		_tick_anim(0.0)
+		_update_units_visual(1.0)
+		_drain_fx(0.0)
+		_drain_fx(0.04)
+		_drain_fx(0.04)
 	if battle.finished and running:
 		running = false
 		paused = true
 		_spawn_victory()
 		emit_signal("battle_finished", battle.result)
+
+
+func set_render_enabled(value: bool) -> void:
+	render_enabled = value
+	if _unit_mmi != null:
+		_unit_mmi.visible = value and _n > 0
+	if _fx_mmi != null:
+		_fx_mmi.visible = value and _fx_active > 0
+	if value:
+		_resync_render()
+	else:
+		_fx_active = 0
+		if _fx_mmi != null:
+			_fx_mmi.visible = false
+
+
+## Rebuild the 2D instance state from the current battle when switching back
+## from 3D. Units that died while hidden are simply hidden (no retro FX burst).
+func _resync_render() -> void:
+	if battle == null or _n == 0:
+		return
+	for i in _n:
+		if int(battle.alive[i]) == 0:
+			_death_t[i] = 0.2
+			_hidden[i] = 1
+		else:
+			_death_t[i] = -1.0
+			_hidden[i] = 0
+			_spawn_t[i] = 1.0
+			_flash[i] = 0.0
+			_atk_t[i] = -1.0
+			_prev_hp[i] = battle.hp[i] if i < battle.hp.size() else 0.0
+			_prev_cd[i] = battle.cooldown[i] if i < battle.cooldown.size() else 0.0
+			_frames[i] = _frame_for(i)
+			var idx := i * 16
+			_unit_buffer[idx + 11] = _base_alpha[i]
+			_unit_buffer[idx + 13] = float(_frames[i])
+			_unit_buffer[idx + 14] = 0.0
+	_update_units_visual(1.0)
 
 
 func set_paused(value: bool) -> void:

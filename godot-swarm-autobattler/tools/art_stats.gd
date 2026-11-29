@@ -23,9 +23,11 @@ func _run() -> void:
 	sv.add_child(holder)
 	game = load("res://scenes/main.tscn").instantiate()
 	holder.add_child(game)
+	# T-033: art stats document the 2D MultiMesh baseline.
 	for i in 3:
 		await process_frame
 	var results := []
+	game.debug_set_view_mode("2d")
 	for units in [100, 1000, 3000]:
 		game.debug_mount_battle(units, 0.0, false, false, false)
 		for i in 10:

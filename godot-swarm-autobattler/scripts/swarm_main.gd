@@ -8,6 +8,7 @@ const Cards = preload("res://scripts/swarm_cards.gd")
 const Roster = preload("res://scripts/swarm_roster.gd")
 const Battle = preload("res://scripts/swarm_battle.gd")
 const View = preload("res://scripts/swarm_battle_view.gd")
+const View3D = preload("res://scripts/swarm_battle_view_3d.gd")
 const CardButton = preload("res://scripts/swarm_card_button.gd")
 const HeroChip = preload("res://scripts/swarm_hero_chip.gd")
 const ThemeKit = preload("res://scripts/swarm_theme.gd")
@@ -16,6 +17,8 @@ const SwarmArt = preload("res://scripts/swarm_art.gd")
 
 var state = State.new()
 var battle_view = null
+var battle_view_3d = null
+var view_mode := "3d"
 var font_regular: Font = null
 var font_bold: Font = null
 
@@ -67,6 +70,7 @@ var battle_log_label: Label = null
 var battle_seed_label: Label = null
 var pause_button: Button = null
 var speed_button: Button = null
+var view_button: Button = null
 
 var toast_panel: Panel = null
 var toast_label: Label = null
@@ -111,6 +115,7 @@ func _ready() -> void:
 	state.new_run()
 	_refresh_all()
 	_enter_shop_preview()
+	_apply_view_mode()
 	set_process(true)
 	if OS.get_environment("SWARM_DEMO") == "1":
 		_run_demo.call_deferred()
@@ -137,6 +142,9 @@ func _build_arena() -> void:
 	battle_view = View.new()
 	battle_view.position = Vector2(40, 78)
 	add_child(battle_view)
+	battle_view_3d = View3D.new()
+	battle_view_3d.bind(battle_view)
+	add_child(battle_view_3d)
 	ally_count_label = _mk_label(self, "蔚蓝铸群 · 0 单位", Rect2(52, 82, 430, 20), 12, ThemeKit.CYAN, HORIZONTAL_ALIGNMENT_LEFT, true)
 	enemy_count_label = _mk_label(self, "赤锈铸群 · 0 单位", Rect2(798, 82, 430, 20), 12, ThemeKit.RED, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	arena_center_label = _mk_label(self, "布阵预览", Rect2(440, 82, 400, 20), 11, ThemeKit.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
@@ -262,6 +270,8 @@ func _build_bottom_panels() -> void:
 	battle_enemy_label = _mk_label(battle_group, "", Rect2(0, 60, 324, 18), 11, ThemeKit.RED)
 	pause_button = _mk_button(battle_group, "暂停 [Space]", Rect2(0, 82, 100, 32), ThemeKit.CYAN, 11, Callable(self, "_on_pause_pressed"))
 	speed_button = _mk_button(battle_group, "速度 1× [F]", Rect2(106, 82, 100, 32), ThemeKit.CYAN, 11, Callable(self, "_on_speed_pressed"))
+	view_button = _mk_button(battle_group, "视图 3D [F4]", Rect2(212, 82, 112, 32), ThemeKit.CYAN, 11, Callable(self, "_on_view_pressed"))
+	view_button.tooltip_text = "切换 3D MultiMeshInstance3D 战斗视图 / 2D 回退（F4）。切换不改变模拟、AI 或数值；F5 开关 3D 实时阴影。"
 	battle_log_label = _mk_label(battle_group, "", Rect2(0, 120, 324, 90), 11, ThemeKit.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false, true)
 	battle_seed_label = _mk_label(battle_group, "", Rect2(0, 210, 324, 12), 9, ThemeKit.DIM)
 
@@ -876,7 +886,7 @@ func _refresh_battle_lineup() -> void:
 		battle_lineup_label.text = "编队为空"
 	else:
 		battle_lineup_label.text = "编队 · " + " · ".join(bits)
-	battle_hint_label.text = "战斗期间商店与编队操作暂停；右栏可暂停 / 倍速 / 查看战报。"
+	battle_hint_label.text = "战斗期间商店与编队操作暂停；右栏可暂停 / 倍速 / 查看战报。F4 切换 2D/3D，F5 开关 3D 阴影（默认关）。"
 
 
 func _refresh_phase_visibility() -> void:
@@ -911,20 +921,22 @@ func _update_live_labels() -> void:
 		enemy_text += " · 对手预览"
 	ally_count_label.text = ally_text
 	enemy_count_label.text = enemy_text
+	var view_tag := "3D" if view_mode == "3d" else "2D"
 	if preview:
 		var bits: Array[String] = ["编队预览 · 开战后自动索敌"]
 		if state.flood:
 			bits.append("洪流 ×100")
 		if state.greed > 0:
 			bits.append("贪婪潮 Lv.%d" % state.greed)
+		bits.append(view_tag)
 		arena_center_label.text = " · ".join(bits)
 	elif state.phase == "battle":
 		if battle_view.paused:
-			arena_center_label.text = "已暂停 · %.1fs / 30s" % b.time
+			arena_center_label.text = "已暂停 · %.1fs / 30s · %s" % [b.time, view_tag]
 		else:
-			arena_center_label.text = "交战中 · %.1fs / 30s · 速度 %d×" % [b.time, int(battle_view.speed)]
+			arena_center_label.text = "交战中 · %.1fs / 30s · 速度 %d× · %s" % [b.time, int(battle_view.speed), view_tag]
 	elif state.phase == "result" or state.phase == "gameover":
-		arena_center_label.text = "战斗结束 · 潮汐结算"
+		arena_center_label.text = "战斗结束 · 潮汐结算 · %s" % view_tag
 	if battle_group.visible:
 		battle_status_label.text = "计时 %.1fs / 30s · 击破 %d · %s" % [b.time, b.kill_count(), "已暂停" if battle_view.paused else "自动索敌"]
 	if battle_score_ally.visible:
@@ -956,11 +968,20 @@ func _update_perf() -> void:
 	var objs := int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
 	var units: int = battle_view.total_units()
 	var fx: int = battle_view._fx_active
+	var upd := 0.0
+	var shadow := "-"
+	var mode := "2D"
+	if view_mode == "3d" and battle_view_3d != null:
+		var s3: Dictionary = battle_view_3d.stats()
+		fx = int(s3.get("fx_active", 0))
+		upd = float(s3.get("update_ms_avg", 0.0))
+		shadow = "开" if bool(s3.get("shadows", false)) else "关"
+		mode = "3D"
 	var vsize := get_viewport().get_visible_rect().size
-	perf_label.text = "FPS %d · DRAW %d\n单位 %s · FX %d\nSIM %.2fms/tick · REN %.2fms\nOBJ %d · 视图 %dx%d\n%s" % [
-		fps, draws, Cards.format_units(units), fx,
+	perf_label.text = "FPS %d · DRAW %d · %s\n单位 %s · FX %d · 阴影 %s\nSIM %.2fms · REN %.2fms\n3D更新 %.2fms · OBJ %d\n视图 %dx%d · %s" % [
+		fps, draws, mode, Cards.format_units(units), fx, shadow,
 		battle_view.avg_sim_ms(), battle_view.avg_render_ms(),
-		objs, int(vsize.x), int(vsize.y),
+		upd, objs, int(vsize.x), int(vsize.y),
 		"洪流 ×100" if state.flood else "常规编队"]
 
 
@@ -997,6 +1018,38 @@ func _on_speed_pressed() -> void:
 	battle_view.set_speed(2.0 if s == 1.0 else (4.0 if s == 2.0 else 1.0))
 	_refresh_actions()
 	_update_live_labels()
+
+
+func _on_view_pressed() -> void:
+	if battle_view_3d == null:
+		return
+	view_mode = "2d" if view_mode == "3d" else "3d"
+	_apply_view_mode()
+	if view_mode == "3d":
+		_toast("视图：3D · 8 族 MultiMeshInstance3D · 阴影 %s" % ("开" if battle_view_3d.shadows_enabled() else "关"))
+	else:
+		_toast("视图：2D 回退 · 同一场战斗/同一套数值 · F4 切回 3D")
+
+
+func _apply_view_mode() -> void:
+	var use_3d := view_mode == "3d"
+	if battle_view_3d != null:
+		battle_view_3d.set_active(use_3d)
+	if battle_view != null:
+		battle_view.set_render_enabled(not use_3d)
+		battle_view.visible = not use_3d
+	if view_button != null:
+		view_button.text = "视图 3D [F4]" if use_3d else "视图 2D [F4]"
+	_update_live_labels()
+
+
+func _toggle_shadows_3d() -> void:
+	if view_mode != "3d" or battle_view_3d == null:
+		_toast("阴影开关只在 3D 视图生效（F4 切到 3D）")
+		return
+	battle_view_3d.set_shadows_manual(not battle_view_3d.shadows_enabled())
+	_toast("3D 阴影：%s（3D 默认关；F5 手动覆盖）" % ("开" if battle_view_3d.shadows_enabled() else "关"))
+	_update_perf()
 
 
 func _toggle_perf() -> void:
@@ -1040,6 +1093,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		KEY_F3:
 			_toggle_perf()
+			get_viewport().set_input_as_handled()
+		KEY_F4:
+			_on_view_pressed()
+			get_viewport().set_input_as_handled()
+		KEY_F5:
+			_toggle_shadows_3d()
 			get_viewport().set_input_as_handled()
 		KEY_R:
 			if state.phase == "gameover":
@@ -1258,6 +1317,58 @@ func debug_show_toast(text: String) -> void:
 
 func debug_get_view():
 	return battle_view
+
+
+func debug_get_view3d():
+	return battle_view_3d
+
+
+func debug_view_mode() -> String:
+	return view_mode
+
+
+func debug_set_view_mode(mode: String) -> void:
+	view_mode = "3d" if mode == "3d" else "2d"
+	_apply_view_mode()
+
+
+func debug_set_shadows(on: bool) -> void:
+	if battle_view_3d != null:
+		battle_view_3d.set_shadows_manual(on)
+
+
+func debug_reset_shadows() -> void:
+	if battle_view_3d != null:
+		battle_view_3d.clear_shadows_manual()
+
+
+func debug_shadows_enabled() -> bool:
+	return battle_view_3d != null and battle_view_3d.shadows_enabled()
+
+
+func debug_clear_3d_flash() -> void:
+	if battle_view_3d != null:
+		battle_view_3d.debug_clear_flash()
+
+
+func debug_clear_3d_fx() -> void:
+	if battle_view_3d != null:
+		battle_view_3d.debug_clear_fx()
+
+
+func debug_set_render_scale(scale_value: float) -> void:
+	if battle_view_3d != null:
+		battle_view_3d.set_render_scale(scale_value)
+
+
+func debug_render_scale() -> float:
+	return battle_view_3d.render_scale() if battle_view_3d != null else 1.0
+
+
+func debug_3d_stats() -> Dictionary:
+	if battle_view_3d == null:
+		return {}
+	return battle_view_3d.stats()
 
 
 func _hide_all_overlays() -> void:

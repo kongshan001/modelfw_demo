@@ -378,5 +378,29 @@ func _test_boot_scene() -> void:
 		var counts: Dictionary = scene.debug_button_counts()
 		check(int(counts.get("shop", 0)) == 5, "UI 生成 5 个商店按钮", str(counts))
 		check(int(counts.get("board", 0)) == 7, "UI 生成 7 个上场槽", str(counts))
+	# T-033 3D view wiring and 2D/3D invariance.
+	check(scene.has_method("debug_get_view3d") and scene.debug_get_view3d() != null, "3D 战斗视图已创建")
+	check(scene.debug_view_mode() == "3d", "默认视图为 3D")
+	var v3d = scene.debug_get_view3d()
+	check(v3d.is_active(), "3D 视图默认启用")
+	scene.debug_mount_battle(100, 0.0, true, false, false)
+	await process_frame
+	await process_frame
+	var b0 = scene.debug_get_view().battle
+	var p0: Vector2 = b0.pos[0] if b0 != null and b0.pos.size() > 0 else Vector2.ZERO
+	var st3: Dictionary = scene.debug_3d_stats()
+	check(int(st3.get("unit_multimeshes", 0)) == 8, "3D 使用 8 个 MultiMeshInstance3D", str(st3.get("unit_multimeshes", 0)))
+	check(int(st3.get("units", 0)) == 100, "3D 实例数跟随战斗", str(st3.get("units", 0)))
+	scene.debug_set_view_mode("2d")
+	await process_frame
+	check(scene.debug_view_mode() == "2d" and not v3d.is_active(), "F4/接口可切到 2D 回退")
+	check(scene.debug_get_view().battle == b0, "切到 2D 不替换战斗对象")
+	check(scene.debug_get_view().battle.pos.size() > 0 and scene.debug_get_view().battle.pos[0].is_equal_approx(p0), "切到 2D 不改变单位状态")
+	scene.debug_set_view_mode("3d")
+	await process_frame
+	check(scene.debug_view_mode() == "3d" and v3d.is_active(), "切回 3D 保持同一场战斗")
+	check(scene.debug_get_view().battle == b0, "切回 3D 不替换战斗对象")
+	scene.debug_set_view_mode("2d")
+	await process_frame
 	scene.queue_free()
 	await process_frame

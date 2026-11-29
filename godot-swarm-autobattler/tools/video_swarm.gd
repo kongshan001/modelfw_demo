@@ -39,10 +39,12 @@ func _run() -> void:
 	sv.add_child(holder)
 	game = load("res://scenes/main.tscn").instantiate()
 	holder.add_child(game)
+	# T-033: the original 10 s video remains the 2D baseline capture.
 	for i in 3:
 		await process_frame
 	await RenderingServer.frame_post_draw
 
+	game.debug_set_view_mode("2d")
 	game.debug_flood_scene()
 	game.debug_show_toast("洪流协议 ×100 · 每边 1,500 单位 · 贪婪潮 Lv.3 · 敌人获得更高增幅")
 	for f in SHOP_FRAMES:

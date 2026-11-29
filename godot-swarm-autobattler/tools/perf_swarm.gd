@@ -33,11 +33,14 @@ func _run() -> void:
 	sv.add_child(holder)
 	game = load("res://scenes/main.tscn").instantiate()
 	holder.add_child(game)
+	# T-033: this tool measures the 2D baseline; the 3D comparison lives in
+	# tools/perf_swarm_3d.gd.
 	await process_frame
 	await process_frame
 	await process_frame
 	print("PERF adapter=", RenderingServer.get_video_adapter_name(), " renderer=", RenderingServer.get_video_adapter_api_version())
 
+	game.debug_set_view_mode("2d")
 	for res in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		_set_resolution(res)
 		for units in [100, 1000, 3000]:
