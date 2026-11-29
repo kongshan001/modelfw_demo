@@ -1,0 +1,30 @@
+; Engine configuration file.
+; Camera Rain Town · 镜中雨 — clean-room 2D pixel rain study.
+; Original code and procedurally generated pixel art only.
+
+config_version=5
+
+[application]
+
+config/name="Camera Rain Town · 镜中雨"
+config/description="A top-down pixel town where rain only exists inside the camera: rain mesh clipped to the camera rect, spatial wetness grid (+1/6 s, -1/40 s), lowland puddles, ripples and a debug overview with the yellow camera frame."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/size/resizable=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.055, 0.075, 0.085, 1)

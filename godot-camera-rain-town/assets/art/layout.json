@@ -1,0 +1,367 @@
+{
+ "town": [
+  1600,
+  960
+ ],
+ "fountain": {
+  "x": 812,
+  "y": 568
+ },
+ "lamps": [
+  {
+   "x": 500,
+   "y": 648
+  },
+  {
+   "x": 950,
+   "y": 650
+  },
+  {
+   "x": 716,
+   "y": 400
+  },
+  {
+   "x": 1150,
+   "y": 512
+  }
+ ],
+ "props": [
+  {
+   "type": "house_blue",
+   "x": 300,
+   "y": 388
+  },
+  {
+   "type": "house_red",
+   "x": 640,
+   "y": 312
+  },
+  {
+   "type": "house_green",
+   "x": 1090,
+   "y": 402
+  },
+  {
+   "type": "house_plum",
+   "x": 1390,
+   "y": 660
+  },
+  {
+   "type": "house_teal",
+   "x": 255,
+   "y": 892
+  },
+  {
+   "type": "house_orange",
+   "x": 1200,
+   "y": 902
+  },
+  {
+   "type": "tree_round",
+   "x": 430,
+   "y": 470
+  },
+  {
+   "type": "tree_round",
+   "x": 930,
+   "y": 330
+  },
+  {
+   "type": "tree_autumn",
+   "x": 1265,
+   "y": 340
+  },
+  {
+   "type": "tree_round",
+   "x": 1460,
+   "y": 810
+  },
+  {
+   "type": "tree_pine",
+   "x": 470,
+   "y": 868
+  },
+  {
+   "type": "tree_autumn",
+   "x": 710,
+   "y": 890
+  },
+  {
+   "type": "tree_blossom",
+   "x": 840,
+   "y": 270
+  },
+  {
+   "type": "tree_round",
+   "x": 170,
+   "y": 500
+  },
+  {
+   "type": "tree_pine",
+   "x": 1550,
+   "y": 500
+  },
+  {
+   "type": "tree_round",
+   "x": 1290,
+   "y": 760
+  },
+  {
+   "type": "tree_blossom",
+   "x": 1180,
+   "y": 852
+  },
+  {
+   "type": "stall_blue",
+   "x": 570,
+   "y": 618
+  },
+  {
+   "type": "stall_coral",
+   "x": 1050,
+   "y": 438
+  },
+  {
+   "type": "stall_green",
+   "x": 1120,
+   "y": 672
+  },
+  {
+   "type": "stall_plum",
+   "x": 672,
+   "y": 742
+  },
+  {
+   "type": "lamp",
+   "x": 500,
+   "y": 648
+  },
+  {
+   "type": "lamp",
+   "x": 950,
+   "y": 650
+  },
+  {
+   "type": "lamp",
+   "x": 716,
+   "y": 400
+  },
+  {
+   "type": "lamp",
+   "x": 1150,
+   "y": 512
+  },
+  {
+   "type": "bench",
+   "x": 932,
+   "y": 588
+  },
+  {
+   "type": "bench",
+   "x": 648,
+   "y": 500
+  },
+  {
+   "type": "bench",
+   "x": 1315,
+   "y": 552
+  },
+  {
+   "type": "planter",
+   "x": 472,
+   "y": 420
+  },
+  {
+   "type": "planter",
+   "x": 762,
+   "y": 654
+  },
+  {
+   "type": "planter",
+   "x": 1050,
+   "y": 712
+  },
+  {
+   "type": "planter",
+   "x": 352,
+   "y": 706
+  },
+  {
+   "type": "planter",
+   "x": 1178,
+   "y": 482
+  },
+  {
+   "type": "crate",
+   "x": 604,
+   "y": 632
+  },
+  {
+   "type": "crate",
+   "x": 1090,
+   "y": 690
+  },
+  {
+   "type": "barrel",
+   "x": 650,
+   "y": 748
+  },
+  {
+   "type": "notice",
+   "x": 772,
+   "y": 566
+  },
+  {
+   "type": "cat",
+   "x": 938,
+   "y": 604
+  },
+  {
+   "type": "fence",
+   "x": 208,
+   "y": 470
+  },
+  {
+   "type": "fence",
+   "x": 1432,
+   "y": 380
+  },
+  {
+   "type": "fence",
+   "x": 1032,
+   "y": 918
+  },
+  {
+   "type": "hedge",
+   "x": 562,
+   "y": 222
+  },
+  {
+   "type": "hedge",
+   "x": 1290,
+   "y": 300
+  }
+ ],
+ "meta": {
+  "house_blue": {
+   "file": "house_blue.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "house_red": {
+   "file": "house_red.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "house_green": {
+   "file": "house_green.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "house_plum": {
+   "file": "house_plum.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "house_teal": {
+   "file": "house_teal.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "house_orange": {
+   "file": "house_orange.png",
+   "ax": 115,
+   "ay": 206
+  },
+  "tree_round": {
+   "file": "tree_round.png",
+   "ax": 74,
+   "ay": 140
+  },
+  "tree_pine": {
+   "file": "tree_pine.png",
+   "ax": 74,
+   "ay": 140
+  },
+  "tree_autumn": {
+   "file": "tree_autumn.png",
+   "ax": 74,
+   "ay": 140
+  },
+  "tree_blossom": {
+   "file": "tree_blossom.png",
+   "ax": 74,
+   "ay": 140
+  },
+  "stall_blue": {
+   "file": "stall_blue.png",
+   "ax": 60,
+   "ay": 130
+  },
+  "stall_coral": {
+   "file": "stall_coral.png",
+   "ax": 60,
+   "ay": 130
+  },
+  "stall_green": {
+   "file": "stall_green.png",
+   "ax": 60,
+   "ay": 130
+  },
+  "stall_plum": {
+   "file": "stall_plum.png",
+   "ax": 60,
+   "ay": 130
+  },
+  "fountain": {
+   "frames": 6,
+   "ax": 110,
+   "ay": 176
+  },
+  "lamp": {
+   "file": "lamp.png",
+   "ax": 18,
+   "ay": 110
+  },
+  "bench": {
+   "file": "bench.png",
+   "ax": 58,
+   "ay": 56
+  },
+  "planter": {
+   "file": "planter.png",
+   "ax": 29,
+   "ay": 40
+  },
+  "notice": {
+   "file": "notice.png",
+   "ax": 32,
+   "ay": 74
+  },
+  "crate": {
+   "file": "crate.png",
+   "ax": 16,
+   "ay": 28
+  },
+  "barrel": {
+   "file": "barrel.png",
+   "ax": 14,
+   "ay": 28
+  },
+  "cat": {
+   "file": "cat.png",
+   "ax": 15,
+   "ay": 14
+  },
+  "fence": {
+   "file": "fence.png",
+   "ax": 52,
+   "ay": 46
+  },
+  "hedge": {
+   "file": "hedge.png",
+   "ax": 52,
+   "ay": 50
+  }
+ }
+}
