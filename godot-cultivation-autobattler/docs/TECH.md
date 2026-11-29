@@ -255,4 +255,23 @@ BattleSim (RefCounted, scripts/battle_sim.gd)  ← 纯逻辑，无 Node
 
 ---
 
+## 13. T-004 QA 结论（2026-11-28 · game-qa-lead）
+
+- **REJECT（不可放行）**：P1 `QA-P1-VFX-01` —— 标题→战斗/重开后 `_clear_battle_view()` 清空 `vfx_active`，`_play_vfx()` 不再回填，`_tick_view()` 只遍历 `vfx_active`；所有 VFX 冻结首帧、ttl 到期不隐藏。复现：`godot --path . -s tools/qa_probe_vfx.gd`（`after_title_enter_vfx_active=0`、2s 后 warn `t=0.0/active=true/visible=true`）。详见 `docs/qa-T-20261128-004.md` §5。
+- 其余实测：自动 5/5 胜 77.87–78.53s；QA 122 checks（真实 GUI/实时托管/暂停/重开）；smoke 111 checks `CULTIVATION_SMOKE_OK`；720 avg 112.0 / P95 14.15ms、1080 avg 77.0 / P95 19.41ms（稳定轮）；0 ERROR/WARNING；1080/720/9:19.5 布局通过。
+- 复测入口：`tools/qa_probe_vfx.gd` + `tools/qa_acceptance.gd` + `tools/smoke_cultivation.gd` + `tools/perf_battle.gd`；修复后由 T-004 复测再交 T-005。
+
+---
+
 *T-20261128-003 · 2026-11-28 · game-engineer*
+
+---
+
+## 14. T-005 美术复评结论（2026-11-28 · game-art-director，独立）
+
+- **REJECT（不可外放）· 6.8/10**：报告 `docs/art-review-final-T-20261128-005.md`；证据 `docs/art_review_T-20261128-005/`。
+- **P0**：`QA-P1-VFX-01` 仍未修复；本轮只读复跑 `tools/qa_probe_vfx.gd` → `after_title_enter_vfx_active=0`、hit 1s 后 `t=0.0/active=true`、warn 2s 后 `t=0.0/visible=true`。抽帧同一星爆 2.5s→11.5s、Boss 0.5s→8.0s 不消失。
+- **P1**：①单位叠压/名牌碰撞（36px 软分离 vs 160–180px 精灵宽，敌方血条与沈铭牌同高）；②明度分离不足（ΔL*：沈 +10.7、Boss +7.8、熔壳蜥 +5.6、炭傀 +0.7）；③命中星爆单星 172×104px、两星并排 272px 且为通用 8 角星，脱离余烬语言；④标题 Logo alpha 中心 239、角 16、透明像素 0%，首屏可见硬矩形底。
+- **已量化通过项**：三主角剪影 IoU 0.630–0.742；UI 文本对比 5.1–16.6:1；Boss 血条 fill/empty 3.10:1；按钮 ≥88×88；720 无溢出。
+- **参考图限制**：附件 `.cc-connect/attachments/img_1795869267260_0.jpg` 已不在磁盘，像素级 IP 近似 NOT ASSESSED；按 brief §1.2 抽象边界评估，未复制参考素材。
+- **复审条件**：修 P0（全池 tick/回填）→ 落 P1（扇开/铭牌、明度/rim、hit_spark、Logo alpha）→ 重跑 probe/122 checks/smoke/perf → 重出 1080/720/9:19.5 截图与 10s MP4 → 独立复审。预计 7.5–7.8。

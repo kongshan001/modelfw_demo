@@ -1,0 +1,157 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+QA PASS | A00 boot: title screen
+QA PASS | A01 boot: title visible, result closed
+QA PASS | A02 three ally cards built
+QA PASS | A03 captain seal only on shen
+QA PASS | A04 title layout: 0 overflow / 0 truncation | { "out_of_bounds": 0, "text_overflow": 0, "min_button": [480.0, 150.0], "max_point": [1080.0, 2400.0] }
+QA EVIDENCE | title_layout = { "out_of_bounds": 0, "text_overflow": 0, "min_button": [480.0, 150.0], "max_point": [1080.0, 2400.0] }
+QA PASS | A05 title enter button found
+QA PASS | A06 real GUI click starts battle
+QA PASS | A07 timer starts 01:30 | 01:30
+QA PASS | A08 defaults auto ON / trust OFF / x1
+QA EVIDENCE | battle_layout = { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] }
+QA PASS | A09 HUD text present: 炼气七层 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 蚀灵 · 炼气六层 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 12,480 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 9,760 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 1-7 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 长明炉道 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A09 HUD text present: 01:30 | ["炼气七层", "战力", "12,480", "蚀灵 · 炼气六层", "战力", "9,760", "1-7", "长明炉道", "01:30", "噬脉傀·赤炉", "第 1 波 · 蚀灵逼近", "", "第 1 波 · 长明炉道", "自动 · 手动点卡", "托管", "自动", "×1", "返回", "沈砚秋", "剑修 · 护阵", "Lv 12", "烬壁", "就绪", "岑灼", "符修 · 焚阵", "Lv 11", "流火符", "就绪", "桑小满", "药修 · 回春", "Lv 11", "回春引", "就绪"]
+QA PASS | A10 card shen size 300x260 | (300.0, 260.0)
+QA PASS | A11 card shen touch area >=88x88 | (300.0, 260.0)
+QA PASS | A12 card shen HP bar 160x14 | (160.0, 14.0)
+QA PASS | A10 card cen size 300x260 | (300.0, 260.0)
+QA PASS | A11 card cen touch area >=88x88 | (300.0, 260.0)
+QA PASS | A12 card cen HP bar 160x14 | (160.0, 14.0)
+QA PASS | A10 card sang size 300x260 | (300.0, 260.0)
+QA PASS | A11 card sang touch area >=88x88 | (300.0, 260.0)
+QA PASS | A12 card sang HP bar 160x14 | (160.0, 14.0)
+QA PASS | A13 button trust >=88x88 | (120.0, 88.0)
+QA PASS | A13 button auto >=88x88 | (120.0, 88.0)
+QA PASS | A13 button speed >=88x88 | (112.0, 88.0)
+QA PASS | A13 button back >=88x88 | (88.0, 88.0)
+QA PASS | B00 click auto -> manual, label 手动
+QA PASS | B01 click cen card at t0 -> no-target toast | 当前无合法目标
+QA PASS | B02 illegal manual cast does not consume skill
+QA PASS | B03 click shen card -> manual cast accepted
+QA PASS | B04 shen shield applied after 0.3s cast
+QA PASS | B05 click sang card -> manual cast accepted
+QA PASS | B06 huichun full-HP fallback gives a shield
+QA PASS | B07 click speed -> x2
+QA PASS | B08 click speed -> back x1
+QA PASS | B09 click trust -> trust ON forces auto ON
+QA PASS | B10 auto tap while trust -> exits trust+auto
+QA PASS | B11 back button returns to title
+QA PASS | B12 title click re-enters battle
+QA EVIDENCE | realtime_x1_delta_0.5s = 0.511 sim seconds
+QA PASS | C00 real-time x1 advances ~0.5s
+QA EVIDENCE | focus_out_delta_0.6s = 0.000 sim seconds
+QA PASS | C01 focus-out pauses battle sim
+QA PASS | C02 focus_paused flag set on focus-out
+QA EVIDENCE | focus_in_delta_0.5s = 0.590 sim seconds
+QA PASS | C03 focus-in resumes battle sim
+QA EVIDENCE | realtime_x2_delta_0.5s = 1.028 sim seconds
+QA PASS | C04 real-time x2 advances ~1.0s
+QA EVIDENCE | trust_result = victory at sim 77.72s (wall 38.9s)
+QA PASS | D00 unattended trust run wins
+QA PASS | D01 victory title 炉火不熄 | 炉火不熄
+QA PASS | D02 trust countdown visible
+QA PASS | D02b countdown text populated | 托管中 · 3 秒后自动再战
+QA PASS | D03 focus-out pauses trust countdown | 托管中 · 3 秒后自动再战
+QA PASS | D04 no auto-restart while focus paused
+QA PASS | D05 no duplicate result overlay (open_count=1) | 1
+QA PASS | D06 countdown pause branch executed
+QA PASS | D07 trust auto-restarts after victory countdown
+QA PASS | D08 restarted run is fresh (sim time <1s) | 0.000
+QA PASS | D09 trust stays ON across auto-restart
+QA PASS | D10 timer reset after restart | 01:30
+QA PASS | D11 restart has 3 allies / 0 enemies
+QA EVIDENCE | trust_wall_seconds = 42.8
+QA PASS | D12 trust can be turned off after restart
+QA PASS | E00 timeout defeat result
+QA PASS | E01 timeout reason text | 时限耗尽，炉火将熄
+QA PASS | E02 no trust countdown on defeat
+QA PASS | E03 defeat layout clean | { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] }
+QA PASS | E04 no duplicate settlement after 2s on defeat | { "screen": "battle", "result_open": true, "auto_on": false, "trust_on": false, "speed": 1.0, "timer_text": "00:00", "time": 90.0, "time_limit": 90.0, "cards": [{ "key": "shen", "name": "沈砚秋", "hp_ratio": 0.58597959588681, "cd_text": "就绪", "dead": false, "captain_seal": true }, { "key": "cen", "name": "岑灼", "hp_ratio": 1.0, "cd_text": "就绪", "dead": false, "captain_seal": false }, { "key": "sang", "name": "桑小满", "hp_ratio": 1.0, "cd_text": "就绪", "dead": false, "captain_seal": false }], "boss_bar_visible": true, "boss_alive": true, "report_latest": "灯火黯灭", "title_visible": false, "hud_visible": true, "result_visible": true, "result_title": "灯火黯灭", "result_big": "时限耗尽，炉火将熄", "result_sub": "试试把流火符留给赤炉召唤", "result_surv": "", "trust_countdown_visible": false, "next_locked_visible": true, "trust_button_text": "托管", "auto_button_text": "手动", "speed_button_text": "×1", "boss_name_text": "噬脉傀·赤炉", "layout": { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] } }
+QA PASS | E05 retry button found
+QA PASS | E06 GUI retry resets battle
+QA PASS | E07 retry has no leftover enemies / 3 allies
+QA PASS | E08 retry card shen full HP / 就绪
+QA PASS | E08 retry card cen full HP / 就绪
+QA PASS | E08 retry card sang full HP / 就绪
+QA PASS | E09 wipe defeat result
+QA PASS | E10 wipe reason text | 全员倒地，灯火黯灭
+QA PASS | E11 card shen shows 倒地
+QA PASS | E11 card cen shows 倒地
+QA PASS | E11 card sang shows 倒地
+QA PASS | E12 home button found
+QA PASS | E13 GUI home returns to title
+QA PASS | F00 W1 has 3 enemies | 3
+QA PASS | F01 W2 has 4 enemies | 4
+QA PASS | F02 W3 has 4 enemies | 4
+QA PASS | F03 W4 has 5 enemies | 5
+QA PASS | F04 boss spawned | t=53.60
+QA PASS | F05 boss name | 噬脉傀·赤炉
+QA PASS | F06 boss display height 420
+QA EVIDENCE | wave_warning_times = { 1: 0.05, 2: 12.0, 3: 26.0000000000002, 4: 39.9999999999998, 5: 51.999999999999 }
+QA PASS | F07 W1 warning at 0s | 0.05
+QA PASS | F08 W2 warning at 12s | 12.0
+QA PASS | F09 W3 warning at 26s | 26.0000000000002
+QA PASS | F10 W4 warning at 40s | 39.9999999999998
+QA PASS | F11 boss warning at 52s | 51.999999999999
+QA PASS | F12 enemy type spawned: gray_nightmare | { "gray_nightmare": 8, "vein_spider": 4, "molten_lizard": 1, "charcoal_puppet": 3 }
+QA PASS | F12 enemy type spawned: vein_spider | { "gray_nightmare": 8, "vein_spider": 4, "molten_lizard": 1, "charcoal_puppet": 3 }
+QA PASS | F12 enemy type spawned: molten_lizard | { "gray_nightmare": 8, "vein_spider": 4, "molten_lizard": 1, "charcoal_puppet": 3 }
+QA PASS | F12 enemy type spawned: charcoal_puppet | { "gray_nightmare": 8, "vein_spider": 4, "molten_lizard": 1, "charcoal_puppet": 3 }
+QA EVIDENCE | spawn_counts = { "gray_nightmare": 8, "vein_spider": 4, "molten_lizard": 1, "charcoal_puppet": 3 }
+QA PASS | F14 allies take damage (受击) | 7
+QA PASS | F15 enemies take damage | 61
+QA PASS | F16 unit death events occur | 16
+QA PASS | F17 auto skills cast | 13
+QA PASS | F18 boss 50% core phase triggers
+QA PASS | F19 boss core summons 2 adds | 2
+QA EVIDENCE | boss_atk_interval_after_core = 1.389
+QA PASS | F20 boss +20% attack speed after core | 1.389
+QA PASS | F21 no repeated settlement while fighting
+QA EVIDENCE | sim_result_before_after_1s = /
+QA PASS | F22 wipe not settled before 1.5s
+QA PASS | F23 wipe settles at ~1.5s | defeat/wipe
+QA EVIDENCE | F13a_targets_moved = targeted=3 moved=3
+QA PASS | F13a auto target acquisition | targeted=3
+QA PASS | F13a allies advance from formation | moved=3
+QA EVIDENCE | float_font_sizes = [34, 54, 46]
+QA EVIDENCE | max_visible_floats = 4
+QA PASS | G00 float pool size 8 | 8
+QA PASS | G01 max simultaneous floats <=8 | 4
+QA PASS | G02 damage float >=46px | [34, 54, 46]
+QA PASS | G03 ally HP bars >=120x12
+QA PASS | G04 enemy HP bars >=96x10
+QA PASS | G05 boss HUD bar 520x18 | (520.0, 18.0)
+QA PASS | G06 boss telegraph cast starts | molten
+QA EVIDENCE | active_boss_warn_vfx = ["warn_circle ttl=1.80 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50", "warn_circle ttl=1.00 scale=1.50"]
+QA PASS | G07 boss telegraph >=0.8s visible (remaining ttl>=0.7 after 0.35s)
+QA PASS | G08 telegraph report line | 熔核坠 预警 | ["流火符焚及 1 敌", "熔核坠 预警"]
+QA SHOT | qa_01_title_1080x2400.png 1080x2400
+QA SHOT | qa_02_w1_1080x2400.png 1080x2400
+QA SHOT | qa_03_w3_1080x2400.png 1080x2400
+QA SHOT | qa_04_boss_telegraph_1080x2400.png 1080x2400
+QA SHOT | qa_05_victory_1080x2400.png 1080x2400
+QA SHOT | qa_06_defeat_1080x2400.png 1080x2400
+QA SHOT | qa_07_w3_720x1600.png 720x1600
+QA PASS | H00 720x1600 layout audit clean | { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] }
+QA EVIDENCE | layout_720 = { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] }
+QA SHOT | qa_08_boss_720x1600.png 720x1600
+QA PASS | H01 720x1600 boss layout audit clean | { "out_of_bounds": 0, "text_overflow": 0, "min_button": [88.0, 88.0], "max_point": [1080.0, 2400.0] }
+QA SHOT | qa_09_title_9x19_5_1080x2340.png 1080x2340
+QA PASS | H02 9:19.5 image is 1080x2340 | 1080x2340
+QA EVIDENCE | content_bbox_x_9x19_5 = 13..1065 of 1080
+QA PASS | H03 9:19.5 side letterbox (no horizontal crop) | 13..1065 of 1080
+QA EVIDENCE | edge_pixels_9x19_5 = L=0.000 R=0.000 T=0.098 B=0.094
+QA PASS | H04 9:19.5 black side bars
+QA PASS | H05 9:19.5 full-height content (no vertical crop)
+QA SHOT | qa_10_w3_9x19_5_1080x2340.png 1080x2340
+QA_CHECKS 122
+QA_ACCEPTANCE_OK
+EXIT=0
