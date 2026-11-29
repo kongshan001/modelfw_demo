@@ -95,3 +95,16 @@ for mesh in target_meshes:
 - **与本文基线对比**：T-009 的 Mixamo Michelle Walk → Rogue root 0.0197 m、脚底 +1.1–3.9 cm；T-013 的内置源有更大的 root 位移，但缩到 26% 且支撑滑 0.417 m。`RetargetModifier3D` 的 rotation-only 在 Michelle 上更干净（Xbot 仍需 rest 修正）。Action Forge 是“快速重定向/分层/导出”的补充，不是接触/步幅 IK 级方案。
 - **FBX**：Godot 4.6 直接导入 41 骨 / 12 mesh / 28 轨；Unity 2022.3.49f1 headless FBX 导入 54 transforms / 6 SkinnedMeshRenderer / 1.3333 s / 30 fps / Generic（未配 Humanoid）；Blender 3.4.1 41 骨 / 410 fcurves / frame 1–41。
 - **Michelle 目标实时测试**：识别 Mixamo，**52/62 骨映射全对**（10 根指尖骨未蒙皮被忽略），可导出 65 骨/1 mesh/17,342 verts/1.3333 s 的 GLB+FBX；但 **1.8 m 的目标在应用里显示 63 cm，raw 导出 AABB 2.692 m（源的 1.664 m 的 1.618×）**。手动 0.618× 根缩放后身高/姿态回到源水平（脚底 +1.1 cm、in-place 支撑滑 0.663 m ≈ 源 0.660 m），但 **rootmotion 导出不可用**（hips Y 范围 2.357 m，缩放后支撑滑 1.451 m）。结论：AF→Michelle 的骨骼映射可用，尺度/根运动需后处理，不能直接替代 Mixamo 的自动绑定链路。
+
+## Action Forge T-023 走路朝向标定（2026-11-26）
+
+> 报告：`action-forge-test/docs/WALK_FORWARD_CALIBRATION.md`；预览：`action-forge-test/godot/walkmove.tscn`；smoke：`godot/tools/smoke_walkmove.gd`。
+
+- **模型 forward**：KayKit Rogue rest 实测 **+Z**（脚/趾 +Z、髋线 +Z、hips yaw 0°）。这与 Godot 相机/`look_at` 的 −Z 前向约定不同；控制器要用 `rotation.y = atan2(dir.x, dir.z)`。
+- **clip forward 不是统一的**：
+  - Quaternius `Walk Loop` → Rogue：身体/靴子 **+Z**（hips yaw 0.1°），root 旋转 identity，root-motion **+Z 0.3371 m** → 0° 标定。
+  - Mixamo `Michelle Walk` → Rogue：身体/靴子 **−Z**（hips yaw 178°），root 旋转 identity，in-place → **clip 自带 180° yaw**，在 +Z 模型上就是倒走。
+- **修正层**：给 hips rotation 轨道烘焙 180° Y（`scripts/glb_yaw_fix.py`；产物 `Rogue_MichelleWalk_AF_inplace_yawfix.glb`）。不转 mesh/root、不只转上半身；Blender 骨长偏差 1e-06。
+- **8 方向**：FIXED 身体误差 1.2–6.4°/靴 0.5–9.5°；RAW 173.3–179.2°/172.4–178.6°；QUAT 0.1–2.0°/0.0–0.1°；位移方向点积 1.000。
+- **与本文 `RetargetModifier3D` 基线的关系**：运行时重定向解决的是“不同 rest 骨架的旋转映射”；本次是**同一目标骨架的 clip 朝向约定**（Mixamo 源 clip 的 hips yaw 与 Rogue 的 +Z rest 不一致）。两者都需要逐 clip/逐 rest 验证，不能假设“能播 = 朝向对”。
+- **舞蹈**：在 AF 的 Rogue rig 上直接用 Blender 3.4.1 关键帧创作 8 s 原创偶像鸡舞（41 骨/12 mesh/27 轨；循环 seam 0.0010 rad（最终；早期采样 0.0164）；无版权音乐/原编舞），说明“AF 导出物 + 原创关键帧”可作为后续动作生产的基线。

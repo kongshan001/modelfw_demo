@@ -504,3 +504,38 @@ Boot → Title（复用背景压暗 + Logo + 下地宫）
 ---
 
 *版本：2026-11-28 · T-20261128-001 · 配套：`docs/task-plans/game-demos.md`（T-001 记录）、后续 T-002 美术 / T-003 实现 / T-004 QA / T-005 美术复评。*
+
+---
+
+## 附录 · T-20261128-002 美术交付回执（2026-11-28）
+
+- **交付目录**：`godot-cultivation-autobattler/`（美术/UI/场景/VFX/图集/预览）。
+- **覆盖 §10.1**：3 角色 512px × 4 idle + 4 attack、立绘/头像/卡面、宗主印；4 杂兵 256px；
+  Boss 768px idle/cast + 头像；三层 1080×2400 场景；UI 面板/牌位卡/按钮/26 图标/血条/计时/结算；
+  VFX 8 组 × 8 帧 256px；2048/1024 图集；字体 OFL 子集。音频仍为 P1。
+- **关键参数**：脚底 pivot 0.969（角色）/0.953（敌）/0.961（Boss）；卡 300×260；
+  Boss 血条 520×18；计时 300×20；按钮最小 88×88；宗主印 56；飘字 40–54px、同屏 ≤8；
+  VFX 单层 alpha 由引擎按 ≤0.75 叠层，同屏 additive ≤3。
+- **自检**：`python3 tools/verify_assets.py` → `ART_ASSETS_OK checks=120`；真实 GPU
+  （Intel HD 6000 / OpenGL 4.1）1080×2400 截图；720/9:19.5/25%/纯黑剪影/GIF。
+- **未解决（不由本回执自批）**：720 真机锚点与性能（T-003/T-004）；VFX/受击/死亡时序接入；
+  风格独立复评（T-005）；商标检索。证据与规格见 `godot-cultivation-autobattler/docs/ART_MANIFEST.md`。
+
+---
+
+## 附录 · T-20261128-003 实现回执（2026-11-28）
+
+- **交付**：`godot-cultivation-autobattler/` 可玩 vertical slice；标题/战斗/结算；3 角色、4 杂兵 + Boss、
+  4 波 + Boss 时间轴；自动/托管/×1×2/手动点卡；三卡/宗主印/冷却环；胜利/失败/重开/下一关禁用占位；
+  数据表、对象池、11 张竖屏截图、12s/13s MP4 + 13s GIF、smoke/perf/balance/console 日志。
+- **自测**：真实 GPU（Intel HD 6000 / OpenGL 4.1）`CULTIVATION_SMOKE_OK` 111 checks；自动 5/5 胜
+  77.87–78.53s；720×1600 avg 113.5 FPS / P95 13.52ms；1080×2400 avg 75.6 / P95 20.39ms；
+  0 console ERROR；布局审计 0 越界/0 截断/按钮 ≥88×88。
+- **与 brief 的偏差（明确记录）**：为达到 5/5 胜与 55–85s，三名 ATK 调为 150/260/115（原 120/210/90），
+  Boss HP 8500（原 10000，-15%）；一次合并调整，未按单变量顺序。桑小满普攻为灵矢伤害、回春引负责治疗；
+  受击采用火花/飘字/血条，未做 0.15s 硬直与 0.08s 闪白；结算用 9-slice 动态文本，不用烘焙固定时间的
+  T-002 overlay；返回=直接放弃本局（MVP 无战斗内暂停/撤退）；warn_circle 池 10（manifest 建议 6）。
+- **未解决**：T-004 QA、T-005 美术复评未做；draw calls ~188（brief 提案 ≤80）；1080 存在单帧 28.4 FPS；
+  9:19.5 未单独截图（keep 预期留边不裁切）；H2 手动收益未做人类测试；音频/1-8/聊天/×3/养成 P1；
+  商标检索由 owner。详见项目 `README.md`、`docs/TECH.md`、`docs/EVIDENCE_T-20261128-003.md`。
+
