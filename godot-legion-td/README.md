@@ -146,6 +146,35 @@ godot --headless --path godot-legion-td -s tools/probe_legion_run.gd
 - 单次 worst 117–250ms 尖峰仍在；perf 前已预热 Q/弹体/命中/冲击材质。截图/视频读回不计入 perf。
 - 完整复现见 `docs/TECH.md`。
 
+## 性能压力测试（T-20261127-023）
+
+在美术 pass 后用 26 个场景 × 720/1080 × 8s 做规模压测（固定 1/60 逻辑步长、保持计数恒定、真实 GPU、vsync off）。**结论：当前结构只有基线能到 30fps；压力场景在 Intel HD 6000 上全部跌破 30。**
+
+| 场景（720p / 1080p） | 720 FPS | 720 P95 | 1080 FPS | 1080 P95 | Draw calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 基线：8 塔 Lv3 + 小队 + 第 4 波快照 | **36.5** | 34.9 ms | **38.0** | 31.4 ms | 295 |
+| 10 单位 + 20 敌人 + 3 塔 | 26.4 | 47.2 | 24.9 | 48.0 | 466 |
+| 10 敌人 + 10 单位 + 3 塔 | 33.5 | 41.7 | 23.3 | 52.2 | 386 |
+| 8 塔 Lv3 + 20 敌人 + 10 单位 | 20.4 | 58.4 | 20.9 | 54.2 | 510 |
+| max build：8 塔 + 10 单位 + 三入口 36 敌人 | 16.8 | 82.7 | 18.7 | 58.1 | 545 |
+| 50 单位 / 50 敌人 | 16.3 / 17.0 | 69.8 / 92.6 | 14.2 / 16.2 | 80.4 / 69.3 | 811 / 684 |
+| 100 单位 / 100 敌人 | 10.7 / 10.9 | 105.8 / 119.8 | 8.9 / 11.1 | 138.2 / 103.2 | 1204 / 1025 |
+| 200 单位 / 200 敌人 | 7.6 / 7.1 | 187.3 / 189.9 | 7.2 / 6.9 | 201.9 / 202.7 | 1969 / 1672 |
+| 500 单位 / 500 敌人 | 2.0 / 2.1 | 673.5 / 643.7 | 2.3 / 2.3 | 620.8 / 628.5 | 4287 / 3679 |
+| VFX / UI 压力（100 选中 + 帮助） | 6.7 / 5.2 | 207 / 229 | 6.2 / 6.9 | 223 / 194 | 1864 / 2158 |
+
+- **30fps 最大稳定规模（持续 8s、严格 avg≥30 且 P95≤33.3ms）**：压力序列无达标点；宽松 avg≥30 只有 10 敌人（33.5）。短测 2s 可到 20 单位 31.9 / 3 塔 36.4，但 8s 持续全部跌破 30。
+- **瓶颈**：约 7.8 dc/单位、6.7 dc/敌人、7.6 dc/塔；100 单位 1204 dc、500 单位 4287 dc。O(n²) 分离在 500 单位 sim avg 262ms；10–100 规模渲染/dc/VFX 主导；UI 帮助层使 720 帧时间 +120ms。物理节点为 0。
+- **证据**：`docs/stress_T-20261127-023.md`、`docs/stress_legion_td.json`、`docs/stress_legion_td.csv`、`docs/shots/stress/stress_summary.png`、`docs/shots/stress/`（26 张 720 + 6 张 1080）、`docs/stress_logs/`。
+- **复现**：
+  ```bash
+  LEGION_STRESS_RES=720 godot --path godot-legion-td --resolution 1280x720 -s tools/stress_legion_td.gd
+  # 冷却后
+  LEGION_STRESS_RES=1080 LEGION_STRESS_APPEND=1 godot --path godot-legion-td --resolution 1280x720 -s tools/stress_legion_td.gd
+  python3 godot-legion-td/tools/stress_plot.py --json godot-legion-td/docs/stress_legion_td.json --out godot-legion-td/docs/shots/stress/stress_summary.png
+  ```
+- **注意**：共享主机 load 2.6–9.1，冷/热机重复测量差 15–50%（多数 25–40%）；720 阶段跑完 500 规模后 1080 基线会从 ~39 掉到 22.4（热漂移），所以发表数据用两个 fresh 进程、重场景靠后。压测夹具使用 debug 资源/无敌回满/20 塔临时实例，不代表正常波次平均并发。
+
 ## 项目结构
 
 ```
@@ -166,6 +195,8 @@ godot-legion-td/
     smoke_legion_td.gd
     probe_legion_run.gd
     perf_legion_td.gd     # 720/1080 + peak 场景 + JSON
+    stress_legion_td.gd   # 26 场景压力矩阵（720/1080、JSON/CSV/截图、append）
+    stress_plot.py        # stress JSON → 1600×1520 汇总图（PIL）
     screenshot_legion_td.gd
     video_legion_td.gd
     art_check.py          # L*/对比/过曝/剪影 IoU/HUD/25%+灰度（只读截图）
@@ -175,18 +206,23 @@ godot-legion-td/
     art-pass-T-20261127-020.md
     art_check_after.json
     perf_legion_td_after.json
+    stress_T-20261127-023.md
+    stress_legion_td.json / .csv
+    stress_logs/          # 最终 720/1080 + 热漂移/短测/A-B/缩放原始日志
     shots/before/         # T-018 原图
     shots/after/          # T-020 截图 + 10s MP4/GIF
+    shots/stress/         # T-023 26 张 720 + 6 张 1080 + 汇总图
 ```
 
 ## 原创与资产
 
 全部 3D 模型、地形、材质、图标、UI、名称与文案均为本仓库程序化生成 / 新写代码；没有外部图片、GLB、音频或第三方运行时库。运行时只使用系统字体（PingFang SC / Noto Sans CJK 等）并通过 `SystemFont` 引用，不随仓库分发字体文件。参考视频只作为「塔防 + RTS + 每波三选一」抽象机制的研究对象。详见 `CREDITS.md` 与 `docs/TECH.md`。
 
-## 已知限制（T-020 后）
+## 已知限制（T-020 / T-023 后）
 
 - 美术仍是程序化/简单节点动画，没有骨骼/mocap；idle/walk/attack/death 可读但不是最终表演；滑步未量化。
-- **峰值性能未过**：44 玩家 + 20 敌人 + 8 塔时 639 dc / 25.2 FPS（1080p）；需 engineer 的 MultiMesh/全局血条/阴影/UI 合批/LOD。
+- **峰值性能未过**：44 玩家 + 20 敌人 + 8 塔时 639 dc / 25.2 FPS（1080p）；压测进一步确认 8 塔 + 20 敌人 + 10 单位持续战斗约 20fps（720），100 单位 ~11fps、500 单位 ~2fps；需 engineer 的 MultiMesh/全局血条/空间哈希/UI 合批/LOD。
+- **30fps 上限**：见“性能压力测试（T-20261127-023）”；当前只有基线能到 30fps，压力场景不是优化问题而是结构问题。
 - 仍是 1280×720 UI 设计 ×1.5，没有原生 1920 画布；12–15px 次要信息在 720 下低于 brief 的严格字号线。
 - 第 4 敌型（执灯者）未加入，需 designer 签字；敌人 vs 石道的明度差只有 4.6，灰度下依赖色相/骨甲高光。
 - 石道 L*37（brief 目标 49）；核心 30% 裂纹偏暗；单帧尖峰 117–250ms 仍在。

@@ -1,0 +1,27 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+STRESS start res=720 id=baseline
+STRESS res=720 id=baseline avg_fps=32.0 p50=31.92 p95=38.64 p99=42.80 worst=85.86 dc_avg=286 dc_max=302 sim_avg=1.36 sim_p95=3.24 units=4 enemies=5 towers=8 proj=0 frames=160
+STRESS start res=720 id=units_10
+STRESS res=720 id=units_10 avg_fps=24.9 p50=40.07 p95=49.37 p99=63.32 worst=218.84 dc_avg=462 dc_max=480 sim_avg=3.06 sim_p95=6.06 units=10 enemies=20 towers=3 proj=1 frames=125
+STRESS start res=720 id=enemies_10
+STRESS res=720 id=enemies_10 avg_fps=25.5 p50=38.18 p95=50.30 p99=54.18 worst=70.58 dc_avg=384 dc_max=397 sim_avg=2.36 sim_p95=4.72 units=10 enemies=10 towers=3 proj=2 frames=128
+STRESS start res=720 id=max_build
+STRESS res=720 id=max_build avg_fps=18.9 p50=50.28 p95=68.04 p99=79.64 worst=109.75 dc_avg=548 dc_max=572 sim_avg=6.14 sim_p95=9.90 units=10 enemies=36 towers=8 proj=0 frames=95
+STRESS start res=720 id=ui_hud
+STRESS res=720 id=ui_hud avg_fps=5.8 p50=180.66 p95=248.10 p99=305.82 worst=305.82 dc_avg=2178 dc_max=2249 sim_avg=58.00 sim_p95=102.96 units=100 enemies=100 towers=8 proj=7 frames=30
+STRESS start res=1080 id=baseline
+STRESS res=1080 id=baseline avg_fps=26.3 p50=37.51 p95=50.45 p99=59.29 worst=62.22 dc_avg=284 dc_max=301 sim_avg=1.44 sim_p95=4.36 units=4 enemies=5 towers=8 proj=0 frames=132
+STRESS start res=1080 id=units_10
+STRESS res=1080 id=units_10 avg_fps=16.6 p50=58.30 p95=72.50 p99=76.34 worst=119.71 dc_avg=462 dc_max=480 sim_avg=4.50 sim_p95=8.46 units=10 enemies=20 towers=3 proj=1 frames=84
+STRESS start res=1080 id=enemies_10
+STRESS res=1080 id=enemies_10 avg_fps=13.3 p50=69.83 p95=109.60 p99=126.41 worst=139.59 dc_avg=384 dc_max=397 sim_avg=4.32 sim_p95=10.32 units=10 enemies=10 towers=3 proj=0 frames=67
+STRESS start res=1080 id=max_build
+STRESS res=1080 id=max_build avg_fps=9.8 p50=91.39 p95=179.78 p99=255.13 worst=255.13 dc_avg=557 dc_max=572 sim_avg=11.32 sim_p95=18.40 units=10 enemies=36 towers=8 proj=0 frames=49
+STRESS start res=1080 id=ui_hud
+STRESS res=1080 id=ui_hud avg_fps=5.0 p50=187.64 p95=305.72 p99=345.84 worst=345.84 dc_avg=2188 dc_max=2249 sim_avg=68.16 sim_p95=114.44 units=100 enemies=100 towers=8 proj=7 frames=25
+STRESS_STABLE res=720 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":-1,"max_30fps_p95_33ms":-1}}
+STRESS_STABLE res=1080 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":-1,"max_30fps_p95_33ms":-1}}
+STRESS_ROWS=10 json=/tmp/stress_ab.json csv=/tmp/stress_ab.csv
+LEGION_TD_STRESS_OK

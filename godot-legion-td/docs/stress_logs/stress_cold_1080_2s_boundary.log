@@ -1,0 +1,12 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+STRESS append loaded rows=4 from=/tmp/appendtest.json
+STRESS start res=1080 id=baseline
+STRESS res=1080 id=baseline avg_fps=38.9 p50=25.16 p95=31.19 p99=31.85 worst=33.46 dc_avg=280 dc_max=286 sim_avg=0.88 sim_p95=1.50 units=4 enemies=5 towers=8 proj=1 frames=79
+STRESS start res=1080 id=units_20
+STRESS res=1080 id=units_20 avg_fps=29.3 p50=31.77 p95=40.58 p99=44.19 worst=119.15 dc_avg=556 dc_max=589 sim_avg=4.92 sim_p95=8.50 units=20 enemies=20 towers=3 proj=0 frames=59
+STRESS_STABLE res=720 {"enemies":{"max_30fps":10,"max_30fps_p95_33ms":10},"towers":{"max_30fps":3,"max_30fps_p95_33ms":3},"units":{"max_30fps":20,"max_30fps_p95_33ms":-1}}
+STRESS_STABLE res=1080 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":-1,"max_30fps_p95_33ms":-1}}
+STRESS_ROWS=6 json=/tmp/appendtest.json csv=/tmp/appendtest.csv
+LEGION_TD_STRESS_OK

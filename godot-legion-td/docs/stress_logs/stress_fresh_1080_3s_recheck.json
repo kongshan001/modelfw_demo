@@ -1,0 +1,117 @@
+{
+  "created": "2026-11-28T20:18:35",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i7-5650U CPU @ 2.20GHz",
+    "cpu_count": 4,
+    "engine": "4.6-stable (official)",
+    "gpu": "Intel(R) HD Graphics 6000",
+    "loadavg_end": "{ 3.01 3.19 3.37 }",
+    "loadavg_start": "{ 2.93 3.18 3.36 }",
+    "max_fps": 0,
+    "os": "macOS",
+    "vsync": "disabled"
+  },
+  "method": {
+    "gpu_timer": "unavailable in GL Compatibility; fill inferred from resolution delta",
+    "logic_step": "LegionGame.advance(1/60) once per rendered frame (game._process disabled)",
+    "quality_toggles": "none in project (shadows/glow already off); 1080 scaling_3d_scale lever only",
+    "renderer": "GL Compatibility / OpenGL",
+    "sample_seconds": 3.0,
+    "stable_counts": "core topped up every frame; actors restored to full HP below 50% (fixture)",
+    "tool": "tools/stress_legion_td.gd",
+    "viewport": "SubViewport UPDATE_ALWAYS, UI scale 1.0 (720) / 1.5 (1080)"
+  },
+  "parent": "T-20261127-020",
+  "project": "Legionfall / 军团陨落",
+  "rows": [
+    {
+      "avg_fps": 40.5,
+      "draw_calls_avg": 283,
+      "draw_calls_max": 294,
+      "enemies_end": 5,
+      "enemies_start": 5,
+      "fps_1pct_low": 31.0,
+      "frames": 122,
+      "id": "baseline",
+      "label": "baseline T-020 snapshot: 8 towers Lv3 + squad + wave4 + Q",
+      "mesh_instances": 231,
+      "mesh_visible": 157,
+      "nodes": 407,
+      "objects_avg": 518,
+      "p50_ms": 24.25,
+      "p95_ms": 28.5,
+      "p99_ms": 32.28,
+      "primitives_avg": 64077,
+      "projectiles_end": 1,
+      "render_scale": 1.0,
+      "res": "1080",
+      "res_px": "1920x1080",
+      "scale": 0,
+      "screenshot": "",
+      "series": "",
+      "sim_avg_ms": 0.82,
+      "sim_p95_ms": 1.3,
+      "sim_p99_ms": 2.28,
+      "static_mem_mb": 264.5,
+      "towers": 8,
+      "units_end": 4,
+      "units_start": 4,
+      "video_mem_mb": 36.5,
+      "wall_s": 3.01,
+      "worst_ms": 33.81
+    },
+    {
+      "avg_fps": 33.6,
+      "draw_calls_avg": 463,
+      "draw_calls_max": 480,
+      "enemies_end": 20,
+      "enemies_start": 20,
+      "fps_1pct_low": 19.2,
+      "frames": 101,
+      "id": "units_10",
+      "label": "unit scale: 10 players + 3 towers Lv3 + 20 enemies",
+      "mesh_instances": 424,
+      "mesh_visible": 271,
+      "nodes": 771,
+      "objects_avg": 682,
+      "p50_ms": 27.65,
+      "p95_ms": 36.81,
+      "p99_ms": 52.13,
+      "primitives_avg": 77281,
+      "projectiles_end": 0,
+      "render_scale": 1.0,
+      "res": "1080",
+      "res_px": "1920x1080",
+      "scale": 10,
+      "screenshot": "",
+      "series": "units",
+      "sim_avg_ms": 3.58,
+      "sim_p95_ms": 5.62,
+      "sim_p99_ms": 7.94,
+      "static_mem_mb": 266.4,
+      "towers": 3,
+      "units_end": 10,
+      "units_start": 10,
+      "video_mem_mb": 37.1,
+      "wall_s": 3.0,
+      "worst_ms": 116.68
+    }
+  ],
+  "summary": {
+    "1080": {
+      "enemies": {
+        "max_30fps": -1,
+        "max_30fps_p95_33ms": -1
+      },
+      "towers": {
+        "max_30fps": -1,
+        "max_30fps_p95_33ms": -1
+      },
+      "units": {
+        "max_30fps": 10,
+        "max_30fps_p95_33ms": -1
+      }
+    }
+  },
+  "task": "T-20261127-023"
+}

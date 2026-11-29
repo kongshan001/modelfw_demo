@@ -1,0 +1,15 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+STRESS start res=720 id=baseline
+STRESS res=720 id=baseline avg_fps=45.7 p50=21.43 p95=24.63 p99=27.96 worst=28.36 dc_avg=281 dc_max=287 sim_avg=1.20 sim_p95=2.50 units=4 enemies=5 towers=8 proj=1 frames=92
+STRESS start res=720 id=units_20
+STRESS res=720 id=units_20 avg_fps=31.9 p50=29.21 p95=36.00 p99=39.77 worst=114.67 dc_avg=555 dc_max=589 sim_avg=3.86 sim_p95=6.36 units=20 enemies=20 towers=3 proj=0 frames=64
+STRESS start res=720 id=enemies_10
+STRESS res=720 id=enemies_10 avg_fps=38.8 p50=25.29 p95=29.12 p99=31.51 worst=38.59 dc_avg=385 dc_max=397 sim_avg=1.74 sim_p95=3.66 units=10 enemies=10 towers=3 proj=2 frames=78
+STRESS start res=720 id=towers_3
+STRESS res=720 id=towers_3 avg_fps=36.4 p50=26.96 p95=31.05 p99=33.02 worst=35.22 dc_avg=459 dc_max=481 sim_avg=2.08 sim_p95=3.46 units=10 enemies=20 towers=3 proj=4 frames=73
+STRESS_STABLE res=720 {"enemies":{"max_30fps":10,"max_30fps_p95_33ms":10},"towers":{"max_30fps":3,"max_30fps_p95_33ms":3},"units":{"max_30fps":20,"max_30fps_p95_33ms":-1}}
+STRESS_STABLE res=1080 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":-1,"max_30fps_p95_33ms":-1}}
+STRESS_ROWS=4 json=/tmp/appendtest.json csv=/tmp/appendtest.csv
+LEGION_TD_STRESS_OK

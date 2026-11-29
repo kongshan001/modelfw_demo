@@ -91,6 +91,8 @@ scenes/main.tscn (Node3D + legion_game.gd)
 | `tools/smoke_legion_td.gd` | 80 项 headless 断言：启动、选择、框选、移动、攻击移动、造兵、塔建/升/卖、索敌、核心、波次、三选一、胜负、重开、强化、UI 点击、建造快捷键 | `LEGION_TD_SMOKE_OK` |
 | `tools/probe_legion_run.gd` | 全流程机器人：8 塔 Lv3 + 招募 + 自动三选一，跑完 6 波 | `LEGION_TD_RUN_OK` |
 | `tools/perf_legion_td.gd` | 720p 窗口 / 1080p SubViewport 实时性能；可选 `LEGION_3D_SCALE` | `LEGION_TD_PERF_OK` |
+| `tools/stress_legion_td.gd` | 26 场景规模化压力矩阵（单位/敌人/塔/VFX/UI，720+1080）；固定 1/60 步长、JSON/CSV/截图、`APPEND` 合并 | `LEGION_TD_STRESS_OK` |
+| `tools/stress_plot.py` | 从 stress JSON 生成 1600×1520 汇总图（PIL，无 matplotlib） | 输出 `docs/shots/stress/stress_summary.png` |
 | `tools/screenshot_legion_td.gd` | 9 张真实 GPU 1920×1080 截图（SubViewport + UI 1.5×） | `LEGION_TD_SHOTS_OK` |
 | `tools/video_legion_td.gd` | 10s / 15fps 帧序列，手动步进，镜头脚本 | `LEGION_TD_VIDEO_OK` |
 
@@ -110,6 +112,11 @@ godot --headless --path godot-legion-td -s tools/probe_legion_run.gd
 godot --path godot-legion-td -s tools/screenshot_legion_td.gd
 godot --path godot-legion-td --resolution 1280x720 -s tools/perf_legion_td.gd
 LEGION_PERF_1080=1 godot --path godot-legion-td -s tools/perf_legion_td.gd
+
+# 压力矩阵：先 720，冷却后再 1080（写同一 JSON），最后画汇总图
+LEGION_STRESS_RES=720 godot --path godot-legion-td --resolution 1280x720 -s tools/stress_legion_td.gd
+LEGION_STRESS_RES=1080 LEGION_STRESS_APPEND=1 godot --path godot-legion-td --resolution 1280x720 -s tools/stress_legion_td.gd
+python3 tools/stress_plot.py --json docs/stress_legion_td.json --out docs/shots/stress/stress_summary.png
 rm -rf /tmp/legionfall_frames_1080
 godot --path godot-legion-td -s tools/video_legion_td.gd
 ffmpeg -y -framerate 15 -i /tmp/legionfall_frames_1080/frame_%04d.png \
@@ -190,4 +197,19 @@ T-20261127-017 在 00:04 因 `API Error: Connection closed mid-response` 中断�
 - 独有发现：`03_hero_skill` HUD 为 Q 冷却 20s，画面无 9m 三环；Q 近白读数不能作为通过证据。石道 L*38.2 vs 敌人紫体 40.4（车道 Δ2.2）；**不追 brief 的石道 L*49**，改为加深敌人主体/扩大骨白（P1-A）。
 - 证据：`docs/art-review-final-T-20261127-022.md`；`docs/shots/art-review/T022_before_after.png`、`T022_evidence_board.png`；本机独立 perf（同 Intel HD 6000、load 3.56–4.44）。
 - 下一棒：game-engineer（P0-A MultiMesh/全局血条/阴影/LOD/UI 合批/峰值 20 活敌人）；game-artist（P0-B/C/D/E + P1）；QA 复测；AD 再复评。
+
+## 13. T-20261127-023 性能压力测试（2026-11-28）
+
+- 目标：在美术 pass 后做可复现的规模压测，找 Intel HD 6000 上 30fps 最大稳定规模与瓶颈；不改玩法/数值/美术。
+- 工具：`tools/stress_legion_td.gd`（26 场景 × 720/1080，8s/场景，固定 1/60 逻辑步长，JSON/CSV/截图，`LEGION_STRESS_APPEND` 合并两次 fresh run）；`tools/stress_plot.py`（PIL 汇总图）。
+- 夹具：核心每帧回满、actor HP<50% 回满，保持计数恒定；debug 资源/绕过人口；20 塔由工具临时实例化。测的是**上限压力**，不是正常波次平均并发。
+- 结论：
+  - 720p 只有基线稳定接近 30：**36.5 FPS / P95 34.85ms / 295 dc**（跨 run 36.5–45.7）。1080p 基线 **38.0 / 31.40 / 295**（跨 run 38.0–40.5）。
+  - 严格 30fps（avg≥30 且 P95≤33.3ms）：压力序列无达标点；宽松 avg≥30 仅 10 敌人（33.5）。单位 10/50/100/500 = 26.4 / 16.3 / 10.7 / 2.0 FPS；敌人 10/50/100/500 = 33.5 / 17.0 / 10.9 / 2.1；塔 3/8/20 = 23.9 / 20.4 / 16.0；max_build 16.8；swarm 200/500 = 7.7 / 2.2；VFX 6.7；ui_hud 5.2 vs ui_off 13.8。
+  - 短测 2s 上限更高（20 单位 31.9、3 塔 36.4、10 敌人 38.8），但 8s 持续全部跌破 30；共享主机 load 2.6–9.1，重复测量差 15–50%（多数 25–40%）。
+  - 热漂移：720 阶段跑完 500 规模后，1080 基线从 ~39 掉到 22.4；发表数据用两个 fresh 进程、重场景靠后。
+- 瓶颈：约 7.8 dc/单位、6.7 dc/敌人、7.6 dc/塔；100 单位 1204 dc、500 单位 4287 dc。O(n²) 分离在 500 单位 sim avg 262ms（占帧 >50%）、200 规模 ~42ms；10–100 规模渲染/dc/VFX 主导。UI 帮助层使 720 帧时间 +120ms。物理节点为 0。
+- 优化（未实现）：MultiMesh/实例化、全局血条/伤害数字池、空间哈希分离、HUD 脏区/缓存、VFX/LOD、渲染缩放（A/B 需安静机器重测）。
+- 证据：`docs/stress_T-20261127-023.md`、`docs/stress_legion_td.json`、`docs/stress_legion_td.csv`、`docs/shots/stress/`（26+6 张 + 汇总图）、`docs/stress_logs/`。
+- 回归：headless 600 帧 0 ERROR；smoke 80/80；probe 6 波 WIN / 131 kills / 129.8s。
 

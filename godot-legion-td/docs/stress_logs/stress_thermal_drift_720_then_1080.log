@@ -1,0 +1,119 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+STRESS start res=720 id=baseline
+STRESS res=720 id=baseline avg_fps=45.0 p50=21.72 p95=26.74 p99=28.54 worst=39.93 dc_avg=299 dc_max=326 sim_avg=1.06 sim_p95=2.30 units=4 enemies=5 towers=8 proj=0 frames=360
+STRESS shot baseline_720.png 1280x720
+STRESS start res=720 id=units_10
+STRESS res=720 id=units_10 avg_fps=32.1 p50=27.98 p95=42.14 p99=45.58 worst=113.68 dc_avg=468 dc_max=488 sim_avg=2.66 sim_p95=4.78 units=10 enemies=20 towers=3 proj=1 frames=257
+STRESS shot units_10_720.png 1280x720
+STRESS start res=720 id=units_50
+STRESS res=720 id=units_50 avg_fps=21.7 p50=40.66 p95=62.76 p99=65.90 worst=72.90 dc_avg=813 dc_max=849 sim_avg=7.20 sim_p95=11.22 units=50 enemies=20 towers=3 proj=0 frames=174
+STRESS shot units_50_720.png 1280x720
+STRESS start res=720 id=units_100
+STRESS res=720 id=units_100 avg_fps=13.4 p50=63.32 p95=100.44 p99=114.03 worst=160.70 dc_avg=1201 dc_max=1259 sim_avg=17.08 sim_p95=26.74 units=100 enemies=20 towers=3 proj=27 frames=108
+STRESS shot units_100_720.png 1280x720
+STRESS start res=720 id=units_200
+STRESS res=720 id=units_200 avg_fps=6.4 p50=147.00 p95=250.53 p99=278.44 worst=278.44 dc_avg=1975 dc_max=2042 sim_avg=53.22 sim_p95=93.80 units=200 enemies=20 towers=3 proj=5 frames=51
+STRESS shot units_200_720.png 1280x720
+STRESS start res=720 id=units_500
+STRESS res=720 id=units_500 avg_fps=2.3 p50=360.59 p95=589.29 p99=607.42 worst=607.42 dc_avg=4276 dc_max=4362 sim_avg=222.20 sim_p95=317.10 units=500 enemies=20 towers=3 proj=56 frames=19
+STRESS shot units_500_720.png 1280x720
+STRESS start res=720 id=enemies_50
+STRESS res=720 id=enemies_50 avg_fps=15.7 p50=61.02 p95=99.12 p99=105.33 worst=105.34 dc_avg=681 dc_max=717 sim_avg=5.14 sim_p95=8.84 units=10 enemies=50 towers=3 proj=1 frames=127
+STRESS shot enemies_50_720.png 1280x720
+STRESS start res=720 id=enemies_100
+STRESS res=720 id=enemies_100 avg_fps=10.1 p50=89.23 p95=141.59 p99=146.82 worst=147.11 dc_avg=1023 dc_max=1067 sim_avg=13.98 sim_p95=21.44 units=10 enemies=100 towers=3 proj=0 frames=81
+STRESS shot enemies_100_720.png 1280x720
+STRESS start res=720 id=enemies_200
+STRESS res=720 id=enemies_200 avg_fps=7.2 p50=130.54 p95=206.72 p99=219.19 worst=223.73 dc_avg=1672 dc_max=1746 sim_avg=36.26 sim_p95=57.34 units=10 enemies=200 towers=3 proj=1 frames=58
+STRESS shot enemies_200_720.png 1280x720
+STRESS start res=720 id=enemies_500
+STRESS res=720 id=enemies_500 avg_fps=2.2 p50=402.05 p95=627.22 p99=664.82 worst=664.82 dc_avg=3676 dc_max=3750 sim_avg=238.54 sim_p95=339.38 units=10 enemies=500 towers=3 proj=5 frames=18
+STRESS shot enemies_500_720.png 1280x720
+STRESS start res=720 id=towers_3
+STRESS res=720 id=towers_3 avg_fps=12.8 p50=70.19 p95=107.95 p99=123.49 worst=125.75 dc_avg=603 dc_max=640 sim_avg=5.44 sim_p95=9.36 units=10 enemies=40 towers=3 proj=0 frames=103
+STRESS shot towers_3_720.png 1280x720
+STRESS start res=720 id=towers_8
+STRESS res=720 id=towers_8 avg_fps=11.2 p50=91.12 p95=115.26 p99=123.80 worst=293.55 dc_avg=658 dc_max=723 sim_avg=6.36 sim_p95=12.48 units=10 enemies=40 towers=8 proj=0 frames=90
+STRESS shot towers_8_720.png 1280x720
+STRESS start res=720 id=towers_20
+STRESS res=720 id=towers_20 avg_fps=11.3 p50=80.19 p95=119.43 p99=123.98 worst=129.10 dc_avg=756 dc_max=828 sim_avg=6.84 sim_p95=17.20 units=10 enemies=40 towers=20 proj=0 frames=91
+STRESS shot towers_20_720.png 1280x720
+STRESS start res=720 id=max_build
+STRESS res=720 id=max_build avg_fps=14.3 p50=58.44 p95=102.12 p99=109.30 worst=110.29 dc_avg=546 dc_max=572 sim_avg=4.24 sim_p95=6.66 units=10 enemies=36 towers=8 proj=1 frames=115
+STRESS shot max_build_720.png 1280x720
+STRESS start res=720 id=swarm_200
+STRESS res=720 id=swarm_200 avg_fps=6.4 p50=137.16 p95=230.26 p99=231.48 worst=238.05 dc_avg=1630 dc_max=1651 sim_avg=46.26 sim_p95=71.06 units=20 enemies=200 towers=8 proj=1 frames=52
+STRESS shot swarm_200_720.png 1280x720
+STRESS start res=720 id=swarm_500
+STRESS res=720 id=swarm_500 avg_fps=2.4 p50=355.93 p95=614.43 p99=632.32 worst=632.32 dc_avg=3440 dc_max=3447 sim_avg=222.64 sim_p95=335.04 units=20 enemies=500 towers=8 proj=2 frames=19
+STRESS shot swarm_500_720.png 1280x720
+STRESS start res=720 id=vfx_projectiles
+STRESS res=720 id=vfx_projectiles avg_fps=3.2 p50=351.02 p95=571.50 p99=927.79 worst=927.79 dc_avg=1824 dc_max=1864 sim_avg=67.84 sim_p95=129.44 units=31 enemies=150 towers=8 proj=184 frames=26
+STRESS shot vfx_projectiles_720.png 1280x720
+STRESS start res=720 id=ui_hud
+STRESS res=720 id=ui_hud avg_fps=5.8 p50=161.20 p95=255.14 p99=270.15 worst=270.15 dc_avg=2157 dc_max=2249 sim_avg=36.64 sim_p95=54.64 units=100 enemies=100 towers=8 proj=4 frames=47
+STRESS shot ui_hud_720.png 1280x720
+STRESS start res=720 id=ui_off
+STRESS res=720 id=ui_off avg_fps=12.4 p50=72.82 p95=110.01 p99=129.39 worst=132.60 dc_avg=1750 dc_max=1838 sim_avg=41.28 sim_p95=58.86 units=100 enemies=100 towers=8 proj=1 frames=100
+STRESS shot ui_off_720.png 1280x720
+STRESS start res=720 id=ui_pad
+STRESS res=720 id=ui_pad avg_fps=5.2 p50=202.34 p95=252.62 p99=267.24 worst=267.24 dc_avg=1833 dc_max=1921 sim_avg=53.70 sim_p95=82.12 units=100 enemies=100 towers=3 proj=2 frames=42
+STRESS shot ui_pad_720.png 1280x720
+STRESS start res=720 id=ui_upgrade
+STRESS res=720 id=ui_upgrade avg_fps=12.0 p50=73.78 p95=116.14 p99=117.61 worst=121.62 dc_avg=1968 dc_max=1968 sim_avg=0.00 sim_p95=0.02 units=100 enemies=100 towers=8 proj=0 frames=96
+STRESS shot ui_upgrade_720.png 1280x720
+STRESS start res=1080 id=baseline
+STRESS res=1080 id=baseline avg_fps=22.4 p50=48.07 p95=56.74 p99=58.86 worst=63.30 dc_avg=287 dc_max=304 sim_avg=1.26 sim_p95=2.52 units=4 enemies=5 towers=8 proj=0 frames=179
+STRESS shot baseline_1080.png 1920x1080
+STRESS start res=1080 id=units_10
+STRESS res=1080 id=units_10 avg_fps=16.0 p50=62.76 p95=86.71 p99=117.00 worst=231.15 dc_avg=463 dc_max=480 sim_avg=3.94 sim_p95=8.60 units=10 enemies=20 towers=3 proj=1 frames=129
+STRESS start res=1080 id=units_50
+STRESS res=1080 id=units_50 avg_fps=11.1 p50=88.61 p95=99.97 p99=112.82 worst=138.90 dc_avg=812 dc_max=849 sim_avg=10.78 sim_p95=17.56 units=50 enemies=20 towers=3 proj=0 frames=89
+STRESS start res=1080 id=units_100
+STRESS res=1080 id=units_100 avg_fps=9.5 p50=112.12 p95=124.24 p99=126.31 worst=177.25 dc_avg=1202 dc_max=1259 sim_avg=21.22 sim_p95=28.90 units=100 enemies=20 towers=3 proj=23 frames=76
+STRESS start res=1080 id=units_200
+STRESS res=1080 id=units_200 avg_fps=7.5 p50=118.69 p95=182.11 p99=187.46 worst=190.78 dc_avg=1969 dc_max=2042 sim_avg=42.26 sim_p95=61.02 units=200 enemies=20 towers=3 proj=4 frames=60
+STRESS start res=1080 id=units_500
+STRESS res=1080 id=units_500 avg_fps=2.3 p50=362.34 p95=608.00 p99=620.26 worst=620.26 dc_avg=4276 dc_max=4362 sim_avg=216.18 sim_p95=317.56 units=500 enemies=20 towers=3 proj=56 frames=19
+STRESS shot units_500_1080.png 1920x1080
+STRESS start res=1080 id=enemies_50
+STRESS res=1080 id=enemies_50 avg_fps=13.7 p50=64.16 p95=107.65 p99=122.54 worst=142.59 dc_avg=680 dc_max=717 sim_avg=5.76 sim_p95=10.32 units=10 enemies=50 towers=3 proj=2 frames=110
+STRESS start res=1080 id=enemies_100
+STRESS res=1080 id=enemies_100 avg_fps=11.0 p50=89.80 p95=101.27 p99=116.74 worst=124.80 dc_avg=1025 dc_max=1067 sim_avg=12.56 sim_p95=17.14 units=10 enemies=100 towers=3 proj=0 frames=89
+STRESS start res=1080 id=enemies_200
+STRESS res=1080 id=enemies_200 avg_fps=6.8 p50=133.91 p95=221.42 p99=223.00 worst=232.52 dc_avg=1673 dc_max=1746 sim_avg=38.18 sim_p95=58.82 units=10 enemies=200 towers=3 proj=1 frames=55
+STRESS start res=1080 id=enemies_500
+STRESS res=1080 id=enemies_500 avg_fps=2.3 p50=348.67 p95=606.62 p99=633.32 worst=633.32 dc_avg=3674 dc_max=3750 sim_avg=218.30 sim_p95=321.00 units=10 enemies=500 towers=3 proj=5 frames=19
+STRESS start res=1080 id=towers_3
+STRESS res=1080 id=towers_3 avg_fps=13.6 p50=63.26 p95=104.33 p99=109.97 worst=110.52 dc_avg=602 dc_max=640 sim_avg=4.76 sim_p95=9.22 units=10 enemies=40 towers=3 proj=3 frames=109
+STRESS start res=1080 id=towers_8
+STRESS res=1080 id=towers_8 avg_fps=13.3 p50=66.38 p95=107.32 p99=117.91 worst=119.68 dc_avg=655 dc_max=723 sim_avg=5.10 sim_p95=9.68 units=10 enemies=40 towers=8 proj=4 frames=107
+STRESS start res=1080 id=towers_20
+STRESS res=1080 id=towers_20 avg_fps=12.5 p50=69.86 p95=106.33 p99=109.36 worst=110.11 dc_avg=753 dc_max=828 sim_avg=5.60 sim_p95=9.32 units=10 enemies=40 towers=20 proj=1 frames=100
+STRESS start res=1080 id=max_build
+STRESS res=1080 id=max_build avg_fps=13.6 p50=62.12 p95=98.70 p99=103.75 worst=145.59 dc_avg=546 dc_max=572 sim_avg=4.40 sim_p95=6.54 units=10 enemies=36 towers=8 proj=0 frames=109
+STRESS shot max_build_1080.png 1920x1080
+STRESS start res=1080 id=swarm_200
+STRESS res=1080 id=swarm_200 avg_fps=5.9 p50=143.51 p95=233.05 p99=248.07 worst=248.07 dc_avg=1631 dc_max=1651 sim_avg=47.90 sim_p95=71.60 units=20 enemies=200 towers=8 proj=1 frames=48
+STRESS start res=1080 id=swarm_500
+STRESS res=1080 id=swarm_500 avg_fps=2.3 p50=381.59 p95=608.47 p99=627.92 worst=627.92 dc_avg=3440 dc_max=3447 sim_avg=225.86 sim_p95=342.26 units=20 enemies=500 towers=8 proj=2 frames=19
+STRESS shot swarm_500_1080.png 1920x1080
+STRESS start res=1080 id=vfx_projectiles
+STRESS res=1080 id=vfx_projectiles avg_fps=6.4 p50=153.04 p95=178.94 p99=193.85 worst=235.62 dc_avg=1863 dc_max=1943 sim_avg=35.76 sim_p95=49.56 units=31 enemies=150 towers=8 proj=70 frames=52
+STRESS shot vfx_projectiles_1080.png 1920x1080
+STRESS start res=1080 id=ui_hud
+STRESS res=1080 id=ui_hud avg_fps=5.5 p50=159.54 p95=270.25 p99=290.68 worst=290.68 dc_avg=2157 dc_max=2249 sim_avg=40.06 sim_p95=65.62 units=100 enemies=100 towers=8 proj=4 frames=44
+STRESS shot ui_hud_1080.png 1920x1080
+STRESS start res=1080 id=ui_off
+STRESS res=1080 id=ui_off avg_fps=11.6 p50=92.94 p95=117.67 p99=166.90 worst=200.81 dc_avg=1751 dc_max=1838 sim_avg=44.26 sim_p95=63.50 units=100 enemies=100 towers=8 proj=0 frames=93
+STRESS start res=1080 id=ui_pad
+STRESS res=1080 id=ui_pad avg_fps=6.5 p50=139.78 p95=207.68 p99=209.04 worst=209.39 dc_avg=1830 dc_max=1921 sim_avg=42.06 sim_p95=62.54 units=100 enemies=100 towers=3 proj=1 frames=52
+STRESS start res=1080 id=ui_upgrade
+STRESS res=1080 id=ui_upgrade avg_fps=11.0 p50=82.79 p95=123.38 p99=127.29 worst=142.29 dc_avg=1968 dc_max=1968 sim_avg=0.02 sim_p95=0.04 units=100 enemies=100 towers=8 proj=0 frames=88
+STRESS_STABLE res=720 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":10,"max_30fps_p95_33ms":-1}}
+STRESS_STABLE res=1080 {"enemies":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"towers":{"max_30fps":-1,"max_30fps_p95_33ms":-1},"units":{"max_30fps":-1,"max_30fps_p95_33ms":-1}}
+STRESS_ROWS=42 json=/Users/ks_128/Documents/modelfw_demo/godot-legion-td/docs/stress_legion_td.json csv=/Users/ks_128/Documents/modelfw_demo/godot-legion-td/docs/stress_legion_td.csv
+LEGION_TD_STRESS_OK
+EXIT=0
