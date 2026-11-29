@@ -415,10 +415,10 @@ def write_readme(target: Path, meta: dict, counts: Counter, docs_stats: dict, pl
     source_commit = meta["source_commit"]
     short = meta["source_commit_short"]
     sync_time = meta["sync_time"]
-    godot_count = sum(n for name, n in counts.items() if name.startswith("godot-"))
-    blender_count = sum(n for name, n in counts.items() if name.startswith("blender-"))
-    threejs_count = sum(n for name, n in counts.items() if name.startswith("threejs-"))
-    craft_count = sum(n for name, n in counts.items() if name.startswith("craft-"))
+    godot_count = sum(1 for name in counts if name.startswith("godot-"))
+    blender_count = sum(1 for name in counts if name.startswith("blender-"))
+    threejs_count = sum(1 for name in counts if name.startswith("threejs-"))
+    craft_count = sum(1 for name in counts if name.startswith("craft-"))
     project_dirs = sorted(
         name
         for name in counts
@@ -448,7 +448,10 @@ def write_readme(target: Path, meta: dict, counts: Counter, docs_stats: dict, pl
     lines.append(f"| 来源分支 | `{meta['source_branch']}` |")
     lines.append(f"| 来源 commit | `{source_commit}`（`{short}`） |")
     lines.append(f"| 同步时间 | {sync_time} |")
-    lines.append(f"| 文件数 | {meta['files']}（仅 HEAD 已跟踪文件） |")
+    lines.append(
+        f"| 文件数 | {meta['files']} 个源文件 + 3 个生成文件"
+        "（README / MANIFEST / .gitignore） |"
+    )
     lines.append(f"| 归档体积 | {human_size(meta['bytes'])}（工作树） |")
     lines.append(f"| 最大文件 | {human_size(meta['max_file_bytes'])}（`{meta['max_file']}`） |")
     lines.append("| 导出方式 | `git archive HEAD -- <白名单路径>` |")
