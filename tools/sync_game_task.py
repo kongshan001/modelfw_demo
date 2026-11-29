@@ -524,6 +524,12 @@ def write_readme(target: Path, meta: dict, counts: Counter, docs_stats: dict, pl
     lines.append("python3 tools/sync_game_task.py --target ../game_task --commit --push")
     lines.append("```")
     lines.append("")
+    lines.append(
+        "> 首次大推送建议 `http.postBuffer` ≥ 1 GiB（脚本已设置）；"
+        "若网络在 500 MiB 附近断开，可绕过代理重试："
+        "`git -c http.proxy= -c https.proxy= push origin main`。"
+    )
+    lines.append("")
     lines.append("## 排除项")
     lines.append("")
     lines.append("脚本按白名单导出，并显式排除：")
@@ -695,7 +701,10 @@ def commit_and_maybe_push(target: Path, message: str, push: bool) -> str | None:
         log("      未指定 --push，稍后手动推送")
         return commit
 
-    run_git(target, "config", "http.postBuffer", "524288000")
+    # 首推可能超过 500 MiB；postBuffer 必须大于 pack，否则 git 退回 chunked
+    # 传输，部分代理/网络会在 500 MiB 边界断开（实测）。
+    run_git(target, "config", "http.postBuffer", "1073741824")
+    run_git(target, "config", "http.version", "HTTP/1.1")
     for attempt in range(1, 4):
         log(f"      push origin main（第 {attempt}/3 次，不 force）")
         proc = run_git(target, "push", "origin", "main", check=False, timeout=7200)
