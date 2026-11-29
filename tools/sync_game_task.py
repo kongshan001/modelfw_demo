@@ -43,6 +43,7 @@ INCLUDE_TOP_EXACT = {
     "web-html-tower-defense",
     "action-forge-test",
     "foliage-forge",
+    "game-assets",
     "docs",
     "tools",
 }

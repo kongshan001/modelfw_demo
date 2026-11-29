@@ -168,6 +168,15 @@ ffmpeg -i ref.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" -frames:v 1 contact.png
 - 动捕：Pose_AI 不可得时，用同款 MediaPipe fast-mode 复现，并在文档标注“不是插件本体”。【事实】
 - **Gate**：`CREDITS.md` 记录每个资产/工具来源/许可/生成方式；非商业参考只用于功能研究；Blender/Godot 版本限制已记录。
 
+#### 2.3.1 共享资产库（game-assets/）
+
+- 2026-11-29 建立顶层 `game-assets/`：首批 **13 个 / 39.0 MiB payload**——KayKit 4 角色、原创 Tripo 跑车/卡丁车/风车、Foliage Forge 树/竹/灌木/岩石、原创探针桃夭、Khronos Fox。每项带 `MANIFEST.json`（id/files/sha256/bytes/license/used_by/source_project）、`CREDITS.md` 与 640² 预览。【事实】
+- **先查库再生成**：可复用的原创/CC0/明确许可资产先入 `game-assets/<category>/<id>/`；源项目副本保留，**复制不移动**，不改源项目 `.import`/引用。任务里用 `asset_ids` + 许可/署名要求引用，不要从别的游戏项目随手复制。【建议】
+- **接入**：`python3 game-assets/tools/import_asset.py import --id <id> --target <game>` → `<game>/assets/shared/<id>/`；哈希一致跳过、不一致默认报错；库内**不带** `.import`，由目标 Godot 项目导入。`import_asset.py verify` 校验路径/大小/sha256/预览/密钥/≤50 MiB。【事实】
+- **去重**：KayKit/Fox 多项目副本只收一份 canonical（godot-garden），其他位置写进 `used_by`/`copy_locations`；`godot-chain-lightning-vfx` 未产出、Mixamo/鬼灭/无许可素材**不入库**。第二批 shader 只做索引（`game-assets/materials/INDEX.md`）。【事实】
+- **验收**：库内 0 个 `.import`；Blender 3.4.1 复导入 13/13；Godot 4.6 headless 临时项目导入 `Knight.glb`（15 mesh / 6,952 tris / 1 AnimationPlayer）与 `car.glb`（1 mesh / 30,000 tris）0 ERROR；源项目未改。【事实】
+- **Gate**：新增资产 `import_asset.py verify` 全绿 + 预览 + 许可/署名；`commit_paths` 含 `game-assets/`；`sync_game_task.py` 只读 HEAD，**先提交再 sync**。【建议】
+
 ### 2.4 工程实现
 
 - **逻辑/视图分离**：修仙 auto-battler 的 `BattleSim`（RefCounted，无 Node）让 5 局平衡、111 项 smoke、截图/视频共用同一套规则。【事实】
@@ -566,6 +575,7 @@ node foliage-forge/tests/web-check.js
 - [ ] 参考链接、时长、分辨率、UP/作者、访问日期已记录
 - [ ] 抽帧 ≥10 张，逐段机制/视觉语言表已写
 - [ ] 只复刻抽象机制/视觉语言；角色/UI/素材/品牌原创或 CC0/许可
+- [ ] 先查 `game-assets/`：能复用的写 `asset_ids` + 许可/署名，不重复生成/下载
 - [ ] 目标玩家、核心动词、MVP、非目标、验收口径已写
 - [ ] 目标分辨率/设备/性能预算已写（默认 1280×720 最低、1920×1080 目标、Intel HD 6000 30fps+）
 - [ ] 任务 JSON 的 `category`/`plan_file`/`agent`/`commit_paths` 已填；follow-up 带 `parent`/`followup_of`/`root_task`/`context_paths`
@@ -669,6 +679,7 @@ node foliage-forge/tests/web-check.js
 ### 7.8 Git / 同步 checklist
 
 - [ ] task JSON `commit_paths` 覆盖项目/计划/QA/压测/媒体/经验文档
+- [ ] 新增/修改 `game-assets/` 时 `import_asset.py verify` 全绿；sync 前已提交
 - [ ] `git status` 无遗漏；无密钥/会话 ID/参考素材
 - [ ] `git_publisher` 提交/推送成功；不 force
 - [ ] `sync_game_task.py --target ../game_task --commit --push` 成功

@@ -1,0 +1,741 @@
+{
+  "schema": "game-assets/manifest/v1",
+  "updated": "2026-11-29",
+  "root": "game-assets",
+  "asset_count": 13,
+  "total_bytes": 40939831,
+  "categories": {
+    "characters": {
+      "assets": 5,
+      "bytes": 17872183
+    },
+    "creatures": {
+      "assets": 1,
+      "bytes": 189616
+    },
+    "vehicles": {
+      "assets": 2,
+      "bytes": 18323070
+    },
+    "props": {
+      "assets": 1,
+      "bytes": 3033586
+    },
+    "nature": {
+      "assets": 4,
+      "bytes": 1521376
+    }
+  },
+  "entry_file": "The .glb (or first .glb) in each asset directory is the runtime entry; other files are textures/provenance.",
+  "usage": {
+    "godot": "Copy with tools/import_asset.py --id <id> --target <game project>. The library ships no Godot .import files; let the target project import the GLB itself.",
+    "blender": "File > Import > glTF 2.0, or use tools/render_previews.py for the exact preview framing.",
+    "threejs": "GLTFLoader; KayKit textures are embedded, Tripo textures are embedded and also provided extracted."
+  },
+  "assets": [
+    {
+      "id": "kaykit-knight",
+      "name": "KayKit Knight",
+      "category": "characters",
+      "kind": "rigged-character",
+      "status": "production-ready",
+      "dir": "characters/kaykit-knight",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Kay Lousberg (KayKit)",
+      "source_project": "godot-garden",
+      "source_path": "godot-garden/assets/models/kaykit/Knight.glb",
+      "task": "godot-garden KayKit 接入（2026-10-30，任务号未记录）",
+      "used_by": [
+        "godot-garden",
+        "godot-dream-parry"
+      ],
+      "copy_locations": [
+        "godot-garden/assets/models/kaykit/Knight.glb",
+        "godot-changan-action/assets/models/kaykit/Knight.glb",
+        "godot-dream-parry/assets/models/kaykit/Knight.glb"
+      ],
+      "stats": {
+        "triangles": 6952,
+        "meshes": 15,
+        "bones": 41,
+        "animations": 76,
+        "materials": 1,
+        "texture": "1024x1024"
+      },
+      "notes": "正面 +Z；76 条 KayKit 动画；单图集；Godot 4.6 直接导入。changan 副本仅 inspect 工具引用，未验证运行时使用。",
+      "preview_action": "Idle_Rig",
+      "preview_frame": 2,
+      "preview_hide": [
+        "1H_*",
+        "2H_*",
+        "*Shield*",
+        "Spellbook*",
+        "Knife*",
+        "*Crossbow*",
+        "Wand",
+        "Staff"
+      ],
+      "files": [
+        {
+          "path": "Knight.glb",
+          "bytes": 3659532,
+          "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+        },
+        {
+          "path": "Knight_knight_texture.png",
+          "bytes": 14172,
+          "sha256": "5d250ccc5da020e6126bfa3839f83bd9a465a951ed223e4d13c08b1925e154d4"
+        }
+      ],
+      "preview": "previews/kaykit-knight.png",
+      "bytes": 3673704
+    },
+    {
+      "id": "kaykit-mage",
+      "name": "KayKit Mage",
+      "category": "characters",
+      "kind": "rigged-character",
+      "status": "production-ready",
+      "dir": "characters/kaykit-mage",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Kay Lousberg (KayKit)",
+      "source_project": "godot-garden",
+      "source_path": "godot-garden/assets/models/kaykit/Mage.glb",
+      "task": "godot-garden KayKit 接入（2026-10-30，任务号未记录）",
+      "used_by": [
+        "godot-dream-parry"
+      ],
+      "copy_locations": [
+        "godot-garden/assets/models/kaykit/Mage.glb",
+        "godot-changan-action/assets/models/kaykit/Mage.glb",
+        "godot-dream-parry/assets/models/kaykit/Mage.glb"
+      ],
+      "stats": {
+        "triangles": 5683,
+        "meshes": 12,
+        "bones": 41,
+        "animations": 76,
+        "materials": 1,
+        "texture": "1024x1024"
+      },
+      "notes": "正面 +Z；宽檐帽会挡脸，低机位预览需注意；godot-garden 仅预演，dream-parry 用作 Boss。",
+      "preview_action": "Idle_Rig",
+      "preview_frame": 2,
+      "preview_hide": [
+        "1H_*",
+        "2H_*",
+        "*Shield*",
+        "Spellbook*",
+        "Knife*",
+        "*Crossbow*",
+        "Wand",
+        "Staff"
+      ],
+      "files": [
+        {
+          "path": "Mage.glb",
+          "bytes": 3589240,
+          "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
+        },
+        {
+          "path": "Mage_mage_texture.png",
+          "bytes": 16311,
+          "sha256": "ea49f094b960402635fe51db9f1864960c97271b17f2e3554e5aca1b2bbba144"
+        }
+      ],
+      "preview": "previews/kaykit-mage.png",
+      "bytes": 3605551
+    },
+    {
+      "id": "kaykit-rogue",
+      "name": "KayKit Rogue",
+      "category": "characters",
+      "kind": "rigged-character",
+      "status": "production-ready",
+      "dir": "characters/kaykit-rogue",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Kay Lousberg (KayKit)",
+      "source_project": "godot-garden",
+      "source_path": "godot-garden/assets/models/kaykit/Rogue.glb",
+      "task": "godot-garden KayKit 接入（2026-10-30，任务号未记录）",
+      "used_by": [
+        "godot-garden",
+        "godot-changan-action",
+        "godot-fog-atmosphere"
+      ],
+      "copy_locations": [
+        "godot-garden/assets/models/kaykit/Rogue.glb",
+        "godot-changan-action/assets/models/kaykit/Rogue.glb",
+        "godot-fog-atmosphere/assets/models/kaykit/Rogue.glb"
+      ],
+      "stats": {
+        "triangles": 6377,
+        "meshes": 12,
+        "bones": 41,
+        "animations": 76,
+        "materials": 1,
+        "texture": "1024x1024"
+      },
+      "notes": "正面 +Z；仓库内使用最广的 KayKit 角色（提灯守夜人 / 长安玩家 / 雾效 Demo 玩家）。",
+      "preview_action": "Idle_Rig",
+      "preview_frame": 2,
+      "preview_hide": [
+        "1H_*",
+        "2H_*",
+        "*Shield*",
+        "Spellbook*",
+        "Knife*",
+        "*Crossbow*",
+        "Wand",
+        "Staff"
+      ],
+      "files": [
+        {
+          "path": "Rogue.glb",
+          "bytes": 3616284,
+          "sha256": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d"
+        },
+        {
+          "path": "Rogue_rogue_texture.png",
+          "bytes": 16670,
+          "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5"
+        }
+      ],
+      "preview": "previews/kaykit-rogue.png",
+      "bytes": 3632954
+    },
+    {
+      "id": "kaykit-rogue-hooded",
+      "name": "KayKit Rogue (Hooded)",
+      "category": "characters",
+      "kind": "rigged-character",
+      "status": "production-ready",
+      "dir": "characters/kaykit-rogue-hooded",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Kay Lousberg (KayKit)",
+      "source_project": "godot-garden",
+      "source_path": "godot-garden/assets/models/kaykit/Rogue_Hooded.glb",
+      "task": "godot-garden KayKit 接入（2026-10-30，任务号未记录）",
+      "used_by": [
+        "godot-garden",
+        "godot-dream-parry"
+      ],
+      "copy_locations": [
+        "godot-garden/assets/models/kaykit/Rogue_Hooded.glb",
+        "godot-changan-action/assets/models/kaykit/Rogue_Hooded.glb",
+        "godot-dream-parry/assets/models/kaykit/Rogue_Hooded.glb"
+      ],
+      "stats": {
+        "triangles": 6035,
+        "meshes": 12,
+        "bones": 41,
+        "animations": 76,
+        "materials": 1,
+        "texture": "1024x1024"
+      },
+      "notes": "正面 +Z；与 Rogue 共用骨架/动画库，可互换动作。",
+      "preview_action": "Idle_Rig",
+      "preview_frame": 2,
+      "preview_hide": [
+        "1H_*",
+        "2H_*",
+        "*Shield*",
+        "Spellbook*",
+        "Knife*",
+        "*Crossbow*",
+        "Wand",
+        "Staff"
+      ],
+      "files": [
+        {
+          "path": "Rogue_Hooded.glb",
+          "bytes": 3597652,
+          "sha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545"
+        },
+        {
+          "path": "Rogue_Hooded_rogue_texture.png",
+          "bytes": 16670,
+          "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5"
+        }
+      ],
+      "preview": "previews/kaykit-rogue-hooded.png",
+      "bytes": 3614322
+    },
+    {
+      "id": "taoyao",
+      "name": "桃夭 / Taoyao（原创探针角色）",
+      "category": "characters",
+      "kind": "rigged-character",
+      "status": "prototype",
+      "dir": "characters/taoyao",
+      "license": "Original (project-owned)",
+      "license_url": "",
+      "attribution": "本项目原创（blender-anime 探针）",
+      "source_project": "agent-probes",
+      "source_path": "agent-probes/blender-anime-v01/taoyao.glb",
+      "task": "T-20261121-029 / T-20261121-031",
+      "used_by": [],
+      "copy_locations": [
+        "agent-probes/blender-anime-v01/taoyao.glb"
+      ],
+      "stats": {
+        "triangles": 72792,
+        "body_triangles": 42570,
+        "outline_triangles": 30222,
+        "bones": 50,
+        "animations": 0,
+        "materials": 26,
+        "textures": "4x 512x512 embedded"
+      },
+      "notes": "原创 A-pose 探针角色；50 骨、无动画、含 30,222 tris 描边壳；可作 demo/NPC 占位，非生产级。",
+      "preview_elevation": 10,
+      "files": [
+        {
+          "path": "manifest.json",
+          "bytes": 6588,
+          "sha256": "1b3e6834645fc9a550ec30edb8b76ab881b35919692145afe3901dba98e4714e"
+        },
+        {
+          "path": "taoyao.glb",
+          "bytes": 3339064,
+          "sha256": "d98f9d63c05a2c23d22cd91a165bd46f3e5a06b4eb9ea009b42359c82ccec9a7"
+        }
+      ],
+      "preview": "previews/taoyao.png",
+      "bytes": 3345652,
+      "preview_azimuth": -58
+    },
+    {
+      "id": "khronos-fox",
+      "name": "Khronos glTF Fox",
+      "category": "creatures",
+      "kind": "rigged-creature",
+      "status": "production-ready",
+      "dir": "creatures/khronos-fox",
+      "license": "CC0-1.0 (model) + CC-BY-4.0 (rig/animation/glTF)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "模型 PixelMannen (CC0)；绑定/动画 tomkranis、glTF 转换 @AsoboStudio/@scurest (CC-BY 4.0)",
+      "source_project": "godot-garden",
+      "source_path": "godot-garden/assets/models/fox/Fox.glb",
+      "task": "godot-garden（2026-10-30 调研）/ godot-ai-3d-game T-20261124-004",
+      "used_by": [
+        "godot-garden",
+        "godot-ai-3d-game"
+      ],
+      "copy_locations": [
+        "godot-garden/assets/models/fox/Fox.glb",
+        "godot-ai-3d-game/assets/ai/cc0/fox/Fox.glb"
+      ],
+      "stats": {
+        "triangles": 576,
+        "meshes": 1,
+        "bones": 24,
+        "animations": 3,
+        "materials": 1,
+        "texture": "1024x1024 embedded"
+      },
+      "notes": "CC-BY 4.0 部分发布时必须署名；3 条动画（Walk/Run/Survey）；159 KB 轻量。",
+      "preview_action": "Survey_root",
+      "preview_frame": 2,
+      "preview_elevation": 14,
+      "files": [
+        {
+          "path": "Fox.glb",
+          "bytes": 162852,
+          "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+        },
+        {
+          "path": "Fox_0.png",
+          "bytes": 26764,
+          "sha256": "61c8b109ee7f8bf262791933380fafb1465f7b51cbe6472c2d21eff0b31f83a1"
+        }
+      ],
+      "preview": "previews/khronos-fox.png",
+      "bytes": 189616
+    },
+    {
+      "id": "tripo-car",
+      "name": "青岚 · 真实感跑车车体（Tripo H3.1）",
+      "category": "vehicles",
+      "kind": "static-prop",
+      "status": "production-ready",
+      "dir": "vehicles/tripo-car",
+      "license": "Original Tripo output (Tripo service terms)",
+      "license_url": "https://www.tripo3d.ai/",
+      "attribution": "本项目原创参考图 + Tripo 图生 3D；无第三方 IP",
+      "source_project": "godot-ai-3d-game",
+      "source_path": "godot-ai-3d-game/assets/ai/tripo/car/car.glb",
+      "task": "T-20261125-002",
+      "used_by": [
+        "godot-ai-3d-game"
+      ],
+      "copy_locations": [
+        "godot-ai-3d-game/assets/ai/tripo/car/car.glb"
+      ],
+      "stats": {
+        "triangles": 30000,
+        "source_triangles": 94256,
+        "materials": 1,
+        "textures": "base color 4096 + ORM 4096 + normal 4096 (embedded + extracted)"
+      },
+      "notes": "车头 +X；源 AABB 1.0x0.2749x0.5178 m；游戏内缩放 3.25x0.95x1.80 m、rotation.y=+90°；无车轮是刻意设计，轮组由游戏程序化补齐。",
+      "preview_elevation": 14,
+      "files": [
+        {
+          "path": "car.glb",
+          "bytes": 6200572,
+          "sha256": "bcddf848fdb2845c9fa113e5c2bae5642ff1965bfc7796dc7f52ea1ba4328040"
+        },
+        {
+          "path": "car_Color_856e0f6e-f6aa-49ff-bdd5-c056c3d662ff.jpg",
+          "bytes": 2021593,
+          "sha256": "2cb7d46a5cef75f3c9fe258986122402a9a7a366344a15dd1df2eed4e1a71526"
+        },
+        {
+          "path": "car_NormalGL_856e0f6e-f6aa-49ff-bdd5-c056c3d662ff.png",
+          "bytes": 1754834,
+          "sha256": "790c684211cecbca110030c413848de555cae6a384f188ded6e4f6688683a076"
+        },
+        {
+          "path": "car_ORM_856e0f6e-f6aa-49ff-bdd5-c056c3d662ff.jpg",
+          "bytes": 1533081,
+          "sha256": "cafbebca7422d9d5e3b574148b27b648158bcedecef985473e554a6defc23c0f"
+        },
+        {
+          "path": "source.json",
+          "bytes": 2024,
+          "sha256": "25605c25af6f6b7b1d31ee75382bc250c0fd4416b78d83620e154c968793eb56"
+        },
+        {
+          "path": "tripo_preview.png",
+          "bytes": 139514,
+          "sha256": "42f08f6fc9a4d475f9c5e270d118ab2f0580c0599c1c2c3100cb50ad5ddc111a"
+        }
+      ],
+      "preview": "previews/tripo-car.png",
+      "bytes": 11651618
+    },
+    {
+      "id": "tripo-kart",
+      "name": "青岚 · 卡丁车车体（Tripo P2 归档）",
+      "category": "vehicles",
+      "kind": "static-prop",
+      "status": "production-ready",
+      "dir": "vehicles/tripo-kart",
+      "license": "Original Tripo output (Tripo service terms)",
+      "license_url": "https://www.tripo3d.ai/",
+      "attribution": "本项目原创参考图 + Tripo 图生 3D；无第三方 IP",
+      "source_project": "godot-ai-3d-game",
+      "source_path": "godot-ai-3d-game/assets/ai/tripo/kart/kart.glb",
+      "task": "T-20261125-001",
+      "used_by": [],
+      "copy_locations": [
+        "godot-ai-3d-game/assets/ai/tripo/kart/kart.glb"
+      ],
+      "stats": {
+        "triangles": 18857,
+        "materials": 1,
+        "textures": "base color 4096 (embedded + extracted)"
+      },
+      "notes": "T-001 卡丁车车体；T-002 起被 tripo-car 取代，运行时不再加载。适合当轻量卡丁车/道具基座。",
+      "preview_elevation": 38,
+      "preview_azimuth": -35,
+      "files": [
+        {
+          "path": "kart.glb",
+          "bytes": 3726200,
+          "sha256": "f00e7d9c53186a7e64222ca46a2ab39ca5ed1fdd351358dc989742c70f90aeec"
+        },
+        {
+          "path": "kart_Color_f7ef8737-d179-451a-b858-8ad024d14183.jpg",
+          "bytes": 2943968,
+          "sha256": "0ca3d7a6666f6c143daf591051cd504dabb5d5b142987b6383263338c809b7d5"
+        },
+        {
+          "path": "source.json",
+          "bytes": 1284,
+          "sha256": "e6ef73c6c99419156ad6ef0df369ae1f801b213e83e45c782e8dbea105484f9a"
+        }
+      ],
+      "preview": "previews/tripo-kart.png",
+      "bytes": 6671452
+    },
+    {
+      "id": "tripo-windmill",
+      "name": "青岚 · 风车塔身（Tripo H3.1）",
+      "category": "props",
+      "kind": "static-prop",
+      "status": "production-ready",
+      "dir": "props/tripo-windmill",
+      "license": "Original Tripo output (Tripo service terms)",
+      "license_url": "https://www.tripo3d.ai/",
+      "attribution": "本项目原创参考图 + Tripo 图生 3D；无第三方 IP",
+      "source_project": "godot-ai-3d-game",
+      "source_path": "godot-ai-3d-game/assets/ai/tripo/windmill/windmill.glb",
+      "task": "T-20261125-001",
+      "used_by": [
+        "godot-ai-3d-game"
+      ],
+      "copy_locations": [
+        "godot-ai-3d-game/assets/ai/tripo/windmill/windmill.glb"
+      ],
+      "stats": {
+        "triangles": 18758,
+        "materials": 1,
+        "textures": "base color 4096 (embedded + extracted)"
+      },
+      "notes": "塔身高 1.0 单位；游戏内缩放 10.7 倍；叶片/土台/干草不在模型内，由游戏程序化补齐。",
+      "preview_elevation": 8,
+      "files": [
+        {
+          "path": "source.json",
+          "bytes": 1218,
+          "sha256": "4252969e9da077916cb6f9b93c4e49cc5874ac57629fe9d2e9ea5d886146a222"
+        },
+        {
+          "path": "windmill.glb",
+          "bytes": 1804744,
+          "sha256": "d25b91839a76f2ce6f764aa81362fd9d8e5d5f9ad1d3767f8b298e96d75eb43a"
+        },
+        {
+          "path": "windmill_Color_cbdc4d8b-e6e1-43f9-9838-932b78f5c26d.jpg",
+          "bytes": 1227624,
+          "sha256": "6a7056252bb187920ae6ba7b05d0ccb944d3242d2c3ab487639e3c18aa4f0d21"
+        }
+      ],
+      "preview": "previews/tripo-windmill.png",
+      "bytes": 3033586
+    },
+    {
+      "id": "foliage-tree-chunju",
+      "name": "春榉（Foliage Forge）",
+      "category": "nature",
+      "kind": "static-plant",
+      "status": "production-ready",
+      "dir": "nature/foliage-tree-chunju",
+      "license": "Original (project-owned)",
+      "license_url": "",
+      "attribution": "Foliage Forge · 净室原创生成器",
+      "source_project": "foliage-forge",
+      "source_path": "foliage-forge/samples/tree-chunju-lod0-merged.glb",
+      "task": "T-20261129-001",
+      "used_by": [],
+      "copy_locations": [
+        "foliage-forge/samples/tree-chunju-lod0-merged.glb"
+      ],
+      "stats": {
+        "triangles": 6432,
+        "materials": 4,
+        "textures": "none (material colors)",
+        "lod": "LOD0 merged"
+      },
+      "notes": "Y-up、米制、单 Mesh 多 surface；源工程可重生成 LOD1/2 与 parts 版本；风动是 shader 端效果，不含骨骼动画。",
+      "files": [
+        {
+          "path": "tree-chunju-lod0-merged.glb",
+          "bytes": 504464,
+          "sha256": "013e1f1f259d6ba48e0eba8a743344e73ccf77709d45806f79fe2121b14271c5"
+        }
+      ],
+      "preview": "previews/foliage-tree-chunju.png",
+      "bytes": 504464
+    },
+    {
+      "id": "foliage-bamboo-qingyu",
+      "name": "青玉竹（Foliage Forge）",
+      "category": "nature",
+      "kind": "static-plant",
+      "status": "production-ready",
+      "dir": "nature/foliage-bamboo-qingyu",
+      "license": "Original (project-owned)",
+      "license_url": "",
+      "attribution": "Foliage Forge · 净室原创生成器",
+      "source_project": "foliage-forge",
+      "source_path": "foliage-forge/samples/bamboo-qingyu-lod0-merged.glb",
+      "task": "T-20261129-001",
+      "used_by": [],
+      "copy_locations": [
+        "foliage-forge/samples/bamboo-qingyu-lod0-merged.glb"
+      ],
+      "stats": {
+        "triangles": 4746,
+        "materials": 5,
+        "textures": "none (material colors)",
+        "lod": "LOD0 merged"
+      },
+      "notes": "Y-up、米制；单 Mesh 多 surface；适合当竹林/草丛；无贴图。",
+      "files": [
+        {
+          "path": "bamboo-qingyu-lod0-merged.glb",
+          "bytes": 373372,
+          "sha256": "f68076694a0baf8911ce1e30241b7a39ed056522d7de6e90272276d88e5ab964"
+        }
+      ],
+      "preview": "previews/foliage-bamboo-qingyu.png",
+      "bytes": 373372
+    },
+    {
+      "id": "foliage-bush-xiuqiu",
+      "name": "绣球（Foliage Forge）",
+      "category": "nature",
+      "kind": "static-plant",
+      "status": "production-ready",
+      "dir": "nature/foliage-bush-xiuqiu",
+      "license": "Original (project-owned)",
+      "license_url": "",
+      "attribution": "Foliage Forge · 净室原创生成器",
+      "source_project": "foliage-forge",
+      "source_path": "foliage-forge/samples/bush-xiuqiu-lod0-merged.glb",
+      "task": "T-20261129-001",
+      "used_by": [],
+      "copy_locations": [
+        "foliage-forge/samples/bush-xiuqiu-lod0-merged.glb"
+      ],
+      "stats": {
+        "triangles": 6672,
+        "materials": 7,
+        "textures": "none (material colors)",
+        "lod": "LOD0 merged"
+      },
+      "notes": "Y-up、米制；绣球花球+叶团；无贴图。",
+      "files": [
+        {
+          "path": "bush-xiuqiu-lod0-merged.glb",
+          "bytes": 524564,
+          "sha256": "392afae69d3f19378a9e5d9f4b19d2fe047fb24764cf25448d0534e73251041f"
+        }
+      ],
+      "preview": "previews/foliage-bush-xiuqiu.png",
+      "bytes": 524564
+    },
+    {
+      "id": "foliage-rock-taiyan",
+      "name": "苔岩（Foliage Forge）",
+      "category": "nature",
+      "kind": "static-prop",
+      "status": "production-ready",
+      "dir": "nature/foliage-rock-taiyan",
+      "license": "Original (project-owned)",
+      "license_url": "",
+      "attribution": "Foliage Forge · 净室原创生成器",
+      "source_project": "foliage-forge",
+      "source_path": "foliage-forge/samples/rock-taiyan-lod0-merged.glb",
+      "task": "T-20261129-001",
+      "used_by": [],
+      "copy_locations": [
+        "foliage-forge/samples/rock-taiyan-lod0-merged.glb"
+      ],
+      "stats": {
+        "triangles": 1462,
+        "materials": 9,
+        "textures": "none (material colors)",
+        "lod": "LOD0 merged"
+      },
+      "notes": "Y-up、米制；岩石+苔藓/地被；1,462 tris，适合大量散布。",
+      "files": [
+        {
+          "path": "rock-taiyan-lod0-merged.glb",
+          "bytes": 118976,
+          "sha256": "a1da0378d9475cf4c7f146f67896453d21bd998191f64ad8fa16a167a69e9744"
+        }
+      ],
+      "preview": "previews/foliage-rock-taiyan.png",
+      "bytes": 118976
+    }
+  ],
+  "duplicates": [
+    {
+      "asset_id": "kaykit-knight",
+      "canonical": "godot-garden/assets/models/kaykit/Knight.glb",
+      "copies": [
+        "godot-changan-action/assets/models/kaykit/Knight.glb",
+        "godot-dream-parry/assets/models/kaykit/Knight.glb"
+      ],
+      "note": "sha256 相同；只收 canonical 一份"
+    },
+    {
+      "asset_id": "kaykit-mage",
+      "canonical": "godot-garden/assets/models/kaykit/Mage.glb",
+      "copies": [
+        "godot-changan-action/assets/models/kaykit/Mage.glb",
+        "godot-dream-parry/assets/models/kaykit/Mage.glb"
+      ],
+      "note": "sha256 相同；只收 canonical 一份"
+    },
+    {
+      "asset_id": "kaykit-rogue",
+      "canonical": "godot-garden/assets/models/kaykit/Rogue.glb",
+      "copies": [
+        "godot-changan-action/assets/models/kaykit/Rogue.glb",
+        "godot-fog-atmosphere/assets/models/kaykit/Rogue.glb"
+      ],
+      "note": "sha256 相同；只收 canonical 一份"
+    },
+    {
+      "asset_id": "kaykit-rogue-hooded",
+      "canonical": "godot-garden/assets/models/kaykit/Rogue_Hooded.glb",
+      "copies": [
+        "godot-changan-action/assets/models/kaykit/Rogue_Hooded.glb",
+        "godot-dream-parry/assets/models/kaykit/Rogue_Hooded.glb"
+      ],
+      "note": "sha256 相同；只收 canonical 一份"
+    },
+    {
+      "asset_id": "khronos-fox",
+      "canonical": "godot-garden/assets/models/fox/Fox.glb",
+      "copies": [
+        "godot-ai-3d-game/assets/ai/cc0/fox/Fox.glb"
+      ],
+      "note": "sha256 相同；只收 canonical 一份"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "agent-probes/blender-anime-girl/qinghe.glb",
+      "reason": "205,428 tris（含 101,870 描边壳）、22 骨、无动画；侧视眼白浮起；探针非生产资产"
+    },
+    {
+      "path": "agent-probes/tripo-qinghe/tripo-out/preview-front-png-convert-a5dd4df2/model.glb",
+      "reason": "原创 Qinghe 的 Tripo 静态样片（13,828 tris，无骨骼）；渲染可见手部脱离瑕疵；只作探针"
+    },
+    {
+      "path": "godot-mixamo-demo/assets/characters/*.glb",
+      "reason": "Mixamo 样例许可限制（不得作为独立资产再分发）；仅项目内技术验证"
+    },
+    {
+      "path": "animation-retarget-kit/assets/{source,target,samples}/*.glb",
+      "reason": "Mixamo 样例，同上"
+    },
+    {
+      "path": "foliage-forge/samples/*-parts.glb",
+      "reason": "与 merged 同资产的拆件版本；源工程保留，库内只收 merged canonical"
+    },
+    {
+      "path": "godot-*/**/kaykit/*.glb 副本",
+      "reason": "去重：库内只收 godot-garden canonical，副本位置记入 used_by/copy_locations"
+    },
+    {
+      "path": "/tmp/tripo-demon-slayer/",
+      "reason": "鬼灭 IP 私有测试，从未入库，禁止复用"
+    }
+  ],
+  "showcase": [
+    {
+      "path": "previews/characters-contact-sheet.png",
+      "caption": "角色 5 个：KayKit 4 + 原创探针桃夭"
+    },
+    {
+      "path": "previews/props-nature-contact-sheet.png",
+      "caption": "载具/道具/生物/植被 8 个"
+    },
+    {
+      "path": "previews/turntable-kaykit-knight.gif",
+      "caption": "KayKit Knight 360° 转台（24 帧）"
+    }
+  ],
+  "materials_index": "materials/INDEX.md"
+}

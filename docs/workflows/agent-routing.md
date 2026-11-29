@@ -44,12 +44,24 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 | `docs/workflows/agent-routing.md` | 本总览（架构/文件/命令） |
 | `docs/workflows/game-replication-playbook.md` / `.html` | 游戏复刻 playbook：8 阶段流水线、角色门禁、11 个案例、工具矩阵、checklists、指标；交互版可筛选/排序 |
 | `docs/task-plans/{game-demos,3d-assets,research-docs,infra,inbox}.md` | 任务规划与状态 |
+| `game-assets/` | 共享美术资产库：可复用原创/CC0/许可清楚资产、`MANIFEST.json`、`CREDITS.md`、预览；**复制不移动** |
+| `game-assets/tools/import_asset.py` | 按 MANIFEST id 复制到目标游戏 `assets/shared/<id>/`，校验 sha256，不生成 Godot `.import` |
 | `tools/task_dispatcher.py` | 排队、依赖、detached worker、结果通知 |
 | `tools/git_publisher.py` | 按 `commit_paths` 提交/推送 |
 | `tools/task_monitor.py` | 队列/worker/Git 发布巡检（可选） |
 | `.claude/agents/game-*.md` | 角色 agent 定义（策划/美术总监/美术/程序/QA/红队） |
 | `.claude/skills/team-task-routing/SKILL.md` | 主 Agent 路由 skill（本工作流的可执行版） |
 | `~/.cc-connect/tasks/{pending,running,done,failed}` | 队列与结果（不在仓库，可能含会话信息） |
+
+### 共享资产库规则（game-assets/）
+
+- **先入库，再复用**：可复用的原创/CC0/明确许可资产先放到 `game-assets/<category>/<id>/`，同步写 `MANIFEST.json`（id/files/sha256/license/used_by/source_project）和 `CREDITS.md`；源项目副本保留，**复制不移动**，不改源项目 `.import`/引用。
+- **任务声明**：task JSON / prompt 里写 `asset_ids`（MANIFEST id）与许可/署名要求；不要从别的游戏项目随手复制。需要新资产时先查 `game-assets`（`import_asset.py list`），避免重复生成/重复下载。
+- **接入**：`python3 game-assets/tools/import_asset.py import --id <id> --target <game>`；库内不带 `.import`，由目标 Godot 项目自行导入。已存在且哈希一致则跳过，不一致默认报错。
+- **去重**：多项目副本只收 canonical 一份，`used_by`/`copy_locations` 列出其他位置；不把第三份复制进库。
+- **禁区**：Mixamo 样例、鬼灭/第三方 IP 派生、无许可素材、项目专用贴图不得入库；CC-BY 资产必须在目标项目 credits 保留署名。
+- **验收**：新增资产 `import_asset.py verify` 全绿（路径/大小/sha256/预览/无密钥/≤50 MiB），再提交；最终随 `tools/sync_game_task.py` 同步到 `game_task`。
+- 第二批 shader/材质只做索引（`game-assets/materials/INDEX.md`），不逐个复制。
 
 ## 3. 分类与角色
 
@@ -71,6 +83,7 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 - 一个任务一个角色；禁止实现者自审美术/自签 QA。
 - 一个大功能拆成多个有依赖的任务；不要一个 worker 同时做美术+程序+QA。
 - 复刻类任务先读 [`game-replication-playbook.md`](game-replication-playbook.md)：8 阶段、P0–P2 brief、QA/复评门禁、工具矩阵与失败/重试案例；交互版见 [`game-replication-playbook.html`](game-replication-playbook.html)。
+- 资产优先级：`game-assets/` 已有可复用原创/CC0 > 新原创程序化/手绘 > 新 CC0/CC-BY（记录来源/署名）> 明确许可的付费/生成资产；非商业参考/素材不进链。
 
 ## 4. 主 Agent 执行步骤
 
@@ -146,6 +159,7 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 - **最终归档：`game_task`（PUBLIC，唯一最终归档）**：代码/资产/工作流/任务文档统一同步到这里；
   `tools/sync_game_task.py` 负责从 `modelfw_demo` 的 tracked HEAD 生成快照并推送。
 - `modelfw-tasks` **已废弃/归档**，不再更新；任务记录统一进 `game_task`。
+- 共享资产库改动：`commit_paths` 至少含 `game-assets/`；先 `import_asset.py verify` 再提交；`sync_game_task.py` 只读 HEAD，**先提交再 sync**。
 - 任务完成后做一次 `git status` 尾巴检查；若产物在 `commit_paths` 外，补提交；收尾/批次完成时运行 `game_task` 同步。
 
 ## 9. 常用命令
@@ -159,6 +173,12 @@ python3 tools/task_dispatcher.py status <id>
 # Git 发布
 python3 tools/git_publisher.py status
 python3 tools/git_publisher.py publish-all
+
+# 共享资产库
+python3 game-assets/tools/import_asset.py list
+python3 game-assets/tools/import_asset.py verify
+python3 game-assets/tools/import_asset.py import --id <id> --target ../<game>
+python3 tools/sync_game_task.py --target ../game_task --dry-run
 
 # 队列巡检（可选）
 python3 tools/task_monitor.py --force
