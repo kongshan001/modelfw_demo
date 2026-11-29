@@ -8,6 +8,10 @@
 参考 B 站《独立游戏 | 雨是怎么下的》（UP 零号su，BV1F2ydzsEYU）的**技术/视觉语言**，
 只做净室复刻：场景、角色、UI、美术、品牌全部原创，没有复制视频或作者游戏的任何素材。
 
+## 效果展示
+
+> **WIP**：任务（T-001）仍在验收中，以下为当前可运行版本的真实画面。
+
 ![相机限定雨](docs/shots/01_normal_rain.png)
 
 ![DEBUG 全景框内雨框外干](docs/shots/06_debug_camera_frame.png)
@@ -16,6 +20,10 @@
 
 10 秒演示：`docs/camera_rain_10s.mp4`（1280×720 / 30fps）与
 `docs/camera_rain_10s.gif`（640×360 / 12fps）。
+
+![演示 GIF](docs/camera_rain_10s.gif)
+
+[完整视频（MP4）](docs/camera_rain_10s.mp4)
 
 ---
 

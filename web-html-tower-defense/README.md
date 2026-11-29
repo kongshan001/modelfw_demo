@@ -2,7 +2,17 @@
 
 **一个单 HTML 文件、零后端、零外部美术资源、AI 指挥官可以自己守完 12 波的抖动像素塔防。**
 
+## 效果展示
+
 ![余烬堡主菜单](captures/01-menu-ashen.png)
+
+![02-menu-frost](captures/02-menu-frost.png)
+
+![03-map-transition](captures/03-map-transition.png)
+
+![演示 GIF](captures/emberhold-demo.gif)
+
+[完整视频（MP4）](captures/emberhold-demo.mp4)
 
 ## 直接开始
 

@@ -4,11 +4,19 @@
 四周仪表与中间的运动由**同一个纯函数求解器**驱动，数字不会和动作打架。
 Godot 4.6 / GDScript，1280×720，**GL Compatibility**。
 
+## 效果展示
+
 ![teardown](docs/mech_bee.gif)
 
 > 视频版：`docs/mech_bee.mp4`（9 秒，1280×720）。
 > 参考：开源项目 [elvarofficial/teardown](https://github.com/elvarofficial/teardown)（MIT）
 > 里的 Mellis HB-7 机械蜂示例；本工程是 **Godot 版净室复刻**，没有使用原项目代码或素材。
+
+![01 hover](docs/shots/01_hover.png)
+
+![02 teardown](docs/shots/02_teardown.png)
+
+[完整视频（MP4）](docs/mech_bee.mp4)
 
 ## 运行
 

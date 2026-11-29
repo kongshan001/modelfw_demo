@@ -6,6 +6,8 @@ Godot 4.6 / GL Compatibility / 1280×720 逻辑画布（可 1920×1080）/ **100
 
 > 只抽象“单局守波”的通用玩法（固定路径、建塔、引怪、波间变强）。角色、场景、UI、数值、关卡均为本项目原创；与《奔奔王国》/Kingshot 无关联，未使用其任何素材。
 
+## 效果展示
+
 ![第 1 波战斗](docs/shots/wd_02_wave1_combat.png)
 
 | 建造面板 | 第 4 波精英 |
@@ -21,6 +23,10 @@ Godot 4.6 / GL Compatibility / 1280×720 逻辑画布（可 1920×1080）/ **100
 | ![](docs/shots/wd_06_defeat_result.png) | ![](docs/shots/wd_07_victory_result.png) |
 
 10 秒实机片：`docs/shots/wd_gameplay_10s.mp4`（1280×720 / 30fps）· `docs/shots/wd_gameplay_10s.gif`
+
+![演示 GIF](docs/shots/wd_gameplay_10s.gif)
+
+[完整视频（MP4）](docs/shots/wd_gameplay_10s.mp4)
 
 ---
 

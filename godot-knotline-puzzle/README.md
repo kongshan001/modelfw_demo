@@ -5,7 +5,17 @@
 
 Godot 4.6 · GL Compatibility · 1280×720 逻辑分辨率（截图 1920×1080）· Intel 集显 live 窗口实测带绳 113.7 FPS（最终 HUD 109 FPS，见下）
 
+## 效果展示
+
 ![Knotline 双环庭](docs/shots/04_double_wrap.png)
+
+![01 overview](docs/shots/01_overview.png)
+
+![03 wrap done](docs/shots/03_wrap_done.png)
+
+![演示 GIF](docs/shots/knotline_demo_10s.gif)
+
+[完整视频（MP4）](docs/shots/knotline_demo_10s.mp4)
 
 ## 这是什么
 

@@ -5,7 +5,13 @@
 参考视频实际做的是 **第三人称卡丁车竞速**：倒计时 → 油门/转向 → 加速带 → 一名玩家与两名 AI 抢线 → 冲线。  
 本项目复刻这个核心 loop，使用原创场景、车手、车辆、赛道和 UI；没有复制参考视频或原游戏素材。
 
+## 效果展示
+
 ![追尾竞速](docs/shots/02_chase_corner.png)
+
+![演示 GIF](docs/media/readme_preview.gif)
+
+[完整视频（MP4）](docs/media/qinglan_cup_10s.mp4)
 
 ## 运行
 

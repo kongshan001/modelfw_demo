@@ -7,9 +7,17 @@ Godot 4.6（GL Compatibility）的统一程序化地图查看器：一个种子�
 
 按 [程序化地图调研](../docs/godot-procgen-survey.md) 的 brief A/B 复刻算法与视觉语言，**没有**复制任何案例的截图、瓦片、UI、关卡或品牌；全部瓦片、道具、地图装饰由本项目在运行时绘制。
 
+## 效果展示
+
 ![群岛 Hero · 1920×1080](docs/shots/01_biome_hero_1920.png)
 
 ![地牢 Hero · 1920×1080](docs/shots/05_dungeon_hero_1920.png)
+
+![04 biome moisture 1920](docs/shots/04_biome_moisture_1920.png)
+
+![演示 GIF](docs/proc_map_demo.gif)
+
+[完整视频（MP4）](docs/proc_map_demo.mp4)
 
 ## 运行
 

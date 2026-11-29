@@ -2,7 +2,17 @@
 
 原创的 2D 关卡编辑器 demo（Godot 4.6 / GL Compatibility）。复刻的是“画结构 → 规则自动铺砖 → 放置实体并配置属性 → JSON 保存/导出 → 运行预览”的编辑工作流，不是 LDtk 克隆：没有使用 LDtk 的源码、素材、品牌、Logo 或 UI 布局。
 
+## 效果展示
+
 ![总览](docs/shots/01_editor_overview.png)
+
+![02 autotile edges](docs/shots/02_autotile_edges.png)
+
+![03 entity properties](docs/shots/03_entity_properties.png)
+
+![演示 GIF](docs/media/level_editor_10s.gif)
+
+[完整视频（MP4）](docs/media/level_editor_10s.mp4)
 
 ## 能做什么
 

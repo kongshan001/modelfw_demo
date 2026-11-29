@@ -10,7 +10,7 @@
 - headless 自测：86 项检查，末行 `INVENTORY_UI_SMOKE_OK`
 - 真实 GPU 录制：10 秒 1920×1080 MP4（含切页、hover、使用、整理、关/开面板）
 
-## 预览
+## 效果展示
 
 ![背包总览](docs/media/screenshots/01_overview_1920x1080.png)
 
@@ -35,6 +35,8 @@
 - 可移植资产包：[docs/PORTABLE_ASSETS.md](docs/PORTABLE_ASSETS.md)
 - 布局/资产联系表：[docs/media/export/portable_layout_assets.png](docs/media/export/portable_layout_assets.png)
 - 性能与主机信息：[docs/media/fps.txt](docs/media/fps.txt)
+
+![演示 GIF](docs/media/inventory_ui_demo.gif)
 
 ## 运行
 

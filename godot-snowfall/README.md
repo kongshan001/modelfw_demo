@@ -7,9 +7,17 @@ Godot 4.7 + C#）做的 **Godot 4.6 / GDScript 原创复刻**。视频里讲的�
 场景、角色、雪帽、蒙版、雪花图集全部由 `tools/gen_art.py` 程序化生成；
 没有使用任何原游戏素材。
 
+## 效果展示
+
 ![demo](docs/snowfall.gif)
 
 视频版：`docs/snowfall.mp4`（10s，1280×720）。
+
+![01 night](docs/shots/01_night.png)
+
+![02 light snow](docs/shots/02_light_snow.png)
+
+[完整视频（MP4）](docs/snowfall.mp4)
 
 ## 复刻的效果
 

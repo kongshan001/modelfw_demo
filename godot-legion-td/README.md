@@ -8,7 +8,13 @@
 - 目录：`godot-legion-td/`
 - 工作名：Legionfall / 军团陨落（原创）
 
+## 效果展示
+
 ![总览](docs/shots/after/01_overview_1920.png)
+
+![演示 GIF](docs/shots/after/legionfall_after_10s.gif)
+
+[完整视频（MP4）](docs/shots/after/legionfall_after_10s.mp4)
 
 ## 本轮美术 pass（T-20261127-020）
 

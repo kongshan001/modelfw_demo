@@ -8,6 +8,18 @@
 - 目录：`godot-swarm-autobattler/`
 - 工作名：Swarmforge / 群铸（原创）
 
+## 效果展示
+
+![01 shop](docs/shots/01_shop.png)
+
+![02 hundredfold board](docs/shots/02_hundredfold_board.png)
+
+![03 greed tide](docs/shots/03_greed_tide.png)
+
+![演示 GIF](docs/swarmforge_3d_10s.gif)
+
+[完整视频（MP4）](docs/swarmforge_3d_10s.mp4)
+
 ## 30 秒上手
 
 ```bash

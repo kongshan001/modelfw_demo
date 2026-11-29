@@ -2,10 +2,18 @@
 
 原创 Godot 4.6 **治愈系浮空庭园 vertical slice**。视觉语言参考 B 站转发的《feralui》夜景片段：**高层 3/4 俯视的浮岛、冷月与暖灯、苔草/花簇、锦鲤水塘、缓慢环绕**；场景布局、低模资产、UI、角色（苔猫）、茶亭、风铃与交互均为本次原创，不复制原视频的任何场景/物件/角色/UI/素材/品牌。
 
+## 效果展示
+
 ![夜全景](docs/shots/01_night_wide.png)
 
 **10 秒演示视频**：[MP4](docs/media/mosslight_isle_10s.mp4) · [GIF](docs/media/mosslight_isle_10s.gif)  
 1920×1080 截图：[docs/shots/](docs/shots/)（夜全景 / 池水微距 / 猫的交互 / 白昼 / 雨景 / 月树细节 / 风铃交互 / HUD）
+
+![02 night pond](docs/shots/02_night_pond.png)
+
+![03 night cat interaction](docs/shots/03_night_cat_interaction.png)
+
+![演示 GIF](docs/media/readme_preview.gif)
 
 ## 亮点
 

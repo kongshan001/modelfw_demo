@@ -6,9 +6,17 @@
 没有使用视频的 Quark 工程，也没有使用《星之海》的美术/代码；场景、角色、瀑布、
 焦散与泡沫贴图全部由 `tools/gen_art.py` 程序化生成。
 
+## 效果展示
+
 ![demo](docs/sea_water.gif)
 
 视频版：`docs/sea_water.mp4`（7.5s，1280×720）。
+
+![01 day](docs/shots/01_day.png)
+
+![02 night](docs/shots/02_night.png)
+
+[完整视频（MP4）](docs/sea_water.mp4)
 
 ## 复刻的效果
 

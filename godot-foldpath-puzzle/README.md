@@ -6,7 +6,17 @@
 Godot 4.6 · GL Compatibility · 1280×720 逻辑分辨率 · 1920×1080 验收截图
 Intel HD Graphics 6000 实窗 1280×720：正常玩法 83–101 FPS，旋转中 93 FPS，L3 调试叠加 55.9 FPS（并发负载下最低实测 34.7 FPS）；draw calls 147–261
 
+## 效果展示
+
 ![L1 屏幕对齐折环](docs/shots/02_l1_fold_connection.png)
+
+![01 l1 overview](docs/shots/01_l1_overview.png)
+
+![04 l2 walking](docs/shots/04_l2_walking.png)
+
+![演示 GIF](docs/shots/foldpath_demo_10s.gif)
+
+[完整视频（MP4）](docs/shots/foldpath_demo_10s.mp4)
 
 ## 这是什么
 

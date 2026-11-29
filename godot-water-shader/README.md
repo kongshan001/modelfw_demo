@@ -8,6 +8,8 @@
 
 岸线来自手绘像素 mask；运行时按 **16px 格**降采样抠图，用 **2-Pass 8 邻域倒角距离**求连续水深，再用 **预分配队列 BFS** 自动分成海 / 河 / 内陆湖。内陆湖（不贴地图边界）自动关闭海浪与焦散。同一套水面逻辑还复用在雨天低洼积水与雨点涟漪上。
 
+## 效果展示
+
 ![Hero 海岸](docs/shots/art-review/after/01_wide_hero.png)
 
 ![浅滩与双波前](docs/shots/art-review/after/06_shallow_foam.png)
@@ -17,6 +19,10 @@
 ![湖](docs/shots/art-review/after/05_lake_calm.png)
 
 ![雨积水](docs/shots/art-review/after/07_rain_puddles.png)
+
+![演示 GIF](docs/water_shader.gif)
+
+[完整视频（MP4）](docs/water_shader.mp4)
 
 ## 快速运行
 

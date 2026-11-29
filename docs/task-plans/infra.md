@@ -2,6 +2,16 @@
 
 ## 进行中
 
+## T-20261129-002 · 补齐所有任务 README 效果展示（图/GIF）
+- 来源: 飞书消息（2026-11-29，“每个任务目录下的README.md中应该补充gif和图的展示效果”）
+- 类型: infra（文档/展示规范）
+- 目标: 扫描所有任务项目 README，补/规范「效果展示」区：1–3 张关键截图 + 1 个 GIF（无 GIF 从 MP4 转），相对路径；生成媒体索引；无媒体列出不伪造
+- 交付: 各项目 README + `docs/readme-media-index.md` + 预览 GIF；提交推送
+- 约束: 只改 README/索引/预览 GIF；不改代码/玩法；不外链 CDN；WIP/failed 项目标注
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: 65 个项目 README 已补/规范「效果展示」；63 个含截图+GIF（14 个新生成/重制预览 GIF），1 个 WIP 标注（`godot-camera-rain-town`），2 个无媒体明确占位并列入 missing（`portable-core`、`agent-memory-test`）；索引 `docs/readme-media-index.md`；校验：相对链接全部存在，新增 GIF 最大 7.4 MB，未改代码/玩法/数值
+
 ## T-20261127-006 · 实测腾讯 TencentDB Agent Memory（跨会话长期记忆）
 - 来源: 飞书消息（B 站《给 AI 装上长期记忆，腾讯这个框架开源了》，https://b23.tv/mIvaqZU，2026-11-27，37s，UP 你也太不小心了_；简介：腾讯云数据库团队开源 Agent Memory 框架，让 AI 记住跨会话上下文）
 - 类型: infra（AI 框架实测 / 长期记忆）

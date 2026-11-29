@@ -4,7 +4,17 @@ Godot 4.6 原创实现的群体寻路可视化 Demo：**代价场 → 积分场�
 
 参考 B 站视频 [BV12bzZY2EfA《群体寻路与避障：Flow Field 流场寻路算法如何实现群体寻路》](https://www.bilibili.com/video/BV12bzZY2EfA) 的算法讲解与视觉语言（粉色网格 / 青色箭头 / 深青障碍）。代码、场景、UI 全部原创，不包含视频素材或第三方运行库。
 
+## 效果展示
+
 ![流场总览：C 形回廊 + 500 智能体](docs/screenshots/01_flow_500.png)
+
+![02 integration 500](docs/screenshots/02_integration_500.png)
+
+![03 cost edit](docs/screenshots/03_cost_edit.png)
+
+![演示 GIF](docs/video/readme_preview.gif)
+
+[完整视频（MP4）](docs/video/flowfield_demo.mp4)
 
 ## 运行
 

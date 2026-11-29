@@ -4,12 +4,22 @@
 低多边形陶瓷浮岛、粉彩配色、程序化网格/图标/音效，Godot 4.6 / GDScript / **GL Compatibility**，
 1280×720 逻辑分辨率，可 1920×1080。
 
+## 效果展示
+
 ![HueRoll](docs/shots/01_overview.png)
 
 > 10 秒巡览：`docs/hueroll.gif`（960×540） / `docs/hueroll.mp4`（1280×720 / 20fps / 10s）。
 > 机制研究自 B 站《SideStamp》官方预告片（GoodHeartGames，[BV1b8xm6EEX7](https://www.bilibili.com/video/BV1b8xm6EEX7)）。
 > 本工程为**净室实现**：没有使用对方的任何角色、关卡、UI、模型、贴图或视频素材；名称、美术、关卡与代码均为原创。
 > 详见 [CREDITS.md](CREDITS.md)。
+
+![02 dip](docs/shots/02_dip.png)
+
+![03 stamp](docs/shots/03_stamp.png)
+
+![演示 GIF](docs/hueroll.gif)
+
+[完整视频（MP4）](docs/hueroll.mp4)
 
 ## 运行
 

@@ -3,10 +3,20 @@
 **一键生成风格化低模植物：分枝树、竹 / 草、灌木 / 花、岩石 / 地被。**
 参数实时重建，LOD0–2、风动、深度描边、会话画廊，一键导出 Godot 可直接导入的 GLB / seed JSON。
 
+## 效果展示
+
 ![Foliage Forge 桌面版](media/foliage-forge-tree-1920x1080.png)
 
 > 净室原创：只参考“一键生成风格化植物”的抽象功能，不包含参考工具的非商业代码、模型、贴图、预设或 UI。
 > 运行时无 CDN、无网络请求、无第三方贴图；three.js r180 本地 vendored（MIT）。
+
+![foliage-forge-bamboo-1920x1080](media/foliage-forge-bamboo-1920x1080.png)
+
+![foliage-forge-bush-1920x1080](media/foliage-forge-bush-1920x1080.png)
+
+![演示 GIF](media/foliage-forge-10s.gif)
+
+[完整视频（MP4）](media/foliage-forge-10s.mp4)
 
 ---
 

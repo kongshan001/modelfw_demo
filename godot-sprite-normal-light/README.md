@@ -9,7 +9,17 @@
 - 美术 320×180 世界像素，`Camera2D.zoom = 4` → 1280 下 1 美术像素 = 4 屏幕像素，1920 下 6 屏幕像素。
 - 所有精灵/高度图/法线图均为本项目原创，由 `tools/gen_assets.py` 固定种子生成；没有引入第三方运行时依赖。
 
+## 效果展示
+
 ![灯影工坊 UI](docs/shots/01_ui_shader.png)
+
+![02 normal on](docs/shots/02_normal_on.png)
+
+![03 normal off](docs/shots/03_normal_off.png)
+
+![演示 GIF](docs/sprite_normal_light.gif)
+
+[完整视频（MP4）](docs/sprite_normal_light.mp4)
 
 ## 运行
 

@@ -6,9 +6,17 @@ Blender 程序化角色（非 chibi，约 6.5 头身）+ Godot 4.6 第三人称�
 > **原创声明**：不是《龙珠》悟空的复刻。没有复制任何版权角色的脸、发型轮廓、服装、标志或 UI。
 > 只借鉴“银白极意气质”这一通用视觉语汇；角色/剧情元素取自公有领域《西游记》，造型与贴图均为本项目原创。
 
+## 效果展示
+
+![实机战斗](docs/shots/00_readme_gameplay.png)
+
+![蓄力冲击](docs/shots/00_readme_impact.png)
+
 ![gameplay](docs/wukong_ultimate.gif)
 
 > 8 秒实机录屏：`docs/wukong_ultimate.mp4`（1280×720，H.264）；GIF 同名。逐帧源在 `/tmp/wukong_ult_gif/`（由工具脚本生成）。
+
+[完整视频（MP4）](docs/wukong_ultimate.mp4)
 
 ## 跑起来
 

@@ -22,6 +22,18 @@
 | 稳定性 | headless / 真实 GPU 启动 0 ERROR；真实 GPU smoke 111 项全过，末行 `CULTIVATION_SMOKE_OK` |
 | 证据 | 11 张竖屏截图（9×1080×2400 + 2×720×1600）、2 个 MP4（12s/13s）、1 个 GIF（13s）、5 份日志 |
 
+## 效果展示
+
+![01 gameplay 1080x2400](docs/shots/01_gameplay_1080x2400.png)
+
+![01 title 1080x2400](docs/shots/01_title_1080x2400.png)
+
+![02 battle w1 1080x2400](docs/shots/02_battle_w1_1080x2400.png)
+
+![演示 GIF](docs/shots/battle_boss_13s.gif)
+
+[完整视频（MP4）](docs/shots/battle_boss_13s.mp4)
+
 ## 2. 打开与操作
 
 ```bash

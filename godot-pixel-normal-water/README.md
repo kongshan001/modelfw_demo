@@ -17,6 +17,18 @@ CanvasItem 法线受光，把路边建筑、枫树、松树、石头照出真实
 
 ---
 
+## 效果展示
+
+![01 night wide](docs/shots/01_night_wide.png)
+
+![02 tavern normal light](docs/shots/02_tavern_normal_light.png)
+
+![03 tavern light flip](docs/shots/03_tavern_light_flip.png)
+
+![演示 GIF](docs/readme_preview.gif)
+
+[完整视频（MP4）](docs/normal_water.mp4)
+
 ## 运行
 
 ```bash

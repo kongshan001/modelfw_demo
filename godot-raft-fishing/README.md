@@ -4,7 +4,17 @@
 
 > 名字、角色、木筏、UI、文案、音效全部原创。机制参考只在 B 站 devlog 中看到的“自瞄 + 追踪 + 自动存取”思路，没有复制原作名称、界面、美术或任何素材。参考链接见 [assets/CREDITS.md](assets/CREDITS.md)。
 
+## 效果展示
+
 ![自动锁定](docs/shots/02_auto_lock.png)
+
+![01 arrival](docs/shots/01_arrival.png)
+
+![03 hook flight](docs/shots/03_hook_flight.png)
+
+![演示 GIF](docs/driftwood_cove.gif)
+
+[完整视频（MP4）](docs/driftwood_cove.mp4)
 
 ## 运行
 

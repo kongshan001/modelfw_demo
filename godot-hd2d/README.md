@@ -12,6 +12,18 @@
 
 ---
 
+## 效果展示
+
+![03 focus high](docs/shots/03_focus_high.png)
+
+![05 light angle](docs/shots/05_light_angle.png)
+
+![06 night](docs/shots/06_night.png)
+
+![演示 GIF](docs/hd2d_demo.gif)
+
+[完整视频（MP4）](docs/hd2d_demo.mp4)
+
 ## 运行
 
 ```bash

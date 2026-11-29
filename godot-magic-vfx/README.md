@@ -7,6 +7,16 @@ Godot 4.6（GL Compatibility）的 3D 魔法发射特效 demo。按 B 站中配�
 
 ---
 
+## 效果展示
+
+![05 flight arcane](docs/shots/05_flight_arcane.png)
+
+![09 three spells](docs/shots/09_three_spells.png)
+
+![演示 GIF](docs/magic_vfx_demo.gif)
+
+[完整视频（MP4）](docs/magic_vfx_demo.mp4)
+
 ## 运行
 
 ```bash

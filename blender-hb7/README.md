@@ -5,12 +5,18 @@
 这条链路就是视频里 Fable 5.2 / Claude 通过 BlenderMCP 做的事——只是本次直接跑 `bpy`，
 不需要手点 Blender 界面。
 
+## 效果展示
+
 ![poster](docs/poster.png)
 
 - 视频：`docs/hb7_core.mp4`（10s，960×540，24fps）
 - GIF：`docs/hb7_core.gif`
 - 工程：`hb7_core.blend`（可由 Blender 3.4.1 打开继续改）
 - 构建脚本：`scripts/build_scene.py`
+
+![演示 GIF](docs/hb7_core.gif)
+
+[完整视频（MP4）](docs/hb7_core.mp4)
 
 ## 这台机器的特殊情况
 

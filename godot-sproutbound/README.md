@@ -4,9 +4,17 @@
 
 > **原创声明**：本作只把 B 站参考视频当作“AI 辅助开发 3D 游戏”的类型研究；没有复制视频中的角色、蘑菇、场景、UI、图标、品牌或任何生成素材。角色 / 菌怪 / 草甸 / 石拱门 / UI / 特效 / 代码均为本项目程序化原创。参考视频：*Claude + Codex + Godot，3小时25分钟做出一款3D游戏！*（BV1Z8yCz2Er7）。详见 [`CREDITS.md`](CREDITS.md)。
 
-![gameplay](docs/media/sproutbound_10s.gif)
+## 效果展示
 
-> 10 秒实机录屏：`docs/media/sproutbound_10s.mp4`（1280×720，H.264，20fps 源帧）；GIF 为同源 960×540 / 12fps。画面为脚本化机位 + 真实运行 / 真实渲染，不是后期合成。
+![草甸全景](docs/shots/00_readme_meadow.png)
+
+![战斗瞬间](docs/shots/00_readme_combat.png)
+
+![gameplay](docs/media/readme_preview.gif)
+
+> 10 秒实机录屏：`docs/media/sproutbound_10s.mp4`（1280×720，H.264，20fps 源帧）；上方为同源 720 宽 / 10fps 预览，完整 GIF 见 `docs/media/sproutbound_10s.gif`。画面为脚本化机位 + 真实运行 / 真实渲染，不是后期合成。
+
+[完整视频（MP4）](docs/media/sproutbound_10s.mp4)
 
 ## 玩起来
 

@@ -4,9 +4,17 @@
 
 > **原创声明**：本作与“Opus 5.5 长安城动作游戏”原作者无关；没有使用原作者或原游戏任何角色、名字、剧情、模型、动画、音频、UI、场景素材。玩法/节奏仅作类型研究。角色网格使用 **CC0 KayKit Adventurers** 并重新着色/加原创道具；场景、剧情、UI、代码、特效均为本项目原创。详见 [`CREDITS.md`](CREDITS.md)。
 
+## 效果展示
+
+![夜街战斗](docs/shots/00_readme_combat.png)
+
+![Boss 战](docs/shots/00_readme_boss.png)
+
 ![gameplay](docs/gameplay.gif)
 
 > 10 秒实机录屏：`docs/gameplay.mp4`（1280×720 H.264）；GIF 为同源 960×540 / 12fps。GIF 是脚本化镜头（真实运行、真实渲染），用于展示夜街 → 3 连 → 翻滚 → Boss 熄灯 → 结算。
+
+[完整视频（MP4）](docs/gameplay.mp4)
 
 ## 玩起来
 

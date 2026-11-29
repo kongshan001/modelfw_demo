@@ -18,6 +18,18 @@ B 站《自制Blender动捕插件，免费分享》里的插件是 **Pose_AI**�
 - 质量：可辨认的走路，但 chibi 比例下前倾/屈膝、无 foot IK、手指未映射 → **原型/previs 级，不是生产级**。
 - 数字属于“同款 fast-mode 模型 + 本仓库重定向管线”，不是 Pose_AI 本体指标。
 
+## 效果展示
+
+![godot walk phases](screenshots/godot_walk_phases.png)
+
+![godot bones 1280](screenshots/godot_bones_1280.png)
+
+![godot walk front 1280](screenshots/godot_walk_front_1280.png)
+
+![演示 GIF](recordings/godot_mediapipe_walk_small.gif)
+
+[完整视频（MP4）](recordings/godot_mediapipe_walk.mp4)
+
 ## 快速开始
 
 ```bash

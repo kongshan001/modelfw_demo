@@ -8,6 +8,16 @@
 - `WASD` 移动，`Shift` 奔跑，`Space` 跳舞（三个角色；Michelle 原生 SambaDance，Soldier 离线 bake，Xbot 运行时 simple 重定向），`Tab` 切换角色
 - 状态机：`Idle / Walk / Run / Dance`
 
+## 效果展示
+
+![01 swap](docs/shots/01_swap.png)
+
+![02 dance showcase](docs/shots/02_dance_showcase.png)
+
+![03 all dances](docs/shots/03_all_dances.png)
+
+![演示 GIF](docs/all_dances_demo.gif)
+
 ## 运行
 
 ```bash

@@ -4,10 +4,16 @@
 
 参考 B 站视频 [BV1kPxP6jEbr](https://www.bilibili.com/video/BV1kPxP6jEbr)《Godot等距视角地牢Demo_技术拆解》与 Godot 官方 demo 仓库 `2d/isometric` 的五个技术点重新实现；美术和代码都是本仓库自己的，没有拷贝官方素材。
 
+## 效果展示
+
 ![gameplay](docs/iso_slice.gif)
 
 > 6 秒脚本演示：绕到残墙后 → 被墙挡住 → 关掉 F1 穿帮 → 关灯 → 走回烛光下。
 > 同内容视频版：`docs/iso_slice.mp4`（831 KB，GIF 为 4.6 MB）。
+
+![05 front wall](docs/shots/05_front_wall.png)
+
+[完整视频（MP4）](docs/iso_slice.mp4)
 
 ## 运行
 

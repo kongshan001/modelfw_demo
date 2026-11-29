@@ -7,6 +7,16 @@
 > 只分析参考视频的构图、光照和节奏；没有使用视频里的任何素材或代码。
 > 这是一个风格化重做，不是逐帧 1:1 复刻。
 
+## 效果展示
+
+![garden dusk](docs/media/garden_dusk.png)
+
+![garden lamps](docs/media/garden_lamps.png)
+
+![garden night](docs/media/garden_night.png)
+
+![演示 GIF](docs/media/garden_timelapse.gif)
+
 ## 运行
 
 ```bash

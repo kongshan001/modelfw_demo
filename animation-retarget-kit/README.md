@@ -8,6 +8,16 @@
 - **可验收**：骨架/骨骼/尺寸/T-pose 检查 + 目标骨长漂移检测（抓拉伸）；
 - **开箱示例**：Soldier → Michelle Walk，`examples/soldier_to_michelle/`。
 
+## 效果展示
+
+![01 retargeted michelle](docs/shots/01_retargeted_michelle.png)
+
+![02 walk mid](docs/shots/02_walk_mid.png)
+
+![03 walk late](docs/shots/03_walk_late.png)
+
+![演示 GIF](examples/soldier_to_michelle/preview.gif)
+
 ## 依赖
 
 | 依赖 | 版本 | 说明 |

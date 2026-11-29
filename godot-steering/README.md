@@ -3,9 +3,17 @@
 > 群体寻路与避障 · Godot 4.6 可交互复刻
 > 参考视频：B 站 **BV1yCqfYuEh1**《〈群体寻路与避障〉Steering Behavior 转向行为如何实现避障智能体》（仅研究引用，无素材复制）。
 
+## 效果展示
+
 ![群体绕障](docs/screenshots/01_video_flow_1080p.png)
 
 **10 秒演示**：[MP4](docs/media/steering_tour_10s.mp4) · [GIF](docs/media/steering_tour_10s.gif)
+
+![02 ui 1080p](docs/screenshots/02_ui_1080p.png)
+
+![03 chase 1080p](docs/screenshots/03_chase_1080p.png)
+
+![演示 GIF](docs/media/steering_tour_10s.gif)
 
 ## 这是什么
 

@@ -8,11 +8,17 @@
 的代码、材质、模型、品牌或 “The infinite ride” 文案**。Demo 使用原创标题
 **ENDLESS DRIFT**。
 
+## 效果展示
+
 ![final](app/docs/screenshot.png)
 
 - 视频：`app/docs/demo.mp4`（8.6s，1280×720，真实 Chrome GPU 录制）
 - 截图：`app/docs/screenshot.png`
 - 应用：`app/`（Three.js r180，静态 ES modules，无构建步骤）
+
+![演示 GIF](app/docs/readme_preview.gif)
+
+[完整视频（MP4）](app/docs/demo.mp4)
 
 ## 运行
 

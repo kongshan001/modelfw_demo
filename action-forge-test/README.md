@@ -16,6 +16,18 @@ action-forge-test/
 └── docs/action-forge-test.md
 ```
 
+## 效果展示
+
+![t023 dance 1920](screenshots/t023_dance_1920.png)
+
+![t023 walk duo 1920](screenshots/t023_walk_duo_1920.png)
+
+![t013 godot front 1920](screenshots/t013_godot_front_1920.png)
+
+![演示 GIF](recordings/t023_idol_dance.gif)
+
+[完整视频（MP4）](recordings/t023_idol_dance.mp4)
+
 ## 快速运行
 
 ```bash

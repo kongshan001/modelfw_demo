@@ -3,11 +3,15 @@
 原创、英雄比例的程序化角色：**银白后掠尖发、银白斗气+浮空碎石气质、赤膊肌肉躯干、破损橙裤、蓝腰带/护腕/靴、猴脸/尾巴/金箍/背棍**。
 不是《龙珠》悟空复刻；没有复制任何具体版权角色的脸、发型轮廓、服装或标志。
 
+## 效果展示
+
 ![front](docs/poster_front.png)
 
 | 蓄力 | 放波 |
 | --- | --- |
 | ![charge](docs/poster_charge.png) | ![cast](docs/poster_cast.png) |
+
+![演示 GIF](docs/readme_preview.gif)
 
 ## 文件
 

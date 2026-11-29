@@ -4,6 +4,8 @@
 用金币把转轮的概率掰向自己。Godot 4.6 / GDScript，1280×720，**GL Compatibility**，
 全部像素图形与音效在运行时程序化生成。
 
+## 效果展示
+
 ![Reelward](docs/reelward.gif)
 
 > 视频版：`docs/reelward.mp4`（10 秒，1280×720 / 20fps）。
@@ -27,6 +29,8 @@
 
 更多 after 截图：`docs/shots/02_spin.png`、`06_win.png`、`07_lose.png`。
 第 1 轮的 GIF/MP4 快照保留在 `docs/before/reelward_v1.*`。
+
+[完整视频（MP4）](docs/reelward.mp4)
 
 ## 运行
 

@@ -9,7 +9,17 @@ Godot 4.6（GL Compatibility）的 **波函数坍缩（WFC）随机地图生成*
 片尾另有 3D 城镇生成效果；本工程按 **2D 庭院瓦片** 重新实现交互版，**没有复制视频画面或素材**。
 逐帧取证、算法结构、与视频差异和性能取舍见 [docs/TECH.md](docs/TECH.md)。
 
+## 效果展示
+
 ![成品地图 · 1920×1080](docs/shots/05_finished_map_1920.png)
+
+![01 superposition 1920](docs/shots/01_superposition_1920.png)
+
+![03 backtrack 1920](docs/shots/03_backtrack_1920.png)
+
+![演示 GIF](docs/wfc_garden.gif)
+
+[完整视频（MP4）](docs/wfc_garden.mp4)
 
 ## 运行
 

@@ -2,9 +2,17 @@
 
 用 [PixelFX](https://github.com/patch-gg/pixelfx)（MIT）的透明 sprite sheet，在 **Godot 4.6** 里做的可交互像素特效 playground：**挥剑、火球、冰冻、捡金币**。场景、木桩、骑士、HUD 均为原创代码绘制；PixelFX 只提供导出后的特效帧。
 
+## 效果展示
+
 ![overview](docs/shots/00_overview.png)
 
 > 四组特效各一段 + 连招的 10 秒演示：[`docs/pixel_vfx_demo.mp4`](docs/pixel_vfx_demo.mp4) · [`docs/pixel_vfx_demo.gif`](docs/pixel_vfx_demo.gif)
+
+![01 slash](docs/shots/01_slash.png)
+
+![02 fireball](docs/shots/02_fireball.png)
+
+![演示 GIF](docs/pixel_vfx_demo.gif)
 
 ## 运行
 

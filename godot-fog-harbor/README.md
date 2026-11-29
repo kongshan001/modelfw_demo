@@ -9,6 +9,8 @@
 
 > 原创声明：本作只借鉴“搜打撤”这一通用玩法循环，灵感来自一条公开视频的玩法描述（见 [CREDITS.md](CREDITS.md)）。**没有**使用原作者的名称、角色、素材、UI、Logo 或画面；本项目的所有图形/文案均为程序化原创或引擎内置。
 
+## 效果展示
+
 ![雾港地图](docs/shots/02_map_1920x1080.png)
 
 | 搜箱 | 交火 |
@@ -26,6 +28,8 @@
 - **10 秒实机 MP4**：[docs/fog_harbor_demo.mp4](docs/fog_harbor_demo.mp4)（1920×1080，30fps）
 - **GIF**：[docs/fog_harbor_demo.gif](docs/fog_harbor_demo.gif)（960 宽，12fps）
 - 全部截图：[docs/shots/](docs/shots/)
+
+![演示 GIF](docs/fog_harbor_demo.gif)
 
 ## 跑起来
 

@@ -8,9 +8,17 @@ Godot 4.6 / GL Compatibility / 2D 像素 / 640×360 内部画布，1280×720 与
 **R8 高度图**做 2.5D 接收面遮挡；影长在 **3H 的 60%** 处进入软膝；21:00 冷蓝月影与
 暖黄路灯照明池同时成立。
 
+## 效果展示
+
 ![dusk](docs/shots/03_dusk_clean.png)
 
 ![night 21:00](docs/shots/04_night_2100_clean.png)
+
+![01 0800 clean](docs/shots/01_0800_clean.png)
+
+![演示 GIF](docs/sun_moon_shadows.gif)
+
+[完整视频（MP4）](docs/sun_moon_shadows.mp4)
 
 ## 操作
 

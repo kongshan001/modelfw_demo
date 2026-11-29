@@ -4,6 +4,18 @@ Godot 4.6 / GL Compatibility 的可交互 Voronoi 焦散实验。用 **特征点
 
 所有代码、网格、材质、贴图、UI 都是本任务原创；公开教程只用于理解算法与视觉语言，没有复制作者场景、素材或代码。参考说明见 [CREDITS.md](CREDITS.md) 与 [docs/迭代记录.md](docs/迭代记录.md)。
 
+## 效果展示
+
+![01 pool caustics](docs/screenshots/01_pool_caustics.png)
+
+![02 boulder detail](docs/screenshots/02_boulder_detail.png)
+
+![03 single cell](docs/screenshots/03_single_cell.png)
+
+![演示 GIF](docs/readme_preview.gif)
+
+[完整视频（MP4）](docs/pool_caustics_10s.mp4)
+
 ## 快速运行
 
 ```bash

@@ -9,11 +9,19 @@
 - 动态雾：角色移动时清出局部雾区（雾片淡出/推开、雾层遮罩、近身雾粒子淡出、雾浪/足迹），停下 1.6s 平滑恢复；远处雾保持
 - 性能：Intel HD Graphics 6000 实测第三人称行走高质量 720p **36fps（昼）/ 37fps（夜）**，1080p 窗口 **33fps**；详见 [docs/fps_interaction.txt](docs/fps_interaction.txt)
 
+## 效果展示
+
 ![第三人称行走驱散浓雾](docs/shots/10_character_walk_clear_1920x1080.png)
 
 媒体：[MP4](docs/fog_interaction_demo.mp4) · [GIF](docs/fog_interaction_demo.gif) · 1920×1080 截图在 [docs/shots/](docs/shots/)。父任务（纯雾景）的媒体仍保留：[MP4](docs/fog_atmosphere_demo.mp4) · [GIF](docs/fog_atmosphere_demo.gif)。
 
 角色/交互截图：09 静止浓雾 · 10 行走清雾 · 11 停下恢复 · 12/13 半径 2m/10m · 14 F1 调试环 · 15 夜雾 + 灯笼 · 16 俯瞰清雾范围。
+
+![01 day mist dense 1920x1080](docs/shots/01_day_mist_dense_1920x1080.png)
+
+![02 day mist light 1920x1080](docs/shots/02_day_mist_light_1920x1080.png)
+
+![演示 GIF](docs/readme_preview.gif)
 
 ## 运行
 

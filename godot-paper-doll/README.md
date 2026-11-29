@@ -3,7 +3,17 @@
 Godot 4.6 / 2D / GL Compatibility / 1280×720 的原创纸偶换装与 4×4 阵容演示。
 全部角色、服装、武器与界面绘制均由 GDScript 程序化生成，不依赖任何外部贴图或第三方运行时库。
 
+## 效果展示
+
 ![试衣镜](docs/shots/01_studio.png)
+
+![02 wardrobe](docs/shots/02_wardrobe.png)
+
+![03 actions](docs/shots/03_actions.png)
+
+![演示 GIF](docs/paperdoll.gif)
+
+[完整视频（MP4）](docs/paperdoll.mp4)
 
 ## 能玩什么
 

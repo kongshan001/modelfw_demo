@@ -13,6 +13,18 @@
 
 ---
 
+## 效果展示
+
+![01 surface wide](docs/shots/01_surface_wide.png)
+
+![02 fish school](docs/shots/02_fish_school.png)
+
+![03 underwater](docs/shots/03_underwater.png)
+
+![演示 GIF](docs/water_fish.gif)
+
+[完整视频（MP4）](docs/water_fish.mp4)
+
 ## 运行
 
 ```bash

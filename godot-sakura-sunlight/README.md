@@ -20,6 +20,18 @@
 
 ---
 
+## 效果展示
+
+![01 0800](docs/shots/01_0800.png)
+
+![02 noon](docs/shots/02_noon.png)
+
+![03 1600](docs/shots/03_1600.png)
+
+![演示 GIF](docs/sakura_sunlight.gif)
+
+[完整视频（MP4）](docs/sakura_sunlight.mp4)
+
 ## 运行
 
 ```bash

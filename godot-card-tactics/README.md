@@ -4,7 +4,17 @@
 >
 > 玩法灵感来源 **Duelyst**（Counterplay Games）。本项目不是 Duelyst 的重制或官方产品，不使用其名称/Logo 作为品牌；所有 GDScript 代码与 UI 布局为原创，美术为 CC0 1.0 资产子集（来源与 commit 见 [CREDITS.md](CREDITS.md)）。
 
+## 效果展示
+
 ![棋盘](docs/shots/01_board.png)
+
+![02 hand](docs/shots/02_hand.png)
+
+![03 attack](docs/shots/03_attack.png)
+
+![演示 GIF](docs/card_tactics.gif)
+
+[完整视频（MP4）](docs/card_tactics.mp4)
 
 ## 快速开始
 

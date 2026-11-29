@@ -16,6 +16,18 @@ B 站教程《unity中怎么做出雨天积水？我教你！》里的*技术与
 
 ---
 
+## 效果展示
+
+![01 filling rain](docs/shots/01_filling_rain.png)
+
+![02 full reflection](docs/shots/02_full_reflection.png)
+
+![03 draining](docs/shots/03_draining.png)
+
+![演示 GIF](docs/rain_puddles.gif)
+
+[完整视频（MP4）](docs/rain_puddles.mp4)
+
 ## 运行
 
 ```bash

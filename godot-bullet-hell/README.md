@@ -3,9 +3,17 @@
 原创 Godot 4.6 弹幕射击 vertical slice：10 种数据驱动弹幕、3 阶段 Boss 时间轴、1200 弹压力测试、固定 seed 可复现。  
 视觉语言参考 B 站教程《Godot 弹幕怎么做？从一颗子弹到 10 种弹幕》的“方向 / 速度 / 行为”拆解，**未复制视频画面、代码、角色、UI 或音乐**；角色、贴图、弹幕与 UI 全部为本项目程序化原创。详见 [CREDITS.md](CREDITS.md)。
 
+## 效果展示
+
 ![10 patterns](docs/media/00_pattern_sheet.jpg)
 
 **10 秒展示视频**：[scarlet_orbit_10s_1080p.mp4](docs/media/scarlet_orbit_10s_1080p.mp4) · [GIF 预览](docs/media/scarlet_orbit_10s_800.gif)
+
+![01 pattern p01 single](docs/media/01_pattern_p01_single.png)
+
+![02 pattern p02 fan3](docs/media/02_pattern_p02_fan3.png)
+
+![演示 GIF](docs/media/scarlet_orbit_10s_800.gif)
 
 ---
 

@@ -8,7 +8,17 @@
 > 没有使用《Memoria Wake》或其他商业作品的角色、场景、名称、UI、素材、剧情或音乐。
 > 角色模型为 KayKit **CC0**，详见 [CREDITS.md](CREDITS.md)。
 
+## 效果展示
+
 ![弹反窗口](docs/shots/02_parry_window.png)
+
+![01 awakening court](docs/shots/01_awakening_court.png)
+
+![03 riposte](docs/shots/03_riposte.png)
+
+![演示 GIF](docs/dream_parry.gif)
+
+[完整视频（MP4）](docs/dream_parry.mp4)
 
 ## 运行
 

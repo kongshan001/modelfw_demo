@@ -4,11 +4,17 @@
 
 2026-11-26 岸线整改（T-20261126-021）：加入 **1024² 岸距场（SDF）**、**透明浅水（真实沙底/礁石透出）**、湿沙/水线暗带、2–3 条不规则泡沫带（成团/孔洞/拍岸涨落）、礁石湿岩基座 + 泡沫环；水下地形加密并延伸到 72 m，焦散改为细线光网。下方为同机位 before/after。
 
+## 效果展示
+
 ![shore before after](docs/shots/compare_shore_detail.jpg)
 ![wide before after](docs/shots/compare_wide.jpg)
 
 ![wide](docs/shots/01_wide_topdown.png)
 ![horizon](docs/shots/02_horizon.png)
+
+![演示 GIF](docs/ocean_v2.gif)
+
+[完整视频（MP4）](docs/ocean_v2.mp4)
 
 ## 运行
 

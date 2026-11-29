@@ -8,6 +8,18 @@
 
 ---
 
+## 效果展示
+
+![01-upload](docs/media/01-upload.png)
+
+![02-results](docs/media/02-results.png)
+
+![03-reputation](docs/media/03-reputation.png)
+
+![演示 GIF](docs/media/product-scout-demo.gif)
+
+[完整视频（MP4）](docs/media/product-scout-demo.mp4)
+
 ## 快速开始
 
 要求：Node.js ≥ 20（本项目在 Node 22 验证），一个现代浏览器。

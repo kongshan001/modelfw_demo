@@ -7,7 +7,17 @@ Godot 4.6（GL Compatibility）的海面 + 木筏效果研究。窗口 1280×720
 配方与视觉语言。**没有使用视频的任何画面、素材或工程文件**；代码、shader、木筏/角色
 模型和贴图全部由本工程程序化生成。
 
+## 效果展示
+
 ![晚霞全景](docs/shots/01_sunset_wide.png)
+
+![02 sunset reflection](docs/shots/02_sunset_reflection.png)
+
+![03 noon clear](docs/shots/03_noon_clear.png)
+
+![演示 GIF](docs/readme_preview.gif)
+
+[完整视频（MP4）](docs/pixel_ocean.mp4)
 
 ## 运行
 

@@ -2,6 +2,8 @@
 
 一个 **Godot 4.6 的极简 3D 垂直切片**，专门用来验证“AI 做游戏”的工作流：Codex 做设计、Claude Code 实现、gda 做运行时/截图验证。所有模型都是程序化几何，没有外部资产。
 
+## 效果展示
+
 ![gameplay](docs/gameplay.gif)
 
 > 7s / 1280×720 / 15fps：标题 → 走到第一个 core → 收集反馈 → 传送门 → 胜利。
@@ -9,6 +11,8 @@
 ![bowling](docs/bowling.gif)
 
 > 4s：按 Q 扔出头，撞倒 3 个球瓶，`PINS 3/3` + `STRIKE!`。
+
+![preview play](docs/preview_play.png)
 
 ## 运行
 

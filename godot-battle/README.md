@@ -11,6 +11,16 @@
 - 调试工具包括 F1 控制台、F3 状态浮层、F6/F7 单步、录像 dump/replay、快照校验与黄金回放。
 - 角色、战场背景与面板为项目内原创的程序化 Q 版绘制；指令/状态图标来自 game-icons.net（CC BY 3.0）。来源见 `assets/art/CREDITS.md`；AI 角色立绘接入点留在 `assets/visuals/visual_catalog.json`。
 
+## 效果展示
+
+![01 battle hud](docs/shots/01_battle_hud.png)
+
+![02 intro dialogue](docs/shots/02_intro_dialogue.png)
+
+![03 victory panel](docs/shots/03_victory_panel.png)
+
+![演示 GIF](docs/shots/readme_preview.gif)
+
 ## 环境要求
 
 - Godot **4.6 stable**（实测 `4.6.stable.official.89cea1439`）。

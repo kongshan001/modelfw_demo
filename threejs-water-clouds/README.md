@@ -8,11 +8,21 @@ glitter path, and a raymarched cumulus sky.
 No build step, no CDN, no runtime network. Three.js r180 is vendored in
 `vendor/`; the sky, cloud, water, island and ship are generated in code.
 
+## 效果展示
+
 ![Sunset](../docs/shots/waterpro-clouds-sunset.png)
 
 *Day / sunset / dusk and a 7.5 s clip: `../docs/shots/waterpro-clouds-day.png`,
 `../docs/shots/waterpro-clouds-dusk.png`, `../docs/waterpro-clouds-demo.mp4`,
 `../docs/waterpro-clouds-demo.gif`.*
+
+![waterpro-clouds-day](../docs/shots/waterpro-clouds-day.png)
+
+![waterpro-clouds-dusk](../docs/shots/waterpro-clouds-dusk.png)
+
+![演示 GIF](docs/readme_preview.gif)
+
+[完整视频（MP4）](../docs/waterpro-clouds-demo.mp4)
 
 ## Run
 

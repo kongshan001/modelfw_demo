@@ -2,7 +2,17 @@
 
 **把单文件 HTML 塔防《余烬堡》完整移植到 Godot 4.6 的 3D 低模版本：2 张地图、4 种塔、5 种敌人（含 Boss）、12 波、AI 指挥官可无人值守守完两图。**
 
+## 效果展示
+
 ![第 11 波战斗](captures/05-wave-combat.png)
+
+![06-frost-assault](captures/06-frost-assault.png)
+
+![07-boss-wave](captures/07-boss-wave.png)
+
+![演示 GIF](captures/emberhold3d-demo.gif)
+
+[完整视频（MP4）](captures/emberhold3d-demo.mp4)
 
 ## 直接运行
 

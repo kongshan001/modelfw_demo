@@ -6,7 +6,17 @@
 
 > 视觉语言与技术方向参考 B 站 BV1sEpE6pEWK（UP timbercyke，Godot 实时像素风废墟花园）。**没有复制**参考视频的场景布局、角色、贴图、模型、UI 或品牌；本项目全部几何/材质/角色/UI 均为程序化原创，参考只用于确认「黄昏→深夜、路灯/萤火渐亮、水/云影/光束、像素化」这些方向。
 
+## 效果展示
+
 ![综合展示](docs/shots/00_contact_sheet_1920.png)
+
+![01 dusk thirdperson](docs/shots/01_dusk_thirdperson.png)
+
+![02 sunset beams](docs/shots/02_sunset_beams.png)
+
+![演示 GIF](docs/media/dusk_cloister.gif)
+
+[完整视频（MP4）](docs/media/dusk_cloister.mp4)
 
 ## 快速运行
 

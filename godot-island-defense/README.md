@@ -3,10 +3,16 @@
 原创极简实时岛屿防守 vertical slice。率三支小队在低多边形海岛上布防，迎击从海上登陆的海掠者，靠兵种克制、高差和房屋防线撑过波次。
 Godot 4.6 / GL Compatibility / 1280×720 逻辑画布 / 1920×1080 截图与视频。
 
+## 效果展示
+
 ![开场](docs/shots/01_intro_1920x1080.png)
 ![布防](docs/shots/02_deployment_1920x1080.png)
 ![接战与克制](docs/shots/04_counter_1920x1080.png)
 ![房屋受击](docs/shots/05_house_under_attack_1920x1080.png)
+
+![演示 GIF](docs/mistbound_watch_demo.gif)
+
+[完整视频（MP4）](docs/mistbound_watch_demo.mp4)
 
 ## 运行
 
