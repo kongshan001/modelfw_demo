@@ -183,7 +183,8 @@ ffmpeg -i ref.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" -frames:v 1 contact.png
 - **实例化/批处理**：Swarmforge 单位用扁平 `Packed*Array` + 空间哈希 + MultiMesh；battle 视图 9 个子节点，100/1000/3000 不变。【事实】
 - **固定步长**：Legionfall 压测用 `game.set_process(false)` + 每帧 `advance(1/60)`，低帧时游戏时间变慢但每帧成本满额，计数可复现。【事实】
 - **Godot 4.6 坑**：`:=` 对未类型化 `Array/Dictionary`/`Node` 属性推断会直接 Parse Error；先跑 `godot --headless --editor --quit` 注册 `class_name`。【事实】
-- **Gate**：headless `--quit-after 600` 0 ERROR；smoke 末行通过；固定种子；文件所有权已声明。
+- **技能路由**：写代码前先走 `.claude/skills/gamedev-router/SKILL.md`，识别引擎/版本，选 **2–3 个 active skills** 并读 `SKILL.md`；不批量加载 79 个，不激活不用的引擎。Godot 4.6 与 three.js r180 的版本差异见 [`game-dev-skill-router.md`](game-dev-skill-router.md)。【建议】
+- **Gate**：headless `--quit-after 600` 0 ERROR；smoke 末行通过；固定种子；文件所有权已声明；result 记录实际 skill。
 
 ### 2.5 真实 GPU 证据/QA
 
@@ -579,10 +580,12 @@ node foliage-forge/tests/web-check.js
 - [ ] 目标玩家、核心动词、MVP、非目标、验收口径已写
 - [ ] 目标分辨率/设备/性能预算已写（默认 1280×720 最低、1920×1080 目标、Intel HD 6000 30fps+）
 - [ ] 任务 JSON 的 `category`/`plan_file`/`agent`/`commit_paths` 已填；follow-up 带 `parent`/`followup_of`/`root_task`/`context_paths`
+- [ ] 游戏任务已把 `gamedev-router` → 2–3 个 active skills 的约束写进 prompt；版本核对（Godot 4.6 / three r180）已看
 
 **B. 实现中（G1/G2）**
 
 - [ ] 逻辑/视图分离；固定种子；headless 可跑
+- [ ] 已读 `gamedev-router` + 2–3 个 active `SKILL.md`；没有批量加载/加载未激活引擎
 - [ ] smoke 覆盖核心循环/输入/重开/边界；末行 `*_SMOKE_OK`
 - [ ] 真实 GPU 启动 0 ERROR；console 0 SCRIPT ERROR
 - [ ] 性能工具：vsync off、预热 60 帧、8s 采样、P95/P99/dc/对象数/loadavg
@@ -792,6 +795,7 @@ node foliage-forge/tests/web-check.js
 - MediaPipe: <https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker>
 - three.js: <https://threejs.org/>
 - Tripo: <https://www.tripo3d.ai/>
+- awesome-gamedev-agent-skills（Apache-2.0，vendor commit `c6ca6c4`）: <https://github.com/gamedev-skills/awesome-gamedev-agent-skills>
 
 ### 9.3 标注说明
 
@@ -810,7 +814,7 @@ node foliage-forge/tests/web-check.js
 3. 规格/MVP：核心循环、非目标、验收口径；先跑通再保真。
 4. 美术 brief：目标尺寸审查，P0–P2 + 参数 + fail-closed 矩阵。
 5. 资产/工具：原创/CC0/许可；CREDITS；版本检查（Godot 4.6/Blender 3.4.1）。
-6. 工程：逻辑/视图分离；headless smoke；固定种子；性能工具。
+6. 工程：先走 gamedev-router 选 2–3 个 active skills；逻辑/视图分离；headless smoke；固定种子；性能工具。
 7. QA：真实 GPU 720/1080；P95/dc/console；每个 P0 复现命令。
 8. 独立美术复评：25%/灰阶/剪影/4×；P0 全关；≥7.0 才外放。
 9. 交付：README 效果展示；媒体发送；git_publisher；sync_game_task。

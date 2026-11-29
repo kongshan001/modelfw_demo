@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game-dev skill router — vendor + active subset</title>
+<style>
+  :root {
+    --bg: #0a1115; --panel: #101c22; --line: #21343b; --ink: #e6f2ee;
+    --muted: #8aa6a2; --green: #7fd8b7; --gold: #f2c97d; --blue: #7aa7ff; --red: #ff8b7a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .slide { width: 1440px; height: 900px; padding: 64px 72px; position: relative; overflow: hidden;
+    background: radial-gradient(1200px 600px at 80% -10%, #16313a 0%, transparent 55%),
+                radial-gradient(900px 500px at -10% 110%, #18242a 0%, transparent 50%), var(--bg); }
+  .slide + .slide { border-top: 1px solid var(--line); }
+  .grid-bg { position: absolute; inset: 0; opacity: .14; pointer-events: none;
+    background-image: linear-gradient(#31515a 1px, transparent 1px), linear-gradient(90deg, #31515a 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  .eyebrow { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  h1 { font-size: 56px; line-height: 1.04; margin: 18px 0 14px; letter-spacing: -.03em; font-weight: 780; }
+  h1 em { color: var(--gold); font-style: normal; }
+  h2 { font-size: 38px; margin: 14px 0 8px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 980px; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+  .tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--muted); font-size: 12px; letter-spacing: .05em; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .flow { display: flex; align-items: center; gap: 12px; margin-top: 34px; }
+  .node { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 150px; }
+  .node small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .node b { font-size: 16px; }
+  .node.hot { border-color: #3b7d69; box-shadow: 0 0 28px rgba(127,216,183,.12) inset; }
+  .arrow { color: #4f7373; font-size: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 34px; }
+  .stat { background: linear-gradient(180deg, #122128, #0f1a1f); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat b { display: block; font-size: 30px; letter-spacing: -.02em; color: var(--green); }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 42px; display: flex; justify-content: space-between;
+    color: #5f7c7c; font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 12px; padding: 5px 9px; border-radius: 7px; background: #17282e; border: 1px solid #29454c; color: #cfe9e3; }
+  .chip.godot { border-color: #3b7d69; color: #b8f1df; }
+  .chip.three { border-color: #3d5f93; color: #c3d6ff; }
+  .chip.genre { border-color: #8a6f35; color: #ffe1a1; }
+  .chip.wf { border-color: #6f4d7c; color: #e7c7f5; }
+  .vendor { margin-top: 18px; background: #0d161a; border: 1px dashed #2b4147; border-radius: 14px; padding: 18px 20px;
+    display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+  .vendor b { color: var(--red); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .vendor p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .tests { display: grid; gap: 14px; margin-top: 24px; }
+  .test { display: grid; grid-template-columns: 1.35fr 1.05fr 1.35fr 150px; gap: 18px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .test .prompt { font-size: 16px; font-weight: 600; }
+  .test .prompt small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 5px; }
+  .test .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .test .evidence { color: #bfe8d8; font-size: 12px; line-height: 1.6; }
+  .pass { justify-self: end; color: #0b1b16; background: var(--green); font-weight: 800; font-size: 12px;
+    letter-spacing: .08em; padding: 8px 12px; border-radius: 999px; }
+  .note { margin-top: 20px; color: #6c8a88; font-size: 12px; line-height: 1.6; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .split .card h3 { color: var(--gold); }
+  .checklist { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="hero">
+  <div class="grid-bg"></div>
+  <div class="eyebrow">T-20261129-006 · project-local activation · Apache-2.0</div>
+  <h1>79 个游戏开发技能<br>只加载 <em>2–3 个</em></h1>
+  <p class="sub">把上游 awesome-gamedev-agent-skills 固定到 <span class="mono">c6ca6c4</span> 放进 vendor；
+    项目只激活 24 个，router 先判引擎与任务，再读最小技能集。不是全量安装，也不是 npx 盲跑。</p>
+  <div class="flow">
+    <div class="node"><small>Input</small><b>“二段跳 + 土狼 + 缓冲”</b></div>
+    <div class="arrow">→</div>
+    <div class="node hot"><small>Router</small><b>gamedev-router</b></div>
+    <div class="arrow">→</div>
+    <div class="node"><small>Select</small><b>2–3 active skills</b></div>
+    <div class="arrow">→</div>
+    <div class="node"><small>Read</small><b>SKILL.md</b></div>
+    <div class="arrow">→</div>
+    <div class="node"><small>Prove</small><b>code + QA</b></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>79</b><span>vendored skills</span></div>
+    <div class="stat"><b>24</b><span>project-active</span></div>
+    <div class="stat"><b>56</b><span>vendor-only</span></div>
+    <div class="stat"><b>3/3</b><span>blind routes</span></div>
+    <div class="stat"><b>20/20</b><span>Godot headless checks</span></div>
+    <div class="stat"><b>0</b><span>console errors</span></div>
+  </div>
+  <div class="foot"><span>Vendor: third_party/awesome-gamedev-agent-skills · pinned commit c6ca6c41c839b68319ffc08430b99ab768debc32</span><span>Godot 4.6 · three.js r180</span></div>
+</section>
+
+<section class="slide" id="active">
+  <div class="grid-bg"></div>
+  <div class="eyebrow">Active set · 24 skills · vendor keeps the rest</div>
+  <h2>引擎、通用学科、类型、流程，各取所需</h2>
+  <p class="sub">`.claude/skills/` 只放项目实际会用的子集；未激活技能留在 vendor，按需复制并在文档登记。</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Godot 4.6 · 7</h3><p>上游按 4.7 写，这里逐项核对 4.6</p>
+      <div class="chips">
+        <span class="chip godot">godot-gdscript</span><span class="chip godot">godot-nodes-scenes</span>
+        <span class="chip godot">godot-2d-movement</span><span class="chip godot">godot-3d-essentials</span>
+        <span class="chip godot">godot-shaders</span><span class="chip godot">godot-ui-control</span>
+        <span class="chip godot">godot-gdscript-headless-testing</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>three.js · 3</h3><p>本地 vendor r180，技能基线 r187</p>
+      <div class="chips">
+        <span class="chip three">threejs-scene-setup</span><span class="chip three">threejs-gltf-loading</span>
+        <span class="chip three">threejs-materials-lighting</span>
+      </div>
+      <h3 style="margin-top:20px">Disciplines · 8</h3>
+      <div class="chips">
+        <span class="chip">create-game-assets</span><span class="chip">game-feel</span><span class="chip">game-ui-ux</span>
+        <span class="chip">performance-optimization</span><span class="chip">shader-programming</span>
+        <span class="chip">camera-systems</span><span class="chip">save-systems</span><span class="chip">input-systems</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Genres · 3</h3><p>类型负责结构与节奏，不替代引擎 API</p>
+      <div class="chips"><span class="chip genre">platformer</span><span class="chip genre">tower-defense</span><span class="chip genre">roguelike</span></div>
+      <h3 style="margin-top:20px">Workflows · 2</h3>
+      <div class="chips"><span class="chip wf">prototype-fast</span><span class="chip wf">game-docs</span></div>
+      <h3 style="margin-top:20px">Router · 1</h3>
+      <div class="chips"><span class="chip godot">gamedev-router</span></div>
+    </div>
+  </div>
+  <div class="vendor">
+    <b>Vendor-only · 56</b>
+    <p>Unity 9 · Unreal 6 · 未激活 Godot 9 · 其他引擎 12 · Ebitengine 1 · 未激活 Web 3 · 未激活 disciplines 7 · 未激活 genres 6 · 未激活 workflows 3。
+      不加载、不假装激活；需要时从 <span class="mono">third_party/</span> 复制，补 NOTICE 与版本核对。</p>
+  </div>
+  <div class="foot"><span>Source: gamedev-skills/awesome-gamedev-agent-skills @ c6ca6c4 · Apache-2.0 · NOTICE 保留</span><span>team-task-routing 管“消息 → worker”；gamedev-router 管“worker 内 → 技能”</span></div>
+</section>
+
+<section class="slide" id="blindtest">
+  <div class="grid-bg"></div>
+  <div class="eyebrow">Blind tests · actual files read · reproducible evidence</div>
+  <h2>三条真实 prompt，三类证据</h2>
+  <p class="sub">路由按 router 的确定性引擎/任务表执行（非 LLM 黑盒）；每条都记录实际选中的 skills、读取文件、产物与 QA 输出。</p>
+  <div class="tests">
+    <div class="test">
+      <div class="prompt"><small>Prompt 01 · Godot 4.6</small>2D 角色二段跳 + 土狼时间 + 跳跃缓冲</div>
+      <div class="skills"><span class="chip godot">godot-2d-movement</span><span class="chip genre">platformer</span><span class="chip">game-feel</span></div>
+      <div class="evidence"><span class="mono">player.gd · camera_shake.gd · tests/test_feel.gd</span><br>20 passed / 0 failed · scene smoke no errors</div>
+      <div class="pass">PASS</div>
+    </div>
+    <div class="test">
+      <div class="prompt"><small>Prompt 02 · Godot 4.6</small>池底焦散 shader（Voronoi F1/F2）</div>
+      <div class="skills"><span class="chip godot">godot-shaders</span><span class="chip">shader-programming</span></div>
+      <div class="evidence"><span class="mono">pool_caustics.gdshader · tests/compile_shaders.gd</span><br>1 shader compiled · 0 failed · no SHADER ERROR</div>
+      <div class="pass">PASS</div>
+    </div>
+    <div class="test">
+      <div class="prompt"><small>Prompt 03 · three.js</small>加载 GLB + OrbitControls</div>
+      <div class="skills"><span class="chip three">threejs-scene-setup</span><span class="chip three">threejs-gltf-loading</span></div>
+      <div class="evidence"><span class="mono">index.html · main.js · probe-cube.glb · smoke.mjs</span><br>meshes 1 · drawCalls 2 · triangles 76 · console 0</div>
+      <div class="pass">PASS</div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <h3>Version gate</h3>
+      <ul class="checklist">
+        <li>Godot 4.6 实测：<span class="mono">AreaLight3D=false</span>，<span class="mono">one_way_collision_direction=false</span></li>
+        <li>可用：<span class="mono">get_gravity()</span>、AgX、physics_interpolation、Shader compile check</li>
+        <li>three.js：本地 r180；<span class="mono">DRACO_GLTF_CONFIG</span>（r185+）不可直接用</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hard limits</h3>
+      <ul class="checklist">
+        <li>每次只读 2–3 个 active skill，不批量加载 79 个</li>
+        <li>不运行上游安装脚本、不执行 npx 盲跑、不采集密钥</li>
+        <li>不改角色分工 / QA / IP / README / Git 规则</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Reproduce: <span class="mono">godot --headless --path agent-probes/gamedev-skill-router/platformer-2d --script res://tests/test_feel.gd</span> ·
+    <span class="mono">godot --headless --path agent-probes/gamedev-skill-router/pool-caustics --script res://tests/compile_shaders.gd</span> ·
+    <span class="mono">node agent-probes/gamedev-skill-router/threejs-glb-orbit/smoke.mjs</span></div>
+  <div class="foot"><span>Evidence logs: /tmp/platformer_test.log · /tmp/caustics_test.log · /tmp/three_probe_smoke.log</span><span>T-20261129-006 · 2026-11-29</span></div>
+</section>
+
+</body>
+</html>

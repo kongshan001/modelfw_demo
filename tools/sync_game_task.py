@@ -44,6 +44,7 @@ INCLUDE_TOP_EXACT = {
     "action-forge-test",
     "foliage-forge",
     "game-assets",
+    "third_party",
     "docs",
     "tools",
 }

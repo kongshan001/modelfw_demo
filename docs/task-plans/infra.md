@@ -2,6 +2,16 @@
 
 ## 进行中
 
+## T-20261129-006 · 复刻“79 项游戏开发技能”路由效果（vendor + 子集激活）
+- 来源: 飞书消息（B 站《给AI装上79项游戏开发技能》，https://b23.tv/RjKLO12，2026-11-29；“复刻效果”）
+- 类型: infra（AI 技能路由 / 工作流）
+- 目标: 把 `gamedev-skills/awesome-gamedev-agent-skills`（Apache-2.0）vendor 到 `third_party/`，在 `.claude/skills` 激活 router + Godot + three.js + 选定 disciplines/genres；做 3 个盲测路由（prompt → 2–3 skills → 代码/QA 证据）；更新我们的路由流程
+- 交付: vendor 源码/NOTICE、激活子集、`docs/workflows/game-dev-skill-router.md`、agent-routing/playbook 更新、盲测报告、截图；提交并同步 game_task
+- 约束: 不全量激活 79；不全局安装/npx 盲跑；审 skill 文本；Apache-2.0 署名；Godot 4.6 vs 源 4.7 版本核对；不覆盖角色/QA/IP 规则
+- 指派: game-engineer worker（dispatcher）
+- 依赖: T-20261129-005（共享资产库/工作流改动）
+- 状态: running
+
 ## T-20261129-004 · 游戏复刻工作流 Playbook（案例/工具/最佳实践）
 - 来源: 飞书消息（2026-11-29，“把当前游戏复刻工作流整理并提交，特别是最佳实践案例经验与关联工具也同步整理”）
 - 类型: infra（工作流 / 知识沉淀）

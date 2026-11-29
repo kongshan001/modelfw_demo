@@ -43,6 +43,9 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 | `docs/task-routing.md` | 完整路由协议、任务 JSON 字段、失败/并发规则 |
 | `docs/workflows/agent-routing.md` | 本总览（架构/文件/命令） |
 | `docs/workflows/game-replication-playbook.md` / `.html` | 游戏复刻 playbook：8 阶段流水线、角色门禁、11 个案例、工具矩阵、checklists、指标；交互版可筛选/排序 |
+| `docs/workflows/game-dev-skill-router.md` | 游戏开发技能路由：vendor 79 / active 24 / 2–3 加载、Godot 4.6 vs 4.7、three.js r180 vs r187、3 个盲测 |
+| `third_party/awesome-gamedev-agent-skills/` | 上游技能全量 vendor（固定 commit、Apache-2.0、`SOURCE.md`） |
+| `.claude/skills/gamedev-router/SKILL.md` | worker 内的技能路由（与 `team-task-routing` 分工：技能路由 vs 消息路由） |
 | `docs/task-plans/{game-demos,3d-assets,research-docs,infra,inbox}.md` | 任务规划与状态 |
 | `game-assets/` | 共享美术资产库：可复用原创/CC0/许可清楚资产、`MANIFEST.json`、`CREDITS.md`、预览；**复制不移动** |
 | `game-assets/tools/import_asset.py` | 按 MANIFEST id 复制到目标游戏 `assets/shared/<id>/`，校验 sha256，不生成 Godot `.import` |
@@ -84,6 +87,19 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 - 一个大功能拆成多个有依赖的任务；不要一个 worker 同时做美术+程序+QA。
 - 复刻类任务先读 [`game-replication-playbook.md`](game-replication-playbook.md)：8 阶段、P0–P2 brief、QA/复评门禁、工具矩阵与失败/重试案例；交互版见 [`game-replication-playbook.html`](game-replication-playbook.html)。
 - 资产优先级：`game-assets/` 已有可复用原创/CC0 > 新原创程序化/手绘 > 新 CC0/CC-BY（记录来源/署名）> 明确许可的付费/生成资产；非商业参考/素材不进链。
+
+### 技能路由（worker 内，不是消息路由）
+
+游戏/3D/three.js 任务，worker 在写代码前必须：
+
+1. 读 `.claude/skills/gamedev-router/SKILL.md`，识别引擎与版本（`project.godot` → Godot；three vendor/`package.json` → three.js）；
+2. 按任务选择 **2–3 个 active skills**（`.claude/skills/` 下），不要加载全部 79 个；
+3. 只读选中的 `SKILL.md`，`references/` 按需；
+4. 按技能里的检查清单实现并跑 headless/浏览器验证；
+5. 在 result 的「关键 skills / 工具」记录实际读过的 active skill，不把 vendor-only 写成已加载。
+
+可加载清单、版本警告和盲测证据见 [`game-dev-skill-router.md`](game-dev-skill-router.md)。
+Unity/Unreal/Roblox 等未激活技能留在 `third_party/`，需要时按文档激活，不默认加载。
 
 ## 4. 主 Agent 执行步骤
 
@@ -146,7 +162,7 @@ game-designer 规格 → game-art-director brief → game-artist 实现
 
 1. **结论先行**：做了什么、验证结果、风险/未完成。
 2. **媒体**：视觉/游戏/3D 任务用 `cc-connect send --image/--video` 发 1–3 个代表性附件；纯代码/调研有图也发。
-3. **关键 skills / 工具**：一行，实际使用的 Claude Skill、agent 角色、关键工具/验证手段（1–5 条，禁止编造）；dispatcher 会提取并保留在飞书摘要。
+3. **关键 skills / 工具**：一行，实际使用的 Claude Skill、agent 角色、关键工具/验证手段（1–5 条，禁止编造）；游戏任务写 `gamedev-router` 实际选中的 active skills（如 `godot-2d-movement` + `platformer` + `game-feel`）；dispatcher 会提取并保留在飞书摘要。
 4. **README 效果展示**：项目 `README.md` 必须有「效果展示」：1–3 张关键截图 + 1 个 GIF（或视频链接），相对路径；没有 GIF 时从 MP4 转 GIF；不要只列路径。
 5. **验收证据**：smoke/真实 GPU 截图/console/FPS/QA 报告，按任务类型。
 
@@ -191,3 +207,5 @@ python3 tools/task_monitor.py --force
 - 公开仓库提交前必须扫描 token/私钥/会话 ID。
 - 生成式工具/资产的许可证要单独记录；非商业许可的工具不得用于商业项目。
 - 依赖 worker 的视觉质量必须由 `game-art-director` / `game-qa-lead` 独立验收，不能自签。
+- `gamedev-router` 只负责“worker 内选技能”，不派任务、不改角色分工；`team-task-routing` 负责“消息 → worker”。两者不要混用。
+- 不批量激活 79 个技能；不运行上游安装脚本/`npx` 盲跑；激活新技能必须补 NOTICE、版本核对与最小验证。
