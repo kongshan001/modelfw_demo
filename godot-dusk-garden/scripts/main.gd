@@ -50,6 +50,9 @@ var cam_pitch := 22.0
 var cam_dist := 9.0
 var cam_fov := 50.0
 var pixel_snap := true
+var _pixel_snap_raw := 0.0
+var _pixel_snap_error := 0.0
+var _pixel_snap_active := false
 var hud_scale_override := 0
 var camera_override := false
 var camera_override_target := Vector3.ZERO
@@ -378,6 +381,9 @@ func _apply_time(delta: float) -> void:
 				var flick := 0.68 + 0.32 * sin(anim_time * 19.0 + i * 3.7)
 				flick *= 0.75 + 0.25 * sin(anim_time * 7.3 + i * 1.7)
 				lv *= clampf(flick, 0.18, 1.0)
+			elif x >= 0.999:
+				# 稳态也有极轻微的呼吸/闪烁，避免夜间像纯色发光板；幅度 <1.5%。
+				lv *= 0.988 + 0.012 * sin(anim_time * 11.3 + i * 2.7)
 		_lamp_levels.append(lv)
 	world.apply_environment(state)
 	world.apply_lamp_levels(_lamp_levels)
@@ -388,11 +394,20 @@ func _apply_time(delta: float) -> void:
 	world.fireflies.set_activity(firefly_activity)
 
 	if not paused and delta > 0.0:
-		cloud_offset += Vector2(0.012, 0.005) * delta * wind
+		cloud_offset += Vector2(0.045, 0.018) * delta * wind
+	# 像素稳定：云影偏移量化到 1/256 噪声单位（约 11Hz），避免逐帧亚像素闪动。
+	var cx := cloud_offset.x
+	var cz := cloud_offset.y
+	if pixel_snap:
+		cx = floor(cx * 256.0) / 256.0
+		cz = floor(cz * 256.0) / 256.0
 	RenderingServer.global_shader_parameter_set("g_time", anim_time)
-	RenderingServer.global_shader_parameter_set("g_cloud_x", cloud_offset.x)
-	RenderingServer.global_shader_parameter_set("g_cloud_z", cloud_offset.y)
-	RenderingServer.global_shader_parameter_set("g_cloud_shadow", lerpf(0.30, 0.10, night_amount))
+	RenderingServer.global_shader_parameter_set("g_pixel_snap", 1.0 if pixel_snap else 0.0)
+	RenderingServer.global_shader_parameter_set("g_px_w", float(internal_size.x))
+	RenderingServer.global_shader_parameter_set("g_px_h", float(internal_size.y))
+	RenderingServer.global_shader_parameter_set("g_cloud_x", cx)
+	RenderingServer.global_shader_parameter_set("g_cloud_z", cz)
+	RenderingServer.global_shader_parameter_set("g_cloud_shadow", lerpf(0.42, 0.14, night_amount))
 	RenderingServer.global_shader_parameter_set("g_fog_color", state["fog"])
 	RenderingServer.global_shader_parameter_set("g_fog_density", float(state["fog_density"]))
 	RenderingServer.global_shader_parameter_set("g_night", night_amount)
@@ -619,28 +634,66 @@ func _update_camera(delta: float) -> void:
 	camera.global_position = _cam_pos
 	camera.look_at(_cam_target, Vector3.UP)
 	if pixel_snap:
-		_apply_pixel_snap(_cam_target)
+		_apply_pixel_snap()
+	else:
+		_pixel_snap_active = false
 
 
-# 像素偏移补偿：把跟随锚点吸附到低分辨率 RT 的像素中心，
-# 消掉角色在慢速移动时的亚像素抖动（世界随相机整体 1px 级吸附）。
-func _apply_pixel_snap(anchor: Vector3) -> void:
+func _focus_anchor() -> Vector3:
+	# 吸附锚点用角色的实际位置（不是平滑后的相机目标），行走时角色本身锁在像素中心；
+	# 相机覆盖镜头用覆盖目标，方便截图/工具做可复现的亚像素对比。
+	if camera_override:
+		return camera_override_target
+	if world != null and world.keeper != null:
+		return world.keeper.global_position + Vector3(0, 1.0, 0)
+	return _cam_target
+
+
+# 像素偏移补偿：把焦点锚点吸附到低分辨率 RT 的像素中心，
+# 消掉角色行走/相机慢移时的亚像素抖动（世界随相机整体 1px 级吸附）。
+func _apply_pixel_snap() -> void:
 	if camera == null or world_viewport == null or internal_size.y <= 0:
 		return
+	var anchor := _focus_anchor()
 	var depth := camera.global_position.distance_to(anchor)
 	if depth < 0.4:
 		return
 	var sp := camera.unproject_position(anchor)
 	if not is_finite(sp.x) or not is_finite(sp.y):
 		return
-	var px := Vector2(round(sp.x), round(sp.y)) - sp
+	var px := sp.round() - sp
+	_pixel_snap_raw = px.length()
 	px.x = clampf(px.x, -0.5, 0.5)
 	px.y = clampf(px.y, -0.5, 0.5)
-	if absf(px.x) < 0.001 and absf(px.y) < 0.001:
+	if absf(px.x) < 0.0005 and absf(px.y) < 0.0005:
+		_pixel_snap_error = _pixel_snap_raw
+		_pixel_snap_active = true
 		return
 	var wpp := 2.0 * depth * tan(deg_to_rad(camera.fov) * 0.5) / float(internal_size.y)
 	var b := camera.global_transform.basis
 	camera.global_position += b.x * (-px.x * wpp) + b.y * (px.y * wpp)
+	# 复投影验证：吸附后锚点应落在像素中心（残差用于 HUD/自测/技术文档）。
+	var sp2 := camera.unproject_position(anchor)
+	_pixel_snap_error = (sp2.round() - sp2).length() if is_finite(sp2.x) and is_finite(sp2.y) else 99.0
+	_pixel_snap_active = true
+
+
+func measure_focus_pixel_error() -> float:
+	if camera == null:
+		return 0.0
+	var sp := camera.unproject_position(_focus_anchor())
+	if not is_finite(sp.x) or not is_finite(sp.y):
+		return 0.0
+	return (sp.round() - sp).length()
+
+
+func get_pixel_snap_stats() -> Dictionary:
+	return {
+		"enabled": pixel_snap,
+		"active": _pixel_snap_active,
+		"raw_error": _pixel_snap_raw,
+		"residual_error": _pixel_snap_error,
+	}
 
 
 func _update_marker(delta: float) -> void:

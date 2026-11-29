@@ -11,8 +11,10 @@ const TOON_SHADER := preload("res://shaders/garden_toon.gdshader")
 const SKY_SHADER := preload("res://shaders/sky_dusk.gdshader")
 const WATER_SHADER := preload("res://shaders/water_pool.gdshader")
 const SHAFT_SHADER := preload("res://shaders/light_shaft.gdshader")
+const LAMP_BEAM_SHADER := preload("res://shaders/lamp_beam.gdshader")
 const KEEPER_SCRIPT := preload("res://scripts/keeper.gd")
 const FIREFLY_SCRIPT := preload("res://scripts/fireflies.gd")
+const DUST_SCRIPT := preload("res://scripts/dust_motes.gd")
 
 const POOL_CENTER := Vector3(-3.0, 0.0, -0.4)
 const POOL_RADIUS := 3.30
@@ -39,9 +41,13 @@ var env: Environment
 var lamps: Array = []
 var shaft_nodes: Array = []
 var shaft_mats: Array = []
+var moon_shaft_mats: Array = []
+var dust
 var keeper
 var fireflies
 var landmarks: Dictionary = {}
+var _lamp_beam_mm: MultiMesh
+var _lamp_beam_inst: MultiMeshInstance3D
 
 var _stone_xf: Array = []
 var _stone_col: Array = []
@@ -74,8 +80,9 @@ var _water_lamp_indices: Array[int] = []
 
 func build() -> void:
 	rng.seed = 20261127
-	_glow_tex = _radial_texture(32, 2.1)
-	_spark_tex = _radial_texture(32, 3.0)
+	# 双层光晕纹理（亮芯 + 淡大晕），单 quad 同时得到灯芯与光晕，不增加 draw call。
+	_glow_tex = _radial_texture_lobed(64, 2.2, 1.05, 0.50)
+	_spark_tex = _radial_texture_lobed(64, 3.4, 1.40, 0.30)
 	_pool_tex = _radial_texture(64, 1.90)
 	_build_environment()
 	_build_materials()
@@ -89,8 +96,10 @@ func build() -> void:
 	_build_benches_statue()
 	_build_lamps()
 	_build_shafts()
+	_build_moon_shafts()
 	_build_character()
 	_build_fireflies()
+	_build_dust_motes()
 	_flush_static_meshes()
 	_build_colliders()
 	landmarks = {
@@ -155,7 +164,7 @@ func _build_materials() -> void:
 	_mats["wood"] = _toon(Color(1, 1, 1), 0.10, 0.05, 0.0, 1.0, 0.0, 0.12)
 	_mats["bark"] = _toon(Color(0.28, 0.21, 0.15), 0.16, 0.06, 0.0, 1.0, 1.0, 0.14)
 	_mats["leaf"] = _toon(Color(1, 1, 1), 0.0, 0.13, 0.055, 1.1, 1.0, 0.12)
-	_mats["grass"] = _toon(Color(1, 1, 1), 0.0, 0.05, 0.060, 0.38, 0.0, 0.10)
+	_mats["grass"] = _toon(Color(1, 1, 1), 0.0, 0.05, 0.075, 0.50, 0.0, 0.10, 1.0)
 	_mats["flower"] = _toon(Color(1, 1, 1), 0.0, 0.05, 0.045, 0.32, 0.0, 0.06)
 	_mats["lily"] = _toon(Color(1, 1, 1), 0.0, 0.08, 0.010, 0.2, 0.0, 0.08)
 	_mats["metal"] = _toon(Color(0.15, 0.17, 0.17), 0.0, 0.24, 0.0, 1.0, 0.0, 0.10)
@@ -172,7 +181,8 @@ func _build_materials() -> void:
 
 
 func _toon(color: Color, moss: float = 0.0, rim: float = 0.1, sway: float = 0.0,
-		sway_ref: float = 1.0, faceted: float = 0.0, grain: float = 0.1) -> ShaderMaterial:
+		sway_ref: float = 1.0, faceted: float = 0.0, grain: float = 0.1,
+		vertex_snap: float = 0.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = TOON_SHADER
 	m.set_shader_parameter("tint", color)
@@ -183,6 +193,7 @@ func _toon(color: Color, moss: float = 0.0, rim: float = 0.1, sway: float = 0.0,
 	m.set_shader_parameter("sway_ref", sway_ref)
 	m.set_shader_parameter("faceted", faceted)
 	m.set_shader_parameter("grain_amount", grain)
+	m.set_shader_parameter("vertex_snap", vertex_snap)
 	m.set_shader_parameter("bands", 3.0)
 	return m
 
@@ -260,6 +271,21 @@ func _radial_texture(size: int, power: float) -> ImageTexture:
 			var d := Vector2(x, y).distance_to(c) / (size * 0.5)
 			var a := pow(clampf(1.0 - d, 0.0, 1.0), power)
 			img.set_pixel(x, y, Color(1, 1, 1, a))
+	return ImageTexture.create_from_image(img)
+
+
+# 双层径向光晕：内核紧 + 外圈大而淡，低分辨率下更像“灯周围的光”而不是一个圆片。
+func _radial_texture_lobed(size: int, core_power: float, halo_power: float,
+		halo_gain: float) -> ImageTexture:
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var c := Vector2(size - 1, size - 1) * 0.5
+	for y in size:
+		for x in size:
+			var d := Vector2(x, y).distance_to(c) / (size * 0.5)
+			var k := clampf(1.0 - d, 0.0, 1.0)
+			var core := pow(k, core_power)
+			var halo := pow(k, halo_power) * halo_gain
+			img.set_pixel(x, y, Color(1, 1, 1, maxf(core, halo)))
 	return ImageTexture.create_from_image(img)
 
 
@@ -651,27 +677,27 @@ func _add_tree(pos: Vector3, height: float, canopy: float, dead: bool, lean: Vec
 
 # ── 草 / 花 ────────────────────────────────────────────────────────────
 func _build_grass_flowers() -> void:
-	# 环形草丛：池边、墙脚、树下、石缝。
-	for i in 430:
+	# 环形草丛：池边、墙脚、树下、石缝。全部进同一个 Grass MultiMesh（1 draw call）。
+	for i in 560:
 		var a := rng.randf() * TAU
 		var r := rng.randf_range(8.0, 10.9)
 		_add_grass(Vector3(cos(a) * r, 0, sin(a) * r), rng.randf_range(0.8, 1.5))
-	for i in 150:
+	for i in 200:
 		var a := rng.randf() * TAU
 		var r := POOL_RADIUS + rng.randf_range(0.65, 1.9)
 		_add_grass(POOL_CENTER + Vector3(cos(a) * r, 0, sin(a) * r), rng.randf_range(0.7, 1.3))
-	for i in 280:
+	for i in 380:
 		var p := _random_courtyard_point(1.6, 10.3)
 		if _dist_to_path(p.x, p.z) < 0.55:
 			continue
 		_add_grass(p, rng.randf_range(0.55, 1.2))
 	var tree_pts := [Vector3(7.0, 0, -3.4), Vector3(-7.9, 0, -6.9), Vector3(8.8, 0, 5.3), Vector3(-8.4, 0, 5.4)]
 	for tp in tree_pts:
-		for i in 70:
+		for i in 90:
 			var a := rng.randf() * TAU
 			var r := rng.randf_range(0.5, 2.8)
 			_add_grass(tp + Vector3(cos(a) * r, 0, sin(a) * r), rng.randf_range(0.7, 1.35))
-	for i in 120:
+	for i in 170:
 		var p := _path_edge_point()
 		_add_grass(p, rng.randf_range(0.55, 0.95))
 	# 灌木丛边的花
@@ -712,10 +738,10 @@ func _build_grass_flowers() -> void:
 			Vector3(s, 0.014, s * 0.75)))
 		_leaf_col.append(Color(0.62, 0.40, 0.18).lerp(Color(0.80, 0.56, 0.24), rng.randf()))
 	# 墙脚 / 外圈的厚草，压住空旷感。
-	for i in 190:
+	for i in 260:
 		var p := _random_courtyard_point(8.4, 10.9)
 		_add_grass(p, rng.randf_range(0.9, 1.6))
-	for i in 150:
+	for i in 210:
 		var p := _path_edge_point()
 		_add_grass(p, rng.randf_range(0.7, 1.2))
 
@@ -728,9 +754,11 @@ func _add_grass(pos: Vector3, scale_v: float) -> void:
 	var h := scale_v * rng.randf_range(0.85, 1.25)
 	_grass_xf.append(_xf(Vector3(pos.x, 0.055, pos.z), Vector3(0, rng.randf_range(0, 360), 0),
 		Vector3(scale_v * rng.randf_range(0.9, 1.2), h, scale_v * rng.randf_range(0.9, 1.2))))
-	var g := Color(0.25, 0.34, 0.19).lerp(Color(0.42, 0.51, 0.25), rng.randf())
-	if rng.randf() < 0.15:
-		g = g.lightened(0.08)
+	var g := Color(0.25, 0.35, 0.18).lerp(Color(0.46, 0.53, 0.26), rng.randf())
+	if rng.randf() < 0.18:
+		g = g.lightened(0.09)
+	elif rng.randf() < 0.10:
+		g = g.lerp(Color(0.52, 0.43, 0.22), 0.45)
 	_grass_col.append(g)
 
 
@@ -754,26 +782,39 @@ func _path_edge_point() -> Vector3:
 func _build_tuft_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 5:
+	var root_col := Color(0.50, 0.60, 0.38)
+	var mid_col := Color(0.76, 0.84, 0.46)
+	var tip_col := Color(1.0, 1.0, 0.72)
+	# 6 片带弯折的双面叶：根部/中部/尖端三段颜色，宽根细尖。
+	for i in 6:
 		var a := rng.randf() * TAU
-		var base := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.0, 0.08)
-		var h := rng.randf_range(0.24, 0.40)
-		var w := rng.randf_range(0.028, 0.045)
-		var side := Vector3(cos(a + PI * 0.5), 0, sin(a + PI * 0.5)) * w
-		var lean := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.05, 0.16)
-		var tip := base + Vector3(0, h, 0) + lean
-		var n := Vector3(cos(a), 0.8, sin(a)).normalized()
-		var dark := Color(0.55, 0.62, 0.42)
-		var light := Color(0.95, 1.0, 0.72)
-		# 正面
-		st.set_color(dark); st.set_normal(n); st.set_uv(Vector2(0, 0)); st.add_vertex(base - side)
-		st.set_color(dark); st.set_normal(n); st.set_uv(Vector2(1, 0)); st.add_vertex(base + side)
-		st.set_color(light); st.set_normal(n); st.set_uv(Vector2(0.5, 1)); st.add_vertex(tip)
-		# 背面
-		st.set_color(dark); st.set_normal(-n); st.set_uv(Vector2(0, 0)); st.add_vertex(base + side)
-		st.set_color(dark); st.set_normal(-n); st.set_uv(Vector2(1, 0)); st.add_vertex(base - side)
-		st.set_color(light); st.set_normal(-n); st.set_uv(Vector2(0.5, 1)); st.add_vertex(tip)
+		var base := Vector3(cos(a), 0.0, sin(a)) * rng.randf_range(0.0, 0.12)
+		var h := rng.randf_range(0.26, 0.52)
+		var w := rng.randf_range(0.020, 0.038)
+		var side := Vector3(cos(a + PI * 0.5), 0.0, sin(a + PI * 0.5)) * w
+		var lean := Vector3(cos(a), 0.0, sin(a)) * rng.randf_range(0.10, 0.26)
+		var mid := base + Vector3(0.0, h * 0.55, 0.0) + lean * 0.35
+		var tip := base + Vector3(0.0, h, 0.0) + lean
+		var mid_side := side * 0.62
+		var n := Vector3(cos(a), 0.75, sin(a)).normalized()
+		var rl := base - side
+		var rr := base + side
+		var ml := mid - mid_side
+		var mr := mid + mid_side
+		_tuft_tri(st, rl, root_col, rr, root_col, mr, mid_col, n)
+		_tuft_tri(st, rl, root_col, mr, mid_col, ml, mid_col, n)
+		_tuft_tri(st, ml, mid_col, mr, mid_col, tip, tip_col, n)
+		_tuft_tri(st, rr, root_col, rl, root_col, ml, mid_col, -n)
+		_tuft_tri(st, rr, root_col, ml, mid_col, mr, mid_col, -n)
+		_tuft_tri(st, mr, mid_col, ml, mid_col, tip, tip_col, -n)
 	return st.commit()
+
+
+func _tuft_tri(st: SurfaceTool, p0: Vector3, c0: Color, p1: Vector3, c1: Color,
+		p2: Vector3, c2: Color, n: Vector3) -> void:
+	st.set_color(c0); st.set_normal(n); st.set_uv(Vector2.ZERO); st.add_vertex(p0)
+	st.set_color(c1); st.set_normal(n); st.set_uv(Vector2.ZERO); st.add_vertex(p1)
+	st.set_color(c2); st.set_normal(n); st.set_uv(Vector2.ZERO); st.add_vertex(p2)
 
 
 func _build_flower_mesh() -> ArrayMesh:
@@ -965,6 +1006,40 @@ func _build_lamps() -> void:
 	add_child(reflect)
 	lamps[refl_idx]["reflect_mat"] = rmat
 	lamps[refl_idx]["reflect"] = reflect
+	_build_lamp_beams()
+
+
+# 6 盏路灯的向下锥形光束：一个 MultiMesh（1 draw call），强度由实例颜色逐灯驱动。
+func _build_lamp_beams() -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.085
+	mesh.bottom_radius = 1.30
+	mesh.height = 2.15
+	mesh.radial_segments = 10
+	mesh.rings = 2
+	mesh.cap_top = false
+	mesh.cap_bottom = false
+	var beam_mat := ShaderMaterial.new()
+	beam_mat.shader = LAMP_BEAM_SHADER
+	beam_mat.set_shader_parameter("height", 2.15)
+	_lamp_beam_mm = MultiMesh.new()
+	_lamp_beam_mm.transform_format = MultiMesh.TRANSFORM_3D
+	_lamp_beam_mm.use_colors = true
+	_lamp_beam_mm.mesh = mesh
+	_lamp_beam_mm.instance_count = lamps.size()
+	for i in lamps.size():
+		var lp: Vector3 = lamps[i]["pos"]
+		_lamp_beam_mm.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(lp.x, 1.09, lp.z)))
+		_lamp_beam_mm.set_instance_color(i, Color(0, 0, 0))
+	_lamp_beam_mm.custom_aabb = AABB(Vector3(-14, 0, -14), Vector3(28, 3, 28))
+	_lamp_beam_inst = MultiMeshInstance3D.new()
+	_lamp_beam_inst.name = "LampBeams"
+	_lamp_beam_inst.multimesh = _lamp_beam_mm
+	_lamp_beam_inst.material_override = beam_mat
+	_lamp_beam_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lamp_beam_inst.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_lamp_beam_inst.extra_cull_margin = 12.0
+	add_child(_lamp_beam_inst)
 
 
 func _make_lamp_metal_mesh() -> ArrayMesh:

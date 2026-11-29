@@ -13,6 +13,30 @@ global uniform vec4 g_sky_horizon;
 global uniform vec4 g_light_color;
 global uniform vec4 g_lamp_warmth;
 global uniform float g_star;
+// 像素偏移补偿（T-008）：内部分辨率尺寸与开关，供顶点吸附与动画时间步进。
+global uniform float g_pixel_snap;
+global uniform float g_px_w;
+global uniform float g_px_h;
+
+// 像素稳定动画时间：开启像素吸附时把时间量化到 rate Hz，消掉草叶/水面的逐帧亚像素闪烁。
+float px_time(float rate) {
+	if (g_pixel_snap > 0.5 && rate > 0.001) {
+		return floor(g_time * rate) / rate;
+	}
+	return g_time;
+}
+
+// 屏幕空间顶点吸附：把裁剪空间 xy 对齐到内部 RT 像素中心（z 不动）。
+vec4 snap_clip_to_pixels(vec4 clip) {
+	if (g_pixel_snap < 0.5 || g_px_w < 1.0 || g_px_h < 1.0 || clip.w < 0.0001) {
+		return clip;
+	}
+	vec2 half_px = vec2(g_px_w, g_px_h) * 0.5;
+	vec2 px = clip.xy / clip.w * half_px;
+	px = floor(px + 0.5);
+	clip.xy = px / half_px * clip.w;
+	return clip;
+}
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);

@@ -52,6 +52,9 @@ g_sky_horizon={"type":"color","value":Color(0.96, 0.6, 0.38, 1)}
 g_light_color={"type":"color","value":Color(1, 0.72, 0.46, 1)}
 g_lamp_warmth={"type":"color","value":Color(1, 0.66, 0.32, 1)}
 g_star={"type":"float","value":0.0}
+g_pixel_snap={"type":"float","value":1.0}
+g_px_w={"type":"float","value":640.0}
+g_px_h={"type":"float","value":360.0}
 
 [physics]
 

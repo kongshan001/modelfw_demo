@@ -21,6 +21,8 @@ uniform float emission_amount = 0.0;
 uniform float cloud_amount = 1.0;
 uniform float grain_amount = 0.10;
 uniform float faceted = 0.0;
+// 仅给草叶/小花等小型植被开启：屏幕空间顶点吸附到内部像素网格。
+uniform float vertex_snap = 0.0;
 
 varying vec3 v_world;
 varying vec3 v_normal_world;
@@ -33,16 +35,25 @@ void vertex() {
 	if (sway_amount > 0.0001) {
 		float h = clamp(vpos.y / max(sway_ref, 0.001), 0.0, 1.0);
 		vec3 origin = MODEL_MATRIX[3].xyz;
-		float ph = g_time * sway_speed * 1.6 + origin.x * 0.7 + origin.z * 0.55;
-		vpos.x += sin(ph + vpos.y * 2.1) * sway_amount * h * h;
-		vpos.z += cos(ph * 0.83 + vpos.x * 1.7) * sway_amount * 0.62 * h * h;
-		vpos.x += sin(g_time * sway_speed * 4.3 + origin.z * 3.1 + vpos.y * 5.0) * sway_amount * 0.16 * h;
+		// 像素稳定：风摆时间步进到 15Hz，避免每帧亚像素变化被最近邻放大成闪烁。
+		float t = px_time(15.0);
+		// 风强度（g_wind）控制振幅，低频阵风让草丛成片起伏。
+		float wind_gain = 0.60 + 0.40 * g_wind;
+		float gust = 0.72 + 0.28 * sin(t * 0.37 + origin.x * 0.11 + origin.z * 0.09);
+		float bend = sway_amount * h * h * wind_gain * gust;
+		float ph = t * sway_speed * 1.6 + origin.x * 0.7 + origin.z * 0.55;
+		vpos.x += (sin(ph + vpos.y * 2.1) + 0.18 * sin(ph * 2.7 + 1.3)) * bend;
+		vpos.z += cos(ph * 0.83 + vpos.x * 1.7) * bend * 0.62;
+		vpos.x += sin(t * sway_speed * 4.3 + origin.z * 3.1 + vpos.y * 5.0) * bend * 0.16;
 	}
 	v_world = (MODEL_MATRIX * vec4(vpos, 1.0)).xyz;
 	v_normal_world = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec4 view_pos = VIEW_MATRIX * vec4(v_world, 1.0);
 	v_dist = length(view_pos.xyz);
 	POSITION = PROJECTION_MATRIX * view_pos;
+	if (vertex_snap > 0.5) {
+		POSITION = snap_clip_to_pixels(POSITION);
+	}
 }
 
 void fragment() {
@@ -97,10 +108,12 @@ void light() {
 
 	float cs = 1.0;
 	if (cloud_amount > 0.001) {
-		float n1 = fbm2(v_world.xz * 0.062 + vec2(g_cloud_x, g_cloud_z));
-		float n2 = fbm2(v_world.xz * 0.023 + vec2(-g_cloud_z, g_cloud_x) * 0.6 + vec2(11.0, 5.0));
-		float patch = smoothstep(0.44, 0.72, n1 * 0.62 + n2 * 0.48);
-		cs = 1.0 - patch * g_cloud_shadow * cloud_amount;
+		// 两层不同尺度的 fbm：大块云影缓慢扫过地面，细碎边缘让边界不那么“贴图”。
+		float n1 = fbm2(v_world.xz * 0.055 + vec2(g_cloud_x, g_cloud_z));
+		float n2 = fbm2(v_world.xz * 0.021 + vec2(-g_cloud_z, g_cloud_x) * 0.6 + vec2(11.0, 5.0));
+		float patch = smoothstep(0.40, 0.66, n1 * 0.64 + n2 * 0.46);
+		float fine = smoothstep(0.55, 0.78, fbm2(v_world.xz * 0.14 + vec2(g_cloud_x * 1.9, g_cloud_z * 1.7))) * 0.28;
+		cs = 1.0 - clamp(patch + fine, 0.0, 1.0) * g_cloud_shadow * cloud_amount;
 	}
 	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * band * cs;
 }

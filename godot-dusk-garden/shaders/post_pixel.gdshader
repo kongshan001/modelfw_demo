@@ -27,25 +27,26 @@ void fragment() {
 	c = mix(vec3(l), c, saturation);
 	c = mix(c, tint_color.rgb, tint_strength);
 	c = mix(c, c * c * (3.0 - 2.0 * c), clarity);
-	// 屏幕空间丁达尔：朝日/月盘方向 14 次径向采样，只取高光，低分辨率下自然颗粒化。
+	// 屏幕空间丁达尔：朝日/月盘方向 16 次径向采样，只取高光，低分辨率下自然颗粒化。
+	// 不是物理散射；深度遮挡只来自已渲染的暗部，射线本身没有体积阴影。
 	if (godray_strength > 0.001) {
-		vec2 stepv = (uv - godray_pos) * 0.062;
+		vec2 stepv = (uv - godray_pos) * 0.060;
 		vec2 suv = uv;
 		float decay = 1.0;
 		float gr = 0.0;
-		for (int i = 0; i < 14; i++) {
+		for (int i = 0; i < 16; i++) {
 			suv -= stepv;
 			vec3 s = texture(world_tex, clamp(suv, vec2(0.002), vec2(0.998))).rgb;
-			gr += max(0.0, luma3(s) - 0.60) * decay;
-			decay *= 0.93;
+			gr += max(0.0, luma3(s) - 0.66) * decay;
+			decay *= 0.935;
 		}
-		c += godray_color.rgb * (gr / 7.0) * godray_strength;
+		c += godray_color.rgb * (gr / 6.5) * godray_strength;
 	}
 	vec2 q = uv - vec2(0.5);
 	c *= 1.0 - dot(q, q) * vignette;
-	// 细碎噪声打散色带，再由色阶量化统一。
+	// 像素稳定：抖动图样固定到屏幕像素（不再逐帧刷新），避免整屏“噪点闪烁”。
 	float th = bayer4(FRAGCOORD.xy) * dither
-		+ (hash12(FRAGCOORD.xy * 0.73 + g_time * 0.11) - 0.5) * dither * 0.55;
+		+ (hash12(FRAGCOORD.xy * 0.73) - 0.5) * dither * 0.55;
 	float lv = max(levels, 4.0);
 	c = floor(clamp(c, 0.0, 1.0) * lv + th + 0.5) / lv;
 	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
