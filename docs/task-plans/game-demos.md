@@ -11,7 +11,7 @@
 - 约束: 不重写可用部分；不复制视频/AI 资产/品牌；性能 30fps+；再次 API/超时写清最后状态
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
-- 产出: `godot-forest-stream-render/`（复验 + 光束/叶影/暖调调优 + 全量证据重生成）；`docs/agency/T-20261130-004.md`；smoke 77/0、GPU 0 错、FPS 54.7/125.2/32.3（720p full/base、1080p full）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-004/result.md
 - 备注: 父残留无损坏；Mobile/Vulkan 取舍保留；10s MP4/GIF 与 1920 before/after 已更新
 
 ## T-20261130-003 · 复刻“扫描与余辉”雷达 Shader
