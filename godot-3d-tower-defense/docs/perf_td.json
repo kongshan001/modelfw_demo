@@ -1,0 +1,21 @@
+{
+  "avg_fps": 56.9,
+  "avg_ms": 17.56,
+  "device": "Intel HD Graphics 6000",
+  "draw_calls_avg": 191.4,
+  "draw_calls_max": 248,
+  "enemies_peak": 34,
+  "engine": "Godot 4.6.stable.official.89cea1439",
+  "max_ms": 116.57,
+  "note": "Peak fixture: 9 towers Lv2, 30 x 46x-HP enemies, Boss, VFX; simulated with 1/60 debug_tick per rendered frame.",
+  "objects_max": 521,
+  "p95_ms": 29.23,
+  "p99_ms": 39.25,
+  "projectiles_peak": 4,
+  "renderer": "GL Compatibility / OpenGL 4.1",
+  "resolution": "1280x720",
+  "samples": 480,
+  "state": "wave",
+  "towers": 9,
+  "vsync": false
+}

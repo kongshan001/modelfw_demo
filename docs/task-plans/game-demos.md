@@ -2,6 +2,36 @@
 
 ## 进行中
 
+## T-20261130-015 · 复刻「养鸡打魔物」玩法（B 站 BV1btsr6aEZS）
+- 来源: 飞书消息（2026-11-30，https://b23.tv/feFRNe8 → https://www.bilibili.com/video/BV1btsr6aEZS）
+- 类型: game-demo（养殖/经营 + 战斗 / 视频复刻）
+- 目标: 拆解参考视频，复刻「养一窝鸡 → 用鸡群打魔物」的核心循环 vertical slice：孵化/养成/编队/属性或词条，魔物波次进攻，鸡群自动或指令战斗，经济与升级，胜负重开
+- 交付: `godot-chicken-farm-battle/` 可玩项目；视频拆解笔记（循环/单位/数值/构图/UI，抽帧对照）；README/TECH/迭代记录/CREDITS；1280×720 真实 GPU 截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
+- 约束: 默认 Godot 4.6（2D/3D 按参考定，TECH 写理由）；1280×720，Intel 30fps+；只复刻抽象玩法，不复制原游戏美术/UI/品牌/音频；原创或 CC0/仓库内素材并记录来源；复用 GT-G01/GT-G02/GT-G03 与现有 auto-battler/unit 代码；先读 playbook/INDEX/MANIFEST
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261130-014 · 复刻「疯狂割草但又是类魂」3D 动作（B 站 BV1Gc1QzYESQ）
+- 来源: 飞书消息（2026-11-30，https://b23.tv/VhNB0Be → https://www.bilibili.com/video/BV1Gc1QzYESQ）
+- 类型: game-demo（3D 动作 / 割草+类魂 / 视频复刻）
+- 目标: 拆解参考视频，复刻「割草清兵 + 类魂硬核」双层战斗的 3D vertical slice：横扫成片小怪，精英/Boss 需要闪避 i-frame、格挡/弹反、精力与位置管理；先确认视频是同一游戏双模式还是两个游戏对比，再按最可信解读实现
+- 交付: `godot-horde-souls/` 可玩项目；视频拆解笔记（机制/敌人/招式/数值/构图/UI，抽帧对照）；README/TECH/迭代记录/CREDITS；1280×720 真实 GPU 截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
+- 约束: 默认 Godot 4.6 GL Compatibility；1280×720，Intel 30fps+；只复刻抽象玩法/构图，不复制原游戏美术/UI/品牌/音频；原创或 CC0/仓库内素材并记录来源；复用 GT-G01 群怪实例化、GT-S02 动画经验与 game-assets 角色；先读 playbook/INDEX/MANIFEST
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261130-013 · 复刻「Fable5.2 制作的仅 1M 的 3D 塔防」（B 站 BV1oa1SzYEEe）
+- 来源: 飞书消息（2026-11-30，https://b23.tv/ZBPSup0 → https://www.bilibili.com/video/BV1oa1SzYEEe）
+- 类型: game-demo（3D 塔防 / 视频复刻）
+- 目标: 下载参考视频并抽帧拆解，复刻可玩的 3D 塔防 vertical slice：3D 场景/路径、敌人波次进攻、建塔/选塔/升级、金币/生命、波次结算、胜负与重开；保留「1MB 级轻量」技术特征（低多边形、程序化几何、极少贴图/音频，Godot 二进制体积不可比，评价口径为玩法+资产预算）
+- 交付: `godot-3d-tower-defense/` 可玩项目；视频拆解笔记（平台/视角/塔与敌人类型/数值/构图/UI，抽帧对照）；README/TECH/迭代记录/CREDITS；1280×720 真实 GPU 截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
+- 约束: 默认 Godot 4.6 GL Compatibility（例外需在 TECH 写明理由）；1280×720，Intel 30fps+；只复刻抽象玩法/构图，不复制视频/原游戏美术/UI/品牌/音频；原创或 CC0 素材并记录来源；先读 `docs/workflows/game-replication-playbook.md`、`game-tech/INDEX.md`（GT-G01/GT-G02 塔防+大规模单位）、`game-assets/MANIFEST.json`，result 记录复用/新做
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-013/result.md
+- 验收: headless 600 帧 0 ERROR；smoke 107/107 `TD_SMOKE_OK`；真实 GPU autoplay 339.9s 通关 / 116 kills / 0 leaks / 0 ERROR `TD_AUTOPLAY_OK`；720p 峰值最终 avg 56.9 FPS / P95 29.23ms / dc 191.4–248（三次采样 52.7–75.5 FPS，P95 25.39–30.54ms）/ 34 敌 / 9 塔；截图 `TD_SHOTS_OK`；视频 10.000s/30fps/1280×720
+- 备注: tech_refs GT-G01/GT-G02 + 仓库内 island-defense/legion-td/slot-defense 结构；asset_ids 空（全部程序化，0 外部模型/贴图/音频/字体，运行时脚本/场景约 232KB）；只复刻抽象机制/构图，未复制参考视频/原游戏素材/UI/品牌
+
 ## T-20261130-011 · 复刻弹珠下坡赛车 · Godot 3D 版（T-008 follow-up）
 - 线程: T-20261130-008（Three.js 弹珠赛车）
 - 父任务: T-20261130-008（done）

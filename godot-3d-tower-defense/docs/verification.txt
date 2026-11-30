@@ -1,0 +1,60 @@
+Emberwatch / 暮苔隘口 · T-20261130-013 verification
+Date: 2026-12-01
+Engine: Godot 4.6.stable.official.89cea1439 · GL Compatibility · OpenGL 4.1
+Device: Intel Inc. Intel(R) HD Graphics 6000 · macOS
+
+1) headless boot (600 frames)
+$ godot --headless --path godot-3d-tower-defense --quit-after 600
+=> 0 ERROR / 0 SCRIPT ERROR
+
+2) headless smoke
+$ godot --headless --path godot-3d-tower-defense -s tools/smoke_td.gd
+=> SMOKE_CHECKS=107 FAILURES=0
+=> TD_SMOKE_OK
+
+3) real-GPU full autoplay
+$ godot --path godot-3d-tower-defense --resolution 1280x720 -s tools/autoplay_gpu.gd
+=> AUTOPLAY state=won wave=6 lives=20 gold=142 kills=116 leaks=0 time=339.9s wall=48.4s towers=9
+=> AUTOPLAY_SHOT (1280, 720)
+=> TD_AUTOPLAY_OK
+=> 0 ERROR in log
+(earlier GPU run: 339.1s / 116 kills / 0 leaks)
+
+4) 720p peak perf (final sample; vsync off)
+$ godot --path godot-3d-tower-defense --resolution 1280x720 -s tools/perf_td.gd
+=> PERF avg_fps=56.9 avg_ms=17.56 p95=29.23 p99=39.25 max=116.57 dc_avg=191.4 dc_max=248 objects_max=521 enemies_peak=34 projectiles_peak=4 towers=9 samples=480
+=> TD_PERF_OK
+=> docs/perf_td.json
+Earlier runs on the shared host: 75.5 FPS / P95 25.39ms / dc 212.5-259 and 52.7 FPS / P95 30.54ms / dc 187.7-245; host load 5-9. Worst P95 30.54ms still passes the 30fps hard line.
+
+5) screenshots (real GPU 1280x720)
+$ godot --path godot-3d-tower-defense -s tools/screenshot_td.gd
+=> SHOT 01_overview.png (1280, 720)
+=> SHOT 02_build_menu.png (1280, 720)
+=> SHOT 03_battle.png (1280, 720)
+=> SHOT 04_tower_panel.png (1280, 720)
+=> SHOT 05_boss.png (1280, 720)
+=> SHOT 06_victory.png (1280, 720)
+=> SHOT 07_defeat.png (1280, 720)
+=> SHOT 08_closeup.png (1280, 720)
+=> SHOTS=8 ... TD_SHOTS_OK ; 0 ERROR
+
+6) 10s video
+$ godot --path godot-3d-tower-defense --resolution 1280x720 -s tools/video_td.gd
+=> FRAMES=300 ; TD_VIDEO_OK
+$ ffmpeg ... docs/media/emberwatch_10s.mp4
+=> 10.000s / 30fps / 1280x720 / H.264 / ~1.9MB
+$ ffmpeg ... docs/media/emberwatch_10s.gif
+=> 10.000s / 10fps / 840x420 / 128 colors / 6.0MB (<= 8MB)
+
+7) asset audit
+- No external runtime binary assets:
+  find . -path './docs' -prune -o -path './.godot' -prune -o -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.wav' -o -name '*.ogg' -o -name '*.glb' -o -name '*.ttf' \) -print
+  => (empty)
+- Runtime source/scenes/icon: 232KB (du -ch scripts scenes project.godot icon.svg)
+- Runtime-generated textures: 2 (32x32 soft glow, 320x180 vignette)
+- Audio: runtime synthesized AudioStreamWAV, no audio file
+
+8) notes
+- Screenshots/video use debug API staging. Victory/defeat modal values are representative autoplay stats (see TECH §10.3); the real full-run autoplay result is in §3 above.
+- Screenshot/video tools clear the FX pool before capture because debug_tick + set_process(false) freezes VFX timers; normal gameplay processes VFX in real time.
