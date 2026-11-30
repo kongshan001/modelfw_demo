@@ -1,0 +1,36 @@
+; 《拾烬行 · 回焰坪》原创宗门 Hub · 美术/UI 预览 (T-20261129-008)
+; Engine: Godot 4.6 · GL Compatibility · portrait 1080x2400 design
+config_version=5
+
+[application]
+
+config/name="拾烬行 · 回焰坪（美术预览）"
+run/main_scene="res://scenes/preview.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=2400
+window/size/window_width_override=540
+window/size/window_height_override=1200
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.078, 0.11, 0.094, 1)
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true

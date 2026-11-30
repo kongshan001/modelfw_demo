@@ -1,0 +1,4 @@
+.godot/
+docs/shots/frames/
+*.import.bak
+.DS_Store

@@ -2,6 +2,18 @@
 
 ## 进行中
 
+## T-20261130-010 · 修仙宗门 Hub 美术收尾/提交（T-009 retry）
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261130-009（failed：API Error: Connection closed mid-response）
+- 类型: game-demo（美术收尾 / 验证 / 提交）
+- 目标: 残留已有 403M 资产、hero、contact sheet、预览/截图/GIF；**不重画**，只盘点/补齐缺项、跑 preview/perf/smoke、发 hero+媒体、更新 README/CREDITS、提交；deferred 帧列清
+- 交付: `godot-cultivation-sect-hub/` 已提交；hero/截图/GIF；docs；媒体
+- 约束: 优先复用残留；不复制参考；竖屏；30fps；不写玩法
+- 指派: game-artist worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-010/result.md
+- 备注: T-009 残留复用，无重画；deferred（侧走/全 claim/7 鲤鱼/45+ UI/音频）仍见 README §5.1
+
 ## T-20261130-009 · 修仙宗门 Hub 美术 retry（P0-lite + hero frame）
 - 线程: T-20261129-007（修仙宗门 Hub）
 - 父任务: T-20261129-008（failed：API Error: Connection closed mid-response）
@@ -10,7 +22,9 @@
 - 交付: `godot-cultivation-sect-hub/` 资产/`preview.tscn`/hero 图/截图/GIF；README/CREDITS；媒体
 - 约束: 原创；不复制参考；竖屏 1080×2400/720×1600；Godot 4.6；先保存 hero 并先发飞书
 - 指派: game-artist worker（dispatcher）
-- 状态: failed
+- 状态: failed（API Error: Connection closed mid-response）
+- 备注: 残留 403M，已生成 hero/资产/contact sheet/预览/GIF；T-20261130-010 收尾提交
+- 后续: T-20261130-010 收尾/验证/提交
 
 ## T-20261130-008 · 复刻 Three.js 弹珠下坡赛车
 - 来源: 飞书消息（B 站《有趣的ThreeJS弹珠赛车小游戏》，https://b23.tv/CADUUWM，2026-11-30，207s，UP 技术探客；体验地址 https://marbledescent.co.uk；一局约 1.5 分钟；缺点变数少，领先不失误就必第一）
@@ -19,7 +33,7 @@
 - 交付: `threejs-marble-race/` 可玩 Web 项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；Playwright 验收 + 性能
 - 约束: 只复刻机制；不复制 marbledescent.co.uk 的代码/模型/贴图/UI/品牌；原创资产；Three.js 本地依赖，无外部 CDN；1920×1080，60fps 目标
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued
+- 状态: running
 
 ## T-20261130-006 · 复刻体素风格俯视视角
 - 来源: 飞书消息（B 站《分享两个AI做的小玩意儿_手绘小镇+体素风格俯视视角》，https://b23.tv/S1tand4，2026-11-30，481s，UP 布兰德儿老蒋；右侧体素俯视 demo；下载链接与密码见简介，仅作参考）

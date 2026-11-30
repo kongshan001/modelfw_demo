@@ -1,0 +1,2625 @@
+{
+  "version": 1,
+  "project": "拾烬行 · 回焰坪 · T-20261129-008 (retry T-20261130-009)",
+  "design_resolution": [
+    1080,
+    2400
+  ],
+  "pixel_ratio": "2x for world sprites; UI at 1x",
+  "groups": {
+    "background": {
+      "bg_plaza_1080x2400.png": {
+        "file": "res://assets/art/bg/bg_plaza_1080x2400.png",
+        "size_px": [
+          1080,
+          2400
+        ],
+        "pivot": "(0,0)",
+        "use": "full-screen dawn plaza + mountain mist",
+        "anim": "",
+        "source": "tools/art_gen/ground.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      }
+    },
+    "buildings": {
+      "bld_chengjin_idle.png": {
+        "anchor_px_1080": [
+          540,
+          790
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_chengjin_idle.png",
+        "size_px": [
+          1240,
+          840
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "承烬殿 main hall (interactable in T-009)",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_chengjin_state_claim.png": {
+        "anchor_px_1080": [
+          540,
+          790
+        ],
+        "display_scale": 0.5,
+        "overlay": true,
+        "file": "res://assets/art/build/bld_chengjin_state_claim.png",
+        "size_px": [
+          1240,
+          840
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "gold 'claimable' ribbon overlay; label is a Godot Label",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_chengjin_state_l2.png": {
+        "anchor_px_1080": [
+          540,
+          790
+        ],
+        "display_scale": 0.5,
+        "overlay": true,
+        "file": "res://assets/art/build/bld_chengjin_state_l2.png",
+        "size_px": [
+          1240,
+          840
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "L2 upgraded roof lantern glow overlay",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_chengjin_shadow.png": {
+        "anchor_px_1080": [
+          540,
+          798
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_chengjin_shadow.png",
+        "size_px": [
+          1240,
+          240
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      },
+      "bld_danfang_idle.png": {
+        "anchor_px_1080": [
+          240,
+          1250
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_danfang_idle.png",
+        "size_px": [
+          720,
+          600
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "回春丹房 alchemy hut",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_danfang_shadow.png": {
+        "anchor_px_1080": [
+          240,
+          1258
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_danfang_shadow.png",
+        "size_px": [
+          720,
+          190
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      },
+      "bld_lifeng_idle.png": {
+        "anchor_px_1080": [
+          840,
+          1320
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_lifeng_idle.png",
+        "size_px": [
+          840,
+          520
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "砺锋台 training terrace",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_lifeng_shadow.png": {
+        "anchor_px_1080": [
+          840,
+          1328
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_lifeng_shadow.png",
+        "size_px": [
+          840,
+          200
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      },
+      "bld_qingwu_idle.png": {
+        "anchor_px_1080": [
+          250,
+          1690
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_qingwu_idle.png",
+        "size_px": [
+          840,
+          480
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "青芜田 herb terraces",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_qingwu_shadow.png": {
+        "anchor_px_1080": [
+          250,
+          1698
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_qingwu_shadow.png",
+        "size_px": [
+          840,
+          200
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      },
+      "bld_guishan_idle.png": {
+        "anchor_px_1080": [
+          840,
+          1700
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_guishan_idle.png",
+        "size_px": [
+          720,
+          560
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "归山渡 stone gate + teleport array",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_guishan_shadow.png": {
+        "anchor_px_1080": [
+          840,
+          1708
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_guishan_shadow.png",
+        "size_px": [
+          720,
+          200
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      },
+      "bld_koipond.png": {
+        "anchor_px_1080": [
+          540,
+          1360
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_koipond.png",
+        "size_px": [
+          1120,
+          600
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "烬鲤池 koi pond (ground feature)",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "ground"
+      },
+      "bld_lamp_base.png": {
+        "anchor_px_1080": [
+          540,
+          1380
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_lamp_base.png",
+        "size_px": [
+          360,
+          520
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "长明灯台 stone pedestal; flame is separate",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "bld_lamp_shadow.png": {
+        "anchor_px_1080": [
+          540,
+          1388
+        ],
+        "display_scale": 0.5,
+        "file": "res://assets/art/build/bld_lamp_shadow.png",
+        "size_px": [
+          360,
+          120
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "contact shadow",
+        "anim": "",
+        "source": "tools/art_gen/buildings.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "shadow"
+      }
+    },
+    "props": {
+      "prop_bamboo.png": {
+        "file": "res://assets/art/props/prop_bamboo.png",
+        "size_px": [
+          480,
+          720
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_broom.png": {
+        "file": "res://assets/art/props/prop_broom.png",
+        "size_px": [
+          140,
+          300
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_firewood_basket.png": {
+        "file": "res://assets/art/props/prop_firewood_basket.png",
+        "size_px": [
+          200,
+          180
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_fish_jar.png": {
+        "file": "res://assets/art/props/prop_fish_jar.png",
+        "size_px": [
+          160,
+          188
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_flag.png": {
+        "file": "res://assets/art/props/prop_flag.png",
+        "size_px": [
+          220,
+          520
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_grass_tuft.png": {
+        "file": "res://assets/art/props/prop_grass_tuft.png",
+        "size_px": [
+          200,
+          124
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_herb_tray.png": {
+        "file": "res://assets/art/props/prop_herb_tray.png",
+        "size_px": [
+          320,
+          148
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_hydrangea.png": {
+        "file": "res://assets/art/props/prop_hydrangea.png",
+        "size_px": [
+          360,
+          280
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_incense_burner.png": {
+        "file": "res://assets/art/props/prop_incense_burner.png",
+        "size_px": [
+          240,
+          300
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_lantern_string.png": {
+        "file": "res://assets/art/props/prop_lantern_string.png",
+        "size_px": [
+          660,
+          220
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_notice_board.png": {
+        "file": "res://assets/art/props/prop_notice_board.png",
+        "size_px": [
+          320,
+          360
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_railing.png": {
+        "file": "res://assets/art/props/prop_railing.png",
+        "size_px": [
+          440,
+          180
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_rock.png": {
+        "file": "res://assets/art/props/prop_rock.png",
+        "size_px": [
+          320,
+          200
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_signpost.png": {
+        "file": "res://assets/art/props/prop_signpost.png",
+        "size_px": [
+          240,
+          380
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_steps.png": {
+        "file": "res://assets/art/props/prop_steps.png",
+        "size_px": [
+          560,
+          140
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_stone_basin.png": {
+        "file": "res://assets/art/props/prop_stone_basin.png",
+        "size_px": [
+          280,
+          184
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_stone_lantern.png": {
+        "file": "res://assets/art/props/prop_stone_lantern.png",
+        "size_px": [
+          220,
+          360
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_tea_table.png": {
+        "file": "res://assets/art/props/prop_tea_table.png",
+        "size_px": [
+          260,
+          220
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_tree_chunju.png": {
+        "file": "res://assets/art/props/prop_tree_chunju.png",
+        "size_px": [
+          640,
+          840
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_vendor_cart.png": {
+        "file": "res://assets/art/props/prop_vendor_cart.png",
+        "size_px": [
+          500,
+          380
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_water_vat.png": {
+        "file": "res://assets/art/props/prop_water_vat.png",
+        "size_px": [
+          240,
+          240
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "prop_wood_pile.png": {
+        "file": "res://assets/art/props/prop_wood_pile.png",
+        "size_px": [
+          300,
+          192
+        ],
+        "pivot": "(0.5, 1.0)",
+        "use": "courtyard prop",
+        "anim": "",
+        "source": "tools/art_gen/props.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      }
+    },
+    "characters": {
+      "chars/shen_idle_01.png": {
+        "file": "res://assets/art/chars/shen_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "沈砚秋 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/shen_idle_02.png": {
+        "file": "res://assets/art/chars/shen_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "沈砚秋 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/shen_idle_03.png": {
+        "file": "res://assets/art/chars/shen_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "沈砚秋 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/shen_idle_04.png": {
+        "file": "res://assets/art/chars/shen_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "沈砚秋 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_shen_256.png": {
+        "file": "res://assets/art/avatars/avatar_shen_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "沈砚秋 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/cen_idle_01.png": {
+        "file": "res://assets/art/chars/cen_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "岑灼 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/cen_idle_02.png": {
+        "file": "res://assets/art/chars/cen_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "岑灼 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/cen_idle_03.png": {
+        "file": "res://assets/art/chars/cen_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "岑灼 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/cen_idle_04.png": {
+        "file": "res://assets/art/chars/cen_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "岑灼 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_cen_256.png": {
+        "file": "res://assets/art/avatars/avatar_cen_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "岑灼 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/sang_idle_01.png": {
+        "file": "res://assets/art/chars/sang_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "桑小满 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/sang_idle_02.png": {
+        "file": "res://assets/art/chars/sang_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "桑小满 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/sang_idle_03.png": {
+        "file": "res://assets/art/chars/sang_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "桑小满 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/sang_idle_04.png": {
+        "file": "res://assets/art/chars/sang_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "桑小满 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_sang_256.png": {
+        "file": "res://assets/art/avatars/avatar_sang_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "桑小满 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/lu_idle_01.png": {
+        "file": "res://assets/art/chars/lu_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陆青禾 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/lu_idle_02.png": {
+        "file": "res://assets/art/chars/lu_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陆青禾 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/lu_idle_03.png": {
+        "file": "res://assets/art/chars/lu_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陆青禾 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/lu_idle_04.png": {
+        "file": "res://assets/art/chars/lu_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陆青禾 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_lu_256.png": {
+        "file": "res://assets/art/avatars/avatar_lu_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "陆青禾 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/gu_idle_01.png": {
+        "file": "res://assets/art/chars/gu_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "顾砺 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/gu_idle_02.png": {
+        "file": "res://assets/art/chars/gu_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "顾砺 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/gu_idle_03.png": {
+        "file": "res://assets/art/chars/gu_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "顾砺 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/gu_idle_04.png": {
+        "file": "res://assets/art/chars/gu_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "顾砺 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_gu_256.png": {
+        "file": "res://assets/art/avatars/avatar_gu_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "顾砺 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/ying_idle_01.png": {
+        "file": "res://assets/art/chars/ying_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "阿萤 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/ying_idle_02.png": {
+        "file": "res://assets/art/chars/ying_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "阿萤 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/ying_idle_03.png": {
+        "file": "res://assets/art/chars/ying_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "阿萤 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/ying_idle_04.png": {
+        "file": "res://assets/art/chars/ying_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "阿萤 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_ying_256.png": {
+        "file": "res://assets/art/avatars/avatar_ying_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "阿萤 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/tao_idle_01.png": {
+        "file": "res://assets/art/chars/tao_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陶九 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/tao_idle_02.png": {
+        "file": "res://assets/art/chars/tao_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陶九 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/tao_idle_03.png": {
+        "file": "res://assets/art/chars/tao_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陶九 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/tao_idle_04.png": {
+        "file": "res://assets/art/chars/tao_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "陶九 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_tao_256.png": {
+        "file": "res://assets/art/avatars/avatar_tao_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "陶九 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/liu_idle_01.png": {
+        "file": "res://assets/art/chars/liu_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "柳渡 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/liu_idle_02.png": {
+        "file": "res://assets/art/chars/liu_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "柳渡 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/liu_idle_03.png": {
+        "file": "res://assets/art/chars/liu_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "柳渡 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/liu_idle_04.png": {
+        "file": "res://assets/art/chars/liu_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "柳渡 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_liu_256.png": {
+        "file": "res://assets/art/avatars/avatar_liu_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "柳渡 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/player_idle_01.png": {
+        "file": "res://assets/art/chars/player_idle_01.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "执事 idle frame 1/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/player_idle_02.png": {
+        "file": "res://assets/art/chars/player_idle_02.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "执事 idle frame 2/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/player_idle_03.png": {
+        "file": "res://assets/art/chars/player_idle_03.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "执事 idle frame 3/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "chars/player_idle_04.png": {
+        "file": "res://assets/art/chars/player_idle_04.png",
+        "size_px": [
+          400,
+          520
+        ],
+        "pivot": "(0.5, 0.962)",
+        "use": "执事 idle frame 4/4",
+        "anim": "idle_4f@4-6fps",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "avatars/avatar_player_256.png": {
+        "file": "res://assets/art/avatars/avatar_player_256.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "执事 avatar 256",
+        "anim": "",
+        "source": "tools/art_gen/characters.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      }
+    },
+    "vfx": {
+      "fx_glow_jade.png": {
+        "file": "res://assets/art/fx/fx_glow_jade.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "fx_glow_paper.png": {
+        "file": "res://assets/art/fx/fx_glow_paper.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "fx_glow_warm.png": {
+        "file": "res://assets/art/fx/fx_glow_warm.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "fx_shadow_char.png": {
+        "file": "res://assets/art/fx/fx_shadow_char.png",
+        "size_px": [
+          240,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "fx_shadow_prop.png": {
+        "file": "res://assets/art/fx/fx_shadow_prop.png",
+        "size_px": [
+          320,
+          120
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_gold_01.png": {
+        "file": "res://assets/art/fx/koi_gold_01.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_gold_02.png": {
+        "file": "res://assets/art/fx/koi_gold_02.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_gold_03.png": {
+        "file": "res://assets/art/fx/koi_gold_03.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_gold_04.png": {
+        "file": "res://assets/art/fx/koi_gold_04.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_ink_01.png": {
+        "file": "res://assets/art/fx/koi_ink_01.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_ink_02.png": {
+        "file": "res://assets/art/fx/koi_ink_02.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_ink_03.png": {
+        "file": "res://assets/art/fx/koi_ink_03.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_ink_04.png": {
+        "file": "res://assets/art/fx/koi_ink_04.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_white_01.png": {
+        "file": "res://assets/art/fx/koi_white_01.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_white_02.png": {
+        "file": "res://assets/art/fx/koi_white_02.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_white_03.png": {
+        "file": "res://assets/art/fx/koi_white_03.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "koi_white_04.png": {
+        "file": "res://assets/art/fx/koi_white_04.png",
+        "size_px": [
+          128,
+          96
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "swim_4f@6fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_01.png": {
+        "file": "res://assets/art/fx/vfx_ascend_01.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_02.png": {
+        "file": "res://assets/art/fx/vfx_ascend_02.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_03.png": {
+        "file": "res://assets/art/fx/vfx_ascend_03.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_04.png": {
+        "file": "res://assets/art/fx/vfx_ascend_04.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_05.png": {
+        "file": "res://assets/art/fx/vfx_ascend_05.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_06.png": {
+        "file": "res://assets/art/fx/vfx_ascend_06.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_07.png": {
+        "file": "res://assets/art/fx/vfx_ascend_07.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ascend_08.png": {
+        "file": "res://assets/art/fx/vfx_ascend_08.png",
+        "size_px": [
+          256,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ascend_8f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_01.png": {
+        "file": "res://assets/art/fx/vfx_ember_01.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_02.png": {
+        "file": "res://assets/art/fx/vfx_ember_02.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_03.png": {
+        "file": "res://assets/art/fx/vfx_ember_03.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_04.png": {
+        "file": "res://assets/art/fx/vfx_ember_04.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_05.png": {
+        "file": "res://assets/art/fx/vfx_ember_05.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ember_06.png": {
+        "file": "res://assets/art/fx/vfx_ember_06.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ember_6f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_flame_01.png": {
+        "file": "res://assets/art/fx/vfx_flame_01.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "flame_4f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_flame_02.png": {
+        "file": "res://assets/art/fx/vfx_flame_02.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "flame_4f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_flame_03.png": {
+        "file": "res://assets/art/fx/vfx_flame_03.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "flame_4f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_flame_04.png": {
+        "file": "res://assets/art/fx/vfx_flame_04.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "flame_4f@10fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_01.png": {
+        "file": "res://assets/art/fx/vfx_leaf_01.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_02.png": {
+        "file": "res://assets/art/fx/vfx_leaf_02.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_03.png": {
+        "file": "res://assets/art/fx/vfx_leaf_03.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_04.png": {
+        "file": "res://assets/art/fx/vfx_leaf_04.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_05.png": {
+        "file": "res://assets/art/fx/vfx_leaf_05.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_leaf_06.png": {
+        "file": "res://assets/art/fx/vfx_leaf_06.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "leaf_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_01.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_01.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_02.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_02.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_03.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_03.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_04.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_04.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_05.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_05.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_lingchao_06.png": {
+        "file": "res://assets/art/fx/vfx_lingchao_06.png",
+        "size_px": [
+          512,
+          512
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "lingchao_6f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_01.png": {
+        "file": "res://assets/art/fx/vfx_ripple_01.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_02.png": {
+        "file": "res://assets/art/fx/vfx_ripple_02.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_03.png": {
+        "file": "res://assets/art/fx/vfx_ripple_03.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_04.png": {
+        "file": "res://assets/art/fx/vfx_ripple_04.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_05.png": {
+        "file": "res://assets/art/fx/vfx_ripple_05.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_ripple_06.png": {
+        "file": "res://assets/art/fx/vfx_ripple_06.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "ripple_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_01.png": {
+        "file": "res://assets/art/fx/vfx_smoke_01.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_02.png": {
+        "file": "res://assets/art/fx/vfx_smoke_02.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_03.png": {
+        "file": "res://assets/art/fx/vfx_smoke_03.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_04.png": {
+        "file": "res://assets/art/fx/vfx_smoke_04.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_05.png": {
+        "file": "res://assets/art/fx/vfx_smoke_05.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_06.png": {
+        "file": "res://assets/art/fx/vfx_smoke_06.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_07.png": {
+        "file": "res://assets/art/fx/vfx_smoke_07.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_smoke_08.png": {
+        "file": "res://assets/art/fx/vfx_smoke_08.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "smoke_8f@8fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_01.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_01.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_02.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_02.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_03.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_03.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_04.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_04.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_05.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_05.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      },
+      "vfx_sparkle_06.png": {
+        "file": "res://assets/art/fx/vfx_sparkle_06.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0.5,0.5)",
+        "use": "VFX / glow / shadow",
+        "anim": "sparkle_6f@12fps",
+        "source": "tools/art_gen/vfx.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "fx"
+      }
+    },
+    "ui": {
+      "ui_panel_dark.png": {
+        "file": "res://assets/art/ui/ui_panel_dark.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "9-slice dark lacquer panel",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          32,
+          32
+        ]
+      },
+      "ui_panel_inset.png": {
+        "file": "res://assets/art/ui/ui_panel_inset.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "9-slice inset panel",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          28,
+          28
+        ]
+      },
+      "ui_nameplate_paper.png": {
+        "file": "res://assets/art/ui/ui_nameplate_paper.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "world nameplate paper 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          26,
+          16
+        ]
+      },
+      "ui_chip_dark.png": {
+        "file": "res://assets/art/ui/ui_chip_dark.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "resource chip 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          24,
+          16
+        ]
+      },
+      "ui_chip_plain.png": {
+        "file": "res://assets/art/ui/ui_chip_plain.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "plain chip 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          24,
+          16
+        ]
+      },
+      "ui_banner_quest.png": {
+        "file": "res://assets/art/ui/ui_banner_quest.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0,0)",
+        "use": "quest banner 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          40,
+          32
+        ]
+      },
+      "ui_chat_pill.png": {
+        "file": "res://assets/art/ui/ui_chat_pill.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0,0)",
+        "use": "chat pill 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          40,
+          32
+        ]
+      },
+      "ui_button_primary.png": {
+        "file": "res://assets/art/ui/ui_button_primary.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0,0)",
+        "use": "primary button 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          26,
+          26
+        ]
+      },
+      "ui_button_secondary.png": {
+        "file": "res://assets/art/ui/ui_button_secondary.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0,0)",
+        "use": "secondary button 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          26,
+          26
+        ]
+      },
+      "ui_button_disabled.png": {
+        "file": "res://assets/art/ui/ui_button_disabled.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "pivot": "(0,0)",
+        "use": "disabled button 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          26,
+          26
+        ]
+      },
+      "ui_nav_underline.png": {
+        "file": "res://assets/art/ui/ui_nav_underline.png",
+        "size_px": [
+          160,
+          160
+        ],
+        "pivot": "(0,0)",
+        "use": "selected nav underline",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          0,
+          0
+        ]
+      },
+      "ui_avatar_frame.png": {
+        "file": "res://assets/art/ui/ui_avatar_frame.png",
+        "size_px": [
+          160,
+          160
+        ],
+        "pivot": "(0,0)",
+        "use": "avatar ring",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          0,
+          0
+        ]
+      },
+      "ui_progress_trough.png": {
+        "file": "res://assets/art/ui/ui_progress_trough.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0,0)",
+        "use": "progress trough 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          14,
+          10
+        ]
+      },
+      "ui_progress_fill.png": {
+        "file": "res://assets/art/ui/ui_progress_fill.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0,0)",
+        "use": "progress fill 9-slice",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          14,
+          10
+        ]
+      },
+      "ui_red_dot.png": {
+        "file": "res://assets/art/ui/ui_red_dot.png",
+        "size_px": [
+          40,
+          40
+        ],
+        "pivot": "(0,0)",
+        "use": "red dot 20px display",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          0,
+          0
+        ]
+      },
+      "ui_top_fade.png": {
+        "file": "res://assets/art/ui/ui_top_fade.png",
+        "size_px": [
+          1080,
+          480
+        ],
+        "pivot": "(0,0)",
+        "use": "full-width top HUD fade (not a card)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          0,
+          0
+        ]
+      },
+      "ui_bottom_fade.png": {
+        "file": "res://assets/art/ui/ui_bottom_fade.png",
+        "size_px": [
+          1080,
+          480
+        ],
+        "pivot": "(0,0)",
+        "use": "full-width bottom nav fade (not a card)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world",
+        "nine_slice_margins": [
+          0,
+          0
+        ]
+      },
+      "icon_lingshi.png": {
+        "file": "res://assets/art/ui/icon_lingshi.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 灵石 (jade ore)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_xianghuo.png": {
+        "file": "res://assets/art/ui/icon_xianghuo.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 香火 (censer + ember)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_power.png": {
+        "file": "res://assets/art/ui/icon_power.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 战力 (sword + seal)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_lingchao.png": {
+        "file": "res://assets/art/ui/icon_lingchao.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 灵潮 (moon + waves)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_affairs.png": {
+        "file": "res://assets/art/ui/icon_affairs.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 事务 (scroll + seal)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_questknot.png": {
+        "file": "res://assets/art/ui/icon_questknot.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: quest knot",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "nav_taofa.png": {
+        "file": "res://assets/art/ui/nav_taofa.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 讨伐 nav (gate + crossed swords)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "nav_xianyou.png": {
+        "file": "res://assets/art/ui/nav_xianyou.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 仙友 nav (two friends + tea)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "nav_beibao.png": {
+        "file": "res://assets/art/ui/nav_beibao.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 背包 nav (cloth bundle)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "nav_chucheng.png": {
+        "file": "res://assets/art/ui/nav_chucheng.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 出城 nav (pass + arrow)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_claim.png": {
+        "file": "res://assets/art/ui/icon_claim.png",
+        "size_px": [
+          96,
+          96
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: claimable ribbon",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_lock.png": {
+        "file": "res://assets/art/ui/icon_lock.png",
+        "size_px": [
+          80,
+          80
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: locked",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_time.png": {
+        "file": "res://assets/art/ui/icon_time.png",
+        "size_px": [
+          80,
+          80
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: timer",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_close.png": {
+        "file": "res://assets/art/ui/icon_close.png",
+        "size_px": [
+          96,
+          96
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: close",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_arrow.png": {
+        "file": "res://assets/art/ui/icon_arrow.png",
+        "size_px": [
+          64,
+          64
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: chevron",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_herb.png": {
+        "file": "res://assets/art/ui/icon_herb.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 青芜草 bag item (tied stalks)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_pill.png": {
+        "file": "res://assets/art/ui/icon_pill.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 辟谷丹 bag item (gourd + pills)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_fish.png": {
+        "file": "res://assets/art/ui/icon_fish.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 鱼食 bag item (koi + pellets)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_pouch.png": {
+        "file": "res://assets/art/ui/icon_pouch.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 灵石袋 bag item (cloth pouch + jade ore)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_talisman.png": {
+        "file": "res://assets/art/ui/icon_talisman.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 旧符纸 bag item (aged talisman + seal)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_return.png": {
+        "file": "res://assets/art/ui/icon_return.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 返回 sheet back action (circular arrow)",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      },
+      "icon_lamp.png": {
+        "file": "res://assets/art/ui/icon_lamp.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "pivot": "(0,0)",
+        "use": "icon 128 display 48-72: 灯暖 long-life lamp buff",
+        "anim": "",
+        "source": "tools/art_gen/ui.py",
+        "license": "Original procedural art (project-owned); generated in-repo; no third-party/reference art",
+        "layer_hint": "world"
+      }
+    }
+  }
+}
