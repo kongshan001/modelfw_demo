@@ -1,0 +1,42 @@
+; Engine configuration file.
+; 溪湾 · 渲染对照 — original low-poly stream cove render study.
+; Godot 4.6 / Mobile (Vulkan) / 1280x720 logical canvas / procedural scene + shaders.
+
+config_version=5
+
+[application]
+
+config/name="溪湾 · 渲染对照 · Forest Stream"
+config/description="原创低模溪湾：同一机位对比纯模型与完整渲染——材质、暖阳、林间投影、雾、伪光束、景深、溪水、火堆与风动光尘。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "Mobile")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/energy_saving/keep_screen_on=true
+
+[rendering]
+
+rendering_device/pipeline_cache/enable=false
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.46, 0.56, 0.48, 1)
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_cast=0

@@ -1,0 +1,9 @@
+溪湾 · 渲染对照 — 真实 GPU 帧率
+renderer: Mobile / Vulkan (Forward Mobile)
+gpu: Intel(R) Iris(TM) Graphics 6000
+cpu: Intel(R) Core(TM) i7-5650U CPU @ 2.20GHz
+vsync: off / Engine.max_fps=0 / SubViewport UPDATE_ALWAYS
+quality: MSAA 2x @<1600px width, disabled @>=1600px; shadow map 1024; post DOF 4 taps
+full_1280x720: avg_fps=54.7 avg_ms=18.29 median_ms=17.54 p95_ms=26.49 min_ms=13.00 max_ms=27.68 draws=79 tris=105324
+base_1280x720_base_mesh: avg_fps=125.2 avg_ms=7.99 median_ms=7.68 p95_ms=13.77 min_ms=1.60 max_ms=16.79 draws=30 tris=78228
+full_1920x1080: avg_fps=32.3 avg_ms=31.00 median_ms=30.43 p95_ms=36.99 min_ms=27.11 max_ms=42.57 draws=79 tris=105324
