@@ -199,6 +199,9 @@ dispatcher 会以 `claude -p --agent <agent>` 启动，worker 的系统提示就
   dispatcher 会提取并在飞书摘要末尾保留（即使正文被截断）。只列实际用到的 1–5 条，禁止编造。
 - **README 必须有「效果展示」**：每个任务项目 README 放 1–3 张关键截图 + 1 个 GIF（或视频链接），
   用相对路径嵌入；没有 GIF 时从 MP4 转 GIF；不要只列文件路径或外链 CDN；QA/验收检查链接可打开。
+- **复用过往经验**：复刻/3D/游戏任务先读 `game-replication-playbook.md`、`game-tech/INDEX.md`（若有）、
+  `game-assets/MANIFEST.json`、相关项目 TECH；task 写 `tech_refs`/`asset_ids`/active skills，
+  result/TECH 记录复用清单与偏离原因；QA/复评检查是否重复造轮子或绕过共享资产库。
 - 失败/阻塞：说明原因、已完成部分、下一步；任务标记 `blocked`。
 
 ## 6. 并发、生命周期与限制
