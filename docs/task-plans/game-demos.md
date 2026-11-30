@@ -2,6 +2,19 @@
 
 ## 进行中
 
+## T-20261130-011 · 复刻弹珠下坡赛车 · Godot 3D 版（T-008 follow-up）
+- 线程: T-20261130-008（Three.js 弹珠赛车）
+- 父任务: T-20261130-008（done）
+- 类型: game-demo（Godot 3D / 弹珠物理 / 下坡竞速）
+- 目标: 用 Godot 4.6 原生复刻同玩法：RigidBody3D 弹珠、下坡蛇形赛道、玩家+3 AI、检查点/终点/排名/计时、加速带/障碍/AI 变数；Three.js 版只作参考不复制
+- 交付: `godot-marble-race/` 可玩项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
+- 约束: Godot 4.6 GL Compatibility；1280×720/1920×1080；Intel 30fps+；原创资产/赛道/UI；不复制 Three.js/原站/视频
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-011/result.md
+- 验收: smoke 68/68 `MARBLE_RACE_SMOKE_OK`；headless 600 / GPU 900 autoplay 0 ERROR；720p 111.2 FPS / P95 11.64 ms / 119 dc；1080p 71.4 FPS / P95 23.48 ms；10 截图 + 10s MP4 3.9MB + GIF 7.3MB；真实结算 1:27.9 第 2
+- 备注: GL Compatibility 本机直射光失效 → unshaded 烘焙顶点光；赛道 1.864 km；8 加速带/8 滚石/侧风/AI 冲刺；tech_refs GT-T01（另参考 GT-G01 MultiMesh 思路）；asset_ids 空；只延续 T-008 抽象玩法与自有品牌，无 Three.js/原站素材
+
 ## T-20261130-010 · 修仙宗门 Hub 美术收尾/提交（T-009 retry）
 - 线程: T-20261129-007（修仙宗门 Hub）
 - 父任务: T-20261130-009（failed：API Error: Connection closed mid-response）
