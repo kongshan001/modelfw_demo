@@ -59,6 +59,12 @@ python3 tools/task_dispatcher.py status <id>
   远端：`origin`（https://github.com/kongshan001/modelfw_demo.git），当前分支 `feat/ai-slice`。
   **最终归档**：代码/资产/工作流/任务文档统一同步到 `game_task`（PUBLIC）；`modelfw-tasks` 已废弃/归档，不再更新。
 
+### 引擎默认
+
+- **复刻 / 游戏 Demo 默认用 Godot 4.6（GL Compatibility）**。
+- Three.js/Unity/Unreal 等仅当用户明确指定、或参考/交付形态必须是 Web/其他引擎时使用；在 task/TECH 写清例外理由。
+- 默认复用 `game-tech/` 的 Godot 方案，不要为同一玩法另起 Three.js/Unity 版本。
+
 ### 视觉/游戏任务的角色分工（必须）
 
 一个大功能不能由一个 agent 同时做美术、程序、QA。默认拆成独立角色任务：

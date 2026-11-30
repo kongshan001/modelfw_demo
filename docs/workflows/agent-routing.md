@@ -87,6 +87,8 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 | 环境 / 工具 / MCP / 部署 / Git | `docs/task-plans/infra.md` | `general-purpose` |
 | 不确定 / 需澄清 | `docs/task-plans/inbox.md` | 先纯文本澄清 |
 
+**引擎默认**：复刻/游戏 Demo 默认 **Godot 4.6 + GL Compatibility**；Three.js/Unity/Unreal 仅当用户明确指定、或参考/交付必须是 Web/其他引擎时使用，task/TECH 写例外理由。默认复用 `game-tech/` 的 Godot 方案，不另起同玩法其他引擎版本。
+
 角色流水线（视觉/游戏任务）：
 
 ```text

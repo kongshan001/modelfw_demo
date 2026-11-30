@@ -123,6 +123,8 @@ python3 tools/task_dispatcher.py status <id>
 | `infra` | `docs/task-plans/infra.md` | `general-purpose` | 装工具、MCP、环境、部署、脚本 |
 | `inbox` | `docs/task-plans/inbox.md` | `general-purpose` | 意图不明；先问一条纯文本澄清 |
 
+**引擎默认**：复刻 / 游戏 Demo 默认 **Godot 4.6 + GL Compatibility**。Three.js/Unity/Unreal 等仅当用户明确指定、或参考/交付必须是 Web/其他引擎时使用，并在 task/TECH 记录例外理由；默认复用 `game-tech/` 的 Godot 方案，不另起同玩法的其他引擎版本。
+
 选择 worker 时优先用项目已有的角色：
 `game-engineer`、`game-designer`、`game-art-director`、`game-qa-lead`、`game-red-team`；
 非游戏任务省略 `agent`（默认 Claude Code）或用 `general-purpose`。**一个任务只选一个主 worker**。
