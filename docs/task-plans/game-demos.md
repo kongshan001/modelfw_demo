@@ -10,7 +10,7 @@
 - 交付: `godot-cultivation-sect-hub/` 资产/`preview.tscn`/hero 图/截图/GIF；README/CREDITS；媒体
 - 约束: 原创；不复制参考；竖屏 1080×2400/720×1600；Godot 4.6；先保存 hero 并先发飞书
 - 指派: game-artist worker（dispatcher）
-- 状态: running
+- 状态: failed
 
 ## T-20261130-008 · 复刻 Three.js 弹珠下坡赛车
 - 来源: 飞书消息（B 站《有趣的ThreeJS弹珠赛车小游戏》，https://b23.tv/CADUUWM，2026-11-30，207s，UP 技术探客；体验地址 https://marbledescent.co.uk；一局约 1.5 分钟；缺点变数少，领先不失误就必第一）
@@ -40,7 +40,10 @@
 - 交付: `godot-handdrawn-town/` 可运行项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
 - 约束: 不复制下载包/AI 资产/品牌；原创低模/材质；Godot 4.6 GL Compatibility，1280×720/1920×1080，Intel 30fps+
 - 指派: game-artist worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-005/result.md
+- 验证: `godot --headless --path . -s tools/smoke_town.gd` → SMOKE_TOWN_OK；真实 GPU 日志 `TOWN_BUILD_OK draws=60 tris=88284` 无 ERROR/SHADER ERROR；1280×720 MSAA2× 62.8 FPS，1920×1080 MSAA2× 45.9 FPS，4× 34.0 FPS（Intel HD 6000）
+- 备注: 全部几何/材质/贴图/UI 原创程序化；仅参考视频视觉语言，未使用下载包/视频帧/AI 资产；广场与喷泉平面圆盘为规避 Compatibility 合批问题采用独立网格；中文 HUD 依赖系统字体回退
 
 ## T-20261130-004 · AI 3D 溪湾完整渲染 · 续跑（T-001 retry）
 - 线程: T-20261130-001（AI 3D 溪湾完整渲染）
