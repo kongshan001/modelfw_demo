@@ -44,6 +44,7 @@ INCLUDE_TOP_EXACT = {
     "action-forge-test",
     "foliage-forge",
     "game-assets",
+    "game-tech",
     "third_party",
     "docs",
     "tools",
@@ -386,6 +387,7 @@ def project_type(name: str) -> str:
         "foliage-forge": "程序化植被工具",
         "action-forge-test": "动作工具实测",
         "web-html-tower-defense": "Web HTML demo",
+        "game-tech": "通用游戏技术方案库",
         "docs": "文档",
         "tools": "工具脚本",
     }
@@ -600,6 +602,10 @@ def write_manifest(
     lines.append("- 任务路由协议：[`docs/task-routing.md`](docs/task-routing.md)")
     lines.append(f"- `docs/task-plans/`：{len(plans)} 个规划文件（任务索引见第 4 节）")
     lines.append(f"- `tools/`：{counts.get('tools', 0)} 个脚本（含 `tools/sync_game_task.py`）")
+    lines.append(
+        f"- `game-tech/`：{counts.get('game-tech', 0)} 个文件"
+        "（通用技术方案库，见 [`game-tech/INDEX.md`](game-tech/INDEX.md)）"
+    )
     lines.append(f"- `CLAUDE.md`：项目工作规则")
     lines.append("")
     lines.append("## 3. Agent 与 Skills")

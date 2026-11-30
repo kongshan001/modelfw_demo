@@ -49,6 +49,8 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 | `docs/task-plans/{game-demos,3d-assets,research-docs,infra,inbox}.md` | 任务规划与状态 |
 | `game-assets/` | 共享美术资产库：可复用原创/CC0/许可清楚资产、`MANIFEST.json`、`CREDITS.md`、预览；**复制不移动** |
 | `game-assets/tools/import_asset.py` | 按 MANIFEST id 复制到目标游戏 `assets/shared/<id>/`，校验 sha256，不生成 Godot `.import` |
+| `game-tech/` | 通用游戏技术方案库：20 条可复用方案、`INDEX.md`、`templates/`、`CREDITS.md`；只文档/链接，不复制第三方代码/资产；任务用 `tech_refs` 复用 |
+| `game-tech/templates/tech-extraction.md` | 任务完成后抽取/更新方案；含链接/密钥/索引自检命令 |
 | `tools/task_dispatcher.py` | 排队、依赖、detached worker、结果通知 |
 | `tools/git_publisher.py` | 按 `commit_paths` 提交/推送 |
 | `tools/task_monitor.py` | 队列/worker/Git 发布巡检（可选） |
@@ -65,6 +67,15 @@ feishu 结果摘要（含 关键 skills / 工具 + 媒体）
 - **禁区**：Mixamo 样例、鬼灭/第三方 IP 派生、无许可素材、项目专用贴图不得入库；CC-BY 资产必须在目标项目 credits 保留署名。
 - **验收**：新增资产 `import_asset.py verify` 全绿（路径/大小/sha256/预览/无密钥/≤50 MiB），再提交；最终随 `tools/sync_game_task.py` 同步到 `game_task`。
 - 第二批 shader/材质只做索引（`game-assets/materials/INDEX.md`），不逐个复制。
+
+### 技术方案库规则（game-tech/）
+
+- **先查后做**：复制/写代码前，先按领域/引擎/来源任务查 `game-tech/INDEX.md`；选 1–3 条最接近的方案，task JSON 写 `tech_refs`（例：`["GT-R01","GT-R04"]`）。不复用要在 result 写理由（版本/规模/许可）。
+- **只链接，不复制**：条目引用源项目相对路径 + 任务 ID；不整段复制 GDScript/Shader/资产，不把第三方/非商业代码/素材带进库。
+- **完成后抽取（强制）**：每个复刻任务完成后，按 `game-tech/templates/tech-extraction.md` 判断是否有新方案/新参数/新坑；有则更新 `SOLUTIONS/` + `INDEX.md`，引用第三方则更新 `CREDITS.md`；`commit_paths` 包含 `game-tech/`。
+- **门禁/复评**：QA 与独立美术复评检查“是否复用已有方案而非重复造轮子”；新条目必须有参数/证据/限制，未实现项标“方案（未实现）”，不能当验收依据。
+- **校验**：所有链接路径存在；无密钥/会话 ID/参考素材/第三方 IP；`INDEX.md` 与条目一致；至少 3 条带真实性能/验收数据。自检命令见 `game-tech/README.md` §6。
+- **归档**：`tools/sync_game_task.py` 的 include 已含 `game-tech/`；先提交再 sync。
 
 ## 3. 分类与角色
 
@@ -112,7 +123,7 @@ Unity/Unreal/Roblox 等未激活技能留在 `third_party/`，需要时按文档
      - 子任务写 `- 线程:` / `- 父任务:`；
      - task JSON 带 `parent` / `followup_of` / `root_task` / `context_paths`；
      - 失败重试要基于残留工程续跑，不重写可用部分。
-4. **写 task JSON**：自包含 prompt，包含参考、目标、范围、约束、验收、媒体、原创/许可证边界。
+4. **写 task JSON**：自包含 prompt，包含参考、目标、范围、约束、验收、媒体、原创/许可证边界；技术复用写 `tech_refs`，资产复用写 `asset_ids`。
 5. **enqueue** → **立即回执**，结束 turn；不要在主会话等 worker。
 6. 后续状态查询只读 `task_dispatcher.py list/status`，不重复汇总。
 
@@ -132,14 +143,17 @@ Unity/Unreal/Roblox 等未激活技能留在 `third_party/`，需要时按文档
   "followup_of": "T-...",
   "root_task": "T-...",
   "depends_on": ["T-..."],
+  "tech_refs": ["GT-R01", "GT-R04"],
+  "asset_ids": ["kaykit-knight"],
   "context_paths": ["project/docs/TECH.md", "project/docs/迭代记录.md"],
-  "commit_paths": ["project/", "docs/task-plans/game-demos.md"],
+  "commit_paths": ["project/", "docs/task-plans/game-demos.md", "game-tech/"],
   "prompt": "目标、参考、范围、验收、媒体、原创/许可证、失败处理"
 }
 ```
 
 - 新任务省略 `parent` / `followup_of` / `root_task` / `depends_on`。
-- `commit_paths` 至少覆盖：项目目录、`docs/task-plans/*.md`；有截图/QA/压测/经验文档时也要覆盖，避免工作区尾巴。
+- `tech_refs` 指向 `game-tech/INDEX.md` 的 ID；`asset_ids` 指向 `game-assets/MANIFEST.json` 的 id。
+- `commit_paths` 至少覆盖：项目目录、`docs/task-plans/*.md`；有截图/QA/压测/经验文档/技术条目时也要覆盖，避免工作区尾巴。
 - `notify: true` 时 runner 会通过 `cc-connect send` 发结果摘要。
 
 ## 6. 队列、依赖与重试
@@ -165,6 +179,7 @@ Unity/Unreal/Roblox 等未激活技能留在 `third_party/`，需要时按文档
 3. **关键 skills / 工具**：一行，实际使用的 Claude Skill、agent 角色、关键工具/验证手段（1–5 条，禁止编造）；游戏任务写 `gamedev-router` 实际选中的 active skills（如 `godot-2d-movement` + `platformer` + `game-feel`）；dispatcher 会提取并保留在飞书摘要。
 4. **README 效果展示**：项目 `README.md` 必须有「效果展示」：1–3 张关键截图 + 1 个 GIF（或视频链接），相对路径；没有 GIF 时从 MP4 转 GIF；不要只列路径。
 5. **验收证据**：smoke/真实 GPU 截图/console/FPS/QA 报告，按任务类型。
+6. **技术抽取**：完成后按 `game-tech/templates/tech-extraction.md` 判断是否新增/更新方案；result 写新增 ID 与 `tech_refs`；不复用已有方案要写理由。
 
 ## 8. Git 发布
 
@@ -176,6 +191,7 @@ Unity/Unreal/Roblox 等未激活技能留在 `third_party/`，需要时按文档
   `tools/sync_game_task.py` 负责从 `modelfw_demo` 的 tracked HEAD 生成快照并推送。
 - `modelfw-tasks` **已废弃/归档**，不再更新；任务记录统一进 `game_task`。
 - 共享资产库改动：`commit_paths` 至少含 `game-assets/`；先 `import_asset.py verify` 再提交；`sync_game_task.py` 只读 HEAD，**先提交再 sync**。
+- 技术方案库改动：`commit_paths` 至少含 `game-tech/`；提交前跑 README §6 的链接/密钥/索引自检；同样先提交再 sync。
 - 任务完成后做一次 `git status` 尾巴检查；若产物在 `commit_paths` 外，补提交；收尾/批次完成时运行 `game_task` 同步。
 
 ## 9. 常用命令
@@ -209,3 +225,4 @@ python3 tools/task_monitor.py --force
 - 依赖 worker 的视觉质量必须由 `game-art-director` / `game-qa-lead` 独立验收，不能自签。
 - `gamedev-router` 只负责“worker 内选技能”，不派任务、不改角色分工；`team-task-routing` 负责“消息 → worker”。两者不要混用。
 - 不批量激活 79 个技能；不运行上游安装脚本/`npx` 盲跑；激活新技能必须补 NOTICE、版本核对与最小验证。
+- `game-tech/` 只存文档/链接/模板；代码与资产仍留在源项目和 `game-assets/`；非商业/受限组件只标注，不复制。`game-tech` 不能替代 QA/真实 GPU 证据，新项目必须复测。

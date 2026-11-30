@@ -125,7 +125,7 @@
 | 0 | 参考拆解 | general-purpose | 视频/图文/试玩 | 抽帧、逐段机制表、视觉语言表、IP 边界 | ≥10 帧 + 机制清单 + 不能复制的元素清单 | 只看了封面；把宣发话术当机制；参考帧入库 |
 | 1 | 机制/规格/MVP | game-designer | 拆解报告、目标玩家 | 核心循环、MVP/非目标、UX/内容规格、验收口径 | MVP 可在一轮实现；验收可量化；无代码/资产 | 范围蔓延；没有非目标；把“像 XX”当规格 |
 | 2 | 美术 brief | game-art-director | 当前 build、目标尺寸、参考语言 | P0–P2 + 参数 + 验收矩阵 + 证据板 | 每个 P0 有指标/阈值/复现命令 | “更精致/更自然”；没有 25% 检查；没有 fail-closed |
-| 3 | 资产/工具 | game-artist / engineer | brief、许可清单 | 原创/CC0 资产、材质、VFX、来源/许可 | CREDITS 可追溯；无未授权素材 | 非商业工具进构建；参考图直接改；没有版本检查 |
+| 3 | 资产/工具 | game-artist / engineer | brief、许可清单、game-tech 方案 | 原创/CC0 资产、材质、VFX、来源/许可、复用/新增方案 | CREDITS 可追溯；无未授权素材；复用有链接/参数 | 非商业工具进构建；参考图直接改；没有版本检查；重复造轮子 |
 | 4 | 工程实现 | game-engineer | 规格、资产、性能预算 | 可运行工程、smoke、固定种子、性能工具 | headless 0 ERROR + smoke 通过 | 每单位 Node；逻辑/视图耦合；无固定步长 |
 | 5 | 真实 GPU 证据/QA | game-qa-lead | 构建、brief、验收矩阵 | QA 报告、截图/GIF、FPS/P95/dc、PASS/REJECT | P0 全关；无回归；0 console；P95 达标 | 只看平均 FPS；截图 FPS 当性能；QA 改代码 |
 | 6 | 独立美术复评 | game-art-director | QA 通过后的构建、brief | 复评报告、分数、P0–P2、APPROVE/REJECT | 外放 ≥7.0 且无 P0；否则 REJECT | 用实现者自评；只看 100%；不做剪影/灰阶 |
@@ -176,6 +176,16 @@ ffmpeg -i ref.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" -frames:v 1 contact.png
 - **去重**：KayKit/Fox 多项目副本只收一份 canonical（godot-garden），其他位置写进 `used_by`/`copy_locations`；`godot-chain-lightning-vfx` 未产出、Mixamo/鬼灭/无许可素材**不入库**。第二批 shader 只做索引（`game-assets/materials/INDEX.md`）。【事实】
 - **验收**：库内 0 个 `.import`；Blender 3.4.1 复导入 13/13；Godot 4.6 headless 临时项目导入 `Knight.glb`（15 mesh / 6,952 tris / 1 AnimationPlayer）与 `car.glb`（1 mesh / 30,000 tris）0 ERROR；源项目未改。【事实】
 - **Gate**：新增资产 `import_asset.py verify` 全绿 + 预览 + 许可/署名；`commit_paths` 含 `game-assets/`；`sync_game_task.py` 只读 HEAD，**先提交再 sync**。【建议】
+
+#### 2.3.2 通用技术方案库（game-tech/）
+
+- 2026-11-30 建立顶层 `game-tech/`：首批 **20 条**方案（rendering 13 / gameplay 3 / systems 3 / tools 1），从水体/焦散/海洋/雨积水/3D 像素/日照/影子/遮挡/雷达/拖尾/溪流、Swarmforge、Legionfall、修仙 auto-battler/Hub、Tripo/Blender、Action Forge/MediaPipe、Foliage Forge、工作流门禁中抽取。【事实】
+- 每条统一格式：问题/适用场景 → 方案/公式/参数 → 参考实现（相对路径 + task ID）→ 引擎/版本 → 性能/证据 → 坑/限制 → 复用 checklist → 许可/来源。只链接现有代码，不整段复制，不复制第三方/非商业素材。【事实】
+- **先查后做**：任务开工前查 `game-tech/INDEX.md`（按领域/引擎/任务），选 1–3 条写 `tech_refs`；不复用要写理由。【建议】
+- **完成后抽取**：每个复刻任务完成后按 `game-tech/templates/tech-extraction.md` 抽取新方案/参数/坑；更新 `INDEX.md`/`CREDITS.md`；`commit_paths` 含 `game-tech/`。【建议】
+- **QA/复评**：检查是否复用而非重复造轮子；新条目必须有参数/证据/限制；未实现项标“方案（未实现）”，不能当放行依据。【建议】
+- **验收**：所有链接存在；无密钥/会话 ID/参考素材/第三方 IP；索引与条目一致；至少 3 条带真实性能/验收数据；`sync_game_task.py` include 已含 `game-tech/`。【事实】
+- **Gate**：`game-tech/README.md` §6 自检通过（链接/密钥/索引）；先提交再 sync；`tech_refs` 在 result 与 task JSON 中真实存在。【建议】
 
 ### 2.4 工程实现
 
@@ -252,6 +262,7 @@ game-designer 规格
 | G4 视觉门 | 目标尺寸 + 25% + 灰阶/剪影可读？ | 每个 P0 有 before/after + 量化；失败项优先 | 回 artist/engineer |
 | G5 独立门 | QA 与美术复评是否独立？ | 非实现者签字；P0 全关；外放 ≥7.0 | REJECT/CONCERNS，列 P0–P2 |
 | G6 交付门 | README/媒体/commit/sync 完整？ | 链接可打开；媒体已发；commit_paths 无遗漏；game_task 同步 | 补交付，不宣布完成 |
+| G7 沉淀门 | 可复用方案是否抽取？ | `game-tech/` 条目/INDEX/`tech_refs` 更新；链接/密钥/索引自检通过 | 补沉淀，不宣布完成 |
 
 > **fail-closed**：任一 P0 红，整体 REJECT；加权分再高也不能抵消 P0。T-20261127-022 的 6.4/10 仍是 REJECT（外放门槛 7.0 + 5 个红灯）。【事实】
 
@@ -520,6 +531,7 @@ node foliage-forge/tests/web-check.js
 | 每单位 Node / 每帧全量 HUD | 规模一上来就崩 | Legionfall 7.8 dc/单位；HUD 5.2 vs 13.8 FPS | MultiMesh/合批/10Hz HUD/缓存文本 |
 | 参考帧/素材入库 | 版权与仓库体积风险 | 各项目参考帧均放 `/tmp` | `/tmp` + 只写结论 |
 | 任务链另起孤岛文档 | 后续找不到上下文 | follow-up 规则 | 续父任务线程；写回原项目 docs |
+| 重复造轮子/不沉淀 | 每个项目重写水/影/UI，坑重复踩 | T-20261126-006 后仍排 T-007；多项目同水面 | 先查 `game-tech/INDEX.md`；完成后抽取条目 + `tech_refs` |
 | Godot `:=` 推断踩坑 | 满屏 Parse Error | T-20261125-003、T-20261127-018 | 显式类型；先 `--headless --editor --quit` |
 
 **最贵的三个教训**
@@ -577,6 +589,7 @@ node foliage-forge/tests/web-check.js
 - [ ] 抽帧 ≥10 张，逐段机制/视觉语言表已写
 - [ ] 只复刻抽象机制/视觉语言；角色/UI/素材/品牌原创或 CC0/许可
 - [ ] 先查 `game-assets/`：能复用的写 `asset_ids` + 许可/署名，不重复生成/下载
+- [ ] 先查 `game-tech/INDEX.md`：选 1–3 条写 `tech_refs`；不复用写理由，不重复造轮子
 - [ ] 目标玩家、核心动词、MVP、非目标、验收口径已写
 - [ ] 目标分辨率/设备/性能预算已写（默认 1280×720 最低、1920×1080 目标、Intel HD 6000 30fps+）
 - [ ] 任务 JSON 的 `category`/`plan_file`/`agent`/`commit_paths` 已填；follow-up 带 `parent`/`followup_of`/`root_task`/`context_paths`
@@ -590,6 +603,7 @@ node foliage-forge/tests/web-check.js
 - [ ] 真实 GPU 启动 0 ERROR；console 0 SCRIPT ERROR
 - [ ] 性能工具：vsync off、预热 60 帧、8s 采样、P95/P99/dc/对象数/loadavg
 - [ ] 60 帧以上时没有每单位 Node；大规模用 MultiMesh/合批/空间哈希/自适应步长
+- [ ] 复用的 `game-tech` 条目已读参数/坑；偏离默认值记录原因与实测
 - [ ] 视觉文件归 artist，玩法/性能归 engineer；没有跨角色自审
 
 **C. 验收/交付（G3–G6）**
@@ -599,7 +613,8 @@ node foliage-forge/tests/web-check.js
 - [ ] QA 独立签字；美术复评独立签字；P0 全关；外放 ≥7.0
 - [ ] README「效果展示」：1–3 图 + 1 GIF（或视频）+ MP4 相对链接
 - [ ] 媒体已用 `cc-connect send --image/--video` 发 1–3 个代表性附件
-- [ ] `commit_paths` 覆盖项目/计划/QA/压测/媒体；`git status` 无尾巴
+- [ ] 新方案/参数/坑已按 `game-tech/templates/tech-extraction.md` 抽取；INDEX/CREDITS 已更新
+- [ ] `commit_paths` 覆盖项目/计划/QA/压测/媒体/game-tech；`git status` 无尾巴
 - [ ] `python3 tools/sync_game_task.py --target ../game_task --commit --push` 成功，或报告最后命令/错误
 
 ### 7.2 参考拆解模板
@@ -656,6 +671,7 @@ node foliage-forge/tests/web-check.js
 **QA**
 
 - [ ] smoke/回归/输入/重开/存档/边界
+- [ ] 是否复用 `game-tech` 已有方案？重复造轮子/偏离参数有理由？
 - [ ] 真实 GPU 720/1080 截图；0 console ERROR
 - [ ] FPS/P95/P99/dc/对象/三角面/loadavg
 - [ ] 每个 P0 的复现命令与证据路径
@@ -664,6 +680,7 @@ node foliage-forge/tests/web-check.js
 
 **美术复评**
 
+- [ ] 是否复用 `game-tech` 已有视觉方案？偏离/重写有理由？
 - [ ] 目标尺寸 100% + 25% + 灰阶 + 纯黑剪影 + 4× 局部
 - [ ] L*/WCAG/ΔE/剪影 IoU/亮斑/白核/字号/点击区
 - [ ] 每个 P0 有 before/after；通过项不能抵消失败项
@@ -681,8 +698,9 @@ node foliage-forge/tests/web-check.js
 
 ### 7.8 Git / 同步 checklist
 
-- [ ] task JSON `commit_paths` 覆盖项目/计划/QA/压测/媒体/经验文档
+- [ ] task JSON `commit_paths` 覆盖项目/计划/QA/压测/媒体/经验文档/game-tech
 - [ ] 新增/修改 `game-assets/` 时 `import_asset.py verify` 全绿；sync 前已提交
+- [ ] 新增/修改 `game-tech/` 时 README §6 链接/密钥/索引自检全绿；sync 前已提交
 - [ ] `git status` 无遗漏；无密钥/会话 ID/参考素材
 - [ ] `git_publisher` 提交/推送成功；不 force
 - [ ] `sync_game_task.py --target ../game_task --commit --push` 成功
@@ -740,6 +758,7 @@ node foliage-forge/tests/web-check.js
 | README 效果展示 | 1–3 图 + 1 GIF + 1 MP4 链接 | T-20261129-002：62/65 已更新，63 含 GIF |
 | 任务回退率 | 台账快照 151 条：failed 14 + stopped 1 ≈ 9.9%；可追踪续跑成功 7 组 | 2026-11-29 统计；目标 <15%【推断】 |
 | 依赖阻塞 | 父任务 failed 时不启动子任务；阻塞超过 180 分钟告警 | `task_monitor` `--blocked-min 180` |
+| 技术沉淀 | 每个复刻任务完成后新增/更新 `game-tech` 条目；至少 3 条有真实性能/验收数据 | 2026-11-30 首批 20 条；`tech_refs` 写进 task JSON；QA/复评检查复用 |
 
 ### 8.4 任务台账快照（2026-11-29）
 
@@ -769,8 +788,9 @@ node foliage-forge/tests/web-check.js
 | `docs/task-plans/research-docs.md` | 调研/文档/交互 HTML 方法 |
 | `docs/experience/*.md` | 13 篇可复用经验（长安评审、眨眼、波次救援、Emberhold 3D、走路标定、3渲2 GIF、修仙、Legionfall） |
 | `docs/readme-media-index.md` | 65 项目、62 已更新、63 GIF、57 MP4 的媒体统计 |
-| `docs/workflows/agent-routing.md` | 路由架构、任务 JSON、Git/同步流程 |
+| `docs/workflows/agent-routing.md` | 路由架构、任务 JSON、Git/同步流程、game-tech 规则 |
 | `docs/task-routing.md` | follow-up、worker prompt、媒体/README/Git 规则 |
+| `game-tech/` | 20 条通用方案、`INDEX.md`、`templates/`、`CREDITS.md`；`tech_refs` 复用与完成后抽取 |
 | `godot-water-shader/docs/art-review-T-20261126-004.md`、`docs/迭代记录.md` §7/§12、`docs/TECH.md` §9 | 水面 before/after、性能 |
 | `godot-3d-pixel-water-fish/docs/TECH.md`、`docs/迭代记录.md`、`docs/verification.txt` | 两段式 viewport、性能、兼容性坑 |
 | `godot-stylized-ocean-v2/docs/qa-T-20261126-011.md`、`docs/art-review-final-T-20261126-012.md`、`docs/迭代记录.md` §7 | 岸线整改、P0、6.2/10 |
@@ -813,10 +833,10 @@ node foliage-forge/tests/web-check.js
 2. 参考拆解：yt-dlp/ffmpeg 到 /tmp，≥10 帧，写逐段表/IP 边界；不复制素材。
 3. 规格/MVP：核心循环、非目标、验收口径；先跑通再保真。
 4. 美术 brief：目标尺寸审查，P0–P2 + 参数 + fail-closed 矩阵。
-5. 资产/工具：原创/CC0/许可；CREDITS；版本检查（Godot 4.6/Blender 3.4.1）。
+5. 资产/工具：先查 game-assets/game-tech；原创/CC0/许可；CREDITS；版本检查（Godot 4.6/Blender 3.4.1）；task JSON 写 asset_ids/tech_refs。
 6. 工程：先走 gamedev-router 选 2–3 个 active skills；逻辑/视图分离；headless smoke；固定种子；性能工具。
 7. QA：真实 GPU 720/1080；P95/dc/console；每个 P0 复现命令。
 8. 独立美术复评：25%/灰阶/剪影/4×；P0 全关；≥7.0 才外放。
-9. 交付：README 效果展示；媒体发送；git_publisher；sync_game_task。
+9. 交付：README 效果展示；媒体发送；game-tech 抽取（新方案/参数/坑 + INDEX + tech_refs）；git_publisher；sync_game_task。
 10. 失败：写最后状态/残留/命令/下一步；续跑先盘点，不重写。
 ```
