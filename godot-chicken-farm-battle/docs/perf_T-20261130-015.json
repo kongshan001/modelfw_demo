@@ -1,0 +1,19 @@
+{
+  "adapter": "Intel(R) HD Graphics 6000",
+  "avg_fps": 95.9801704967754,
+  "draw_calls_avg": 122.654166666667,
+  "draw_calls_peak": 154,
+  "min_fps": 33.3466720021342,
+  "node_count": 300.0,
+  "object_count": 2363.0,
+  "p50_ms": 10.24,
+  "p95_ms": 14.632,
+  "p99_ms": 18.9,
+  "peak_units": 41,
+  "renderer": "GL Compatibility",
+  "resolution": "1280x720",
+  "samples": 480,
+  "staged": "wave6 boss + 16 staged monsters, sim speed 0.25, demo roster 24 chickens",
+  "timestamp": "2026-12-01T01:02:44",
+  "warmup_frames": 60
+}

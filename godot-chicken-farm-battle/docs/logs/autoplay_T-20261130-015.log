@@ -1,0 +1,32 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+AUTOPLAY_START speed=3 roster=8 deployed=6
+AUTOPLAY_PROGRESS real=0.5 phase=1 wave=0 battle=1.5 kills=0 monsters=0 fps=41
+AUTOPLAY_PROGRESS real=2.5 phase=1 wave=1 battle=7.6 kills=0 monsters=5 fps=136
+AUTOPLAY_PROGRESS real=4.0 phase=1 wave=1 battle=12.1 kills=3 monsters=5 fps=117
+AUTOPLAY_PROGRESS real=6.0 phase=1 wave=1 battle=18.2 kills=8 monsters=0 fps=103
+AUTOPLAY_PROGRESS real=8.1 phase=1 wave=2 battle=24.2 kills=8 monsters=8 fps=128
+AUTOPLAY_PROGRESS real=10.1 phase=1 wave=2 battle=30.1 kills=15 monsters=6 fps=100
+AUTOPLAY_PROGRESS real=12.1 phase=1 wave=2 battle=36.1 kills=21 monsters=0 fps=98
+AUTOPLAY_PROGRESS real=14.1 phase=1 wave=3 battle=42.2 kills=22 monsters=13 fps=122
+AUTOPLAY_PROGRESS real=16.4 phase=1 wave=3 battle=48.0 kills=31 monsters=5 fps=90
+AUTOPLAY_PROGRESS real=18.4 phase=1 wave=3 battle=54.1 kills=35 monsters=1 fps=119
+AUTOPLAY_PROGRESS real=20.4 phase=1 wave=4 battle=60.0 kills=36 monsters=10 fps=128
+AUTOPLAY_PROGRESS real=22.0 phase=1 wave=4 battle=64.3 kills=41 monsters=15 fps=80
+AUTOPLAY_PROGRESS real=24.0 phase=1 wave=4 battle=70.4 kills=52 monsters=4 fps=76
+AUTOPLAY_PROGRESS real=26.0 phase=1 wave=4 battle=76.3 kills=55 monsters=1 fps=90
+AUTOPLAY_PROGRESS real=28.1 phase=1 wave=5 battle=82.2 kills=56 monsters=7 fps=116
+AUTOPLAY_PROGRESS real=30.1 phase=1 wave=5 battle=88.1 kills=62 monsters=18 fps=87
+AUTOPLAY_PROGRESS real=32.1 phase=1 wave=5 battle=94.1 kills=75 monsters=6 fps=70
+AUTOPLAY_PROGRESS real=34.1 phase=1 wave=5 battle=99.9 kills=80 monsters=1 fps=74
+AUTOPLAY_PROGRESS real=36.2 phase=1 wave=6 battle=105.9 kills=81 monsters=0 fps=102
+AUTOPLAY_PROGRESS real=38.2 phase=1 wave=6 battle=111.9 kills=81 monsters=8 fps=97
+AUTOPLAY_PROGRESS real=40.2 phase=1 wave=6 battle=118.0 kills=86 monsters=9 fps=74
+AUTOPLAY_PROGRESS real=42.2 phase=1 wave=6 battle=124.1 kills=93 monsters=3 fps=72
+AUTOPLAY_PROGRESS real=44.3 phase=1 wave=6 battle=130.0 kills=94 monsters=2 fps=83
+AUTOPLAY_PROGRESS real=46.3 phase=1 wave=6 battle=135.9 kills=95 monsters=1 fps=97
+AUTOPLAY_PROGRESS real=48.3 phase=1 wave=6 battle=142.0 kills=99 monsters=1 fps=77
+AUTOPLAY_PROGRESS real=50.3 phase=1 wave=6 battle=148.1 kills=99 monsters=1 fps=104
+AUTOPLAY_PROGRESS real=52.4 phase=1 wave=6 battle=154.2 kills=99 monsters=1 fps=105
+CHICKEN_AUTOPLAY_OK win=true real_sec=52.9 battle_sec=154.6 waves=6 kills=100 leaked=0 coop=20 grain=437

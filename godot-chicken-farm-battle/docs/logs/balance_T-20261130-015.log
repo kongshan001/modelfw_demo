@@ -1,0 +1,8 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+A 起手四窝L1: result=lose t=179.3s wave=6 kills=74 leaked=11 coop=0 alive=6/24 earned=145
+B 只上两窝L1: result=lose t=96.2s wave=3 kills=13 leaked=20 coop=0 alive=4/24 earned=25
+C 演示名册6窝: result=win t=153.0s wave=6 kills=100 leaked=0 coop=20 alive=24/24 earned=237
+D 六窝L1: result=win t=173.7s wave=6 kills=100 leaked=0 coop=20 alive=24/24 earned=237
+E 六窝弹弓L3: result=win t=121.2s wave=6 kills=100 leaked=0 coop=20 alive=22/24 earned=237
+CHICKEN_BALANCE_OK cases=5
