@@ -1,0 +1,450 @@
+{
+  "startedAt": "2026-11-30T06:51:13.868Z",
+  "url": "http://127.0.0.1:8765/",
+  "loadavg": [
+    2.71484375,
+    4.18017578125,
+    5.3505859375
+  ],
+  "gpu": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "requestFailures": [],
+  "screenshots": [
+    {
+      "file": "shots/01-menu-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/02-countdown-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/03-race-start-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/05-boost-pad-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/04-steer-jump-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/06-wind-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/07-arch-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/08-aerial-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/09-late-race-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/10-race-1280x720.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "shots/11-results-1920.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "shots/12-restart-1920.png",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "checks": {
+    "fpsHeadfulMeasured": {
+      "ok": true,
+      "detail": {
+        "fps": 59.5,
+        "avgFrameMs": 16.80672268907563,
+        "p95FrameMs": 18.600000000000364,
+        "frames": 238,
+        "steadyFps": 59.5,
+        "renderer": {
+          "calls": 76,
+          "triangles": 58088,
+          "points": 900,
+          "geometries": 49,
+          "textures": 11,
+          "pixelRatio": 1,
+          "drawingBuffer": [
+            1920,
+            1080
+          ]
+        },
+        "loadavgAfter": [
+          2.83837890625,
+          4.1572265625,
+          5.328125
+        ]
+      }
+    },
+    "countdownVisible": {
+      "ok": true,
+      "detail": "3"
+    },
+    "raceStarted": {
+      "ok": true,
+      "detail": {
+        "phase": "racing",
+        "time": 1.3249999999999977
+      }
+    },
+    "jump": {
+      "ok": true,
+      "detail": {
+        "before": true,
+        "airborne": true,
+        "peakVy": 8.672503244360387
+      }
+    },
+    "steerInput": {
+      "ok": true,
+      "detail": {
+        "inputSteer": -1
+      }
+    },
+    "steerMovesMarble": {
+      "ok": true,
+      "detail": {
+        "beforeU": -2.4251716641301204,
+        "afterU": -1.7032512753365647,
+        "du": 0.7219203887935557
+      }
+    },
+    "windEvent": {
+      "ok": true,
+      "detail": {
+        "windCaptured": true
+      }
+    },
+    "finish": {
+      "ok": true,
+      "detail": {
+        "phase": "finished",
+        "results": true
+      }
+    },
+    "resultsUI": {
+      "ok": true,
+      "detail": {
+        "finishVisible": true,
+        "splits": 3,
+        "finishRows": 4
+      }
+    },
+    "raceDuration": {
+      "ok": true,
+      "detail": 76.49166666667361
+    },
+    "restart": {
+      "ok": true,
+      "detail": {
+        "phase": "countdown",
+        "time": 0,
+        "finishHidden": true
+      }
+    },
+    "oobReset": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "s": 1202.8580139578005,
+          "progress": 0.6317104815501084,
+          "cp": 2,
+          "respawn": 952.0643151323012
+        },
+        "after": {
+          "s": 953.1671113429368,
+          "progress": 0.5005791605635814,
+          "cp": 2,
+          "respawn": 952.0643151323012
+        },
+        "oobCount": 1
+      }
+    },
+    "rReset": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "s": 955.9291345061359,
+          "progress": 0.5020297049854755,
+          "speed": 16.470403652106892,
+          "kmh": 59.29345314758481,
+          "place": 4,
+          "u": -0.9965205617496463,
+          "cp": 2,
+          "finished": false,
+          "finishTime": 0,
+          "checkpointS": 952.0643151323012,
+          "grounded": true,
+          "vy": -0.2473255621579037,
+          "inputSteer": -1
+        },
+        "after": {
+          "s": 952.302301932972,
+          "progress": 0.500124984623879,
+          "speed": 3.8794151538616215,
+          "kmh": 13.965894553901837,
+          "place": 4,
+          "u": -0.002948969821358005,
+          "cp": 2,
+          "finished": false,
+          "finishTime": 0,
+          "checkpointS": 952.0643151323012,
+          "grounded": true,
+          "vy": -1.6884050531729322,
+          "inputSteer": -1
+        }
+      }
+    },
+    "backToTitle": {
+      "ok": true,
+      "detail": {}
+    },
+    "consoleErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "pageErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "externalRequests": {
+      "ok": true,
+      "detail": []
+    },
+    "requestFailures": {
+      "ok": true,
+      "detail": []
+    },
+    "screenshots1080": {
+      "ok": true,
+      "detail": {
+        "count": 11
+      }
+    },
+    "fpsMeasured": {
+      "ok": true,
+      "detail": {
+        "fps": 13.033321037747447,
+        "avgFrameMs": 76.72641509433963,
+        "p95FrameMs": 133.20000000000073,
+        "frames": 53,
+        "steadyFps": 13.25
+      }
+    },
+    "videoPageErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "mp4": {
+      "ok": true,
+      "detail": {
+        "file": "shots/rolling-rush-race.mp4",
+        "bytes": 5109933,
+        "duration": 10,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "gif": {
+      "ok": true,
+      "detail": {
+        "file": "shots/rolling-rush-race.gif",
+        "bytes": 6458615,
+        "duration": 7.01,
+        "width": 800,
+        "height": 450
+      }
+    }
+  },
+  "fps": {
+    "headful1920": {
+      "fps": 59.5,
+      "avgFrameMs": 16.80672268907563,
+      "p95FrameMs": 18.600000000000364,
+      "frames": 238,
+      "steadyFps": 59.5,
+      "renderer": {
+        "calls": 76,
+        "triangles": 58088,
+        "points": 900,
+        "geometries": 49,
+        "textures": 11,
+        "pixelRatio": 1,
+        "drawingBuffer": [
+          1920,
+          1080
+        ]
+      },
+      "loadavgAfter": [
+        2.83837890625,
+        4.1572265625,
+        5.328125
+      ]
+    },
+    "1920x1080": {
+      "fps": 13.033321037747447,
+      "avgFrameMs": 76.72641509433963,
+      "p95FrameMs": 133.20000000000073,
+      "frames": 53,
+      "steadyFps": 13.25
+    },
+    "1280x720": {
+      "fps": 16.154556244230513,
+      "avgFrameMs": 61.90204081632655,
+      "p95FrameMs": 116.70000000000073,
+      "frames": 49,
+      "steadyFps": 16.333333333333332
+    },
+    "baselineBlank": {
+      "fps": 14.583940997541564,
+      "avgFrameMs": 68.56857142857143,
+      "p95FrameMs": 133.39999999999998,
+      "frames": 35,
+      "steadyFps": 14
+    }
+  },
+  "video": {
+    "source": "/var/folders/b1/4bpwb4lx3xv8pscmx279kv5r0000gn/T/rolling-rush-video/rolling-rush-recording.webm",
+    "mp4": {
+      "file": "shots/rolling-rush-race.mp4",
+      "bytes": 5109933,
+      "duration": 10,
+      "width": 1920,
+      "height": 1080
+    },
+    "gif": {
+      "file": "shots/rolling-rush-race.gif",
+      "bytes": 6458615,
+      "duration": 7.01,
+      "width": 800,
+      "height": 450
+    }
+  },
+  "failures": [],
+  "threeRevision": "180",
+  "rendererInfo": {
+    "calls": 24,
+    "triangles": 51660,
+    "points": 900,
+    "geometries": 49,
+    "textures": 11,
+    "pixelRatio": 1,
+    "drawingBuffer": [
+      1920,
+      1080
+    ]
+  },
+  "raceAtPerf": {
+    "phase": "racing",
+    "time": 57.691666666664034,
+    "countdown": 0,
+    "seed": 9162,
+    "autopilot": true,
+    "cameraMode": "chase",
+    "windTimer": 0,
+    "player": {
+      "s": 1493.19277190189,
+      "progress": 0.7841869231777646,
+      "speed": 9.243907907321772,
+      "kmh": 33.27806846635838,
+      "place": 1,
+      "u": -1.4999133808339509,
+      "cp": 3,
+      "finished": false,
+      "finishTime": 0,
+      "checkpointS": 1428.0964726984519,
+      "grounded": true,
+      "vy": -1.9492207054060984,
+      "inputSteer": -1
+    },
+    "standings": [
+      {
+        "id": "player",
+        "name": "你",
+        "color": 16764764,
+        "isPlayer": true,
+        "finished": false,
+        "time": null,
+        "progress": 0.7841869231777646,
+        "s": 1493.19277190189,
+        "speed": 9.243907907321772,
+        "u": -1.4999133808339509,
+        "grounded": true
+      },
+      {
+        "id": "ai-amber",
+        "name": "琥珀",
+        "color": 16751196,
+        "isPlayer": false,
+        "finished": false,
+        "time": null,
+        "progress": 0.7675279319133144,
+        "s": 1461.4719096839224,
+        "speed": 44.743363683554065,
+        "u": 0.8436123235062764,
+        "grounded": true
+      },
+      {
+        "id": "ai-celadon",
+        "name": "青瓷",
+        "color": 5560003,
+        "isPlayer": false,
+        "finished": false,
+        "time": null,
+        "progress": 0.7470656944000632,
+        "s": 1422.5091773956665,
+        "speed": 43.88598021985672,
+        "u": 2.5799471882791836,
+        "grounded": true
+      },
+      {
+        "id": "ai-indigo",
+        "name": "夜蓝",
+        "color": 9076223,
+        "isPlayer": false,
+        "finished": false,
+        "time": null,
+        "progress": 0.7461388650797953,
+        "s": 1420.7443751515757,
+        "speed": 47.49680793086376,
+        "u": 2.467431546520666,
+        "grounded": true
+      }
+    ],
+    "results": null,
+    "fps": 15.939430177486368,
+    "renderer": {
+      "calls": 24,
+      "triangles": 51660,
+      "points": 900
+    },
+    "trackLength": 2014.1286302646024,
+    "finishS": 1904.1286302646024
+  },
+  "finishedAt": "2026-11-30T06:52:53.857Z"
+}

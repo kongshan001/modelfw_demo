@@ -33,7 +33,10 @@
 - 交付: `threejs-marble-race/` 可玩 Web 项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；Playwright 验收 + 性能
 - 约束: 只复刻机制；不复制 marbledescent.co.uk 的代码/模型/贴图/UI/品牌；原创资产；Three.js 本地依赖，无外部 CDN；1920×1080，60fps 目标
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-008/result.md
+- 验收: `./verify.sh` 23 项全部 true；headful 1920×1080 59.5 FPS / P95 18.6 ms / 76 dc / 58,088 tris（Intel HD 6000，loadavg≈2.8–6.5；另一轮 59.997 FPS）；headless 受 rAF 限帧（空白基线 14.6 FPS）；console/page/外部请求 0；11 张 1920×1080 截图 + 1 张 720p；MP4 10 s + GIF 7 s；跳跃/转向/出界/R 重置/重开均通过
+- 备注: 原创黄昏峡谷赛道 + 4 颗弹珠；变数=8 条加速带/6 颗滚石/3.2 s 侧风/AI 间歇冲刺；`?seed=` 可复现；three.js r180 本地 vendor；参考截图仅 /tmp
 
 ## T-20261130-006 · 复刻体素风格俯视视角
 - 来源: 飞书消息（B 站《分享两个AI做的小玩意儿_手绘小镇+体素风格俯视视角》，https://b23.tv/S1tand4，2026-11-30，481s，UP 布兰德儿老蒋；右侧体素俯视 demo；下载链接与密码见简介，仅作参考）

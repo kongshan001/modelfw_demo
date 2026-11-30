@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rolling Rush · 滚珠冲刺</title>
+  <meta name="description" content="原创 Three.js 弹珠下坡竞速小游戏：一条蛇形赛道，三颗 AI 弹珠，加速带、滚石与侧风。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23ffcf5c'/%3E%3Cpath d='M8 40 Q32 16 56 40' stroke='%23e0614c' stroke-width='7' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Rolling Rush 3D 赛道"></canvas>
+  <div id="vignette"></div>
+  <div id="boost-flash"></div>
+
+  <section id="screen-start" class="screen">
+    <div class="start-card">
+      <div class="start-main">
+        <p class="eyebrow">DOWNHILL · 4 MARBLES · 1 ORIGINAL TRACK</p>
+        <h1><span>ROLLING</span><span>RUSH</span></h1>
+        <p class="cn-title">滚珠冲刺</p>
+        <p class="lead">一条原创蛇形下坡赛道。加速带、滚石、侧风，还有三名会变速的对手——一局约 90 秒。</p>
+        <div class="chips">
+          <span>原创低模赛道</span>
+          <span>3 名 AI 对手</span>
+          <span>侧风 / 滚石 / 加速带</span>
+        </div>
+        <button id="btn-start" class="btn-primary">开始比赛 <kbd>Enter</kbd></button>
+      </div>
+      <div class="start-side">
+        <h2>操作</h2>
+        <dl class="controls">
+          <div><dt><kbd>A</kbd><kbd>D</kbd> <em>或</em> <kbd>←</kbd><kbd>→</kbd></dt><dd>转向</dd></div>
+          <div><dt><kbd>Space</kbd> <em>或</em> <kbd>W</kbd></dt><dd>跳跃</dd></div>
+          <div><dt><kbd>S</kbd> <em>或</em> <kbd>↓</kbd></dt><dd>空中俯冲</dd></div>
+          <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>侧向冲刺</dd></div>
+          <div><dt><kbd>R</kbd></dt><dd>回到检查点</dd></div>
+          <div><dt><kbd>C</kbd></dt><dd>切换视角</dd></div>
+        </dl>
+        <p class="hint">保持在赛道中央更稳；跳台和加速带能把对手甩开，但别飞出护栏。</p>
+      </div>
+    </div>
+    <footer class="start-foot">原创 Three.js 实验 · 无外部素材 / 无 CDN · <span id="version">v1.0</span></footer>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="hud-timer">
+      <div id="race-time">0:00.0</div>
+      <div class="label">用时</div>
+      <div id="cp-status">检查点 0 / 3</div>
+    </div>
+
+    <div class="hud-speed">
+      <div class="speed-main"><span id="speed">0</span><small>km/h</small></div>
+      <div class="speed-bar"><i id="speed-fill"></i></div>
+      <div class="label">速度</div>
+    </div>
+
+    <aside class="hud-ranks">
+      <div class="ranks-head"><span>名次</span><span>差距</span></div>
+      <ol id="rank-list"></ol>
+    </aside>
+
+    <div class="hud-progress">
+      <div class="progress-track">
+        <div id="progress-fill"></div>
+        <div id="progress-markers"></div>
+        <div id="progress-dots"></div>
+      </div>
+      <div class="progress-labels"><span>起点</span><span>检查点 1</span><span>检查点 2</span><span>检查点 3</span><span>终点</span></div>
+    </div>
+
+    <div id="event-banner" class="event-banner"></div>
+    <div id="toast" class="toast"></div>
+    <div id="countdown" class="countdown"></div>
+    <div class="hud-keys">A/D 转向 · Space 跳 · S 俯冲 · Q/E 冲刺 · R 回检查点 · C 视角</div>
+  </div>
+
+  <div id="screen-finish" class="screen hidden">
+    <div class="finish-card">
+      <p class="eyebrow">RACE COMPLETE</p>
+      <h2 id="finish-place">第 2 名</h2>
+      <p id="finish-time" class="finish-time">1:24.3</p>
+      <table class="splits"><tbody id="splits-body"></tbody></table>
+      <ol id="finish-rows" class="finish-rows"></ol>
+      <div class="finish-actions">
+        <button id="btn-again" class="btn-primary">再跑一局 <kbd>R</kbd></button>
+        <button id="btn-menu" class="btn-ghost">回标题</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="touch-steer">
+      <button data-touch="left" aria-label="左转">◀</button>
+      <button data-touch="right" aria-label="右转">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button data-touch="jump" aria-label="跳跃">跳</button>
+      <button data-touch="dive" aria-label="俯冲">俯冲</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
