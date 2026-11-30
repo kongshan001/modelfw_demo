@@ -1,0 +1,17 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+AUTOPLAY wave_start index=1 husks=14 elites=0
+AUTOPLAY t=10 wave=1/WAVE kills=10 deaths=0 hp=120 sta=18 boss_hp=0 alive=4 swings=14 hits=17 state=1 noatk=0.0 front=false elites=[]
+AUTOPLAY wave_start index=2 husks=16 elites=1
+AUTOPLAY t=20 wave=2/WAVE kills=17 deaths=0 hp=120 sta=60 boss_hp=0 alive=13 swings=22 hits=29 state=0 noatk=0.2 front=false elites=[k0:s2:hp180:d16.2 ]
+AUTOPLAY t=30 wave=2/WAVE kills=27 deaths=0 hp=120 sta=31 boss_hp=0 alive=3 swings=34 hits=50 state=1 noatk=0.0 front=false elites=[k0:s2:hp172:d3.5 ]
+AUTOPLAY wave_start index=3 husks=20 elites=2
+AUTOPLAY t=40 wave=3/WAVE kills=32 deaths=0 hp=120 sta=90 boss_hp=0 alive=19 swings=38 hits=58 state=1 noatk=0.0 front=false elites=[k0:s2:hp180:d20.3 k1:s2:hp220:d23.6 ]
+AUTOPLAY t=50 wave=3/WAVE kills=46 deaths=0 hp=120 sta=32 boss_hp=0 alive=5 swings=52 hits=81 state=1 noatk=0.0 front=false elites=[k0:s2:hp180:d4.0 k1:s2:hp220:d10.8 ]
+AUTOPLAY t=60 wave=3/WAVE kills=51 deaths=0 hp=118 sta=80 boss_hp=0 alive=0 swings=59 hits=99 state=1 noatk=0.0 front=false elites=[k0:s6:hp128:d1.9 k1:s3:hp154:d2.9 ]
+AUTOPLAY boss_start hp=560
+AUTOPLAY t=70 wave=4/BOSS kills=53 deaths=0 hp=120 sta=100 boss_hp=560 alive=0 swings=65 hits=110 state=0 noatk=3.0 front=false elites=[k2:s0:hp560:d23.3 ]
+AUTOPLAY t=80 wave=4/BOSS kills=53 deaths=0 hp=108 sta=51 boss_hp=329 alive=0 swings=74 hits=119 state=0 noatk=1.8 front=false elites=[k2:s2:hp329:d3.4 ]
+AUTOPLAY t=90 wave=4/BOSS kills=54 deaths=0 hp=70 sta=3 boss_hp=0 alive=0 swings=85 hits=130 state=1 noatk=0.0 front=false elites=[]
+HORDE_SOULS_AUTOPLAY_WIN time=91.9 deaths=0 kills=54 parries=7
