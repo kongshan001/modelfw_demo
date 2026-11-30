@@ -2,6 +2,46 @@
 
 ## 进行中
 
+## T-20261130-009 · 修仙宗门 Hub 美术 retry（P0-lite + hero frame）
+- 线程: T-20261129-007（修仙宗门 Hub）
+- 父任务: T-20261129-008（failed：API Error: Connection closed mid-response）
+- 类型: game-demo（美术实现 / 续跑）
+- 目标: 先出 1080×2400 hero keyframe（5 建筑/烬鲤池/玩家/4 NPC/UI shell），再交 P0-lite 资产：5 建筑 normal + 8 NPC idle 2 帧 + 玩家 + 3 鲤鱼 + 12 道具 + UI 核心 + 4 VFX；侧走/claim 全帧标 deferred
+- 交付: `godot-cultivation-sect-hub/` 资产/`preview.tscn`/hero 图/截图/GIF；README/CREDITS；媒体
+- 约束: 原创；不复制参考；竖屏 1080×2400/720×1600；Godot 4.6；先保存 hero 并先发飞书
+- 指派: game-artist worker（dispatcher）
+- 状态: running
+
+## T-20261130-008 · 复刻 Three.js 弹珠下坡赛车
+- 来源: 飞书消息（B 站《有趣的ThreeJS弹珠赛车小游戏》，https://b23.tv/CADUUWM，2026-11-30，207s，UP 技术探客；体验地址 https://marbledescent.co.uk；一局约 1.5 分钟；缺点变数少，领先不失误就必第一）
+- 类型: game-demo（Three.js / 弹珠物理 / 下坡竞速）
+- 目标: 复刻抽象核心：弹珠沿下坡赛道滚动/跳跃/加速，玩家 + 3 AI 竞速，检查点/终点/排名/计时；原创赛道/弹珠/UI；增加少量变数（加速带/障碍/AI 波动）
+- 交付: `threejs-marble-race/` 可玩 Web 项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；Playwright 验收 + 性能
+- 约束: 只复刻机制；不复制 marbledescent.co.uk 的代码/模型/贴图/UI/品牌；原创资产；Three.js 本地依赖，无外部 CDN；1920×1080，60fps 目标
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+
+## T-20261130-006 · 复刻体素风格俯视视角
+- 来源: 飞书消息（B 站《分享两个AI做的小玩意儿_手绘小镇+体素风格俯视视角》，https://b23.tv/S1tand4，2026-11-30，481s，UP 布兰德儿老蒋；右侧体素俯视 demo；下载链接与密码见简介，仅作参考）
+- 类型: game-demo（体素 / 俯视 3D / 灯光氛围）
+- 目标: 复刻右侧体素俯视场景：方块地形/草/树/石、木结构、火把暖光、机器人/角色蓝色发光、俯视/等轴相机、可移动探索、灯光/雾/夜氛围；原创
+- 交付: `godot-voxel-topdown/` 可运行项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
+- 约束: 不复制下载包/AI 资产/品牌；原创体素/角色/场景；Godot 4.6 GL Compatibility，1280×720/1920×1080，Intel 30fps+
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-006/result.md
+- 验收: import 0 ERROR；smoke 64/64 `VOXEL_TOPDOWN_SMOKE_OK`；headless / GPU 600 帧 0 ERROR；720p 76.6 FPS / 13.06 ms / DC 209；1080p 离屏 35.6 FPS / 28.09 ms；`VOXEL_TOPDOWN_VERIFY_OK`
+- 备注: 参考仅 /tmp 抽帧分析，无下载包 / 素材 / 品牌复制；体素 / 机器人 / UI 原创；GL Compatibility；1080p 余量小；正交 25°/66°。
+
+## T-20261130-005 · 复刻手绘小镇（AI 小玩意儿）
+- 来源: 飞书消息（B 站《分享两个AI做的小玩意儿_手绘小镇+体素风格俯视视角》，https://b23.tv/S1tand4，2026-11-30，481s，UP 布兰德儿老蒋；左侧手绘小镇 demo；下载链接与密码见简介，仅作参考）
+- 类型: game-demo（3D 低模 / 手绘风场景）
+- 目标: 复刻左侧手绘小镇：钟楼/彩色屋顶房屋/喷泉广场/树/溪流/石头/鸟/烟；低模 + 手绘描边/纸纹/柔和色板；轨道相机与环境动画；原创
+- 交付: `godot-handdrawn-town/` 可运行项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
+- 约束: 不复制下载包/AI 资产/品牌；原创低模/材质；Godot 4.6 GL Compatibility，1280×720/1920×1080，Intel 30fps+
+- 指派: game-artist worker（dispatcher）
+- 状态: running
+
 ## T-20261130-004 · AI 3D 溪湾完整渲染 · 续跑（T-001 retry）
 - 线程: T-20261130-001（AI 3D 溪湾完整渲染）
 - 父任务: T-20261130-001（failed：API Error: The operation timed out）
@@ -72,7 +112,7 @@
 
 ## T-20261129-009 · 修仙宗门 Hub 可玩实现
 - 线程: T-20261129-007（修仙宗门 Hub）
-- 父任务: T-20261129-008（美术/UI）
+- 父任务: T-20261130-009（美术 retry）
 - 类型: game-demo（2.5D Hub 实现）
 - 目标: 用 T-008 资产实现单屏宗门 Hub：建筑/NPC 点击、资源/境界/战力、任务横幅、讨伐入口、底部 4 导航、活动收纳、聊天收起；无死按钮；竖屏 30fps
 - 交付: `godot-cultivation-sect-hub/` 可玩项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
@@ -88,7 +128,8 @@
 - 交付: `godot-cultivation-sect-hub/` 美术资产/`preview.tscn`；截图/GIF；docs/CREDITS
 - 约束: 原创 chibi/场景/UI；不复制参考游戏角色/UI/素材/品牌；竖屏 1080×2400/720×1600；不写玩法逻辑
 - 指派: game-artist worker（dispatcher）
-- 状态: failed
+- 状态: failed（API Error: Connection closed mid-response）
+- 后续: T-20261130-009 美术 retry（hero frame + P0-lite）
 
 ## T-20261129-007 · 原创修仙宗门 Hub · 玩法/界面 brief
 - 来源: 飞书消息（2026-11-29，用户附图：2.5D 修仙宗门经营/放置 RPG 主城 Hub；回复“need”确认做原创类似 demo）
