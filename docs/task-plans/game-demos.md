@@ -33,7 +33,7 @@
 - 指派: game-art-director worker（dispatcher）
 - 状态: done
 - 结论: 5.6/10 · REJECT（外放）/ APPROVE WITH CONCERNS（内部）· P0 水面云斑/不接树影、树冠 1–2px 屏幕门纹；P1 影调压缩/过饱和、光束面片、1080p p95 27fps、1080p 无 AA；720p 54.7 avg/26.5ms 达标；效果近似已如实标注
-- 产出: `docs/art-review-final-T-20261130-002.md`（含 P0/P1 参数、验收线、仍不足）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-002/result.md
 
 ## T-20261130-001 · 复刻 AI 3D 溪湾完整渲染（纯模型→完整渲染）
 - 来源: 飞书消息（B 站《AI生成好看的3D场景》，https://b23.tv/nkv759u，2026-11-30，44s，UP 我胡一统YiTongHu；简介：AI 直接生成纯模型不够精致，但打开材质/日光/林间投影/雾和光束/景深/水火/风动光尘就不一样了）
