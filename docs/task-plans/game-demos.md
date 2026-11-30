@@ -11,7 +11,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
 - 产出: `godot-chicken-farm-battle/`（可玩切片：5 种鸡 / 8 窝名册 / 6 窝上阵（24 只）/ 6 词条 / 4 羁绊 / 3 阵型 / 4 种魔物 / 6 波 + 首领 / 谷粒经济 / 鸡舍耐久 / 暂停倍速结算重开）；`docs/参考拆解.md`（21:42 参考视频，34 个抽帧点；结论：参考是「基地/商店/布阵回合 + 群战」，本作按要求改成孵化/喂养/词条/阵型 + 守舍波次）；`docs/TECH.md`、`docs/迭代记录.md`、`docs/ART_MANIFEST.md`、`README.md`、`CREDITS.md`；8 张 1280×720 真 GPU 截图 + `09_autoplay_victory.png` + 10s MP4/GIF
-- 验收: headless 600 帧 0 ERROR；smoke `CHICKEN_SMOKE_OK checks=164`；真实 GPU autoplay ×3 win `real 52.9s / battle 154.6s / 100 kills / 0 leaks / coop 20 / +437 谷` 0 ERROR；Intel HD 6000 1280×720 **avg 96.0 FPS / P50 10.24ms / P95 14.63ms / P99 18.90ms / min 33.3 FPS / dc 122.7（峰 154）/ 峰值 41 单位 / 300 节点**；平衡回归 5 例（四窝 L1 第 6 波失败 → 六窝 L1 / 演示 6 窝通关）；截图 `CHICKEN_SHOTS_OK`；视频 10.000s/15fps/1280×720
+- 验收: headless 600 帧 0 ERROR；smoke `CHICKEN_SMOKE_OK checks=174`；真实 GPU autoplay ×3 win `real 52.9s / battle 154.6s / 100 kills / 0 leaks / coop 20 / +437 谷` 0 ERROR；Intel HD 6000 1280×720 **avg 96.0 FPS / P50 10.24ms / P95 14.63ms / P99 18.90ms / min 33.3 FPS / dc 122.7（峰 154）/ 峰值 41 单位 / 300 节点**；平衡回归 5 例（四窝 L1 第 6 波失败 → 六窝 L1 / 演示 6 窝通关）；截图 `CHICKEN_SHOTS_OK`；视频 10.000s/15fps/1280×720
 - 备注: tech_refs=`GT-G01/GT-G02/GT-G03`（扁平数组 + MultiMesh + 固定步长 + RefCounted 逻辑/视图分离 + 波次/胜负经验）；asset_ids 空（全部 2D 程序化美术，0 外部图片/模型/音频/字体；运行期纹理约 8.6 MiB）；2D 因参考为 2D 俯视群战；只复刻抽象玩法/信息层级，未复制参考《全军出鸡》的角色/UI/数值/音频/品牌，参考帧仅 /tmp；字体为 OS SystemFont（未随包分发，发布前建议换 OFL 子集）
 
 ## T-20261130-014 · 复刻「疯狂割草但又是类魂」3D 动作（B 站 BV1Gc1QzYESQ）

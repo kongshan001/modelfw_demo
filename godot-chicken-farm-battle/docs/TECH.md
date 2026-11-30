@@ -145,14 +145,14 @@ ChickenData (RefCounted, scripts/chicken_data.gd) # 类型/词条/阵型/怪物/
 | 命令 | 结果 |
 | --- | --- |
 | `godot --headless --path godot-chicken-farm-battle --quit-after 600` | 0 ERROR（`docs/logs/headless_boot_T-20261130-015.log`） |
-| `godot --headless --path godot-chicken-farm-battle -s tools/smoke_chicken.gd` | **CHICKEN_SMOKE_OK checks=164** |
+| `godot --headless --path godot-chicken-farm-battle -s tools/smoke_chicken.gd` | **CHICKEN_SMOKE_OK checks=174** |
 | `godot --headless --path godot-chicken-farm-battle -s tools/balance_chicken.gd` | CHICKEN_BALANCE_OK cases=5 |
 | `godot --path godot-chicken-farm-battle --resolution 1280x720 -s tools/autoplay_chicken.gd` | win=true，0 ERROR |
 | `godot --path godot-chicken-farm-battle --resolution 1280x720 -s tools/perf_chicken.gd` | CHICKEN_PERF_OK（avg 96.0 / P95 14.63ms） |
 | `godot --path godot-chicken-farm-battle --resolution 1280x720 -s tools/screenshot_chicken.gd` | 8 张 1280×720 + 09 自动局截图 |
 | `godot --path godot-chicken-farm-battle --resolution 1280x720 -s tools/video_chicken.gd` | 150 帧 @15fps → `docs/media/chicken_demo.mp4` / `.gif` |
 
-**Smoke 覆盖（164 项）**：数据完整性；起手 4 窝自动上阵；孵化扣费/上限/种子复现；喂食费用/满级/成长倍率；卖出返还与自动下阵；上阵 6 窝上限/撤下/不存在；三种阵型 HP/射程倍率；4 种羁绊与群胆光环倍率；开战 24 只鸡；3.2s 第 1 波；自动索敌/近战/远程/技能；击杀谷粒；清波事件；漏怪扣耐久；耐久归零判负；首领 50% 召唤与重砸预警/伤害；真清场判胜与胜利奖励；×1/×3 时间缩放；暂停冻结；撤退保留谷粒；重开重置；主场景 UI（8 卡位/6 行/3 阵型/6 chip/结算/返回农场）。
+**Smoke 覆盖（174 项）**：数据完整性；起手 4 窝自动上阵；孵化扣费/上限/种子复现；喂食费用/满级/成长倍率；卖出返还与自动下阵；上阵 6 窝上限/撤下/不存在；三种阵型 HP/射程倍率；4 种羁绊与群胆光环倍率；开战 24 只鸡；3.2s 第 1 波；自动索敌/近战/远程/技能；击杀谷粒；清波事件；漏怪扣耐久；耐久归零判负；首领 50% 召唤与重砸预警/伤害；真清场判胜与胜利奖励；×1/×3 时间缩放；暂停冻结；撤退保留谷粒；重开重置；主场景 UI 实际按钮信号（孵化/阵型/出发/暂停/倍速）与 8 卡位/6 行/3 阵型/6 chip/结算/返回农场。
 
 ## 8. 复用与新增（复刻硬门禁）
 

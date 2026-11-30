@@ -55,7 +55,7 @@ godot --path godot-chicken-farm-battle
 # 无头启动 600 帧（0 ERROR）
 godot --headless --path godot-chicken-farm-battle --quit-after 600
 
-# 164 项 headless 验收
+# 174 项 headless 验收
 godot --headless --path godot-chicken-farm-battle -s tools/smoke_chicken.gd
 
 # 固定种子平衡回归
@@ -76,7 +76,7 @@ godot --path godot-chicken-farm-battle --resolution 1280x720 -s tools/video_chic
 
 | 项 | 结果 |
 | --- | --- |
-| Smoke | `CHICKEN_SMOKE_OK checks=164` |
+| Smoke | `CHICKEN_SMOKE_OK checks=174` |
 | 无头启动 | 600 帧 0 ERROR / 0 SCRIPT ERROR |
 | 全流程自动局 | win=true，×3 实时 52.9s / 战斗 154.6s，100 kills，0 leaks，鸡舍 20/20，+437 谷 |
 | 平衡 | 起手四窝 L1 第 6 波失败；六窝 L1 通关；演示 6 窝 153s 通关 |
