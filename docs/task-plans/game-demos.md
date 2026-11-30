@@ -21,7 +21,10 @@
 - 交付: `godot-radar-scan-afterglow/` 可运行项目；截图/GIF/MP4；README/TECH/迭代记录/CREDITS；smoke + 真实 GPU
 - 约束: 原创雷达/目标/代码；不复制视频作者素材/品牌；Godot 4.6 GL Compatibility，1280×720/1920×1080，Intel 30fps+
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-003/result.md
+- 验收: smoke 88/88 `RADAR_SCAN_SMOKE_OK`；headless/真实 GPU 600 帧 0 ERROR；Intel HD 6000 1280×720 探针 151.6 FPS / 6.60 ms / DC 140；`RADAR_SCAN_VERIFY_OK`
+- 备注: 扫描方向（逆/顺）与拖尾翻转已覆盖；UI 隐藏时雷达居中；参考仅 /tmp 抽帧，无素材/品牌复制
 
 ## T-20261130-002 · AI 3D 溪湾完整渲染 · 独立美术复评
 - 线程: T-20261130-001（AI 3D 溪湾完整渲染）

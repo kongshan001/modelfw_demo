@@ -1,0 +1,28 @@
+; Engine configuration file.
+; 扫描与余辉 · Radar Scan Afterglow — clean-room radar sweep + temporal decay study.
+; Original code, palette, targets and UI only.
+
+config_version=5
+
+[application]
+
+config/name="扫描与余辉 · Radar Scan Afterglow"
+config/description="A 2D radar shader study: UV rotation sweep, angular beam window, fan-shaped wake, hit-time recording and exponential afterglow with target groups."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.004, 0.012, 0.018, 1)

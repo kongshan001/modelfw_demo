@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/radar_main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/radar_hud.gd" id="2_hud"]
+[ext_resource type="Shader" path="res://shaders/radar_scan.gdshader" id="3_radar"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_radar"]
+shader = ExtResource("3_radar")
+shader_parameter/u_resolution = Vector2(1280, 720)
+shader_parameter/u_center = Vector2(473.6, 388.8)
+shader_parameter/u_radius = 302.4
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Radar" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_radar")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
