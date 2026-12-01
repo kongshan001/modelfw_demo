@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>谁在看着你？· 空心脸与蒙娜丽莎效应 · 交互实验室</title>
+  <meta name="description" content="用可旋转的原创凹面小恐龙面具和程序化肖像，亲手验证空心脸错觉与蒙娜丽莎效应。拖动、调光、揭示真实几何。">
+  <meta name="theme-color" content="#080b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080b10'/%3E%3Cpath d='M3 16c4.6-6.6 9-9.6 13-9.6S24.4 9.4 29 16c-4.6 6.6-9 9.6-13 9.6S7.6 22.6 3 16Z' fill='none' stroke='%2363e2c0' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2363e2c0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="scene-mask">
+  <a class="skip-link" href="#panel">跳到实验控制</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><path d="M2 16c4.6-7 9.3-10 14-10s9.4 3 14 10c-4.6 7-9.3 10-14 10S6.6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.6" fill="currentColor"/></svg>
+      </span>
+      <div class="brand-text">
+        <span class="kicker">视觉实验室 · 交互科普</span>
+        <h1>谁在看着你？</h1>
+      </div>
+    </div>
+    <p class="subtitle">凹面假脸 · 蒙娜丽莎效应<span class="subtitle-dot">·</span>两分钟看清大脑怎样替你「修正」世界</p>
+    <div class="top-meta" aria-hidden="true">
+      <span>ORIGINAL&nbsp;BUILD</span>
+      <span>three.js r180</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-shell" aria-label="交互演示画布">
+      <canvas id="stage" tabindex="0" aria-label="三维错觉演示。拖动旋转视角，滚轮或双指缩放。"></canvas>
+
+      <nav class="scene-tabs" aria-label="选择实验">
+        <button type="button" class="scene-tab is-active" data-scene-tab="mask" aria-pressed="true">
+          <span class="tab-index">A</span>空心脸错觉
+        </button>
+        <button type="button" class="scene-tab" data-scene-tab="portrait" aria-pressed="false">
+          <span class="tab-index">B</span>蒙娜丽莎效应
+        </button>
+      </nav>
+
+      <div class="stage-top-right">
+        <span class="stage-kicker" id="stage-kicker">场景 A · 凹面面具</span>
+      </div>
+
+      <div class="stage-bottom">
+        <div class="stage-left">
+          <div class="status-chip" id="mask-status" data-level="ok">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="mask-status-text">错觉成立：凹面被读成凸脸</span>
+          </div>
+          <div class="status-chip is-hidden" id="portrait-status" data-level="ok">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="portrait-status-text">成立：看起来在看你</span>
+          </div>
+          <div class="stage-metrics scene-mask-metrics">
+            <span>视角 <b id="mask-view">16°</b></span>
+            <span>几何 <b id="mask-geom">凹面</b></span>
+            <span>光照 <b id="mask-light">32° / 52°</b></span>
+          </div>
+          <div class="stage-metrics scene-portrait-metrics">
+            <span>头部偏转 <b id="p-yaw">3°</b></span>
+            <span>观察者偏角 <b id="p-pan">0°</b></span>
+            <span>视线误差 <b id="p-error">3.0°</b></span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <p class="stage-cue scene-mask-cue">先正面盯 3 秒，再拖到侧面：它还像在看你吗？</p>
+          <p class="stage-cue scene-portrait-cue">把观察者偏角推到 5° 以上：瞳孔真的在看你吗？</p>
+          <p class="gesture-hint" id="gesture-hint">拖动旋转 · 滚轮 / 双指缩放</p>
+          <p class="perf-line"><span id="perf-fps">-- FPS</span><span id="perf-dc">-- dc</span><span id="perf-tris">-- tris</span></p>
+        </div>
+      </div>
+
+      <div class="vignette" aria-hidden="true"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="实验控制与讲解">
+      <div class="panel-scroll">
+
+        <section class="panel-intro">
+          <p class="panel-eyebrow">实验手册 <span>／ 01</span></p>
+          <h2 id="scene-title">凹面面具，为什么看起来像凸脸？</h2>
+          <p class="scene-deck scene-mask-copy">先盯住它的眼睛，再慢慢转到侧面。然后打开「揭示」——看看大脑刚才替你省略了什么。</p>
+          <p class="scene-deck scene-portrait-copy">画中人的瞳孔其实没有动。把观察位置推远一点，看看「它在看我」的错觉从哪一度开始破裂。</p>
+        </section>
+
+        <section class="controls scene-mask-controls" aria-label="空心脸实验参数">
+          <div class="control-head">
+            <h3>实验参数</h3>
+            <span class="control-badge">8 项</span>
+          </div>
+
+          <label class="ctl">
+            <span class="ctl-label">观察机位 <output>16°</output></span>
+            <input type="range" data-scene="mask" data-key="az" min="-70" max="70" step="1" value="16" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">观察高度 <output>18°</output></span>
+            <input type="range" data-scene="mask" data-key="el" min="2" max="62" step="1" value="18" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">面具凹深 <output>1.00×</output></span>
+            <input type="range" data-scene="mask" data-key="depth" min="0.45" max="1.5" step="0.01" value="1" data-unit="×" data-digits="2">
+          </label>
+
+          <div class="ctl">
+            <span class="ctl-label">几何真实形状</span>
+            <div class="segmented" role="group" aria-label="几何真实形状">
+              <button type="button" data-scene="mask" data-key="geometry" data-value="concave" aria-pressed="true">凹面（迷惑）</button>
+              <button type="button" data-scene="mask" data-key="geometry" data-value="convex" aria-pressed="false">凸面（对照）</button>
+            </div>
+          </div>
+
+          <div class="ctl">
+            <span class="ctl-label">揭示真实几何</span>
+            <div class="segmented segmented-4" role="group" aria-label="揭示真实几何">
+              <button type="button" data-scene="mask" data-key="reveal" data-value="normal" aria-pressed="true">正常</button>
+              <button type="button" data-scene="mask" data-key="reveal" data-value="wire" aria-pressed="false">线框</button>
+              <button type="button" data-scene="mask" data-key="reveal" data-value="normals" aria-pressed="false">法线</button>
+              <button type="button" data-scene="mask" data-key="reveal" data-value="clip" aria-pressed="false">剖切</button>
+            </div>
+          </div>
+
+          <label class="ctl">
+            <span class="ctl-label">光源方位 <output>32°</output></span>
+            <input type="range" data-scene="mask" data-key="lightAz" min="-160" max="160" step="1" value="32" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">光源高度 <output>52°</output></span>
+            <input type="range" data-scene="mask" data-key="lightEl" min="-40" max="85" step="1" value="52" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">光照强度 <output>2.30</output></span>
+            <input type="range" data-scene="mask" data-key="lightInt" min="0" max="3.6" step="0.05" value="2.3" data-digits="2">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">材质明暗 <output>1.00×</output></span>
+            <input type="range" data-scene="mask" data-key="matLum" min="0.45" max="1.15" step="0.01" value="1" data-unit="×" data-digits="2">
+          </label>
+
+          <label class="switch-row">
+            <span class="ctl-label">自动环视<small>让镜头缓慢左右摆动</small></span>
+            <input type="checkbox" data-scene="mask" data-key="autoRotate" class="switch-input">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+
+          <div class="preset-row" aria-label="场景 A 预设">
+            <button type="button" class="preset" data-preset="mask-illusion">错觉成立</button>
+            <button type="button" class="preset" data-preset="mask-wire">线框揭示</button>
+            <button type="button" class="preset" data-preset="mask-light">光照反转</button>
+            <button type="button" class="preset" data-preset="mask-clip">剖面真相</button>
+          </div>
+        </section>
+
+        <section class="controls scene-portrait-controls" aria-label="蒙娜丽莎效应实验参数">
+          <div class="control-head">
+            <h3>实验参数</h3>
+            <span class="control-badge">6 项</span>
+          </div>
+
+          <label class="ctl">
+            <span class="ctl-label">头部偏转 <output>3°</output></span>
+            <input type="range" data-scene="portrait" data-key="yaw" min="-30" max="30" step="1" value="3" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">观察者偏角 <output>0°</output></span>
+            <input type="range" data-scene="portrait" data-key="pan" min="-30" max="30" step="1" value="0" data-unit="°" data-digits="0">
+          </label>
+
+          <div class="gauge-card">
+            <div class="gauge-head"><span>视线误差</span><b id="gauge-value">3.0°</b></div>
+            <div class="gauge-track"><span class="gauge-fill" id="gauge-fill"></span><span class="gauge-mark" title="5° 经验阈值"></span></div>
+            <div class="gauge-scale"><span>0°</span><span>5° 经验阈值</span><span>15°</span></div>
+          </div>
+
+
+          <div class="ctl">
+            <span class="ctl-label">眼球模式</span>
+            <div class="segmented" role="group" aria-label="眼球模式">
+              <button type="button" data-scene="portrait" data-key="eyeMode" data-value="fixed" aria-pressed="true">画中固定</button>
+              <button type="button" data-scene="portrait" data-key="eyeMode" data-value="tracking" aria-pressed="false">真实追踪</button>
+            </div>
+          </div>
+
+          <label class="ctl" id="aim-ctl">
+            <span class="ctl-label">眼球朝向 <output>0°</output><small class="ctl-note">仅固定模式</small></span>
+            <input type="range" data-scene="portrait" data-key="eyeAim" min="-12" max="12" step="1" value="0" data-unit="°" data-digits="0">
+          </label>
+          <label class="ctl">
+            <span class="ctl-label">观察距离 <output>5.0</output></span>
+            <input type="range" data-scene="portrait" data-key="dist" min="4.2" max="6.6" step="0.05" value="5" data-digits="2">
+          </label>
+
+          <label class="switch-row">
+            <span class="ctl-label">自动巡视<small>观察者左右缓慢移动</small></span>
+            <input type="checkbox" data-scene="portrait" data-key="autoPan" class="switch-input">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+
+          <div class="preset-row" aria-label="场景 B 预设">
+            <button type="button" class="preset" data-preset="portrait-hold">错觉成立</button>
+            <button type="button" class="preset" data-preset="portrait-break">推远失效</button>
+            <button type="button" class="preset" data-preset="portrait-track">真实追踪</button>
+          </div>
+        </section>
+
+        <section class="explain scene-mask-explain" aria-label="空心脸错觉讲解">
+          <div class="control-head">
+            <h3>原理讲解</h3>
+            <span class="control-badge">4 步</span>
+          </div>
+          <ol class="steps">
+            <li class="step" data-step="mask-1">
+              <span class="step-no">1</span>
+              <div><h4>你看到的是「一张脸」</h4><p>面具的真正几何是凹的：鼻子、眉骨都朝里凹。可从正面看，它几乎立刻被读成一张凸出的脸。</p></div>
+            </li>
+            <li class="step" data-step="mask-2">
+              <span class="step-no">2</span>
+              <div><h4>大脑按「脸必须是凸的」来补齐</h4><p>人脸先验、轮廓和双眼位置压过了细微的阴影矛盾。大脑把凹陷处的明暗反过来解释，顺手把朝向修正为「朝向我」。</p></div>
+            </li>
+            <li class="step" data-step="mask-3">
+              <span class="step-no">3</span>
+              <div><h4>换个角度，它似乎跟着你转</h4><p>这正是反向运动视差：明明是你绕到侧面，画面却像面具转头盯着你。凹得越深，这份「被注视感」通常越强。</p></div>
+            </li>
+            <li class="step" data-step="mask-4">
+              <span class="step-no">4</span>
+              <div><h4>什么时候会失效</h4><p>线框或剖面暴露内壁、光源从下方照、侧视露出边缘、凹深太浅或光照太弱——只要深度线索压过脸的先验，错觉就会松动。</p></div>
+            </li>
+          </ol>
+          <p class="note">提示：拖动画面转到侧面，再切「线框」或「剖切」；把「光源高度」拉到 0° 以下试试。</p>
+        </section>
+
+        <section class="explain scene-portrait-explain" aria-label="蒙娜丽莎效应讲解">
+          <div class="control-head">
+            <h3>原理讲解</h3>
+            <span class="control-badge">4 步</span>
+          </div>
+          <ol class="steps">
+            <li class="step" data-step="portrait-1">
+              <span class="step-no">1</span>
+              <div><h4>画里的眼睛并不真的会转</h4><p>这张程序化肖像的瞳孔固定在画面上。你走近、侧移，它都不会改变位置。</p></div>
+            </li>
+            <li class="step" data-step="portrait-2">
+              <span class="step-no">2</span>
+              <div><h4>正面脸 + 居中瞳孔，被读成「看我」</h4><p>当观察方向与脸朝向只差几度时，瞳孔偏转量小到难以分辨，大脑直接补成「正在看我」。这就是蒙娜丽莎效应。</p></div>
+            </li>
+            <li class="step" data-step="portrait-3">
+              <span class="step-no">3</span>
+              <div><h4>超过约 5°，错觉开始破裂</h4><p>把观察者偏角或头部偏转推大，画面上的瞳孔会明显偏向别处，5° 左右是常用的经验阈值（个体有差异）。</p></div>
+            </li>
+            <li class="step" data-step="portrait-4">
+              <span class="step-no">4</span>
+              <div><h4>什么时候会失效</h4><p>头部偏转过大、瞳孔明显朝向别处、侧视与运动视差暴露「画是平的」、双眼线索不一致时，跟随感都会消失。</p></div>
+            </li>
+          </ol>
+          <p class="note">提示：切到「真实追踪」后，无论观察者在哪，瞳孔都会转向你；对比固定模式即可看出差别。</p>
+        </section>
+
+        <section class="method">
+          <h3>怎么读这组实验</h3>
+          <p>所有几何、贴图与角色均为程序化原创。演示里的「成立 / 失效」判据是科普近似：它描述常见观察条件，不代替每个人的主观体验。</p>
+          <p class="method-meta">灵感来源：B 站科普短片 <code>BV14j1QzpEF9</code>，仅用于机制研究；未复制其展品、角色、画面或文案。参考帧只保存在 <code>/tmp</code>。</p>
+        </section>
+
+      </div>
+      <div class="panel-footer">
+        <button type="button" class="reset-btn" id="reset-all">
+          <span aria-hidden="true">↺</span> 重置全部参数
+        </button>
+        <span class="shortcut-hint">快捷键：A / B 切换 · R 重置</span>
+      </div>
+    </aside>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

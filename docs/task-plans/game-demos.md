@@ -9,7 +9,11 @@
 - 交付: `threejs-face-illusions/` 单页 Web（本地 three.module.js，无 CDN）；`docs/原理拆解.md`；README/TECH/迭代记录/CREDITS；真实 GPU 截图 ≥6 + GIF/MP4；console 0
 - 约束: 参考为科普视频，交付形态为交互式 Web 讲解，允许 Three.js（TECH 写例外理由）；原创低模/程序化/CC0，不复制视频角色/画面/文案；1280×720
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-013/result.md
+- 关键数据: 42/42 Playwright PASS；A 60 FPS / P95 18.6ms，B 60 / 18.7ms（Intel HD 6000 / 1280×720 / 3 次中位 / loadavg 7–10）；console error/warning/pageerror 0/0/0；20,460 tris / 10 dc；移动端 390×844 无横向溢出、触摸可用
+- 复用: `tech_refs=GT-S03/GT-R14/GT-T01`；`asset_ids=无`（面具/肖像/贴图全程序化原创）；three.js r180 本地 vendor，无 CDN
+- 例外: 交互式 Web 科普讲解，按任务允许使用 Three.js；理由见 `threejs-face-illusions/TECH.md` §1
 
 ## T-20261201-012 · 复刻「Unity 贴地交互雾」原理（B 站 BV1HJW36aEYT）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/yETwmuH → https://www.bilibili.com/video/BV1HJW36aEYT）
