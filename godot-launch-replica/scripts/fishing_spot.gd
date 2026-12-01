@@ -25,10 +25,10 @@ func _build() -> void:
 	fish_node = Node3D.new()
 	fish_node.name = "Fish"
 	var st := InnMesh.builder()
-	InnMesh.add_cyl(st, Vector3(0, 0.05, 0), 0.09, 0.36, Color("#6fb8c9"), 6)
-	InnMesh.add_box(st, Vector3(0, 0.05, 0.22), Vector3(0.03, 0.14, 0.12), Color("#5fa3b4"))
-	InnMesh.add_box(st, Vector3(0, 0.05, -0.2), Vector3(0.02, 0.12, 0.14), Color("#8fd0de"))
-	var mi := InnMesh.mesh_node(InnMesh.finish(st), "FishMesh")
+	InnMesh.add_cyl(st, Vector3(0, 0.05, 0), 0.09, 0.36, Color("#7fb0c0"), 6, 7)
+	InnMesh.add_box(st, Vector3(0, 0.05, 0.22), Vector3(0.03, 0.14, 0.12), Color("#5f93a4"))
+	InnMesh.add_box(st, Vector3(0, 0.05, -0.2), Vector3(0.02, 0.12, 0.14), Color("#a8d6df"))
+	var mi := InnMesh.mesh_flat(InnMesh.finish(st), "FishMesh")
 	fish_node.add_child(mi)
 	fish_node.rotation_degrees.x = 0.0
 	add_child(fish_node)
@@ -110,7 +110,7 @@ func try_catch(impact: Vector3, radius := 1.8) -> bool:
 	splash_glow.emitting = false
 	if main != null:
 		main.sim.add_ingredient("fish", 1)
-		main.vfx.burst(fish_node.global_position, Color("#8fd0de"), 16)
+		main.vfx.burst(fish_node.global_position, Color("#a8d6df"), 16)
 		main.vfx.popup(fish_node.global_position + Vector3(0, 0.8, 0), "+1 湖鱼", Color("#bfeaf2"))
 		main.ui.toast("射中一尾湖鱼")
 	return true

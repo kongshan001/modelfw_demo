@@ -20,6 +20,7 @@ var _current_anim := ""
 var _walk_phase := 0.0
 var _variant := 0
 var _shadow: MeshInstance3D
+var _sit_timer := 0.0
 
 
 func setup(p_main, p_table, spawn_pos: Vector3, p_order: String, variant: int) -> void:
@@ -40,12 +41,12 @@ func setup(p_main, p_table, spawn_pos: Vector3, p_order: String, variant: int) -
 
 func _build_model() -> void:
 	var kinds := ["knight", "mage", "bard"]
-	var tints := [Color(1.0, 0.97, 0.9), Color(0.86, 0.92, 1.0), Color(0.95, 0.9, 1.0)]
+	var tints := [Color(1.0, 0.95, 0.9), Color(0.92, 0.94, 1.0), Color(0.94, 0.98, 0.92)]
 	model = InnAssets.make_character(kinds[_variant % 3], tints[_variant % 3])
 	model.position = Vector3.ZERO
 	add_child(model)
 	ap = InnAssets.find_animation_player(model)
-	_shadow = InnMesh.blob_shadow(0.42)
+	_shadow = InnMesh.blob_shadow(0.46)
 	_shadow.position.y = 0.006
 	add_child(_shadow)
 	_face_towards(seat_pos)
@@ -62,6 +63,13 @@ func _play(anim: String, one_shot := false) -> void:
 
 
 func tick(dt: float) -> void:
+	if _sit_timer > 0.0:
+		_sit_timer -= dt
+		if _sit_timer <= 0.0:
+			if state == "ordering":
+				_play("Sit_Chair_Idle")
+			elif state == "leaving":
+				_play("Walking_A")
 	match state:
 		"walk_in":
 			_walk_to(seat_pos, dt)
@@ -69,20 +77,23 @@ func tick(dt: float) -> void:
 				position = seat_pos
 				_face_towards(table.face_point())
 				state = "ordering"
-				_play("Sit_Chair_Idle")
+				_sit_timer = 0.28
+				_play("Sit_Chair_Down", true)
 		"ordering":
-			patience -= dt
-			if patience <= 0.0:
-				_leave_angry()
+			if _sit_timer <= 0.0:
+				patience -= dt
+				if patience <= 0.0:
+					_leave_angry()
 		"eating":
 			eat_timer -= dt
 			if eat_timer <= 0.0:
 				_finish_meal()
 		"leaving":
-			_walk_to(exit_pos, dt)
-			if position.distance_to(exit_pos) < 0.15:
-				main.on_guest_gone(self)
-				queue_free()
+			if _sit_timer <= 0.0:
+				_walk_to(exit_pos, dt)
+				if position.distance_to(exit_pos) < 0.15:
+					main.on_guest_gone(self)
+					queue_free()
 
 
 func _walk_to(target: Vector3, dt: float) -> void:
@@ -125,7 +136,8 @@ func _finish_meal() -> void:
 	main.on_guest_paid(self, price, tip)
 	table.on_guest_left(true)
 	state = "leaving"
-	_play("Walking_A")
+	_sit_timer = 0.26
+	_play("Sit_Chair_StandUp", true)
 	if model != null:
 		model.position.y = 0.0
 
@@ -135,7 +147,8 @@ func _leave_angry() -> void:
 	main.on_guest_angry(self)
 	table.on_guest_left(false)
 	state = "leaving"
-	_play("Walking_A")
+	_sit_timer = 0.26
+	_play("Sit_Chair_StandUp", true)
 	if model != null:
 		model.position.y = 0.0
 
@@ -172,4 +185,4 @@ func get_bubble_data() -> Dictionary:
 
 
 func get_head_position() -> Vector3:
-	return global_position + Vector3(0, 1.25, 0)
+	return global_position + Vector3(0, 1.5, 0)

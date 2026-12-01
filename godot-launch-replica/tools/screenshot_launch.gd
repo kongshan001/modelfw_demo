@@ -23,7 +23,7 @@ func _run() -> void:
 	vp.size_2d_override = Vector2i(1280, 720)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	vp.own_world_3d = true
-	vp.msaa_3d = Viewport.MSAA_2X
+	vp.msaa_3d = Viewport.MSAA_DISABLED
 	root.add_child(vp)
 	scene = load("res://scenes/main.tscn").instantiate()
 	vp.add_child(scene)
@@ -102,6 +102,11 @@ func _run() -> void:
 	await _wait(20)
 	await _shot("09_result")
 
+	scene.queue_free()
+	vp.queue_free()
+	await process_frame
+	InnMesh.cleanup()
+	InnAssets.cleanup()
 	print("LANTERN_BAY_SHOTS_OK")
 	quit(0)
 

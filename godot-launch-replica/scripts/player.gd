@@ -49,10 +49,10 @@ func setup(p_main) -> void:
 	collision_layer = 2
 	collision_mask = 1
 
-	model = InnAssets.make_character("player", Color(0.78, 0.88, 1.0))
+	model = InnAssets.make_character("player", Color(1.0, 0.96, 0.88))
 	add_child(model)
 	ap = InnAssets.find_animation_player(model)
-	shadow = InnMesh.blob_shadow(0.42)
+	shadow = InnMesh.blob_shadow(0.46)
 	shadow.position.y = 0.006
 	add_child(shadow)
 
@@ -70,15 +70,15 @@ func setup(p_main) -> void:
 
 	carry_root = Node3D.new()
 	carry_root.name = "Carry"
-	carry_root.position = Vector3(0.26, 0.62, 0.24)
+	carry_root.position = Vector3(0.3, 0.74, 0.28)
 	add_child(carry_root)
 	var st := InnMesh.builder()
-	InnMesh.add_cyl(st, Vector3.ZERO, 0.14, 0.02, Color("#f0e9d0"), 10)
-	var plate := InnMesh.mesh_node(InnMesh.finish(st), "Plate")
+	InnMesh.add_cyl(st, Vector3.ZERO, 0.15, 0.02, Color("#efe3c4"), 10, 7)
+	var plate := InnMesh.mesh_flat(InnMesh.finish(st), "Plate")
 	carry_root.add_child(plate)
 	var fst := InnMesh.builder()
-	InnMesh.add_box(fst, Vector3(0, 0.04, 0), Vector3(0.14, 0.06, 0.14), Color("#e39a52"))
-	carry_food = InnMesh.mesh_node(InnMesh.finish(fst), "Food")
+	InnMesh.add_box(fst, Vector3(0, 0.05, 0), Vector3(0.15, 0.07, 0.15), Color("#e39a52"), 6)
+	carry_food = InnMesh.mesh_flat(InnMesh.finish(fst), "Food")
 	carry_root.add_child(carry_food)
 	carry_root.visible = false
 	_play_anim("Idle")

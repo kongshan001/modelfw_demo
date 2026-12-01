@@ -30,10 +30,10 @@ func setup(p_main, kind: String, start_ready: bool) -> void:
 
 func _build() -> void:
 	var st := InnMesh.builder()
-	InnMesh.add_box(st, Vector3(0, 0.03, 0), Vector3(1.2, 0.1, 1.2), Color("#5b4632"))
+	InnMesh.add_box(st, Vector3(0, 0.03, 0), Vector3(1.2, 0.1, 1.2), Color("#4f3a26"), 3)
 	# 田垄
 	for i in 3:
-		InnMesh.add_box(st, Vector3(0, 0.085, -0.36 + i * 0.36), Vector3(1.06, 0.05, 0.16), Color("#6b5138"))
+		InnMesh.add_box(st, Vector3(0, 0.085, -0.36 + i * 0.36), Vector3(1.06, 0.05, 0.16), Color("#5a412c"), 11)
 	soil_mesh = InnMesh.mesh_node(InnMesh.finish(st), "Soil")
 	add_child(soil_mesh)
 
@@ -42,7 +42,7 @@ func _build() -> void:
 	crop_node.position.y = 0.1
 	add_child(crop_node)
 	crop_mesh = MeshInstance3D.new()
-	crop_mesh.material_override = InnMesh.vc_material()
+	crop_mesh.material_override = InnMesh.flat_toon_material()
 	crop_node.add_child(crop_mesh)
 	_rebuild_crop()
 	_apply_progress()
@@ -54,13 +54,13 @@ func _rebuild_crop() -> void:
 		InnMesh.add_box(st, Vector3(0, 0.03, 0), Vector3(0.16, 0.1, 0.16), Color("#e07a7a"))
 		for i in 3:
 			var a := TAU * float(i) / 3.0
-			InnMesh.add_box(st, Vector3(cos(a) * 0.11, 0.2, sin(a) * 0.11), Vector3(0.1, 0.28, 0.1), Color("#6f9a4d"))
+			InnMesh.add_box(st, Vector3(cos(a) * 0.11, 0.2, sin(a) * 0.11), Vector3(0.1, 0.28, 0.1), Color("#6f8a3f"))
 	else:
-		InnMesh.add_cyl(st, Vector3(0, 0.22, 0), 0.035, 0.42, Color("#5c8a3a"), 6)
-		InnMesh.add_box(st, Vector3(0, 0.28, 0), Vector3(0.5, 0.18, 0.5), Color("#6f9a4d"))
+		InnMesh.add_cyl(st, Vector3(0, 0.22, 0), 0.035, 0.42, Color("#5f7a33"), 6)
+		InnMesh.add_box(st, Vector3(0, 0.28, 0), Vector3(0.5, 0.18, 0.5), Color("#6f8a3f"))
 		for i in 3:
 			var a := TAU * float(i) / 3.0 + 0.5
-			InnMesh.add_box(st, Vector3(cos(a) * 0.16, 0.24, sin(a) * 0.16), Vector3(0.14, 0.14, 0.14), Color("#d9553f"))
+			InnMesh.add_box(st, Vector3(cos(a) * 0.16, 0.24, sin(a) * 0.16), Vector3(0.14, 0.14, 0.14), Color("#c8564a"))
 	crop_mesh.mesh = InnMesh.finish(st)
 
 
@@ -68,8 +68,6 @@ func _apply_progress() -> void:
 	var s := lerpf(0.22, 1.3, clampf(progress, 0.0, 1.0))
 	crop_node.scale = Vector3(s, s, s)
 	if soil_mesh != null:
-		soil_mesh.material_override = InnMesh.vc_material()
-		# 浇水后泥土变深：换一张更快识别的深色网格
 		soil_mesh.visible = true
 
 

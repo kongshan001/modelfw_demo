@@ -24,7 +24,11 @@
 - 验收: brief P0 参数逐项通过；画面不再「平/糊/廉价」；1280×720 Intel 30fps+；不改玩法规则
 - 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；参考帧不入库
 - 指派: game-artist worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-008/result.md
+- 指标（自动量化，ALL_PASS）: L* p5/p50/p95 = 22.4/55.7/75.0；>L82 1.97%；Lmin 0.49；平涂 17.7%；角色 104.2px；旅店宽 31.7%；角色∶旅店 1∶2.09；HUD 15.7%；烹饪面板 >L80 1.96%；UI 对比全绿；dc 243/255；prims 93.2k；P95 19.83/19.61ms；smoke 69/69；headless 0 ERROR；headless autoplay win=true gold=323 served=17 unhappy=0 302.2s；真实 GPU autoplay win=true gold=345 served=16 unhappy=0 313.5s（未回归）
+- 未测: 3 人盲测、1080p、真人 playtest、独立 art director 复评（NOT ASSESSED；需 art director 按 brief §9 复测）
+- 后续: 待独立 art director 复评（不自我签收）；人工盲测/参考并排由 art director 执行
 
 ## T-20261201-006 · 复刻「我的游戏正式上线了！」（B 站 BV1bNEy6pEtz）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/k6gvC15 → https://www.bilibili.com/video/BV1bNEy6pEtz）

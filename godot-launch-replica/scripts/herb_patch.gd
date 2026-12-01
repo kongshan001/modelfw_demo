@@ -28,14 +28,11 @@ func _build() -> void:
 		var a := TAU * float(i) / 7.0 * 1.7
 		var r := 0.18 + 0.32 * float(i % 3) / 2.0
 		var pos := Vector3(cos(a) * r, 0.0, sin(a) * r)
-		InnMesh.add_cyl(st, pos + Vector3(0, 0.16, 0), 0.02, 0.32, Color("#5c8a3a"), 5)
+		InnMesh.add_cyl(st, pos + Vector3(0, 0.16, 0), 0.02, 0.32, Color("#5f7a33"), 5)
 		InnMesh.add_box(st, pos + Vector3(0, 0.34, 0), Vector3(0.16, 0.07, 0.16), patch_color)
 		InnMesh.add_box(st, pos + Vector3(0, 0.38, 0), Vector3(0.07, 0.05, 0.07), Color("#f2d06a"))
-	var mi := InnMesh.mesh_node(InnMesh.finish(st), "HerbMesh")
+	var mi := InnMesh.mesh_flat(InnMesh.finish(st), "HerbMesh")
 	flowers.add_child(mi)
-	var shadow := InnMesh.blob_shadow(0.62)
-	shadow.position.y = 0.004
-	add_child(shadow)
 
 	sparkle = CPUParticles3D.new()
 	sparkle.amount = 8

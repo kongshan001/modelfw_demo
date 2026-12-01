@@ -26,26 +26,23 @@ func _build() -> void:
 	var st := InnMesh.builder()
 	for x in [-0.5, 0.5]:
 		for z in [-0.4, 0.4]:
-			InnMesh.add_box(st, Vector3(x, 0.18, z), Vector3(0.08, 0.36, 0.08), Color("#7a5230"))
-	InnMesh.add_box(st, Vector3(0, 0.56, 0), Vector3(1.25, 0.6, 0.95), Color("#a8744a"))
-	InnMesh.add_roof(st, Vector3(0, 0.86, 0), Vector3(1.4, 0.42, 1.1), Color("#8a5a38"))
-	InnMesh.add_box(st, Vector3(0, 0.5, 0.49), Vector3(0.34, 0.42, 0.04), Color("#4a3726"))
-	InnMesh.add_box(st, Vector3(0, 0.32, 0.5), Vector3(0.7, 0.05, 0.18), Color("#8a6a44"))
+			InnMesh.add_box(st, Vector3(x, 0.18, z), Vector3(0.08, 0.36, 0.08), Color("#5b3d27"))
+	InnMesh.add_box(st, Vector3(0, 0.56, 0), Vector3(1.25, 0.6, 0.95), Color("#8a5f36"))
+	InnMesh.add_roof(st, Vector3(0, 0.86, 0), Vector3(1.4, 0.42, 1.1), Color("#8f3f2b"))
+	InnMesh.add_box(st, Vector3(0, 0.5, 0.49), Vector3(0.34, 0.42, 0.04), Color("#3f2a1b"))
+	InnMesh.add_box(st, Vector3(0, 0.32, 0.5), Vector3(0.7, 0.05, 0.18), Color("#6b4526"))
 	# 围栏
 	for i in 5:
 		var x := -1.35 + i * 0.675
-		InnMesh.add_box(st, Vector3(x, 0.22, 1.05), Vector3(0.06, 0.44, 0.06), Color("#9a7448"))
-		InnMesh.add_box(st, Vector3(x, 0.22, -0.95), Vector3(0.06, 0.44, 0.06), Color("#9a7448"))
+		InnMesh.add_box(st, Vector3(x, 0.22, 1.05), Vector3(0.06, 0.44, 0.06), Color("#7a5230"))
+		InnMesh.add_box(st, Vector3(x, 0.22, -0.95), Vector3(0.06, 0.44, 0.06), Color("#7a5230"))
 	for i in 2:
-		InnMesh.add_box(st, Vector3(1.55, 0.22, -0.3 + i * 0.7), Vector3(0.06, 0.44, 0.06), Color("#9a7448"))
-	InnMesh.add_box(st, Vector3(0, 0.36, 1.05), Vector3(2.7, 0.05, 0.05), Color("#8a6a44"))
-	InnMesh.add_box(st, Vector3(0, 0.2, 1.05), Vector3(2.7, 0.05, 0.05), Color("#8a6a44"))
-	InnMesh.add_box(st, Vector3(0, 0.36, -0.95), Vector3(2.7, 0.05, 0.05), Color("#8a6a44"))
+		InnMesh.add_box(st, Vector3(1.55, 0.22, -0.3 + i * 0.7), Vector3(0.06, 0.44, 0.06), Color("#7a5230"))
+	InnMesh.add_box(st, Vector3(0, 0.36, 1.05), Vector3(2.7, 0.05, 0.05), Color("#6b4526"))
+	InnMesh.add_box(st, Vector3(0, 0.2, 1.05), Vector3(2.7, 0.05, 0.05), Color("#6b4526"))
+	InnMesh.add_box(st, Vector3(0, 0.36, -0.95), Vector3(2.7, 0.05, 0.05), Color("#6b4526"))
 	var coop := InnMesh.mesh_node(InnMesh.finish(st), "Coop")
 	add_child(coop)
-	var shadow := InnMesh.blob_shadow(1.5)
-	shadow.position.y = 0.004
-	add_child(shadow)
 
 	for i in 2:
 		var chicken := _make_chicken()
@@ -57,7 +54,7 @@ func _build() -> void:
 	# 鸡蛋
 	var est := InnMesh.builder()
 	InnMesh.add_cyl(est, Vector3(0, 0.06, 0), 0.07, 0.12, Color("#f0dfae"), 8)
-	egg_mesh = InnMesh.mesh_node(InnMesh.finish(est), "Egg")
+	egg_mesh = InnMesh.mesh_flat(InnMesh.finish(est), "Egg")
 	egg_mesh.position = Vector3(1.1, 0.34, 0.0)
 	add_child(egg_mesh)
 	egg_glow = CPUParticles3D.new()
@@ -84,20 +81,17 @@ func _build() -> void:
 
 func _make_chicken() -> Node3D:
 	var st := InnMesh.builder()
-	InnMesh.add_box(st, Vector3(0, 0.22, 0), Vector3(0.26, 0.22, 0.36), Color("#f0e9d0"))
-	InnMesh.add_box(st, Vector3(0, 0.36, 0.16), Vector3(0.16, 0.16, 0.16), Color("#f5efe0"))
+	InnMesh.add_box(st, Vector3(0, 0.22, 0), Vector3(0.26, 0.22, 0.36), Color("#efe3c4"))
+	InnMesh.add_box(st, Vector3(0, 0.36, 0.16), Vector3(0.16, 0.16, 0.16), Color("#f6efdc"))
 	InnMesh.add_box(st, Vector3(0, 0.36, 0.26), Vector3(0.06, 0.05, 0.08), Color("#e0a244"))
 	InnMesh.add_box(st, Vector3(0, 0.44, 0.16), Vector3(0.1, 0.06, 0.1), Color("#d9553f"))
-	InnMesh.add_box(st, Vector3(0, 0.32, -0.2), Vector3(0.14, 0.14, 0.1), Color("#e8dcc0"))
+	InnMesh.add_box(st, Vector3(0, 0.32, -0.2), Vector3(0.14, 0.14, 0.1), Color("#e3d1b0"))
 	InnMesh.add_box(st, Vector3(-0.06, 0.06, 0), Vector3(0.04, 0.12, 0.04), Color("#c98f3a"))
 	InnMesh.add_box(st, Vector3(0.06, 0.06, 0), Vector3(0.04, 0.12, 0.04), Color("#c98f3a"))
 	var node := Node3D.new()
 	node.name = "Chicken"
-	var mi := InnMesh.mesh_node(InnMesh.finish(st), "ChickenMesh")
+	var mi := InnMesh.mesh_flat(InnMesh.finish(st), "ChickenMesh")
 	node.add_child(mi)
-	var shadow := InnMesh.blob_shadow(0.3)
-	shadow.position.y = 0.004
-	node.add_child(shadow)
 	return node
 
 

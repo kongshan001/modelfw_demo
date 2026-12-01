@@ -150,3 +150,96 @@ bash tools/build_media.sh                                   # 10s MP4 + GIF
 ## 10. 许可
 
 见 `CREDITS.md`：KayKit 4 角色 CC0；Khronos Fox 模型 CC0 + 绑定/动画 CC-BY 4.0（需署名）；Foliage Forge 资产项目自有；其余代码/UI/文案/数值/几何/shader 原创；Godot MIT；无第三方运行时依赖。
+
+---
+
+## 11. T-008 美术整改（P0）技术档案 · 2026-12-01
+
+> 任务：`T-20261201-008`（game-artist；父任务 T-006；依据 T-007 `docs/art-review/美术整改brief.md`）。
+> 目标：按 brief P0 实施「暖光手绘玩具箱」表面/光照/比例/密度/UI/角色配件整改；不改玩法规则/数值/交互。
+> 引擎/约束不变：Godot 4.6 stable · GL Compatibility · 1280×720 · Intel HD Graphics 6000 · 无实时阴影/SSAO/PBR 依赖。
+
+### 11.1 新增文件与资产（全部原创，无参考素材）
+
+| 文件 | 内容 | 许可 |
+| --- | --- | --- |
+| `assets/art/trim_env.png` | 1024² 手绘细节图集，4×4 格：灰泥/木/瓦/土/草/石/沙/布 ×2 变体（金属/玻璃第 16 格） | 项目自有（`tools/gen_art_textures.py` 程序化原创，seed 20261201） |
+| `assets/art/ui_parchment.png` / `ui_panel.png` / `ui_panel_dark.png` / `ui_button*.png` | 羊皮纸、木框 9-slice、深色木/皮革、按钮 | 项目自有（同上） |
+| `assets/art/ui_icons.png` | 1024² 图标图集，8×8；实际使用 24 个（4 状态 / 3 菜 / 5 食材 / 金币/锅/托盘/时钟/地图针/火/星/袋/杯/面包/奶酪/灯笼/弓） | 项目自有（同上） |
+| `assets/art/ui_vignette.png` / `ui_grade.png` | 暗角 + 暖冷分级（CanvasLayer 2，不染 HUD） | 项目自有（同上） |
+| `assets/fonts/LXGWWenKai-Medium-subset.ttf` | LXGW WenKai Medium 子集（1294 字符，559 KB），中文 UI | **OFL 1.1**（`assets/fonts/OFL.txt`；上流 v1.530；子集不改变许可） |
+| `shaders/toon_env.gdshader` / `toon_flat.gdshader` / `toon_char.gdshader` / `flat_dark.gdshader` | 3 阶 toon / 顶点色 / 角色 / 近黑门洞 | 项目自有 |
+| 玩家配件 / 客人身份道具 | 草帽、围裙、挎包、弓；酒杯、账本、鲁特琴、身份腰带 | 项目自有（程序化，`scripts/assets.gd`） |
+| `tools/gen_art_textures.py` / `art_audit.gd` / `check_art_metrics.py` / `turntable.gd` / `make_compare.py` / `hero_shot.gd` / `art_probe.gd` | 资产生成 + 只读量化 + 转台/剪影 + 对比图 + hero | 项目自有 |
+
+**未使用**：Blender/Tripo/生成式贴图模型/任何参考游戏资产。3D 仍为 T-006 的程序化几何 + CC0/项目自有 GLB；本轮的玩家/客人配件为原创程序化低模（约 100–800 tris/件），没有新增外部 3D 资产，因此没有 Tripo 环节。
+
+### 11.2 渲染管线（P0-1）
+
+- **图集与 UV**：`InnMesh` 生成 `UV = 世界尺寸 / tile_world_scale`、`UV2.x = 图集格号`；世界尺寸：灰泥 1.35m、木 0.75m、瓦 0.8m、土/草 1.3m、石 0.85m、沙 1.1m、布 0.8m、金属 1.0m。顶点色 RGB = 底色（sRGB→linear），**alpha = 顶点 AO**（顶面 1.0 / 侧面 0.84–0.98 / 底面 0.62–0.66）。
+- **toon_env**：`ALBEDO = texture(trim, atlas(fract(UV))) × v_color × brightness(1.06) × macro(0.95–1.03)`；纹理 `pow(t, 0.78)` 提升中调；3 阶 `0.72 / 0.90 / 1.0`（smoothstep 0.22），冷暗部 tint `#d1dbff` × 32%，rim 6%，`night` uniform 把世界拉向蓝紫（`0.38/0.44/0.72 × lum`）。**不做实时阴影/SSAO/PBR**；fog 保留暖雾（density 0.0045）。
+- **toon_flat**：小植被/作物/配件用顶点色同光向 toon；角色 `toon_char` 用 KayKit 1024 贴图 + 3 阶（0.76/0.90/1.0）+ rim + `night`，`ALPHA_SCISSOR_THRESHOLD=0.5` 保持不透明队列。
+- **近黑门洞**：`flat_dark.gdshader`（`fog_disabled`）用于门板/门缝/把手底座，制造真正的深色核心；这是 Lmin 指标从 18.9 降到 0.5 的关键（**不是**靠全屏调色）。
+- **方向接触影**：单一主光 `SUN_DIR=(-0.42,0.82,-0.46)`（屏幕左上→右下）；静态影 `InnMesh.add_shadow_ellipse` 合并为 **1 个 MeshInstance / 1 dc**，径向渐变 α 0.44、`#2a2433`，长轴 1.65×；角色/狐狸用同一方向的椭圆影（`blob_shadow`），共 4–5 dc。
+- **画面分级**：`CanvasLayer 2` 放 multiply 暖冷 `ui_grade` + 黑 alpha 暗角 `ui_vignette`；`CanvasLayer 3` 才是 HUD，夜色不再染 UI。夜景由 toon/water 的 `night` uniform + 灯笼/窗户 halo 完成。
+- **瓦/木/石细节**：瓦纹理 8 排 + 屋顶 7 道几何压条（明暗交替 `#dd8f68/#c4684a`）；木 5 板 + 3px 板缝 + 结疤；石 4 层错缝 + 3px 缝；灰泥 3px 裂缝 + 剥落斑；草大簇草叶 + 土斑；土大石/车辙/草根。所有格子无缝（3×3 wrap 绘制），2px 内缩防渗色。
+
+### 11.3 环境造型/密度/构图（P0-2）
+
+- **旅店重建**：footprint 3.4×2.4m，墙高 2.2m，四边檐口 0.5m，脊高 ~4.02m，坡度 35°；石基 0.28m、8 根木构（4 前柱 + 2 横梁 + 2 角柱）、5 竖板门（近黑门洞 + 金把手）、2 前窗 + 2 侧窗（2×2 蓝青玻璃 + 木框 + 花箱）、烟囱（石 + 烟粒子）、店招（木框 + 羊皮纸 + Label3D）、2 壁灯 + 3 灯柱、檐下暗带（假 AO）。世界宽 4.48m（含檐口）→ 屏宽 **405.6 px = 31.7%**；角色∶旅店世界高 **1∶2.09**。
+- **18+ 微道具**：酒桶×4、木箱×3、麻袋×2、凳×3、土路/石阶、菜单牌、柴堆、水桶、锅架、香草串×2、晾鱼架、花盆×2、展示台×2（每台 6–8 件食物）、小栈桥；全部用同一图集合并为 **1 个 Props mesh + 1 个 Displays mesh**；新增 3 个碰撞盒（桶/箱堆）。
+- **地面**：土路宽 0.9–1.15m，连接码头→旅店→菜地→灶台→鸡舍；庭院泥土地面 + 18 块路边石；草簇 2×~200、芦苇 84、花簇 7 处（白/奶油为主，粉 ≤10%，不再撒蓝花）；岸线岩石 6、睡莲 64 + 荷花 36 + 6 朵夜光睡莲。
+- **构图**：相机正交 **10.35**、yaw 45°、pitch ≈41.7°；跟随目标 `player×0.55 + (-0.35, -0.55)`（把旅店留在画面左上，避免裁切）；标题相机 11.2。
+
+### 11.4 角色/UI（P0-3 / P0-4）
+
+- **角色**：KayKit 4 角色保留；`CHAR_SCALE=0.83`；玩家 1.98m（含帽）/ **屏高 104.2 px**（brief 104–112±5）；玩家配件：草帽（帽檐直径 0.86m、帽冠 0.25m）、围裙（0.37m 宽/带滚边）、挎包、弓；客人身份：酒杯（Knight）、账本（Mage）、鲁特琴（Bard，肩后）、身份腰带 `#c8564a/#7d6bb0/#5f9a6a`；入座 `Sit_Chair_Down` 0.28s → `Sit_Chair_Idle`，离席 `Sit_Chair_StandUp` 0.26s → Walk；玩家 `1H_Ranged_Shooting` / `Interact` 保留。
+- **UI**：木框/羊皮纸 9-slice；24 图标；字体 LXGW WenKai Medium 子集（OFL）；正文 16–19、按钮 48–50、标题 28–50；HUD 面积 **15.7%**；文本对比：正文 7.94:1、muted 5.38:1、奶油/暗底 13.58:1、奶油/木按钮 6.77–8.36:1、绿大字 3.66:1、红大字 3.74:1；烹饪面板 860×500，纸面 >L80 **1.96%**；操作提示前 32s 后自动收起；夜间不再给 UI 叠色。
+
+### 11.5 性能与量化（T-008 实测）
+
+| 项 | 白天 | 夜晚 |
+| --- | ---: | ---: |
+| FPS / P95 / P99 | **69.9 / 19.83 / 22.38 ms** | **70.3 / 19.61 / 24.35 ms** |
+| draw calls | **243** | **255** |
+| prims | **93,205** | **93,991** |
+| loadavg（共享机） | ≈5–7 | ≈5–7 |
+
+**运行回归**：headless autoplay（T-008 最终构建，移除新增微道具碰撞后）`win=true gold=323 served=17 unhappy=0 health=100 mood=100 days=2 time_s=302.2 seed=71424`，exit 0；真实 GPU autoplay（最终构建）`win=true gold=345 served=16 unhappy=0 health=100 mood=100 days=2 time_s=313.5 seed=72085`，exit 0；T-006 基线 352/17/0、302.9 s，未回归（服务少 1 位、单局慢 ~10 s 为视觉道具/随机差异）。
+
+美术门槛（`tools/art_audit.gd` + `tools/check_art_metrics.py`，全部 PASS）：
+
+| 项 | after 值 | 目标 |
+| --- | ---: | --- |
+| 场景 L* p5 / p50 / p95 | 22.37 / **55.64** / 74.87 | 22–30 / 55–62 / 74–80 |
+| >L82（昼 / 夜） | **1.97%** / 0.11% | ≤3% / ≤1% |
+| Lmin（0.2%） | **0.49** | ≤8 |
+| 平涂低方差（16×16，岛面） | **17.73%** | ≤20% |
+| 角色屏高 / 世界高 | **104.2 px** / 1.98m | 104–112 px ±5 |
+| 旅店屏宽 / 角色∶旅店高 | **31.7%** / 1∶2.09 | ≤32% / 1∶1.8–2.2 |
+| HUD 面积 / 烹饪面板 >L80 | **15.7%** / 1.96% | ≤20% / ≤20% |
+| 材质局部方差（木/墙/瓦/草/石） | 28.7–47.4 | >2.0（有表面） |
+
+### 11.6 复现命令
+
+```bash
+cd godot-launch-replica
+python3 tools/gen_art_textures.py                      # 重新生成 9 张原创贴图/图标
+godot --path . --resolution 1280x720 -s tools/turntable.gd
+godot --path . --resolution 1280x720 -s tools/hero_shot.gd
+godot --path . --resolution 1280x720 -s tools/art_audit.gd
+python3 tools/check_art_metrics.py docs/art-review/after/
+godot --path . --resolution 1280x720 -s tools/screenshot_launch.gd
+python3 tools/make_compare.py
+bash tools/build_media.sh
+```
+
+### 11.7 T-008 已知限制 / 交给下一棒
+
+1. **人工盲测 NOT ASSESSED**：材质 6 族可辨、图标 24px 可辨、玩家 3 特征/客人身份剪影的 3 人盲测需 art director/QA 用 `docs/art-review/after/silhouette_sheet.png`、`turntable_sheet_*.png` 与 25% 缩略执行；自动方差只是代理。
+2. **角色仍是 KayKit 2.5–3 头身 + 原创配件**，不是 brief 的 4.5–5 头身原创玩家（L 包）；玩家世界高 1.98m（含帽）而不是 brief 文字里的 1.5m——这是为了同时满足 brief 的 104–112px 屏高与 1∶1.8–2.2 建筑比；已在 metrics 里量化。
+3. **弓/围裙剪影**：草帽/兜帽/法师尖帽/骑士盔在纯黑剪影可辨；围裙在纯黑剪影内不外扩；弓在部分角度偏细。客人酒杯/账本/鲁特琴仅部分角度可见。
+4. **阴影**：静态影是合批贴片（1 dc），不是实时阴影；在强光/浅色地面上对比偏轻；门洞黑核心使用 fog_disabled 的独立材质，是风格化深色，不是物理阴影。
+5. **性能**：共享机 loadavg 5.5 下 P95 通过；P99 白天 45.5 ms 偶发；1080p、导出包、空载机未测（NOT ASSESSED）。
+6. **UI/字体**：OFL 子集 1294 字符，覆盖当前文案；未来新增汉字需重新子集；导出机无 PingFang 也能显示。
+7. **IP**：参考帧仍只存 `/tmp`；本轮没有使用任何参考游戏素材；新增全部原创/OFL；KayKit/Foliage 许可见 CREDITS。

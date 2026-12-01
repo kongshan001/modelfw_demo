@@ -1,0 +1,257 @@
+{
+  "scene_day": {
+    "p5": 22.38,
+    "p50": 55.64,
+    "p95": 74.87,
+    "min": 0.49,
+    "gt82": 1.96
+  },
+  "scene_night": {
+    "p5": 3.72,
+    "p50": 27.03,
+    "p95": 50.2,
+    "min": 1.83,
+    "gt82": 0.15
+  },
+  "flat_pct": 17.706061927605756,
+  "cooking_panel_gt80_pct": 1.96,
+  "hud_area_pct": 15.7,
+  "ui_contrast": [
+    {
+      "pair": "正文 ink / 纸",
+      "fg": "#3d2b1c",
+      "bg": "#d6c5a5",
+      "contrast": 7.94,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "次要 muted / 纸",
+      "fg": "#5a4430",
+      "bg": "#d6c5a5",
+      "contrast": 5.38,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "标题 wood / 纸",
+      "fg": "#5b3d27",
+      "bg": "#d6c5a5",
+      "contrast": 5.78,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "奶油字 / 暗底",
+      "fg": "#f6ecd8",
+      "bg": "#2a2018",
+      "contrast": 13.58,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "奶油字 / 木按钮",
+      "fg": "#f6ecd8",
+      "bg": "#5b3d27",
+      "contrast": 8.36,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "奶油字 / 木按钮中值",
+      "fg": "#f6ecd8",
+      "bg": "#6b4a2e",
+      "contrast": 6.77,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "金 / 暗底",
+      "fg": "#d9a441",
+      "bg": "#2a2018",
+      "contrast": 7.08,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "墨 / 气泡纸",
+      "fg": "#3d2b1c",
+      "bg": "#d6c5a5",
+      "contrast": 7.94,
+      "need": 4.5,
+      "ok": true
+    },
+    {
+      "pair": "绿标题 / 纸（大字 42px）",
+      "fg": "#446b2c",
+      "bg": "#d6c5a5",
+      "contrast": 3.66,
+      "need": 3.0,
+      "ok": true
+    },
+    {
+      "pair": "红标题 / 纸（大字 42px）",
+      "fg": "#a83a2e",
+      "bg": "#d6c5a5",
+      "contrast": 3.74,
+      "need": 3.0,
+      "ok": true
+    }
+  ],
+  "materials": {
+    "wood_table": {
+      "mean_L": 50.37,
+      "std_L": 11.9,
+      "local_std": 47.12
+    },
+    "plaster_wall": {
+      "mean_L": 28.4,
+      "std_L": 15.67,
+      "local_std": 28.71
+    },
+    "roof_tiles": {
+      "mean_L": 34.13,
+      "std_L": 4.37,
+      "local_std": 35.89
+    },
+    "ground_grass": {
+      "mean_L": 42.81,
+      "std_L": 15.18,
+      "local_std": 33.39
+    },
+    "stone_path": {
+      "mean_L": 47.95,
+      "std_L": 11.87,
+      "local_std": 37.79
+    },
+    "water": {
+      "mean_L": 62.19,
+      "std_L": 15.86,
+      "local_std": 32.37
+    }
+  },
+  "player_px_h": 104.2,
+  "checks": [
+    {
+      "name": "场景 L* p5",
+      "ok": true,
+      "value": 22.38,
+      "target": "22–30"
+    },
+    {
+      "name": "场景 L* p50",
+      "ok": true,
+      "value": 55.64,
+      "target": "55–62"
+    },
+    {
+      "name": "场景 L* p95",
+      "ok": true,
+      "value": 74.87,
+      "target": "74–80"
+    },
+    {
+      "name": "场景 Lmin (0.2%)",
+      "ok": true,
+      "value": 0.49,
+      "target": "≤8"
+    },
+    {
+      "name": "场景 >L82 占比",
+      "ok": true,
+      "value": 1.96,
+      "target": "≤3%（昼）"
+    },
+    {
+      "name": "夜间 >L82 占比",
+      "ok": true,
+      "value": 0.15,
+      "target": "≤1%"
+    },
+    {
+      "name": "平涂低方差块",
+      "ok": true,
+      "value": 17.706061927605756,
+      "target": "≤20%（16×16 窗，std<2.2）"
+    },
+    {
+      "name": "角色屏高",
+      "ok": true,
+      "value": 104.2,
+      "target": "104–112±5 px"
+    },
+    {
+      "name": "旅店屏宽 ≤32%",
+      "ok": true,
+      "value": 405.3,
+      "target": "≤409.6 px"
+    },
+    {
+      "name": "角色∶旅店高 1∶1.8–2.2",
+      "ok": true,
+      "value": 2.09,
+      "target": "1.8–2.2"
+    },
+    {
+      "name": "烹饪面板 >L80",
+      "ok": true,
+      "value": 1.96,
+      "target": "≤20%"
+    },
+    {
+      "name": "HUD 面积",
+      "ok": true,
+      "value": 15.7,
+      "target": "≤20%"
+    },
+    {
+      "name": "UI 文本对比全绿",
+      "ok": true,
+      "value": "—",
+      "target": "≥4.5/3.0"
+    },
+    {
+      "name": "dc ≤300",
+      "ok": true,
+      "value": 215,
+      "target": "≤300"
+    },
+    {
+      "name": "prims ≤150k",
+      "ok": true,
+      "value": 79967,
+      "target": "≤150k"
+    },
+    {
+      "name": "材质局部方差 wood_table",
+      "ok": true,
+      "value": 47.12,
+      "target": "≥2.0"
+    },
+    {
+      "name": "材质局部方差 plaster_wall",
+      "ok": true,
+      "value": 28.71,
+      "target": "≥2.0"
+    },
+    {
+      "name": "材质局部方差 roof_tiles",
+      "ok": true,
+      "value": 35.89,
+      "target": "≥2.0"
+    },
+    {
+      "name": "材质局部方差 ground_grass",
+      "ok": true,
+      "value": 33.39,
+      "target": "≥2.0"
+    },
+    {
+      "name": "材质局部方差 stone_path",
+      "ok": true,
+      "value": 37.79,
+      "target": "≥2.0"
+    }
+  ],
+  "all_pass": true
+}

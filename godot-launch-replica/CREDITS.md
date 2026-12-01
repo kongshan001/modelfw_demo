@@ -41,3 +41,24 @@
 ## 音频说明
 
 本垂直切片**未包含音频**（任务允许音频省略）；未使用参考视频音频或任何第三方音乐/音效。
+
+## T-008 新增原创资产 / 字体（2026-12-01）
+
+> 本轮美术整改（T-20261201-008）新增的全部贴图/图标/面板/配件/角色道具均由本项目原创或按 OFL 使用；没有引入参考游戏素材、没有使用生成式图像/3D 模型、没有新增 Tripo/Blender 资产。
+
+| 文件 | 用途 | 来源/许可 | 备注 |
+| --- | --- | --- | --- |
+| `assets/art/trim_env.png`（1024²） | 环境细节图集（8 族 ×2 变体 + 金属/玻璃） | **项目自有** | `tools/gen_art_textures.py`（seed 20261201）程序化原创 |
+| `assets/art/ui_parchment.png`（512²） | 羊皮纸底 | 项目自有 | 同上 |
+| `assets/art/ui_panel.png` / `ui_panel_dark.png` / `ui_button*.png` | 木框/深色/按钮 9-slice | 项目自有 | 同上 |
+| `assets/art/ui_icons.png`（1024²） | 24 个手绘图标 | 项目自有 | 同上 |
+| `assets/art/ui_vignette.png` / `ui_grade.png` | 暗角 + 暖冷分级 | 项目自有 | 同上 |
+| `assets/fonts/LXGWWenKai-Medium-subset.ttf` | 中文 UI 字体（1294 字符 / 559 KB） | **SIL OFL 1.1** | LXGW WenKai v1.530（https://github.com/lxgw/LxgwWenKai），`assets/fonts/OFL.txt` 随包；`pyftsubset` 子集，保留 OFL 与保留字体名声明 |
+| `scripts/deco.gd` + `scripts/assets.gd` 配件 | 18+ 微道具、玩家草帽/围裙/挎包/弓、客人酒杯/账本/鲁特琴/腰带 | 项目自有 | 程序化低模，约 100–800 tris/件 |
+
+### 未使用 / IP 边界（T-008 复核）
+
+- 参考视频（BV1bNEy6pEtz）帧仍只在 `/tmp/launch_art_frames/`，**未入库、未作为贴图/图生图输入、未进入构建或宣传**。
+- 没有复制《梦境搁浅》的角色、建筑、UI 版式/图标、食物摆件、品牌/文案；美术方向只借鉴“暖阳明暗/材质分区/密度/图标化 UI”等抽象语言。
+- KayKit 4 角色（CC0）、Khronos Fox（CC0 + CC-BY-4.0，发布/宣传保留署名）、Foliage Forge（项目自有）仍按 T-006 条目使用；T-008 未新增外部资产。
+- 3D 默认管线（Tripo）本轮未触发：没有新增有机 hero 3D 资产需求，配件为原创程序化低模；无 Tripo key 读取/记录。

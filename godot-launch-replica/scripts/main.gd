@@ -61,7 +61,7 @@ func _ready() -> void:
 	camera = Camera3D.new()
 	camera.name = "Camera"
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 11.6
+	camera.size = 10.4
 	camera.near = 0.5
 	camera.far = 80.0
 	camera.position = Vector3(11, 12, 11)
@@ -90,6 +90,11 @@ func _ready() -> void:
 	if "--autoplay" in args:
 		_autoplay = true
 		call_deferred("_begin_autoplay")
+
+
+func _exit_tree() -> void:
+	InnMesh.cleanup()
+	InnAssets.cleanup()
 
 
 func _begin_autoplay() -> void:
@@ -449,15 +454,15 @@ func _update_hud(dt: float) -> void:
 func _update_camera(dt: float, snap := false) -> void:
 	if player == null:
 		return
-	var target := Vector3(player.position.x, 0.7, player.position.z) * 0.62 + Vector3(0.35, 0.0, 0.35)
+	var target := Vector3(player.position.x, 0.7, player.position.z) * 0.55 + Vector3(-0.35, 0.0, -0.55)
 	var offset := Vector3(0.62, 0.78, 0.62).normalized() * 18.0
 	var goal := target + offset
 	if snap:
 		camera.position = goal
 	else:
 		camera.position = camera.position.lerp(goal, 1.0 - exp(-6.0 * dt))
-	camera.look_at(target + Vector3(0, 0.35, 0), Vector3.UP)
-	var size_goal := 10.6
+	camera.look_at(target + Vector3(0, 0.45, 0), Vector3.UP)
+	var size_goal := 10.35
 	camera.size = lerpf(camera.size, size_goal, 1.0 - exp(-4.0 * dt))
 
 
@@ -466,7 +471,7 @@ func _title_camera() -> void:
 	var pos := center + Vector3(cos(_orbit_angle) * 15.0, 12.5, sin(_orbit_angle) * 15.0)
 	camera.position = camera.position.lerp(pos, 0.04) if camera.position.length() > 0.1 else pos
 	camera.look_at(center, Vector3.UP)
-	camera.size = lerpf(camera.size, 11.8, 0.05)
+	camera.size = lerpf(camera.size, 11.2, 0.05)
 
 
 func add_shake(amount: float) -> void:

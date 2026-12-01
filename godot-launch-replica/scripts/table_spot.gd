@@ -18,30 +18,27 @@ func setup(p_main) -> void:
 
 func _build() -> void:
 	var st := InnMesh.builder()
-	# 桌面
-	InnMesh.add_cyl(st, Vector3(0, 0.55, 0), 0.56, 0.08, Color("#b07a4c"), 14)
-	InnMesh.add_cyl(st, Vector3(0, 0.48, 0), 0.5, 0.06, Color("#9a6a42"), 14)
-	InnMesh.add_cyl(st, Vector3(0, 0.28, 0), 0.09, 0.42, Color("#7a5230"), 8)
-	InnMesh.add_cyl(st, Vector3(0, 0.05, 0), 0.34, 0.06, Color("#7a5230"), 10)
+	# 桌面（木纹图集 + 暖木色）
+	InnMesh.add_cyl(st, Vector3(0, 0.55, 0), 0.56, 0.08, Color("#d0a06e"), 14, 1)
+	InnMesh.add_cyl(st, Vector3(0, 0.48, 0), 0.5, 0.06, Color("#a8744a"), 14, 9)
+	InnMesh.add_cyl(st, Vector3(0, 0.28, 0), 0.09, 0.42, Color("#5b3d27"), 8, 1)
+	InnMesh.add_cyl(st, Vector3(0, 0.05, 0), 0.34, 0.06, Color("#5b3d27"), 10, 1)
 	# 两把椅子（一把留给客人）
 	for c in [Vector3(0, 0, 0.95), Vector3(0, 0, -0.95)]:
-		InnMesh.add_box(st, c + Vector3(0, 0.3, 0), Vector3(0.34, 0.06, 0.34), Color("#a8744a"))
-		InnMesh.add_box(st, c + Vector3(0, 0.5, 0.15 if c.z > 0 else -0.15), Vector3(0.34, 0.42, 0.05), Color("#a8744a"))
+		InnMesh.add_box(st, c + Vector3(0, 0.3, 0), Vector3(0.34, 0.06, 0.34), Color("#a8744a"), 1)
+		InnMesh.add_box(st, c + Vector3(0, 0.5, 0.15 if c.z > 0 else -0.15), Vector3(0.34, 0.42, 0.05), Color("#a8744a"), 9)
 		for dx in [-0.13, 0.13]:
 			for dz in [-0.13, 0.13]:
-				InnMesh.add_box(st, c + Vector3(dx, 0.14, dz), Vector3(0.05, 0.28, 0.05), Color("#7a5230"))
-	# 桌上餐具
-	InnMesh.add_cyl(st, Vector3(-0.12, 0.6, 0.05), 0.13, 0.015, Color("#f0e9d0"), 10)
-	InnMesh.add_cyl(st, Vector3(0.22, 0.62, -0.08), 0.05, 0.12, Color("#d9a441"), 8)
-	InnMesh.add_cone(st, Vector3(0.22, 0.68, -0.08), 0.03, 0.06, Color("#ffcf6a"), 6)
-	# 招牌小旗
-	InnMesh.add_box(st, Vector3(0.45, 0.95, -0.42), Vector3(0.03, 0.7, 0.03), Color("#7a5230"))
-	InnMesh.add_box(st, Vector3(0.58, 1.2, -0.42), Vector3(0.22, 0.16, 0.02), Color("#d9a441"))
+				InnMesh.add_box(st, c + Vector3(dx, 0.14, dz), Vector3(0.05, 0.28, 0.05), Color("#5b3d27"), 1)
+	# 桌上餐具 / 蜡烛
+	InnMesh.add_cyl(st, Vector3(-0.12, 0.6, 0.05), 0.13, 0.015, Color("#efe3c4"), 10, 7)
+	InnMesh.add_cyl(st, Vector3(0.22, 0.62, -0.08), 0.05, 0.12, Color("#d9a441"), 8, 7)
+	InnMesh.add_cone(st, Vector3(0.22, 0.68, -0.08), 0.03, 0.06, Color("#ffcf6a"), 6, 15)
+	# 招牌小旗（身份/识别色）
+	InnMesh.add_box(st, Vector3(0.45, 0.95, -0.42), Vector3(0.03, 0.7, 0.03), Color("#5b3d27"), 1)
+	InnMesh.add_box(st, Vector3(0.58, 1.2, -0.42), Vector3(0.22, 0.16, 0.02), Color("#c8564a"), 7)
 	var table := InnMesh.mesh_node(InnMesh.finish(st), "Table")
 	add_child(table)
-	var shadow := InnMesh.blob_shadow(1.15)
-	shadow.position.y = 0.004
-	add_child(shadow)
 
 	dirty_group = Node3D.new()
 	dirty_group.name = "Dirty"
@@ -50,7 +47,7 @@ func _build() -> void:
 	InnMesh.add_cyl(dst, Vector3(0.02, 0.605, 0.08), 0.15, 0.02, Color("#e8e2d0"), 10)
 	InnMesh.add_box(dst, Vector3(0.02, 0.615, 0.08), Vector3(0.05, 0.01, 0.05), Color("#c9b98a"))
 	InnMesh.add_box(dst, Vector3(0.2, 0.61, 0.16), Vector3(0.1, 0.02, 0.06), Color("#a8744a"))
-	var dmesh := InnMesh.mesh_node(InnMesh.finish(dst), "DirtyPlate")
+	var dmesh := InnMesh.mesh_flat(InnMesh.finish(dst), "DirtyPlate")
 	dirty_group.add_child(dmesh)
 	dirty_group.visible = false
 
