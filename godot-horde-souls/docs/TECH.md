@@ -2,7 +2,7 @@
 
 > 原创 3D「割草 + 类魂」vertical slice。Godot **4.6 stable** · **GL Compatibility** · 1280×720 · Intel HD Graphics 6000。
 > 参考视频（B 站 BV1Gc1QzYESQ）只用于抽象玩法拆解；角色为 KayKit **CC0**，其余资产/UI/文案/关卡全部原创。
-> 任务：T-20261130-014（父线程上下文：playbook / GT-G01 / GT-G02 / GT-S02 / game-assets）；**T-20261201-004** 玩法 P0 整改（2.5D 相机 / 72 密度 / Break / 完美闪避）。
+> 任务：T-20261130-014（父线程上下文：playbook / GT-G01 / GT-G02 / GT-S02 / game-assets）；**T-20261201-004** 玩法 P0 整改（2.5D 相机 / 72 密度 / Break / 完美闪避）；**T-20261201-005** 美术 P0 整改（身份剪影 / 值结构 / VFX / UI kit）。
 
 ## 1. 范围与边界
 
@@ -27,13 +27,20 @@
 | `scripts/hs_level.gd` | 程序化竞技场：地面 shader、断墙+连续隐形边界、北门、火盆/残火、巨剑、月轮、雾/环境光、Boss 紫焰 mood |
 | `scripts/hs_fx.gd` | 斩击弧（含 360°）、火花、地面环、翻滚残影、**24 槽伤害数字数据池（HUD 绘制）**、**MultiMesh 击杀爆散池**、瞬时光源 |
 | `scripts/hs_hud.gd` | 中文 HUD：HP/精力/余烬瓶、波次/余敌、锁定标记、连击、Boss 血条/阶段/**Break 架势条**、**屏幕投影伤害数字**、威胁/处决提示、暂停/陨落/胜利 |
-| `scripts/hs_mesh_kit.gd` | 顶点色合批、材质/纹理、潮骸/裂齿/环形/刀光网格；预警环 `no_depth_test` |
-| `shaders/hs_arena.gdshader` | 单 DrawCall 世界坐标石板/苔痕/裂缝/仪式环 |
+| `scripts/hs_mesh_kit.gd` | 5 档色板、顶点色合批、角色三档亮度重映射材质、假辉光/暗角纹理、潮骸/裂齿/环形/刀光网格；预警环 `no_depth_test` |
+| `shaders/hs_arena.gdshader` | 单 DrawCall 世界坐标石板/苔痕/裂缝/双仪式环/火盆暖回弹 |
+| `shaders/hs_character.gdshader` | KayKit 贴图→项目色板（三档）+ 概念 rim + 受击 flash（GL Compatibility 安全） |
+| `assets/ui/fonts/` | OFL Noto Sans SC 500/700、Noto Serif SC 700 子集（不再依赖系统字体） |
+| `assets/ui/hud_icons.png` / `panel_glass.png` | 12 图标图集 / 9-patch 面板（`tools/gen_ui_assets.py` 生成） |
 | `tools/smoke_horde_souls.gd` | headless 160 项验收（相机/屏高/密度/Break/完美闪避/第 4 段） |
 | `tools/perf_horde_souls.gd` | 真实窗口性能采样（72 / Boss / 92）→ `docs/p0-gameplay/perf_p0_gameplay.json` |
 | `tools/p0_screenshots.gd` | 1280×720 真 GPU P0 证据 8 张（含 A/B 同帧）→ `docs/p0-gameplay/shots/` |
 | `tools/ab_camera_demo.gd/.tscn` | 同波同脚本的相机 A/B 10s 时间线（`--camera=top/third`） |
 | `tools/p0_video_demo.gd/.tscn` | P0 10s 玩法时间线（俯视割草 → 精英 → Boss → 终结镜头） |
+| `tools/art_capture.gd` | 美术 P0 同机位 after 截图 + 身份近景/背旗 |
+| `tools/art_silhouette.gd` | 纯黑剪影 4 张（玩家/盾骸卫/重骸/Boss） |
+| `tools/art_metrics.py` | L*/HSV/WCAG/silhouette IoU/ROI 量化 → `docs/p0-art/` |
+| `tools/gen_ui_assets.py` | 12 图标 + 9-patch 面板生成（原创矢量/位图） |
 | `tools/screenshot_horde_souls.gd` | 上一轮 8 张截图工具（保留） |
 | `tools/video_demo.gd/.tscn` | 上一轮 Movie Maker 10s 演示时间线（保留） |
 
@@ -195,7 +202,7 @@ godot --path godot-horde-souls --resolution 1280x720 -s tools/perf_horde_souls.g
 1. **只有 1280×720 实测**；没有 1920×1080 原生窗口的实时性能承诺（本机 1440×900 屏）。
 2. 压测 92 敌 P95 22.27ms / 115 dc 已过线；>100 敌与 1080p 未测。
 3. 最终 perf 采样 loadavg 6.53–8.43（仍有并行 worker）；干净环境需复测。
-4. 无音频、无手柄、无本地化；中文字体走系统字体，Linux/Windows 发行需自带 Noto Sans SC。
+4. 无音频、无手柄、无本地化；中文字体已改为随包 OFL（Noto Sans SC / Noto Serif SC 子集，`assets/ui/fonts/OFL.txt`）。
 5. 群怪不参与静态碰撞（可穿过断柱），只靠分离力与边界；极端情况下可能视觉重叠。
 6. 盾骸卫的“绕背”依赖玩家主动走位；autoplay 有引诱盾击→弹反的兜底逻辑，但人类手感仍需 playtest。
 7. Boss 阶段检查点（保留 100/66/33%）是本 vertical slice 的可玩性取舍，不是参考原机制。
@@ -230,3 +237,16 @@ godot --path godot-horde-souls --resolution 1280x720 --write-movie /tmp/hs_p0_vi
 ffmpeg -y -ss 2.2 -t 10 -i /tmp/hs_ab_top.avi -c:v libx264 -pix_fmt yuv420p -crf 19 -an godot-horde-souls/docs/p0-gameplay/ab_top.mp4
 ffmpeg -y -ss 2.2 -t 10 -i /tmp/hs_ab_third.avi -c:v libx264 -pix_fmt yuv420p -crf 19 -an godot-horde-souls/docs/p0-gameplay/ab_third.mp4
 ```
+
+
+## 13. 美术 P0 整改（T-20261201-005）
+
+### 13.1 身份 / 值结构 / VFX / UI
+
+- **P0-1 身份**：玩家=KayKit Knight + 骨白布/深铁甲/余烬青腰带 + 0.9m 背旗 + 1.1m `#b9fff0` 剑刃亮边；盾骸卫=Knight + 3.4m 楔形塔盾/盔缨/1.25× 肩甲/眼缝；重骸=Rogue_Hooded + 12° 驼背 + 7.8m 巨械/骨胸甲；Boss=Mage 底 + 珊瑚冠 7 根（冠/肩 1.62×）/锚形巨剑/破布下摆/骨面具/紫眼；全部原创程序化附加件，合批 1–2 mesh/角色。纯黑剪影两两 IoU **0.233–0.578**（≤0.60）；Boss 总三角形 **5,997**（<12k）；ΔL* 玩家 +32.7 / 盾骸卫 +21.6 / Boss 冠 +29.8 / Boss 暗部 -16.4。
+- **P0-2 值结构**：地面三尺度（2–4m 石板 / 20–40cm 裂缝 / 5–10cm 噪点）+ 北向冷高光 + 双仪式环（青带+骨白芯）+ 四火盆暖回弹；指数雾 `#0c1418` 0.018（俯视）/0.012（三人称）、Boss 紫雾 `#191426` 0.022；暗角 16%（Boss 20% 紫）；4 火盆光池 1 MultiMesh + 火焰 1 MultiMesh + Boss 王火池（≤2 dc）；GL Compatibility 无 WorldEnvironment glow → 64×64 additive 假辉光（白核+彩色 halo）；接触影 α0.52；角色三档色板 + rim。
+- **P0-3 VFX**：每击 5 层（核心月牙带/外扩 halo/8–16 火花/0.6R 地环/尘）；俯视屏宽 40/51/63/75%/66%（轻1/2/3/回旋/重）；弹反白金双环+12 金火花+1 帧屏闪；处决暗角脉冲+白闪+骨屑；破防白青双冲击波+36 火花+全屏青脉冲；伤害数字 24/36px、3px 深描边、24 池；预警环环宽 20%、2 次脉冲。2 张纹理、每击 ≈4 dc。
+- **P0-4 UI kit**：8px 网格/24px 边距；9-patch 面板外金线 `#c8b37a` α0.5 + 内发丝 `#3a464b` + 黑玻璃 `#0c1214` α0.72/圆角 6px；字号 H1 24/30、H2 18/24、正文 13/18、数字 16/20、提示 12/16；12 图标 40×40+2px 框（1 图集 dc）；玩家面板 360×96（HP 12/精力 8/瓶 12）；Boss 条 666×16 + 三段刻度 + 阶段点 + 0.6s 展开；敌人 14×2px（受伤/6m 内）；键帽 20×20+13px；HUD 13.0% 屏；WCAG 5.75–16.42:1。
+- **性能**：74 敌 48.7 FPS / P95 26.38ms / dc 151；Boss 65.3 / 21.12ms / 136；92 压测 30.5 / 74.03ms / 169。为控制 dc：玩家身份 2 mesh、火盆火焰 1 MultiMesh、HUD 图标 1 图集、面板 1 9-patch/面板、伤害数字去 1px 白描边 pass（198→151）。
+- **量化/证据**：`docs/p0-art/美术整改报告.md`、`量化表.md`、`metrics.json`、`before/`、`shots/`、`silhouette/`、`thumbs/`、`art_p0.mp4`（10s/1280×720）、`art_p0.gif`（10s/600×338）。
+- **未过/待复评**：L* 中位 27.4–30.1（目标 16–24，偏高）；02 S>0.5 3.0%；静态 01 群怪帧 p90 40.3；Boss 近景身体 ΔL* -5.2；Boss P95 21.1ms（brief ≤20）；92 压测 dc 169；5 人盲测/3s HUD 查找由 QA 做。

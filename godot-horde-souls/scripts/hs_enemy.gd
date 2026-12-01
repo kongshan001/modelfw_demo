@@ -94,7 +94,7 @@ var _flash_left := 0.0
 var _spawn_offset := 1.6
 var _dead_time := 0.0
 var _phase_roar := false
-var _base_materials: Array[StandardMaterial3D] = []
+var _base_materials: Array[Material] = []
 var _base_emissions: Array[Color] = []
 var _base_energy: Array[float] = []
 
@@ -160,10 +160,17 @@ func _ready() -> void:
 	shape.position = Vector3(0.0, capsule.height * 0.5, 0.0)
 	add_child(shape)
 	_build_model()
+	_build_ornaments()
 	_build_weapon()
 	_build_telegraph()
 	_build_health_bar()
-	HsMeshKit.blob_shadow(self, (1.8 if kind != Kind.BOSS else 2.8) * body_scale)
+	# 接触影 0.6–0.8× 足印（P0-2）；Boss/精英 1.4× 椭圆。
+	var shadow_size := (2.5 if kind != Kind.BOSS else 3.9) * body_scale
+	var shadow := HsMeshKit.blob_shadow(self, shadow_size)
+	if kind == Kind.BOSS:
+		shadow.scale = Vector3(1.18, 1.0, 0.92)
+	elif kind != Kind.BOSS:
+		shadow.scale = Vector3(1.1, 1.0, 1.0)
 	state = State.SPAWN
 	state_time = 0.0
 	_spawn_offset = 1.6
@@ -176,6 +183,9 @@ func _build_model() -> void:
 	model_root = Node3D.new()
 	model_root.name = "ModelRoot"
 	model_root.rotation.y = PI
+	if kind == Kind.HEAVY:
+		# P0-1 重骸：驼背前倾 12°（0.21rad），上半身三角形。
+		model_root.rotation.x = 0.21
 	model_root.scale = Vector3.ONE * _model_scale
 	add_child(model_root)
 	if not _try_model():
@@ -217,47 +227,74 @@ func _try_model() -> bool:
 
 
 func _tune_model() -> void:
-	var hidden := ["1H_Crossbow", "2H_Crossbow", "Throwable", "Knife_Offhand", "Rogue_Cape", "Mage_Cape"]
+	var hidden := ["1H_Crossbow", "2H_Crossbow", "Throwable", "Knife_Offhand"]
 	if kind == Kind.SHIELD:
 		hidden += ["1H_Sword", "2H_Sword", "1H_Sword_Offhand", "Knight_Cape", "2H_Axe"]
 	elif kind == Kind.HEAVY:
-		hidden += ["Knife", "Round_Shield", "Badge_Shield", "Rectangle_Shield", "Spike_Shield"]
+		hidden += ["Knife", "Round_Shield", "Badge_Shield", "Rectangle_Shield", "Spike_Shield", "Rogue_Cape"]
 	else:
 		hidden += ["2H_Staff", "1H_Wand", "Spellbook", "Spellbook_open", "Mage_Hat"]
+	var iron := {
+		"dark": Color(0.020, 0.035, 0.043), "mid": HsMeshKit.PAL_IRON,
+		"light": Color(0.31, 0.42, 0.46), "rim": HsMeshKit.PAL_EMBER_TEAL,
+		"rim_strength": 0.55, "emissive": 0.05,
+	}
+	var bone := {
+		"dark": Color(0.24, 0.22, 0.18), "mid": HsMeshKit.PAL_BONE,
+		"light": Color(0.93, 0.90, 0.83), "rim": HsMeshKit.PAL_DANGER,
+		"rim_strength": 0.3, "emissive": 0.03,
+	}
+	var rust := {
+		"dark": Color(0.055, 0.030, 0.022), "mid": Color(0.29, 0.18, 0.13),
+		"light": Color(0.56, 0.47, 0.38), "rim": HsMeshKit.PAL_DANGER,
+		"rim_strength": 0.4, "emissive": 0.04,
+	}
+	var ink := {
+		"dark": Color(0.015, 0.018, 0.026), "mid": Color(0.086, 0.102, 0.133),
+		"light": Color(0.16, 0.19, 0.25), "rim": HsMeshKit.PAL_PURPLE,
+		"rim_strength": 0.7, "emissive": 0.10,
+	}
 	for node in _all_nodes(model):
 		if node is MeshInstance3D:
 			var mesh_instance := node as MeshInstance3D
 			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			if hidden.has(String(mesh_instance.name)):
+			var node_name := String(mesh_instance.name)
+			if hidden.has(node_name):
 				mesh_instance.visible = false
 				continue
 			if mesh_instance.mesh == null:
 				continue
+			var palette: Dictionary = iron
+			match kind:
+				Kind.SHIELD:
+					# 铁青 #2b3a42：头盔/甲片偏冷，眼缝与盔缨由 Ornaments 发光。
+					palette = iron if node_name != "Knight_Head" else {
+						"dark": Color(0.04, 0.06, 0.07), "mid": Color(0.20, 0.27, 0.30),
+						"light": Color(0.38, 0.48, 0.52), "rim": HsMeshKit.PAL_EMBER_TEAL,
+						"rim_strength": 0.6, "emissive": 0.06,
+					}
+				Kind.HEAVY:
+					# 锈铁/骨：布/兜帽用暗青，甲片用锈铁，肩刺/胸甲由 Ornaments 骨白。
+					if node_name == "Rogue_Head_Hooded":
+						palette = {
+							"dark": Color(0.030, 0.055, 0.052), "mid": Color(0.12, 0.19, 0.18),
+							"light": Color(0.25, 0.34, 0.31), "rim": HsMeshKit.PAL_DANGER,
+							"rim_strength": 0.45, "emissive": 0.04,
+						}
+					elif node_name == "Rogue_Body":
+						palette = rust
+					else:
+						palette = iron
+				Kind.BOSS:
+					# 近黑体色 #161a22 + 王火青紫 rim；冠/锚/下摆承担身份。
+					palette = ink
 			for index in mesh_instance.mesh.get_surface_count():
 				var source := mesh_instance.get_active_material(index) as StandardMaterial3D
 				if source == null:
 					continue
-				var tinted := source.duplicate() as StandardMaterial3D
-				match kind:
-					Kind.SHIELD:
-						tinted.albedo_color = tinted.albedo_color * Color(0.68, 0.8, 0.92, 1.0)
-						tinted.emission_enabled = true
-						tinted.emission = Color(0.03, 0.09, 0.12)
-						tinted.emission_energy_multiplier = 0.35
-					Kind.HEAVY:
-						tinted.albedo_color = tinted.albedo_color * Color(0.92, 0.66, 0.56, 1.0)
-						tinted.emission_enabled = true
-						tinted.emission = Color(0.12, 0.035, 0.02)
-						tinted.emission_energy_multiplier = 0.4
-					Kind.BOSS:
-						tinted.albedo_color = tinted.albedo_color * Color(0.56, 0.48, 0.62, 1.0)
-						tinted.emission_enabled = true
-						tinted.emission = Color(0.14, 0.05, 0.18)
-						tinted.emission_energy_multiplier = 0.55
-				mesh_instance.set_surface_override_material(index, tinted)
-				_base_materials.append(tinted)
-				_base_emissions.append(tinted.emission)
-				_base_energy.append(tinted.emission_energy_multiplier)
+				var mat := HsMeshKit.character_material(source.albedo_texture, palette)
+				mesh_instance.set_surface_override_material(index, mat)
+				_base_materials.append(mat)
 
 
 func _build_procedural() -> void:
@@ -278,94 +315,313 @@ func _build_procedural() -> void:
 	anim = null
 
 
+func _build_ornaments() -> void:
+	# P0-1 身份层：用程序化原创 mesh parts 给精英/Boss 专属剪影。
+	# 每个角色最多 2 个合批 mesh（实体 + 发光），不随部件数增加 draw call。
+	var root := Node3D.new()
+	root.name = "IdentityOrnaments"
+	model_root.add_child(root)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glow_st := SurfaceTool.new()
+	glow_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bone := HsMeshKit.PAL_BONE
+	var bone_hi := HsMeshKit.PAL_BONE_HI
+	var iron := HsMeshKit.PAL_IRON
+	var ink := Color(0.05, 0.07, 0.08)
+	match kind:
+		Kind.SHIELD:
+			# 肩甲 1.25× + 盔缨 + 眼缝余烬青；剪影=移动的墙。
+			for sx in [-1.0, 1.0]:
+				var pad_basis := Basis(Vector3.UP, 0.0) * Basis(Vector3.BACK, -0.22 * sx)
+				HsMeshKit.add_box_basis(st, Vector3(0.33 * sx, 1.30, 0.0), pad_basis, Vector3(0.40, 0.15, 0.34), iron * 1.18)
+				HsMeshKit.add_box_basis(st, Vector3(0.36 * sx, 1.38, 0.0), pad_basis, Vector3(0.42, 0.035, 0.36), bone)
+				HsMeshKit.add_box_basis(st, Vector3(0.40 * sx, 1.44, 0.0), pad_basis, Vector3(0.10, 0.16, 0.10), bone_hi)
+			# 盔缨：5 片骨白/余烬青冠羽（在俯视与近景都在头顶形成破形）
+			for i in 5:
+				var t := float(i) / 4.0
+				var h := 0.34 + 0.14 * sin(t * PI)
+				var tilt := -0.55 + 1.1 * t
+				var tip_pos := Vector3(-0.16 + 0.08 * float(i), 1.74 + h * 0.5, 0.02)
+				HsMeshKit.add_box_basis(st, tip_pos, Basis(Vector3.BACK, tilt), Vector3(0.05, h, 0.12), bone if i % 2 == 0 else bone * 0.75)
+				HsMeshKit.add_box_basis(glow_st, tip_pos + Basis(Vector3.BACK, tilt) * Vector3(0.0, h * 0.5 + 0.03, 0.0),
+					Basis(Vector3.BACK, tilt), Vector3(0.04, 0.07, 0.08), HsMeshKit.PAL_EMBER_TEAL_HI)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.58, 0.205), Basis(), Vector3(0.26, 0.04, 0.025), ink)
+			HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 1.58, 0.215), Basis(), Vector3(0.20, 0.022, 0.01), HsMeshKit.PAL_EMBER_TEAL_HI)
+		Kind.HEAVY:
+			# 上半身三角形：巨肩骨刺 + 背脊板 + 骨白胸甲
+			for sx in [-1.0, 1.0]:
+				HsMeshKit.add_box_basis(st, Vector3(0.42 * sx, 1.28, 0.0), Basis(Vector3.BACK, -0.28 * sx), Vector3(0.34, 0.18, 0.30), iron)
+				for i in 3:
+					var t := float(i)
+					HsMeshKit.add_box_basis(st, Vector3((0.42 + 0.09 * t) * sx, 1.44 + 0.10 * t, -0.02),
+						Basis(Vector3.BACK, (0.45 + 0.18 * t) * -sx), Vector3(0.07, 0.32 + 0.10 * t, 0.07), bone * (0.92 + 0.03 * t))
+			for i in 4:
+				HsMeshKit.add_box_basis(st, Vector3(0.0, 1.20 + 0.16 * float(i), -0.24), Basis(Vector3.RIGHT, 0.35), Vector3(0.26, 0.08, 0.16), bone * 0.85)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.06, 0.24), Basis(), Vector3(0.34, 0.42, 0.05), bone * 0.86)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 0.83, 0.24), Basis(), Vector3(0.16, 0.10, 0.05), bone * 0.7)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.62, 0.20), Basis(), Vector3(0.22, 0.035, 0.02), ink)
+			HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 1.62, 0.215), Basis(), Vector3(0.16, 0.02, 0.01), HsMeshKit.PAL_DANGER)
+		Kind.BOSS:
+			# 破布/海藻下摆：10 条从腰部垂到膝下的碎布，破坏直立轮廓。
+			for i in 10:
+				var a := float(i) / 10.0 * TAU
+				var len := 0.45 + 0.34 * absf(sin(float(i) * 2.1 + 0.7))
+				var basis := Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, 0.12)
+				var cloth_col := ink.lerp(HsMeshKit.PAL_EMBER_TEAL_DEEP, 0.25 + 0.25 * float(i % 3))
+				HsMeshKit.add_box_basis(st, Vector3(cos(a) * 0.34, 0.86 - len * 0.5, sin(a) * 0.30), basis, Vector3(0.20, len, 0.035), cloth_col)
+				HsMeshKit.add_box_basis(st, Vector3(cos(a) * 0.34, 0.86 - len + 0.02, sin(a) * 0.30), basis, Vector3(0.14, 0.08, 0.03), bone * 0.95)
+			# 肩部珊瑚板 + 背鳍 + 胸口王火符
+			for sx in [-1.0, 1.0]:
+				HsMeshKit.add_box_basis(st, Vector3(0.46 * sx, 1.30, 0.0), Basis(Vector3.BACK, -0.30 * sx), Vector3(0.46, 0.20, 0.40), ink * 1.5)
+				for i in 3:
+					HsMeshKit.add_box_basis(st, Vector3((0.50 + 0.06 * float(i)) * sx, 1.44 + 0.11 * float(i), -0.04),
+						Basis(Vector3.BACK, (0.5 + 0.15 * float(i)) * -sx), Vector3(0.06, 0.34 + 0.12 * float(i), 0.06), bone)
+			for i in 5:
+				HsMeshKit.add_box_basis(st, Vector3(0.0, 1.20 + 0.18 * float(i), -0.30 - 0.03 * float(i)),
+					Basis(Vector3.RIGHT, 0.4), Vector3(0.10, 0.34 - 0.03 * float(i), 0.20), bone * (0.75 + 0.04 * float(i)))
+			# 破布披风（背后 3 条长条）
+			for i in 3:
+				var cx := -0.24 + 0.24 * float(i)
+				HsMeshKit.add_box_basis(st, Vector3(cx, 1.05, -0.36), Basis(Vector3.RIGHT, 0.10) * Basis(Vector3.BACK, cx * 0.5),
+					Vector3(0.22, 1.05 - 0.14 * absf(float(i) - 1.0), 0.03), ink * 1.2)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.33, 0.40), Basis(), Vector3(0.16, 0.32, 0.03), ink)
+			HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 1.33, 0.425), Basis(), Vector3(0.04, 0.24, 0.015), HsMeshKit.PAL_PURPLE)
+			HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 1.33, 0.43), Basis(), Vector3(0.12, 0.035, 0.015), HsMeshKit.PAL_PURPLE)
+			# 骨白眉骨/下颌，让黑脸读作“骸王面具”而不是法师兜帽
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.75, 0.395), Basis(), Vector3(0.38, 0.05, 0.06), bone * 0.92)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.56, 0.385), Basis(), Vector3(0.22, 0.11, 0.05), bone * 0.78)
+			HsMeshKit.add_box_basis(st, Vector3(0.0, 1.67, 0.405), Basis(), Vector3(0.34, 0.06, 0.02), ink)
+			HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 1.67, 0.42), Basis(), Vector3(0.30, 0.035, 0.012), HsMeshKit.PAL_PURPLE)
+			for sx in [-1.0, 1.0]:
+				HsMeshKit.add_box_basis(glow_st, Vector3(0.09 * sx, 1.69, 0.425), Basis(), Vector3(0.055, 0.055, 0.012), HsMeshKit.PAL_PURPLE)
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = "OrnamentMesh"
+	mesh_instance.mesh = st.commit()
+	mesh_instance.material_override = HsMeshKit.vertex_color_material_double()
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mesh_instance)
+	var glow_color := HsMeshKit.PAL_EMBER_TEAL
+	if kind == Kind.BOSS:
+		glow_color = HsMeshKit.PAL_PURPLE
+	elif kind == Kind.HEAVY:
+		glow_color = HsMeshKit.PAL_DANGER
+	var glow_mat := HsMeshKit.unshaded(Color.WHITE, glow_color, 1.7)
+	glow_mat.vertex_color_use_as_albedo = true
+	glow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var glow_instance := MeshInstance3D.new()
+	glow_instance.name = "OrnamentGlow"
+	glow_instance.mesh = glow_st.commit()
+	glow_instance.material_override = glow_mat
+	glow_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(glow_instance)
+
+
 func _build_crown() -> void:
+	# P0-1 Boss 专属剪影：珊瑚王冠 7 根 + 分叉，总宽 ≥1.6× 肩宽（局部 ~1.9 vs 肩 0.92）。
+	# 骨白 #c9c1ab + 王火青紫 #b06bff 尖端；全部合批成 2 个 mesh。
 	var crown := Node3D.new()
-	crown.name = "Crown"
-	crown.position = Vector3(0.0, 2.02, 0.0)
+	crown.name = "CoralCrown"
+	crown.position = Vector3(0.0, 1.90, 0.0)
 	model_root.add_child(crown)
-	var gold := HsMeshKit.unshaded(Color(0.7, 0.55, 0.28), Color(0.4, 0.28, 0.1), 0.6)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glow_st := SurfaceTool.new()
+	glow_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bone := HsMeshKit.PAL_BONE
+	var bone_hi := HsMeshKit.PAL_BONE_HI
+	# 冠环基座（贴住头顶，不再是悬空栅栏）
+	HsMeshKit.add_box_basis(st, Vector3(0.0, 0.02, 0.0), Basis(), Vector3(0.92, 0.10, 0.70), bone * 0.58)
+	HsMeshKit.add_box_basis(st, Vector3(0.0, 0.08, 0.0), Basis(), Vector3(0.80, 0.035, 0.62), bone_hi * 0.85)
 	for i in 7:
-		var angle := float(i) / 7.0 * TAU
-		var spike := CylinderMesh.new()
-		spike.top_radius = 0.0
-		spike.bottom_radius = 0.06
-		spike.height = 0.32 + (0.14 if i % 2 == 0 else 0.0)
-		spike.radial_segments = 5
-		HsMeshKit.mesh_instance(crown, spike, gold, Vector3(cos(angle) * 0.3, 0.16, sin(angle) * 0.3))
+		var a := float(i) / 7.0 * TAU + 0.16
+		var base := Vector3(sin(a) * 0.58, 0.10, cos(a) * 0.42)
+		var axis := Vector3(cos(a), 0.0, -sin(a))
+		var height := 0.64 + 0.30 * (0.5 + 0.5 * sin(float(i) * 2.2 + 0.8))
+		var lean := 0.72 + 0.14 * (float(i % 3) / 2.0)
+		var basis := Basis(axis, lean)
+		# 3 段渐细（粗枝珊瑚）
+		var seg_h := height / 3.0
+		for s in 3:
+			var w := 0.15 - 0.028 * float(s)
+			var center := base + basis * Vector3(0.0, seg_h * (float(s) + 0.5), 0.0)
+			HsMeshKit.add_box_basis(st, center, basis, Vector3(w, seg_h, w), bone * (0.96 - 0.05 * float(s)))
+		var tip := base + basis * Vector3(0.0, height + 0.035, 0.0)
+		HsMeshKit.add_box_basis(glow_st, tip, basis, Vector3(0.07, 0.10, 0.07), HsMeshKit.PAL_PURPLE)
+		# 珊瑚分叉：4 根 + 1 个侧枝
+		if i % 2 == 0:
+			var frac := 0.52
+			var fork_base := base + basis * Vector3(0.0, height * frac, 0.0)
+			var side_axis := Vector3(0.0, 1.0, 0.0).cross(axis).normalized()
+			var fork_basis := Basis(axis, lean) * Basis(side_axis, 0.70 * (1.0 if i % 4 == 0 else -1.0))
+			var fork_h := 0.20
+			HsMeshKit.add_box_basis(st, fork_base + fork_basis * Vector3(0.0, fork_h * 0.5, 0.0), fork_basis, Vector3(0.08, fork_h, 0.08), bone_hi * 0.9)
+			HsMeshKit.add_box_basis(glow_st, fork_base + fork_basis * Vector3(0.0, fork_h + 0.02, 0.0), fork_basis, Vector3(0.045, 0.07, 0.045), HsMeshKit.PAL_PURPLE)
+	var crown_mesh := MeshInstance3D.new()
+	crown_mesh.name = "CrownBone"
+	crown_mesh.mesh = st.commit()
+	crown_mesh.material_override = HsMeshKit.vertex_color_material_double()
+	crown_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	crown.add_child(crown_mesh)
+	var glow_mat := HsMeshKit.unshaded(Color.WHITE, HsMeshKit.PAL_PURPLE, 2.2)
+	glow_mat.vertex_color_use_as_albedo = true
+	glow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var crown_glow := MeshInstance3D.new()
+	crown_glow.name = "CrownFire"
+	crown_glow.mesh = glow_st.commit()
+	crown_glow.material_override = glow_mat
+	crown_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	crown.add_child(crown_glow)
+	# 王火光环（1 dc，Boss 专用）
 	var halo := TorusMesh.new()
-	halo.inner_radius = 0.55
-	halo.outer_radius = 0.62
+	halo.inner_radius = 0.58
+	halo.outer_radius = 0.63
 	halo.rings = 28
 	halo.ring_segments = 10
-	var halo_mat := HsMeshKit.unshaded(Color(1.0, 0.48, 0.22), Color(1.0, 0.35, 0.1), 1.4)
-	HsMeshKit.mesh_instance(crown, halo, halo_mat, Vector3(0.0, 0.3, 0.0), Vector3(PI * 0.5, 0.0, 0.0))
+	var halo_mat := HsMeshKit.unshaded(HsMeshKit.PAL_PURPLE, HsMeshKit.PAL_PURPLE, 1.4)
+	halo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	halo_mat.albedo_color = Color(HsMeshKit.PAL_PURPLE.r, HsMeshKit.PAL_PURPLE.g, HsMeshKit.PAL_PURPLE.b, 0.35)
+	HsMeshKit.mesh_instance(crown, halo, halo_mat, Vector3(0.0, 0.40, -0.12), Vector3(PI * 0.5, 0.0, 0.0))
 
 
 func _build_weapon() -> void:
+	# P0-1：重骸巨械 1.6× 身高；Boss 锚形巨剑 ≥1.3× 身高（非对称）；
+	# 盾骸卫改用 1.2m 局部（≈2.6m 世界）楔形塔盾。武器实体/发光各合批 1 mesh。
 	_weapon = Node3D.new()
 	_weapon.name = "EnemyWeapon"
 	add_child(_weapon)
-	var scale := _model_scale
-	if kind == Kind.BOSS:
-		scale = _model_scale
-	elif kind == Kind.HEAVY:
-		scale = _model_scale * 1.03
-	else:
-		scale = _model_scale * 0.85
-	var steel := Color(0.5, 0.54, 0.55)
-	var ember := Color(1.0, 0.48, 0.16)
+	var body_st := SurfaceTool.new()
+	body_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glow_st := SurfaceTool.new()
+	glow_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var steel := Color(0.34, 0.37, 0.40)
+	var bone := HsMeshKit.PAL_BONE
+	var ember := HsMeshKit.PAL_DANGER
+	var glow_color := HsMeshKit.PAL_DANGER
 	if kind == Kind.SHIELD:
-		steel = Color(0.45, 0.58, 0.66)
-		ember = Color(0.35, 0.9, 0.82)
+		steel = HsMeshKit.PAL_IRON * 1.2
+		ember = HsMeshKit.PAL_EMBER_TEAL
+		glow_color = HsMeshKit.PAL_EMBER_TEAL
+	elif kind == Kind.BOSS:
+		steel = Color(0.20, 0.22, 0.26)
+		glow_color = HsMeshKit.PAL_PURPLE
+	var along_z := Basis(Vector3.RIGHT, PI * 0.5)
+	if kind == Kind.BOSS:
+		# ---- 锚形巨剑：总长 ~3.35 局部（世界 ≈1.8× 身高），非对称双锚爪 ----
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.90), along_z, Vector3(0.085, 3.0, 0.085), steel)
+		for gz in [-0.18, 0.04, 0.26]:
+			HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, gz), along_z, Vector3(0.13, 0.14, 0.13), HsMeshKit.PAL_BONE * 0.55)
+		# 锚横杆
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.30), Basis(), Vector3(1.45, 0.10, 0.16), steel * 1.25)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.37), Basis(), Vector3(1.20, 0.03, 0.04), bone * 0.75)
+		# 尾部锚环（6 段）
+		for i in 6:
+			var a := float(i) / 6.0 * TAU
+			var b := Basis(Vector3.BACK, a)
+			HsMeshKit.add_box_basis(body_st, Vector3(cos(a) * 0.16, sin(a) * 0.16, -0.62), b, Vector3(0.06, 0.16, 0.06), steel * 1.4)
+		# 一侧大锚爪 + 一侧小锚爪（非对称）
+		var arm_big := Basis(Vector3.UP, 0.72)
+		var arm_small := Basis(Vector3.UP, -0.48)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.65, 0.0, 2.10), arm_big * along_z, Vector3(0.16, 1.15, 0.30), steel * 1.05)
+		HsMeshKit.add_box_basis(body_st, Vector3(-0.46, 0.0, 2.05), arm_small * along_z, Vector3(0.14, 0.85, 0.26), steel * 0.95)
+		# 爪尖（bone 高光）
+		HsMeshKit.add_box_basis(body_st, Vector3(0.94, 0.0, 2.62), Basis(), Vector3(0.10, 0.34, 0.28), bone * 0.8)
+		HsMeshKit.add_box_basis(body_st, Vector3(-0.68, 0.0, 2.42), Basis(), Vector3(0.09, 0.26, 0.24), bone * 0.75)
+		# 中央剑尖
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 2.55), Basis(), Vector3(0.14, 0.26, 0.62), steel * 1.1)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 2.92), Basis(), Vector3(0.08, 0.16, 0.20), bone * 0.9)
+		# 王火刃线
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.10, 0.0, 1.55), along_z, Vector3(0.028, 2.2, 0.028), HsMeshKit.PAL_PURPLE)
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.94, 0.0, 2.64), Basis(), Vector3(0.05, 0.12, 0.30), HsMeshKit.PAL_PURPLE)
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 0.0, 2.98), Basis(), Vector3(0.05, 0.08, 0.12), HsMeshKit.PAL_PURPLE)
 	elif kind == Kind.HEAVY:
-		steel = Color(0.6, 0.42, 0.32)
-		ember = Color(1.0, 0.55, 0.2)
-	# 握柄
-	var grip := CylinderMesh.new()
-	grip.top_radius = 0.05 * scale
-	grip.bottom_radius = 0.06 * scale
-	grip.height = 0.42 * scale
-	HsMeshKit.mesh_instance(_weapon, grip, HsMeshKit.lit_material(Color(0.15, 0.11, 0.09)), Vector3(0.0, 0.0, 0.0), Vector3(PI * 0.5, 0.0, 0.0))
-	var guard := BoxMesh.new()
-	guard.size = Vector3(0.5, 0.1, 0.14) * scale
-	HsMeshKit.mesh_instance(_weapon, guard, HsMeshKit.unshaded(Color(0.55, 0.44, 0.26)), Vector3(0.0, 0.0, 0.25 * scale))
-	var blade := BoxMesh.new()
-	if kind == Kind.BOSS:
-		blade.size = Vector3(0.62, 0.12, 1.55) * scale
-		HsMeshKit.mesh_instance(_weapon, blade, HsMeshKit.unshaded(Color(0.58, 0.6, 0.62)), Vector3(0.0, 0.0, 1.0 * scale))
+		# ---- 裂地巨械：总长 ~2.9 局部 = 1.6× 身高；双握把 + 巨斧/锤头 ----
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.85), along_z, Vector3(0.10, 2.7, 0.10), HsMeshKit.PAL_BONE * 0.55)
+		for gz in [0.0, 0.55, 1.10]:
+			HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, gz), along_z, Vector3(0.15, 0.16, 0.15), steel * 1.3)
+		# 锤头
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 2.05), Basis(), Vector3(0.72, 0.52, 0.62), steel * 1.2)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.48, 0.0, 2.05), Basis(Vector3.BACK, 0.18), Vector3(0.42, 0.92, 0.10), steel * 0.9)
+		HsMeshKit.add_box_basis(body_st, Vector3(-0.48, 0.0, 2.05), Basis(Vector3.BACK, -0.18), Vector3(0.30, 0.66, 0.10), steel * 0.8)
+		# 骨刺
+		for i in 4:
+			var sx := -0.30 + 0.20 * float(i)
+			HsMeshKit.add_box_basis(body_st, Vector3(sx, 0.28, 2.05), Basis(Vector3.RIGHT, -0.18), Vector3(0.07, 0.26, 0.07), bone)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 2.42), Basis(), Vector3(0.14, 0.20, 0.20), bone)
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 0.28, 2.05), Basis(), Vector3(0.60, 0.055, 0.55), HsMeshKit.PAL_DANGER)
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.63, 0.0, 2.05), Basis(), Vector3(0.04, 0.62, 0.04), HsMeshKit.PAL_DANGER)
 	else:
-		blade.size = Vector3(0.3, 0.09, 1.8) * scale
-		HsMeshKit.mesh_instance(_weapon, blade, HsMeshKit.unshaded(steel * 0.9), Vector3(0.0, 0.0, 1.06 * scale))
-	_weapon_glow = HsMeshKit.unshaded(ember, ember, 1.2)
-	var edge := BoxMesh.new()
-	edge.size = Vector3(0.03, 0.14, 1.44) * scale if kind == Kind.BOSS else Vector3(0.03, 0.11, 1.66) * scale
-	HsMeshKit.mesh_instance(_weapon, edge, _weapon_glow, Vector3((0.31 if kind == Kind.BOSS else 0.15) * scale, 0.0, (1.0 if kind == Kind.BOSS else 1.06) * scale))
-	var spine := BoxMesh.new()
-	spine.size = Vector3(0.06, 0.05, 1.5) * scale
-	HsMeshKit.mesh_instance(_weapon, spine, HsMeshKit.unshaded(Color(0.75, 0.42, 0.2)), Vector3(-0.2 * scale, 0.0, 1.0 * scale))
-	if kind == Kind.BOSS:
-		var core := SphereMesh.new()
-		core.radius = 0.18
-		core.height = 0.36
-		HsMeshKit.mesh_instance(_weapon, core, HsMeshKit.unshaded(Color(1.0, 0.5, 0.2), Color(1.0, 0.3, 0.08), 2.0), Vector3(0.0, 0.0, 0.32))
+		# ---- 盾骸卫短剑 ----
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.55), along_z, Vector3(0.10, 1.3, 0.10), steel)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 0.20), Basis(), Vector3(0.46, 0.09, 0.13), bone * 0.75)
+		HsMeshKit.add_box_basis(body_st, Vector3(0.0, 0.0, 1.12), Basis(), Vector3(0.20, 0.06, 0.62), steel * 1.1)
+		HsMeshKit.add_box_basis(glow_st, Vector3(0.10, 0.0, 0.86), along_z, Vector3(0.03, 1.0, 0.03), HsMeshKit.PAL_EMBER_TEAL_HI)
+	# 武器挂在 self（非 model_root）上：几何放在按模型缩放的子节点里，
+	# 姿态仍由 _pose_weapon 控制整体 transform。
+	var geo := Node3D.new()
+	geo.name = "WeaponGeo"
+	geo.scale = Vector3.ONE * _model_scale
+	_weapon.add_child(geo)
+	var body_mesh := MeshInstance3D.new()
+	body_mesh.name = "WeaponBody"
+	body_mesh.mesh = body_st.commit()
+	body_mesh.material_override = HsMeshKit.vertex_color_material_double()
+	body_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	geo.add_child(body_mesh)
+	_weapon_glow = HsMeshKit.unshaded(Color.WHITE, glow_color, 1.3)
+	_weapon_glow.vertex_color_use_as_albedo = true
+	_weapon_glow.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var glow_mesh := MeshInstance3D.new()
+	glow_mesh.name = "WeaponGlow"
+	glow_mesh.mesh = glow_st.commit()
+	glow_mesh.material_override = _weapon_glow
+	glow_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	geo.add_child(glow_mesh)
 	if kind == Kind.SHIELD:
-		var shield_root := Node3D.new()
-		shield_root.name = "TowerShield"
-		shield_root.scale = Vector3.ONE * (_model_scale / 1.06)
-		add_child(shield_root)
-		var disc := CylinderMesh.new()
-		disc.top_radius = 0.55
-		disc.bottom_radius = 0.5
-		disc.height = 0.11
-		disc.radial_segments = 18
-		HsMeshKit.mesh_instance(shield_root, disc, HsMeshKit.lit_material(Color(0.3, 0.42, 0.48)), Vector3.ZERO, Vector3(PI * 0.5, 0.0, 0.0))
-		var rim := TorusMesh.new()
-		rim.inner_radius = 0.5
-		rim.outer_radius = 0.57
-		rim.rings = 24
-		rim.ring_segments = 10
-		HsMeshKit.mesh_instance(shield_root, rim, HsMeshKit.unshaded(Color(0.4, 0.85, 0.78), Color(0.3, 0.75, 0.7), 0.9), Vector3(0.0, 0.0, 0.06), Vector3(PI * 0.5, 0.0, 0.0))
-		_weapon.set_meta("shield_root", shield_root)
+		_build_tower_shield()
+
+
+func _build_tower_shield() -> void:
+	# 楔形塔盾：局部 1.2m 高 → 世界 ≈2.6m（≈1.5× 玩家、0.63× 精英体高），读作“移动的墙”。
+	var shield_root := Node3D.new()
+	shield_root.name = "TowerShield"
+	shield_root.scale = Vector3.ONE * (_model_scale / 1.06)
+	add_child(shield_root)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var glow_st := SurfaceTool.new()
+	glow_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var iron := HsMeshKit.PAL_IRON * 1.25
+	var bone := HsMeshKit.PAL_BONE
+	var points := [
+		Vector2(-0.62, 0.76), Vector2(0.62, 0.76), Vector2(0.76, 0.34),
+		Vector2(0.48, -0.46), Vector2(0.0, -0.86), Vector2(-0.48, -0.46), Vector2(-0.76, 0.34),
+	]
+	HsMeshKit.add_prism_panel(st, points, 0.08, -0.08, iron, bone * 0.6)
+	# 中脊 + 横向加强筋 + 尖底
+	HsMeshKit.add_box_basis(st, Vector3(0.0, 0.0, 0.095), Basis(), Vector3(0.12, 1.58, 0.05), HsMeshKit.PAL_BONE * 0.65)
+	HsMeshKit.add_box_basis(st, Vector3(0.0, 0.40, 0.095), Basis(), Vector3(1.16, 0.06, 0.045), bone * 0.85)
+	HsMeshKit.add_box_basis(st, Vector3(0.0, -0.30, 0.095), Basis(), Vector3(0.94, 0.06, 0.045), bone * 0.75)
+	HsMeshKit.add_box_basis(st, Vector3(0.0, -0.82, 0.095), Basis(Vector3.BACK, 0.0), Vector3(0.17, 0.30, 0.06), bone * 0.9)
+	# 眼形徽记（余烬青）
+	HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 0.16, 0.105), Basis(), Vector3(0.30, 0.055, 0.02), HsMeshKit.PAL_EMBER_TEAL_HI)
+	HsMeshKit.add_box_basis(glow_st, Vector3(0.0, 0.16, 0.11), Basis(Vector3.BACK, 0.5), Vector3(0.035, 0.16, 0.02), HsMeshKit.PAL_EMBER_TEAL)
+	var panel := MeshInstance3D.new()
+	panel.name = "ShieldPanel"
+	panel.mesh = st.commit()
+	panel.material_override = HsMeshKit.vertex_color_material_double()
+	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shield_root.add_child(panel)
+	var glow := HsMeshKit.unshaded(Color.WHITE, HsMeshKit.PAL_EMBER_TEAL, 1.5)
+	glow.vertex_color_use_as_albedo = true
+	glow.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var glow_mesh := MeshInstance3D.new()
+	glow_mesh.name = "ShieldEmblem"
+	glow_mesh.mesh = glow_st.commit()
+	glow_mesh.material_override = glow
+	glow_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shield_root.add_child(glow_mesh)
+	_weapon.set_meta("shield_root", shield_root)
 
 
 func _build_telegraph() -> void:
@@ -410,7 +666,8 @@ func _build_health_bar() -> void:
 	var back_mat := HsMeshKit.unshaded(Color(0.05, 0.06, 0.07, 0.85))
 	back_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	back_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	HsMeshKit.mesh_instance(_health_root, back, back_mat, Vector3.ZERO)
+	var back_instance := HsMeshKit.mesh_instance(_health_root, back, back_mat, Vector3.ZERO)
+	back_instance.visible = false
 	_health_fill_mat = HsMeshKit.unshaded(Color(0.9, 0.48, 0.26, 0.95), Color(0.75, 0.32, 0.12), 0.7)
 	_health_fill_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_health_fill_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -447,8 +704,11 @@ func _build_health_bar() -> void:
 	label.position.y = 0.2 * bar_factor
 	_name_label = label
 	_health_root.add_child(label)
-	if kind == Kind.BOSS:
-		_health_root.visible = false
+	# P0-4：敌人血条改为 HUD 统一绘制 14×2px（受伤/6m 内显示）；
+	# 3D 血条网格隐藏，仅保留名字 Label3D（smoke 仍验证精英血条节点存在）。
+	_health_fill.visible = false
+	_break_fill.visible = false
+	_health_root.visible = kind != Kind.BOSS
 
 
 # ------------------------------------------------------------------ 主循环
@@ -689,22 +949,24 @@ func _show_telegraph(data: Dictionary) -> void:
 		radius = float(data["radius"])
 	else:
 		radius = float(data.get("range", 3.0))
-	var color := Color(1.0, 0.48, 0.2, 0.7) if bool(data["parryable"]) else Color(0.72, 0.42, 1.0, 0.85)
+	# P0-3：可弹反橙 #ffb45a / 不可弹反紫 #a86be8；填充 α 0.18–0.25。
+	var color := HsMeshKit.PAL_DANGER if bool(data["parryable"]) else Color(0.66, 0.42, 0.91)
 	_telegraph_disc.visible = true
 	_telegraph_ring.visible = true
 	_telegraph_disc.scale = Vector3(radius, radius, 1.0)
 	_telegraph_ring.scale = Vector3(radius * 2.0, 1.0, radius * 2.0)
-	_telegraph_disc_mat.albedo_color = Color(color.r, color.g, color.b, 0.08)
-	_telegraph_ring_mat.albedo_color = Color(color.r, color.g, color.b, 0.18)
+	_telegraph_disc_mat.albedo_color = Color(color.r, color.g, color.b, 0.18)
+	_telegraph_ring_mat.albedo_color = Color(color.r, color.g, color.b, 0.55)
 
 
 func _update_telegraph(t: float) -> void:
 	var data: Dictionary = ATTACK_DATA[current_attack]
 	var base := float(data.get("radius", data.get("range", 3.0)))
-	var color := Color(1.0, 0.46, 0.14) if bool(data["parryable"]) else Color(0.66, 0.34, 1.0)
-	var pulse := 0.75 + 0.25 * sin(t * 22.0)
-	_telegraph_ring_mat.albedo_color = Color(color.r, color.g, color.b, (0.22 + 0.6 * t) * pulse)
-	_telegraph_disc_mat.albedo_color = Color(color.r, color.g, color.b, 0.06 + 0.30 * t * pulse)
+	var color := HsMeshKit.PAL_DANGER if bool(data["parryable"]) else Color(0.66, 0.42, 0.91)
+	# 前摇内亮度脉冲 2 次（P0-3）
+	var pulse := 0.78 + 0.22 * sin(t * TAU * 2.0)
+	_telegraph_ring_mat.albedo_color = Color(color.r, color.g, color.b, (0.45 + 0.38 * t) * pulse)
+	_telegraph_disc_mat.albedo_color = Color(color.r, color.g, color.b, 0.18 + 0.07 * t * pulse)
 	var grow := 0.82 + 0.18 * t
 	_telegraph_ring.scale = Vector3(base * 2.0 * grow, 1.0, base * 2.0 * grow)
 	_telegraph_disc.scale = Vector3(base * grow, base * grow, 1.0)
@@ -726,12 +988,12 @@ func _pose_weapon() -> void:
 	var side := 0.46 * _model_scale
 	var front := 0.35 * _model_scale
 	if kind == Kind.BOSS:
-		# Boss 的巨刃斜持在右侧；前摇抬到肩后，命中帧向前下方横扫。
-		yaw = rotation.y + 0.9
-		pitch = 0.55
-		up = 0.95 * _model_scale
-		side = 0.72 * _model_scale
-		front = 0.4 * _model_scale
+		# Boss 的锚剑斜举在右肩后（P0-1 剪影），前摇抬得更高，命中帧向前下方横扫。
+		yaw = rotation.y + 1.30
+		pitch = -0.42
+		up = 1.05 * _model_scale
+		side = 0.70 * _model_scale
+		front = 0.10 * _model_scale
 		if state == State.WINDUP:
 			var t := 1.0 - clampf(windup_left / maxf(windup_duration, 0.01), 0.0, 1.0)
 			yaw = rotation.y + 0.45
@@ -749,6 +1011,29 @@ func _pose_weapon() -> void:
 			pitch = 1.25
 			up = 0.7 * _model_scale
 			side = 0.8 * _model_scale
+	elif kind == Kind.HEAVY:
+		# 重骸巨械竖举在右肩后（俯视是一条 7.8m 的长剪影），避免指向镜头外。
+		yaw = rotation.y + 0.25
+		pitch = -1.22
+		up = 0.78 * _model_scale
+		side = 0.82 * _model_scale
+		front = 0.02 * _model_scale
+		if state == State.WINDUP:
+			var t := 1.0 - clampf(windup_left / maxf(windup_duration, 0.01), 0.0, 1.0)
+			yaw = rotation.y - 0.9
+			pitch = -0.35 - 0.55 * t
+			up = 1.25 * _model_scale
+			side = 0.5 * _model_scale
+			front = 0.1 * _model_scale
+		elif state == State.STRIKE:
+			yaw = rotation.y + 0.9
+			pitch = 0.9
+			up = 1.0 * _model_scale
+			side = 0.3 * _model_scale
+			front = 0.8 * _model_scale
+		elif state == State.STAGGER:
+			pitch = 1.2
+			up = 0.9 * _model_scale
 	else:
 		if state == State.WINDUP:
 			var t := 1.0 - clampf(windup_left / maxf(windup_duration, 0.01), 0.0, 1.0)
@@ -767,11 +1052,12 @@ func _pose_weapon() -> void:
 	_weapon.global_transform = Transform3D(basis, pos)
 	if _weapon.has_meta("shield_root"):
 		var shield_root: Node3D = _weapon.get_meta("shield_root")
-		var shield_pos := global_position + Vector3.UP * (1.02 * _model_scale) + right * -0.44 * _model_scale + forward * 0.35 * _model_scale
-		var shield_yaw := rotation.y + 0.5
+		var shield_pos := global_position + Vector3.UP * (1.05 * _model_scale) + right * -0.52 * _model_scale + forward * 0.48 * _model_scale
+		# 盾面法线 +Z：yaw = rotation.y + PI 才与敌人 forward 同向（P0-1 塔盾朝前成墙）。
+		var shield_yaw := rotation.y + PI + 0.10
 		if state == State.WINDUP:
-			shield_yaw = rotation.y + 0.05
-		shield_root.global_transform = Transform3D(Basis(Vector3.UP, shield_yaw) * Basis(Vector3.RIGHT, 0.12), shield_pos)
+			shield_yaw = rotation.y + PI - 0.04
+		shield_root.global_transform = Transform3D(Basis(Vector3.UP, shield_yaw) * Basis(Vector3.RIGHT, 0.10), shield_pos)
 
 
 # ------------------------------------------------------------------ 受击 / 处决 / 相位
@@ -1018,20 +1304,9 @@ func _update_health_bar() -> void:
 	if state == State.DEAD:
 		_health_root.visible = false
 		return
-	var ratio := clampf(hp / max_hp, 0.0, 1.0)
-	_health_fill.scale.x = maxf(0.001, ratio)
-	_health_fill.position.x = -_bar_width * 0.475 * (1.0 - ratio)
-	if broken_time > 0.0:
-		_health_fill_mat.albedo_color = Color(0.95, 0.78, 0.4, 0.98)
-	elif state == State.STAGGER:
-		_health_fill_mat.albedo_color = Color(0.55, 0.9, 1.0, 0.98)
-	else:
-		_health_fill_mat.albedo_color = Color(0.9, 0.48, 0.26, 0.95)
-	var break_ratio := clampf(break_meter / BREAK_MAX, 0.0, 1.0)
-	_break_fill.visible = break_ratio > 0.01
-	_break_fill.scale.x = maxf(0.001, break_ratio)
-	_break_fill.position.x = -_bar_width * 0.475 * (1.0 - break_ratio)
-	_break_fill_mat.albedo_color = Color(0.95, 0.82, 0.42, 0.95) if broken_time > 0.0 else Color(0.36, 0.86, 0.9, 0.9)
+	# 3D 血条网格保持隐藏；数值条由 HUD 统一绘制。
+	_health_fill.visible = false
+	_break_fill.visible = false
 	if _name_label != null:
 		if broken_time > 0.0:
 			_name_label.text = "%s · 破防" % display_name
@@ -1042,15 +1317,18 @@ func _update_health_bar() -> void:
 
 
 func _update_flash() -> void:
-	for i in _base_materials.size():
-		var material := _base_materials[i]
-		if _flash_left > 0.0:
-			material.emission_enabled = true
-			material.emission = Color(1.0, 0.92, 0.7)
-			material.emission_energy_multiplier = 1.4
-		else:
-			material.emission = _base_emissions[i]
-			material.emission_energy_multiplier = _base_energy[i]
+	for material in _base_materials:
+		if material is ShaderMaterial:
+			(material as ShaderMaterial).set_shader_parameter("flash", 1.0 if _flash_left > 0.0 else 0.0)
+		elif material is StandardMaterial3D:
+			var std := material as StandardMaterial3D
+			if _flash_left > 0.0:
+				std.emission_enabled = true
+				std.emission = Color(1.0, 0.92, 0.7)
+				std.emission_energy_multiplier = 1.4
+			else:
+				std.emission = Color(0.0, 0.0, 0.0)
+				std.emission_energy_multiplier = 0.0
 
 
 func is_alive() -> bool:

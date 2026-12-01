@@ -9,8 +9,8 @@ extends Node3D
 const DAMAGE_POOL := 24
 const DAMAGE_LIFE := 0.75
 const BURST_POOL := 192
-const BURST_MIN := 4
-const BURST_MAX := 8
+const BURST_MIN := 6
+const BURST_MAX := 10
 
 var dn_pos := PackedVector3Array()
 var dn_value := PackedInt32Array()
@@ -51,8 +51,9 @@ func _ready() -> void:
 	_spark_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_spark_material.albedo_color = Color(1.0, 0.85, 0.45, 1.0)
 	_spark_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_slash_mesh = _build_slash_mesh(0.16, 1.55)
-	_spin_mesh = _build_slash_mesh(-0.02, PI)
+	# P0-3 刀光用“细月牙带”而非实心扇面：内半径 0.80，避免俯视时糊满屏幕。
+	_slash_mesh = _build_slash_mesh(0.80, 1.55)
+	_spin_mesh = _build_slash_mesh(0.76, PI)
 	_ring_mesh = TorusMesh.new()
 	_ring_mesh.inner_radius = 0.94
 	_ring_mesh.outer_radius = 1.0
@@ -141,13 +142,15 @@ func _age_bursts(delta: float) -> void:
 
 
 func _build_slash_mesh(inner: float, half_angle: float) -> ArrayMesh:
-	# 水平弧形刀光：默认内半径 0.16、外半径 1.0、跨度约 178°；回旋斩用整圈。
+	# 水平弧形刀光：细月牙带（内半径 0.80/0.76）+ 均匀顶点色。
+	# 亮度/透明度全部交给 material albedo alpha tween，避免逐三角形色差产生“涡轮条纹”。
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var segments := 28 if half_angle < PI - 0.01 else 40
+	var segments := 48
 	var angle_start := -half_angle
 	var angle_end := half_angle
 	var outer := 1.0
+	var solid := Color(1.0, 1.0, 1.0, 1.0)
 	for i in segments:
 		var t0 := float(i) / float(segments)
 		var t1 := float(i + 1) / float(segments)
@@ -157,11 +160,8 @@ func _build_slash_mesh(inner: float, half_angle: float) -> ArrayMesh:
 		var p1 := Vector3(sin(a1) * inner, 0.0, -cos(a1) * inner)
 		var p2 := Vector3(sin(a1) * outer, 0.0, -cos(a1) * outer)
 		var p3 := Vector3(sin(a0) * outer, 0.0, -cos(a0) * outer)
-		var c_inner := Color(1.0, 1.0, 1.0, 0.02)
-		var mid := 0.6 + 0.4 * sin(t0 * PI)
-		var c_outer := Color(1.0, 1.0, 1.0, 0.62 * mid)
-		_tri(st, p0, p1, p2, c_inner, c_outer, c_outer)
-		_tri(st, p0, p2, p3, c_inner, c_outer, c_inner)
+		_tri(st, p0, p1, p2, solid, solid, solid)
+		_tri(st, p0, p2, p3, solid, solid, solid)
 	return st.commit()
 
 
@@ -181,7 +181,24 @@ func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Co
 	st.add_vertex(c)
 
 
-func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool = false, spin: bool = false) -> void:
+func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool = false, spin: bool = false, size_mult: float = 1.5) -> void:
+	# P0-3：每击 4 层 = 核心（白青）+ 辉光（外扩 halo）+ 粒子（由 game 生成火花）
+	# + 地面（0.6R 尘环）。2 张纹理以内（arc mesh + 径向渐变），新增 ≈4 dc/击。
+	var visual_radius := reach * size_mult
+	var core_color := color.lerp(HsMeshKit.PAL_EMBER_TEAL_HI, 0.12)
+	var halo_color := color
+	_spawn_arc(origin, yaw, core_color, visual_radius, 0.38 if not heavy else 0.46, 0.24, heavy, spin)
+	_spawn_arc(origin, yaw, halo_color, visual_radius * 1.16, 0.16, 0.30, heavy, spin)
+	if heavy:
+		# 冲击波：粗外环 + 碎石灰（α 0.38，避免压过刀光）
+		ring(origin + Vector3.UP * 0.06, HsMeshKit.PAL_EMBER_TEAL, visual_radius * 0.9, 0.32, 0.38)
+		dust(origin, Color(0.62, 0.58, 0.50), 8)
+	else:
+		ring(origin + Vector3.UP * 0.05, halo_color, visual_radius * 0.58, 0.28, 0.30)
+		dust(origin, Color(0.55, 0.62, 0.60), 4)
+
+
+func _spawn_arc(origin: Vector3, yaw: float, color: Color, radius: float, alpha_boost: float, life: float, heavy: bool, spin: bool) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = _spin_mesh if spin else _slash_mesh
 	var mat := StandardMaterial3D.new()
@@ -189,31 +206,53 @@ func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool 
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.vertex_color_use_as_albedo = true
-	mat.albedo_color = color
+	mat.albedo_color = Color(color.r, color.g, color.b, alpha_boost)
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	instance.material_override = mat
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.position = origin + Vector3(0.0, 1.0 if not heavy else 1.12, 0.0)
 	instance.rotation = Vector3(-0.12, yaw, 0.0)
-	# 刀光视觉外径 ×1.5（配合 4.2–5.0m 判定，屏宽约 ×2）；命中判定仍由玩家常量决定。
-	instance.scale = Vector3.ONE * reach * 1.5
+	instance.scale = Vector3.ONE * radius
 	add_child(instance)
 	var tween := create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(instance, "scale", Vector3.ONE * reach * 1.75, 0.24)
-	tween.tween_property(mat, "albedo_color", Color(color.r, color.g, color.b, 0.0), 0.24)
+	tween.tween_property(instance, "scale", Vector3.ONE * radius * (1.16 if alpha_boost > 0.5 else 1.22), life)
+	tween.tween_property(mat, "albedo_color", Color(color.r, color.g, color.b, 0.0), life)
 	tween.chain().tween_callback(instance.queue_free)
 
 
-func ring(pos: Vector3, color: Color, radius: float = 1.0, duration: float = 0.42) -> void:
+func parry_burst(pos: Vector3) -> void:
+	# 弹反：白金同心双环 + 金印 + 12 金火花（P0-3）。
+	ring(pos + Vector3.UP * 0.9, Color(1.0, 0.97, 0.88), 1.0, 0.18)
+	ring(pos + Vector3.UP * 0.9, HsMeshKit.PAL_GOLD, 1.3, 0.24)
+	ring(pos + Vector3.UP * 0.06, HsMeshKit.PAL_GOLD, 1.45, 0.34)
+	sparks(pos + Vector3.UP * 0.9, HsMeshKit.PAL_GOLD, 12, 5.6)
+
+
+func break_burst(pos: Vector3, scale: float = 1.0) -> void:
+	# 架势崩溃：白青双冲击波 + 30 火花（P0-3 能量层，给 03/05 证据帧提供高亮）。
+	ring(pos + Vector3.UP * 0.10, HsMeshKit.PAL_EMBER_TEAL_CORE, 4.2 * scale, 0.55, 0.75)
+	ring(pos + Vector3.UP * 0.06, HsMeshKit.PAL_EMBER_TEAL, 3.4 * scale, 0.65, 0.55)
+	ring(pos + Vector3.UP * 1.0, HsMeshKit.PAL_EMBER_TEAL_HI, 2.2 * scale, 0.35, 0.5)
+	sparks(pos + Vector3.UP * 1.2, HsMeshKit.PAL_EMBER_TEAL_HI, 36, 7.5)
+
+
+func execution_burst(pos: Vector3) -> void:
+	# 处决：白闪由 HUD 负责；这里是白环 + 8 余烬骨屑 + 地面灰印。
+	ring(pos, Color(1.0, 0.98, 0.92), 1.9, 0.32)
+	death_burst(pos, HsMeshKit.PAL_BONE, 10)
+	sparks(pos + Vector3.UP * 0.8, HsMeshKit.PAL_EMBER_TEAL_HI, 10, 4.6)
+
+
+func ring(pos: Vector3, color: Color, radius: float = 1.0, duration: float = 0.42, alpha: float = 0.55) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = _ring_mesh
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_color = Color(color.r, color.g, color.b, 0.55)
+	mat.albedo_color = Color(color.r, color.g, color.b, alpha)
 	mat.emission_enabled = true
 	mat.emission = color
 	mat.emission_energy_multiplier = 0.9
@@ -280,9 +319,9 @@ func dust(pos: Vector3, color: Color = Color(0.62, 0.58, 0.5), amount: int = 6) 
 	get_tree().create_timer(1.1).timeout.connect(particles.queue_free)
 
 
-func death_burst(pos: Vector3, color: Color = Color(0.5, 0.85, 0.78)) -> void:
-	# 击杀爆散 4–8 片，池化在 1 个 MultiMesh 里；不新建节点。
-	var amount := BURST_MIN + _rng.randi_range(0, BURST_MAX - BURST_MIN)
+func death_burst(pos: Vector3, color: Color = Color(0.5, 0.85, 0.78), amount_override: int = -1) -> void:
+	# 击杀溶解 6–10 片灰烬，池化在 1 个 MultiMesh 里；不新建节点（P0-3）。
+	var amount := amount_override if amount_override > 0 else BURST_MIN + _rng.randi_range(0, BURST_MAX - BURST_MIN)
 	for k in amount:
 		var i := _burst_cursor
 		_burst_cursor = (_burst_cursor + 1) % BURST_POOL

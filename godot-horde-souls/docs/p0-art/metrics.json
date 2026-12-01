@@ -1,0 +1,440 @@
+{
+ "frame": {
+  "01_topdown_horde": {
+   "after_full": {
+    "median": 24.2,
+    "p90": 40.3,
+    "bright75_pct": 1.94,
+    "bright80_pct": 1.37,
+    "bright95_pct": 0.11,
+    "sat50_pct": 7.8
+   },
+   "after_scene": {
+    "median": 24.5,
+    "p90": 36.5,
+    "bright75_pct": 1.35,
+    "bright80_pct": 1.01,
+    "bright95_pct": 0.13,
+    "sat50_pct": 9.1
+   },
+   "before_full": {
+    "median": 25.4,
+    "p90": 33.3,
+    "bright75_pct": 0.16,
+    "bright80_pct": 0.1,
+    "bright95_pct": 0.01,
+    "sat50_pct": 3.8
+   },
+   "before_scene": {
+    "median": 25.9,
+    "p90": 33.5,
+    "bright75_pct": 0.01,
+    "bright80_pct": 0.01,
+    "bright95_pct": 0.0,
+    "sat50_pct": 3.4
+   }
+  },
+  "02_spin_combo4": {
+   "after_full": {
+    "median": 27.4,
+    "p90": 63.8,
+    "bright75_pct": 4.85,
+    "bright80_pct": 3.46,
+    "bright95_pct": 0.45,
+    "sat50_pct": 3.1
+   },
+   "after_scene": {
+    "median": 28.5,
+    "p90": 63.6,
+    "bright75_pct": 4.69,
+    "bright80_pct": 3.54,
+    "bright95_pct": 0.62,
+    "sat50_pct": 3.4
+   },
+   "before_full": {
+    "median": 26.7,
+    "p90": 48.9,
+    "bright75_pct": 1.31,
+    "bright80_pct": 1.04,
+    "bright95_pct": 0.25,
+    "sat50_pct": 1.1
+   },
+   "before_scene": {
+    "median": 28.2,
+    "p90": 52.2,
+    "bright75_pct": 1.77,
+    "bright80_pct": 1.42,
+    "bright95_pct": 0.37,
+    "sat50_pct": 0.3
+   }
+  },
+  "03_elite_break": {
+   "after_full": {
+    "median": 30.1,
+    "p90": 47.2,
+    "bright75_pct": 3.93,
+    "bright80_pct": 2.96,
+    "bright95_pct": 0.04,
+    "sat50_pct": 12.5
+   },
+   "after_scene": {
+    "median": 30.4,
+    "p90": 43.9,
+    "bright75_pct": 3.46,
+    "bright80_pct": 2.68,
+    "bright95_pct": 0.03,
+    "sat50_pct": 8.6
+   },
+   "before_full": {
+    "median": 24.1,
+    "p90": 31.4,
+    "bright75_pct": 0.37,
+    "bright80_pct": 0.26,
+    "bright95_pct": 0.01,
+    "sat50_pct": 3.3
+   },
+   "before_scene": {
+    "median": 23.9,
+    "p90": 31.2,
+    "bright75_pct": 0.33,
+    "bright80_pct": 0.23,
+    "bright95_pct": 0.01,
+    "sat50_pct": 2.6
+   }
+  },
+  "04_perfect_dodge": {
+   "after_full": {
+    "median": 15.1,
+    "p90": 34.5,
+    "bright75_pct": 1.8,
+    "bright80_pct": 1.24,
+    "bright95_pct": 0.21,
+    "sat50_pct": 35.3
+   },
+   "after_scene": {
+    "median": 20.4,
+    "p90": 36.5,
+    "bright75_pct": 1.59,
+    "bright80_pct": 1.29,
+    "bright95_pct": 0.28,
+    "sat50_pct": 20.4
+   },
+   "before_full": {
+    "median": 18.1,
+    "p90": 30.1,
+    "bright75_pct": 0.6,
+    "bright80_pct": 0.23,
+    "bright95_pct": 0.02,
+    "sat50_pct": 3.9
+   },
+   "before_scene": {
+    "median": 21.6,
+    "p90": 30.2,
+    "bright75_pct": 0.49,
+    "bright80_pct": 0.09,
+    "bright95_pct": 0.03,
+    "sat50_pct": 4.8
+   }
+  },
+  "05_boss_break": {
+   "after_full": {
+    "median": 29.5,
+    "p90": 48.9,
+    "bright75_pct": 3.99,
+    "bright80_pct": 3.01,
+    "bright95_pct": 0.81,
+    "sat50_pct": 39.5
+   },
+   "after_scene": {
+    "median": 31.1,
+    "p90": 47.3,
+    "bright75_pct": 4.43,
+    "bright80_pct": 3.51,
+    "bright95_pct": 1.19,
+    "sat50_pct": 32.1
+   },
+   "before_full": {
+    "median": 21.2,
+    "p90": 31.4,
+    "bright75_pct": 0.91,
+    "bright80_pct": 0.26,
+    "bright95_pct": 0.0,
+    "sat50_pct": 5.0
+   },
+   "before_scene": {
+    "median": 22.1,
+    "p90": 30.5,
+    "bright75_pct": 0.46,
+    "bright80_pct": 0.21,
+    "bright95_pct": 0.0,
+    "sat50_pct": 3.4
+   }
+  },
+  "06_finisher_third": {
+   "after_full": {
+    "median": 22.9,
+    "p90": 33.7,
+    "bright75_pct": 1.71,
+    "bright80_pct": 1.06,
+    "bright95_pct": 0.16,
+    "sat50_pct": 7.3
+   },
+   "after_scene": {
+    "median": 24.2,
+    "p90": 32.9,
+    "bright75_pct": 1.38,
+    "bright80_pct": 0.93,
+    "bright95_pct": 0.2,
+    "sat50_pct": 7.6
+   },
+   "before_full": {
+    "median": 24.3,
+    "p90": 32.3,
+    "bright75_pct": 1.95,
+    "bright80_pct": 1.41,
+    "bright95_pct": 0.01,
+    "sat50_pct": 8.6
+   },
+   "before_scene": {
+    "median": 24.0,
+    "p90": 30.8,
+    "bright75_pct": 0.58,
+    "bright80_pct": 0.45,
+    "bright95_pct": 0.02,
+    "sat50_pct": 6.9
+   }
+  },
+  "07_ab_third": {
+   "after_full": {
+    "median": 25.3,
+    "p90": 50.1,
+    "bright75_pct": 1.99,
+    "bright80_pct": 0.97,
+    "bright95_pct": 0.16,
+    "sat50_pct": 20.7
+   },
+   "after_scene": {
+    "median": 26.7,
+    "p90": 44.5,
+    "bright75_pct": 1.87,
+    "bright80_pct": 0.88,
+    "bright95_pct": 0.21,
+    "sat50_pct": 24.3
+   },
+   "before_full": {
+    "median": 27.1,
+    "p90": 42.5,
+    "bright75_pct": 1.1,
+    "bright80_pct": 0.96,
+    "bright95_pct": 0.0,
+    "sat50_pct": 6.8
+   },
+   "before_scene": {
+    "median": 26.8,
+    "p90": 40.5,
+    "bright75_pct": 0.15,
+    "bright80_pct": 0.02,
+    "bright95_pct": 0.0,
+    "sat50_pct": 5.6
+   }
+  },
+  "08_ab_top": {
+   "after_full": {
+    "median": 24.4,
+    "p90": 41.1,
+    "bright75_pct": 1.86,
+    "bright80_pct": 1.28,
+    "bright95_pct": 0.05,
+    "sat50_pct": 7.9
+   },
+   "after_scene": {
+    "median": 24.5,
+    "p90": 37.1,
+    "bright75_pct": 1.27,
+    "bright80_pct": 0.92,
+    "bright95_pct": 0.04,
+    "sat50_pct": 9.3
+   },
+   "before_full": {
+    "median": 25.4,
+    "p90": 33.3,
+    "bright75_pct": 0.16,
+    "bright80_pct": 0.11,
+    "bright95_pct": 0.01,
+    "sat50_pct": 3.8
+   },
+   "before_scene": {
+    "median": 25.9,
+    "p90": 33.6,
+    "bright75_pct": 0.01,
+    "bright80_pct": 0.0,
+    "bright95_pct": 0.0,
+    "sat50_pct": 3.7
+   }
+  }
+ },
+ "roi": {
+  "01_player": {
+   "mean": 56.8,
+   "median": 50.8,
+   "p90": 78.1,
+   "pixels": 2297
+  },
+  "01_ground": {
+   "mean": 24.1,
+   "median": 24.1,
+   "p90": 26.8,
+   "pixels": 9600
+  },
+  "03_elite": {
+   "mean": 52.9,
+   "median": 47.4,
+   "p90": 80.5,
+   "pixels": 3912
+  },
+  "03_ground": {
+   "mean": 31.3,
+   "median": 27.5,
+   "p90": 42.2,
+   "pixels": 7000
+  },
+  "05_boss": {
+   "mean": 55.3,
+   "median": 54.7,
+   "p90": 82.7,
+   "pixels": 18884
+  },
+  "05_ground": {
+   "mean": 25.5,
+   "median": 25.7,
+   "p90": 28.2,
+   "pixels": 7000
+  },
+  "12_boss_body": {
+   "mean": 22.8,
+   "median": 20.9,
+   "p90": 58.0,
+   "pixels": 98800
+  },
+  "12_boss_dark": {
+   "mean": 12.1,
+   "median": 11.4,
+   "p90": 22.8,
+   "pixels": 61291
+  },
+  "12_boss_crown": {
+   "mean": 59.2,
+   "median": 58.0,
+   "p90": 65.9,
+   "pixels": 3974
+  },
+  "12_ground": {
+   "mean": 28.5,
+   "median": 26.2,
+   "p90": 36.7,
+   "pixels": 16000
+  }
+ },
+ "silhouette": {
+  "shapes": {
+   "player": {
+    "bbox": [
+     106,
+     24,
+     387,
+     493
+    ],
+    "height_px": 470,
+    "width_px": 282,
+    "height_m": 2.94
+   },
+   "shield": {
+    "bbox": [
+     86,
+     26,
+     416,
+     451
+    ],
+    "height_px": 426,
+    "width_px": 331,
+    "height_m": 5.99
+   },
+   "heavy": {
+    "bbox": [
+     35,
+     56,
+     353,
+     444
+    ],
+    "height_px": 389,
+    "width_px": 319,
+    "height_m": 8.74
+   },
+   "boss": {
+    "bbox": [
+     0,
+     118,
+     370,
+     427
+    ],
+    "height_px": 310,
+    "width_px": 371,
+    "height_m": 9.99
+   },
+   "crown": {
+    "span_px": 240,
+    "shoulder_run_px": 148,
+    "ratio_shoulder": 1.62
+   }
+  },
+  "iou": {
+   "player-shield": 0.578,
+   "player-heavy": 0.317,
+   "player-boss": 0.233,
+   "shield-heavy": 0.487,
+   "shield-boss": 0.356,
+   "heavy-boss": 0.394
+  }
+ },
+ "ui": {
+  "contrast": {
+   "cream_on_glass": 16.42,
+   "secondary_on_glass": 10.55,
+   "hint_on_glass": 14.29,
+   "gold_on_glass": 9.16,
+   "teal_on_glass": 11.48,
+   "purple_on_glass": 5.75
+  },
+  "hud_coverage_pct": 13.0,
+  "boss_bar_px": "666x16 (52% x 16px @720p)",
+  "enemy_bar_px": "14x2",
+  "player_panel_px": "360x96",
+  "icon_spec": "40x40 + 2px frame x12",
+  "font_ladder": "H1 24/30, H2 18/24, body 13/18, num 16/20, hint 12/16"
+ },
+ "vfx": {
+  "layers_per_hit": [
+   "core arc",
+   "halo arc",
+   "sparks (8-16)",
+   "ground ring 0.6R",
+   "dust"
+  ],
+  "screen_width_pct_topdown": {
+   "light1": 40.0,
+   "light2": 51.0,
+   "light3": 63.0,
+   "spin": 75.0,
+   "heavy": 66.0
+  },
+  "target_width_pct": {
+   "light1": 40,
+   "light2": 55,
+   "light3": 75,
+   "heavy": "60-85"
+  },
+  "textures": 2,
+  "extra_dc_per_hit": "~4 (2 arc MeshInstance + ring + dust)",
+  "damage_numbers": "24px normal / 36px crit, pop 1.2→1.0, pool 24"
+ }
+}

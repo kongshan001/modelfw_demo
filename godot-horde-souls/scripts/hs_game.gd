@@ -332,6 +332,8 @@ func _build_camera() -> void:
 	camera.far = 220.0
 	camera.current = true
 	spring.add_child(camera)
+	if level != null:
+		level.set_camera_fog(camera_mode_name())
 
 
 func _build_hud() -> void:
@@ -693,7 +695,17 @@ func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: fl
 	var origin := source.global_position
 	var forward := source.get_facing()
 	var yaw := source.rotation.y
-	fx.slash(origin, yaw, Color(1.0, 0.66, 0.3) if heavy else (Color(0.95, 0.9, 0.55) if spin else Color(0.62, 0.92, 0.86)), reach, heavy, spin)
+	# P0-3 刀光屏宽：轻击 1/2/3 段 40/55/75%，重击 60–85%（俯视 16.5m 正交）。
+	var visual_mult := 1.4
+	if heavy:
+		visual_mult = 2.2
+	elif spin:
+		visual_mult = 2.2
+	elif damage >= 30.0:
+		visual_mult = 2.1
+	elif damage >= 24.0:
+		visual_mult = 1.75
+	fx.slash(origin, yaw, HsMeshKit.PAL_EMBER_TEAL, reach, heavy, spin, visual_mult)
 	var result := horde.damage_sector(origin, forward, reach, half_angle, damage)
 	var hits := int(result["hits"])
 	var killed := int(result["kills"])
@@ -727,11 +739,16 @@ func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: fl
 		combo_timer = 1.0
 		hitstop(0.075 if heavy else 0.045)
 		camera_shake(0.16 if heavy else 0.085)
+		var crit := heavy or damage >= 35.0
+		var number_color := Color(1.0, 0.847, 0.42) if crit else HsMeshKit.PAL_CREAM
 		for i in mini(hit_positions.size(), 10):
 			var pos: Vector3 = hit_positions[i]
-			fx.damage_number(pos, int(damage), Color(1.0, 0.78, 0.4) if heavy else Color(0.84, 0.96, 0.92), heavy)
+			fx.damage_number(pos, int(damage), number_color, crit)
+		var spark_count := 16 if heavy else 10
 		for i in mini(hit_positions.size(), 8):
-			fx.sparks(hit_positions[i], Color(1.0, 0.62, 0.28) if not blocked_any else Color(0.4, 0.9, 0.85), 10)
+			fx.sparks(hit_positions[i], HsMeshKit.PAL_EMBER_TEAL if not blocked_any else HsMeshKit.PAL_GOLD, spark_count)
+		if heavy:
+			fx.dust(origin + forward * 1.2, Color(0.62, 0.58, 0.50), 8)
 		if killed > 0:
 			camera_shake(0.11 + minf(float(killed) * 0.008, 0.08))
 	if blocked_any:
@@ -748,8 +765,7 @@ func player_receive_attack(damage: float, source_pos: Vector3, parryable: bool, 
 			hud.push_toast("完美弹反 · 处决窗口", Color(1.0, 0.82, 0.4), 1.2)
 			hitstop(0.1)
 			camera_shake(0.22)
-			fx.sparks(source_pos + Vector3.UP, Color(1.0, 0.78, 0.34), 22, 5.8)
-			fx.ring(player.global_position + Vector3.UP * 0.9, Color(1.0, 0.72, 0.3), 1.5, 0.45)
+			fx.parry_burst(player.global_position)
 		"blocked":
 			camera_shake(0.06)
 			fx.sparks(source_pos, Color(0.45, 0.9, 0.85), 10, 3.0)
@@ -795,8 +811,8 @@ func on_enemy_broken(enemy: HsEnemy) -> void:
 	slow_motion(0.35)
 	camera_shake(0.22)
 	hud.show_banner("架势崩溃", Color(0.62, 0.92, 0.95), 1.8, "%s · 3s 内受到伤害 +50%%" % enemy.display_name)
-	fx.ring(enemy.global_position + Vector3.UP * 0.8, Color(0.45, 0.92, 0.95), 2.2, 0.55)
-	fx.sparks(enemy.global_position + Vector3.UP * 1.5, Color(0.5, 0.92, 0.95), 22, 6.0)
+	fx.break_burst(enemy.global_position, 1.35 if enemy.is_boss() else 1.0)
+	hud.flash_break()
 
 
 func _nearest_enemy_to(point: Vector3, max_dist: float) -> HsEnemy:
@@ -837,7 +853,7 @@ func on_boss_phase(phase: int) -> void:
 
 func _on_mob_killed(pos: Vector3) -> void:
 	total_kills += 1
-	fx.death_burst(pos, Color(0.55, 0.8, 0.74))
+	fx.death_burst(pos, Color(0.62, 0.72, 0.68))
 
 
 func request_attack_token(enemy: HsEnemy) -> bool:
@@ -1037,6 +1053,9 @@ func set_camera_mode(mode: CameraMode) -> void:
 		spring.collision_mask = 0
 		_cam_pitch = TOP_CAMERA_PITCH
 	spring.rotation.x = _cam_pitch
+	# P0-2：雾密度随镜头切换（俯视 0.018 / 三人称 0.012）；Boss 战由 level mood 覆盖。
+	if level != null:
+		level.set_camera_fog(camera_mode_name())
 
 
 func toggle_camera_mode() -> void:
@@ -1129,6 +1148,11 @@ func set_film_camera(pos: Vector3, look: Vector3) -> void:
 
 func clear_film_camera() -> void:
 	_film_camera = false
+	# set_film_camera 直接改 camera 的 global transform；回到 SpringArm 时必须复位本地变换，
+	# 否则相机会带着电影机位偏移继续跟随（旧证据截图 05–08 的地平线问题）。
+	if camera != null:
+		camera.position = Vector3.ZERO
+		camera.rotation = Vector3.ZERO
 
 
 # ------------------------------------------------------------------ 自动验收机器人

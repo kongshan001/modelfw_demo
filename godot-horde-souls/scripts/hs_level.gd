@@ -3,12 +3,19 @@ extends Node3D
 
 # 原创竞技场「灰潮庭」：灰白石板、断柱环墙、四座火盆、残火检查点、巨剑与月轮。
 # 场景几何全部程序化合批（unshaded + 顶点色），环境光/雾负责气氛。
+# P0-2 值结构：指数雾 #0c1418（俯视 0.018 / 三人称 0.012）、Boss 紫雾 #191426 0.022、
+# 火盆暖光池 #ffb45a α0.25–0.35（1 个 MultiMesh 合批）、Boss 王火青紫光池。
 
 const ARENA_RADIUS := 21.0
 const PLAYER_SPAWN := Vector3(0.0, 0.05, 13.5)
 const BOSS_SPAWN := Vector3(0.0, 0.05, -7.5)
 const CHECKPOINT_SPAWN := Vector3(0.0, 0.05, 16.5)
 const BONFIRE_POS := Vector3(-11.0, 0.0, 19.2)
+const FOG_CALM := Color(0.047, 0.078, 0.094)   # #0c1418
+const FOG_BOSS := Color(0.098, 0.078, 0.149)   # #191426
+const FOG_DENSITY_TOP := 0.018
+const FOG_DENSITY_THIRD := 0.012
+const FOG_DENSITY_BOSS := 0.022
 
 var braziers: Array[OmniLight3D] = []
 var boss_lights: Array[OmniLight3D] = []
@@ -16,8 +23,11 @@ var bonfire_light: OmniLight3D
 var boss_ring: MeshInstance3D
 var boss_gate_glow: MeshInstance3D
 var environment: Environment
+var boss_fire_pool: MeshInstance3D
+var boss_fire_pillar: MeshInstance3D
 var _ember_time := 0.0
 var _boss_mood := false
+var _camera_mode := "top"
 
 
 func _ready() -> void:
@@ -26,6 +36,7 @@ func _ready() -> void:
 	_build_walls()
 	_build_pillars()
 	_build_braziers()
+	_build_light_pools()
 	_build_north_gate()
 	_build_banners()
 	_build_giant_swords()
@@ -42,25 +53,25 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.035, 0.055, 0.085)
-	sky_mat.sky_horizon_color = Color(0.26, 0.22, 0.23)
-	sky_mat.ground_bottom_color = Color(0.02, 0.028, 0.036)
-	sky_mat.ground_horizon_color = Color(0.14, 0.13, 0.14)
+	sky_mat.sky_top_color = Color(0.020, 0.030, 0.040)
+	sky_mat.sky_horizon_color = Color(0.115, 0.135, 0.140)
+	sky_mat.ground_bottom_color = Color(0.012, 0.018, 0.022)
+	sky_mat.ground_horizon_color = Color(0.060, 0.075, 0.080)
 	sky_mat.sun_angle_max = 12.0
 	sky_mat.sun_curve = 0.08
 	sky.sky_material = sky_mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.52, 0.60, 0.66)
-	env.ambient_light_energy = 0.9
+	env.ambient_light_color = Color(0.50, 0.58, 0.64)
+	env.ambient_light_energy = 0.88
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.17, 0.21, 0.23)
-	env.fog_light_energy = 0.7
-	env.fog_density = 0.009
+	env.fog_light_color = FOG_CALM
+	env.fog_light_energy = 0.55
+	env.fog_density = FOG_DENSITY_TOP
 	env.fog_sky_affect = 0.35
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 1.02
+	env.tonemap_exposure = 1.06
 	world_env.environment = env
 	environment = env
 	add_child(world_env)
@@ -68,7 +79,7 @@ func _build_environment() -> void:
 	var moon_light := DirectionalLight3D.new()
 	moon_light.name = "MoonLight"
 	moon_light.light_color = Color(0.68, 0.78, 0.9)
-	moon_light.light_energy = 0.45
+	moon_light.light_energy = 0.5
 	moon_light.rotation_degrees = Vector3(-52.0, -28.0, 0.0)
 	moon_light.shadow_enabled = false
 	add_child(moon_light)
@@ -327,6 +338,107 @@ func _build_braziers() -> void:
 	add_child(boss_gate_glow)
 
 
+func _build_light_pools() -> void:
+	# GL Compatibility 不支持 WorldEnvironment glow：用 64×64 径向 additive quad 假辉光
+	# （白核 + 彩色 halo）。4 个火盆光池合批 1 个 MultiMesh = 1 dc。
+	var pool_quad := QuadMesh.new()
+	pool_quad.size = Vector2(12.0, 12.0)
+	var pool_mm := MultiMesh.new()
+	pool_mm.transform_format = MultiMesh.TRANSFORM_3D
+	pool_mm.mesh = pool_quad
+	pool_mm.instance_count = 4
+	var mat := HsMeshKit.additive_quad_material(
+		Color(1.0, 0.71, 0.35, 0.30), HsMeshKit.glow_texture(64, 0.19, 2.6))
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "BrazierLightPools"
+	instance.multimesh = pool_mm
+	instance.material_override = mat
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(instance)
+	var spots := [
+		Vector3(-8.5, 0.035, 8.5), Vector3(8.5, 0.035, 8.5),
+		Vector3(-8.5, 0.035, -8.5), Vector3(8.5, 0.035, -8.5),
+	]
+	var flat := Basis(Vector3.RIGHT, -PI * 0.5)
+	for i in 4:
+		pool_mm.set_instance_transform(i, Transform3D(flat, spots[i]))
+	# 火盆火焰合批：4 外焰 + 4 白热核 = 1 个 MultiMesh（1 dc）。
+	var flame_mesh := CylinderMesh.new()
+	flame_mesh.top_radius = 0.03
+	flame_mesh.bottom_radius = 0.30
+	flame_mesh.height = 1.0
+	flame_mesh.radial_segments = 8
+	var flame_mm := MultiMesh.new()
+	flame_mm.transform_format = MultiMesh.TRANSFORM_3D
+	flame_mm.use_colors = true
+	flame_mm.mesh = flame_mesh
+	flame_mm.instance_count = 8
+	var flame_mat := HsMeshKit.unshaded(Color.WHITE, Color(1.0, 0.5, 0.18), 1.8)
+	flame_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	flame_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	flame_mat.vertex_color_use_as_albedo = true
+	flame_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var flame_instance := MultiMeshInstance3D.new()
+	flame_instance.name = "BrazierFlames"
+	flame_instance.multimesh = flame_mm
+	flame_instance.material_override = flame_mat
+	flame_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(flame_instance)
+	for i in 4:
+		var spot: Vector3 = spots[i]
+		flame_mm.set_instance_transform(i * 2, Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 1.0)), spot + Vector3(0.0, 1.62, 0.0)))
+		flame_mm.set_instance_color(i * 2, Color(1.0, 0.52, 0.16, 0.62))
+		flame_mm.set_instance_transform(i * 2 + 1, Transform3D(Basis.from_scale(Vector3(0.36, 0.55, 0.36)), spot + Vector3(0.0, 1.50, 0.0)))
+		flame_mm.set_instance_color(i * 2 + 1, Color(1.0, 0.95, 0.82, 0.85))
+	# Boss 王火光池（青紫 #b06bff α0.32）：地面 1 + 背后竖光 1，共 2 dc，仅 Boss 战显示。
+	boss_fire_pool = MeshInstance3D.new()
+	boss_fire_pool.name = "BossFirePool"
+	var boss_quad := QuadMesh.new()
+	boss_quad.size = Vector2(13.0, 13.0)
+	boss_fire_pool.mesh = boss_quad
+	var boss_mat := HsMeshKit.additive_quad_material(
+		Color(0.69, 0.42, 1.0, 0.26), HsMeshKit.glow_texture(64, 0.20, 2.3))
+	boss_fire_pool.material_override = boss_mat
+	boss_fire_pool.position = BOSS_SPAWN + Vector3(0.0, 0.04, 0.0)
+	boss_fire_pool.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+	boss_fire_pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	boss_fire_pool.visible = false
+	add_child(boss_fire_pool)
+	var pillar := MeshInstance3D.new()
+	pillar.name = "BossFirePillar"
+	var pillar_quad := QuadMesh.new()
+	pillar_quad.size = Vector2(4.2, 10.0)
+	pillar.mesh = pillar_quad
+	var pillar_mat := HsMeshKit.additive_quad_material(
+		Color(0.69, 0.42, 1.0, 0.20), HsMeshKit.glow_texture(64, 0.30, 2.6))
+	pillar.material_override = pillar_mat
+	pillar.position = BOSS_SPAWN + Vector3(0.0, 5.0, 0.4)
+	pillar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pillar.visible = false
+	add_child(pillar)
+	boss_fire_pillar = pillar
+
+
+func set_camera_fog(mode: String) -> void:
+	_camera_mode = mode
+	_apply_fog()
+
+
+func _apply_fog() -> void:
+	if environment == null:
+		return
+	if _boss_mood:
+		environment.fog_light_color = FOG_BOSS
+		environment.fog_density = FOG_DENSITY_BOSS
+		environment.ambient_light_color = Color(0.50, 0.44, 0.58)
+		environment.ambient_light_energy = 0.82
+	else:
+		environment.fog_light_color = FOG_CALM
+		environment.fog_density = FOG_DENSITY_TOP if _camera_mode == "top" else FOG_DENSITY_THIRD
+		environment.ambient_light_color = Color(0.50, 0.58, 0.64)
+		environment.ambient_light_energy = 0.88
+
+
 func _add_ember_particles(parent: Node3D, pos: Vector3, amount: int, size: float) -> void:
 	var particles := CPUParticles3D.new()
 	particles.amount = amount
@@ -548,17 +660,17 @@ func _build_ash() -> void:
 	add_child(ash)
 
 
+func is_boss_mood() -> bool:
+	return _boss_mood
+
+
 func set_boss_mood(active: bool) -> void:
 	_boss_mood = active
-	if environment != null:
-		if active:
-			environment.fog_light_color = Color(0.17, 0.11, 0.20)
-			environment.ambient_light_color = Color(0.58, 0.5, 0.66)
-			environment.ambient_light_energy = 0.82
-		else:
-			environment.fog_light_color = Color(0.17, 0.21, 0.23)
-			environment.ambient_light_color = Color(0.52, 0.60, 0.66)
-			environment.ambient_light_energy = 0.9
+	_apply_fog()
+	if is_instance_valid(boss_fire_pool):
+		boss_fire_pool.visible = active
+	if is_instance_valid(boss_fire_pillar):
+		boss_fire_pillar.visible = active
 
 
 func _process(delta: float) -> void:

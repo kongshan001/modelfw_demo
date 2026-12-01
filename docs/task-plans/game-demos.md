@@ -24,7 +24,7 @@
 - 验收: brief P0 参数逐项通过；画面不再「平/糊/廉价」；1280×720 Intel 30fps+；不改玩法规则
 - 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；参考帧不入库
 - 指派: game-artist worker（dispatcher）
-- 状态: queued（依赖已满足：T-20261201-007 done；先做 brief §7 的 48h 切片 S，再进 M/L）
+- 状态: running
 
 ## T-20261201-006 · 复刻「我的游戏正式上线了！」（B 站 BV1bNEy6pEtz）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/k6gvC15 → https://www.bilibili.com/video/BV1bNEy6pEtz）
@@ -59,7 +59,11 @@
 - 验收: 美术加权 ≥6.2；ΔL* 门槛、L* p90 50+、VFX 层数/刀光屏宽、UI 对比度/字号、dc 增量 ≤8；25% 缩略可辨玩家/精英/Boss
 - 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；依赖 T-004 相机锁定；参考帧不入库
 - 指派: game-artist worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-005/result.md
+- 验收（自测，非 AD 复评/非 QA 放行）: 剪影 IoU 0.233–0.578（≤0.60）；Boss 冠/肩 1.62×（≥1.6），Boss 5,997 tris（<12k）；战斗帧 L* p90 63.8/47.2/48.9、L*>75 4.85/3.93/3.99%、L*>80 3.24/2.95/3.03%、S>0.5 3.1/12.5/39.5%；ΔL* 玩家 +32.7/盾骸卫 +21.6/Boss 冠 +29.8；中位 27.4–30.1 略高于 16–24；UI 对比度 5.75–16.42:1、HUD 13.0%；74 敌 48.7 FPS/P95 26.38ms/dc 151、Boss 65.3/P95 21.12/dc 136、92 压测 dc 169 超预算；美术加权自评 6.4/10
+- 风险/交接: 2 个新 mob body plan 未做；静态 01 群怪帧 p90 40.3；Boss 近景身体 ΔL* -5.2（暗剪影）；Boss 体高被玩法锁 3.41×，与 brief 2.4–2.6× 玩家冲突；5 人盲测/3s HUD 查找待 QA；92 压测 dc/Boss P95 待 engineer
+- 结果文件: /Users/ks_128/.cc-connect/tasks/done/T-20261201-005/result.md
 
 ## T-20261201-003 · 复刻「AI & Three.js & 3D 每日精选 Top 20（第30期）」（B 站 BV1mF1ozBEeH）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/bE3nFr1 → https://www.bilibili.com/video/BV1mF1ozBEeH）
