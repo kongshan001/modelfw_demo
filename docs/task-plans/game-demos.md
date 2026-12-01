@@ -2,6 +2,30 @@
 
 ## 进行中
 
+## T-20261201-007 · 美术复评 + 整改 brief：灯湾旅店 vs 参考《梦境搁浅》（T-006 follow-up）
+- 线程: T-20261201-006（复刻《我的游戏正式上线了！》/ 灯湾旅店）
+- 父任务: T-20261201-006（done）
+- 类型: game-demo（美术独立复评 / 资产差距）
+- 目标: 用户贴本项目 `shots/02_patio.png` 反馈「这个美术资产效果不行」；对比参考视频与本项目 10 张截图，评审角色/场景/道具/材质/光照/色调/UI/风格一致性，量化资产与画面指标，找出「假/平/廉价感」根因，输出 P0–P2 整改 brief 与资产管线
+- 交付: `godot-launch-replica/docs/art-review/美术复评.md` + `美术整改brief.md` + 并排对比图；不实现
+- 约束: 客观评分+证据；参考帧仅本地研究不入库；不复制原作资产/UI/品牌；方案须原创/CC0 并记录许可
+- 指派: game-art-director worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-007/result.md
+- 关键数据: 角色 88–91px vs 参考 124–133px；场景 >L82 高光 9.9% vs 0.1–1.6%；同口径纯绿草地 30.8% vs 0.0–0.1%；环境贴图 0；环境 1 共享 unshaded 材质；烹饪面板 L>80 40.6% vs 1.4%；12px 徽章 1.82:1；dc 237–247 / P95 22.0–28.8ms
+- 备注: 3 张内部并排对比图已发飞书；参考帧只留 `/tmp/launch_art_frames/`，不入库；T-008 可按 S→M→L 执行
+
+## T-20261201-008 · 美术整改：灯湾旅店资产/光照/UI（T-006 follow-up）
+- 线程: T-20261201-006
+- 父任务: T-20261201-006（done）；依据: T-20261201-007 美术 brief；依赖: T-20261201-007
+- 类型: game-demo（美术资产/呈现整改）
+- 目标: 按美术复评 brief 实施 P0（及可行 P1）：资产/材质/光照/色调/UI/构图升级，消除「原型感」；before/after 同机位证据
+- 交付: 更新 `godot-launch-replica/`；`docs/art-review/` 量化与 before/after 截图 + 10s GIF/MP4；README/TECH/迭代记录/CREDITS；媒体发送
+- 验收: brief P0 参数逐项通过；画面不再「平/糊/廉价」；1280×720 Intel 30fps+；不改玩法规则
+- 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；参考帧不入库
+- 指派: game-artist worker（dispatcher）
+- 状态: queued（依赖已满足：T-20261201-007 done；先做 brief §7 的 48h 切片 S，再进 M/L）
+
 ## T-20261201-006 · 复刻「我的游戏正式上线了！」（B 站 BV1bNEy6pEtz）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/k6gvC15 → https://www.bilibili.com/video/BV1bNEy6pEtz）
 - 类型: game-demo（视频复刻）
@@ -11,6 +35,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
 - 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-006/result.md
+- 后续: T-20261201-007 美术复评 + T-20261201-008 美术整改（2026-12-01 用户贴本项目 `shots/02_patio.png` 反馈「这个美术资产效果不行」）
 
 ## T-20261201-004 · 玩法 P0 整改：2.5D 相机 + 割草密度 + 精英/Boss 可读性（T-014 follow-up）
 - 线程: T-20261130-014（复刻割草+类魂）
@@ -34,7 +59,7 @@
 - 验收: 美术加权 ≥6.2；ΔL* 门槛、L* p90 50+、VFX 层数/刀光屏宽、UI 对比度/字号、dc 增量 ≤8；25% 缩略可辨玩家/精英/Boss
 - 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；依赖 T-004 相机锁定；参考帧不入库
 - 指派: game-artist worker（dispatcher）
-- 状态: queued（depends_on T-20261201-004）
+- 状态: running
 
 ## T-20261201-003 · 复刻「AI & Three.js & 3D 每日精选 Top 20（第30期）」（B 站 BV1mF1ozBEeH）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/bE3nFr1 → https://www.bilibili.com/video/BV1mF1ozBEeH）
