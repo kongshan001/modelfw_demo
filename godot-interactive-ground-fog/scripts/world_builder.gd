@@ -34,17 +34,18 @@ func build() -> Dictionary:
 
 
 func _make_materials() -> void:
-	_mat_concrete = _mat(Color(0.46, 0.49, 0.47), 0.9)
-	_mat_concrete_dark = _mat(Color(0.30, 0.33, 0.32), 0.92)
-	_mat_teal = _mat(Color(0.20, 0.48, 0.44), 0.7)
-	_mat_cream = _mat(Color(0.78, 0.77, 0.68), 0.8)
-	_mat_rust = _mat(Color(0.48, 0.29, 0.18), 0.85)
-	_mat_dark = _mat(Color(0.09, 0.11, 0.11), 0.75)
-	_mat_glass = _mat(Color(0.05, 0.10, 0.12), 0.25, 0.4)
-	_mat_canopy = _mat(Color(0.13, 0.30, 0.24), 0.9)
-	_mat_trunk = _mat(Color(0.20, 0.16, 0.12), 0.95)
-	_mat_lamp = _emissive(Color(1.0, 0.72, 0.42), 2.4)
-	_mat_beacon = _emissive(Color(1.0, 0.42, 0.14), 3.0)
+	# T-015 方向 A：清晨高调雾港；反照率整体 ×1.35–1.6，去暗场高对比。
+	_mat_concrete = _mat(Color(0.62, 0.65, 0.61), 0.9)
+	_mat_concrete_dark = _mat(Color(0.44, 0.47, 0.45), 0.92)
+	_mat_teal = _mat(Color(0.28, 0.54, 0.50), 0.7)
+	_mat_cream = _mat(Color(0.84, 0.83, 0.74), 0.8)
+	_mat_rust = _mat(Color(0.54, 0.36, 0.24), 0.85)
+	_mat_dark = _mat(Color(0.16, 0.19, 0.19), 0.75)
+	_mat_glass = _mat(Color(0.10, 0.17, 0.19), 0.25, 0.4)
+	_mat_canopy = _mat(Color(0.24, 0.42, 0.33), 0.9)
+	_mat_trunk = _mat(Color(0.30, 0.25, 0.19), 0.95)
+	_mat_lamp = _emissive(Color(0.79, 0.58, 0.40), 1.8)
+	_mat_beacon = _emissive(Color(1.0, 0.50, 0.22), 2.2)
 
 
 func _mat(color: Color, rough: float, metallic := 0.0) -> StandardMaterial3D:
@@ -75,30 +76,34 @@ func _build_environment() -> void:
 	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.52, 0.56, 0.58)
-	env.ambient_light_energy = 0.85
+	# 本机 GL Compatibility 下直接光贡献≈0（见 docs/art-review/T-015 计划 §1），
+	# 高调化主要靠环境光；0.70×1.15 对应地面 L* 38–45 的目标。
+	env.ambient_light_color = Color(0.70, 0.74, 0.72)
+	env.ambient_light_energy = 1.22
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 1.15
+	env.tonemap_exposure = 1.02
 	env.glow_enabled = true
-	env.glow_intensity = 0.32
-	env.glow_bloom = 0.03
-	env.glow_hdr_threshold = 0.92
+	env.glow_intensity = 0.18
+	env.glow_bloom = 0.02
+	env.glow_hdr_threshold = 1.0
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
-	env.fog_light_color = Color(0.30, 0.36, 0.40)
-	env.fog_light_energy = 0.55
-	env.fog_density = 0.0014
-	env.fog_sky_affect = 0.12
+	# 远景空气透视：与体积雾同色系；薄板以上的远景仓库/吊机由它压低对比，
+	# 避免低机位出现“雾顶以上一条暗带”（P0-2）。密度按 30–50m 距离校准。
+	env.fog_light_color = Color(0.62, 0.68, 0.65)
+	env.fog_light_energy = 0.75
+	env.fog_density = 0.0045
+	env.fog_sky_affect = 0.25
 	var we := WorldEnvironment.new()
 	we.name = "WorldEnvironment"
 	we.environment = env
 	add_child(we)
 
 	var sun := DirectionalLight3D.new()
-	sun.name = "DuskSun"
-	sun.rotation_degrees = Vector3(-32.0, 208.0, 0.0)
-	sun.light_color = Color(1.0, 0.86, 0.72)
-	sun.light_energy = 1.7
+	sun.name = "MorningSun"
+	sun.rotation_degrees = Vector3(-38.0, 208.0, 0.0)
+	sun.light_color = Color(1.0, 0.94, 0.86)
+	sun.light_energy = 1.2
 	sun.shadow_enabled = false
 	add_child(sun)
 
@@ -239,8 +244,9 @@ func _build_lamps() -> void:
 		var light := OmniLight3D.new()
 		light.name = "LampLight%d" % i
 		light.position = base + Vector3(0.7, 5.9, 0.0)
-		light.light_color = Color(1.0, 0.72, 0.42)
-		light.light_energy = 1.35
+		# 去强暖黄：灯色 #E8C9A8；场景光 1.35→0.35（本机直接光≈0，主要影响编辑/其它驱动）。
+		light.light_color = Color(0.79, 0.58, 0.40)
+		light.light_energy = 0.35
 		light.omni_range = 15.0
 		light.shadow_enabled = false
 		group.add_child(light)
@@ -273,8 +279,8 @@ func _build_backdrop() -> void:
 	var group := Node3D.new()
 	group.name = "Backdrop"
 	add_child(group)
-	var far_mat := _mat(Color(0.20, 0.24, 0.24), 0.95)
-	var far_mat2 := _mat(Color(0.26, 0.30, 0.29), 0.95)
+	var far_mat := _mat(Color(0.36, 0.41, 0.40), 0.95)
+	var far_mat2 := _mat(Color(0.43, 0.48, 0.46), 0.95)
 	var stacks := [
 		[Vector3(9.0, 5.0, 6.0), Vector3(-40.0, 2.5, -34.0), far_mat],
 		[Vector3(7.0, 7.2, 5.0), Vector3(-30.0, 3.6, -37.0), far_mat2],

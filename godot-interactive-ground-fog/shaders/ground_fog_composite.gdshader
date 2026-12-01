@@ -20,7 +20,8 @@ float hash12(vec2 p) {
 }
 
 vec3 grade(vec3 col) {
-	col = mix(col, col * col * (3.0 - 2.0 * col), 0.07);
+	// T-015：对比增强 0.07→0.02，避免放大雾-地明度落差。
+	col = mix(col, col * col * (3.0 - 2.0 * col), 0.02);
 	return col;
 }
 
@@ -56,7 +57,7 @@ void fragment() {
 		if (u_view_mode == 3) {
 			col = fog.rgb;
 		}
-		col *= 1.0 - dot(UV - 0.5, UV - 0.5) * 0.20;
+		col *= 1.0 - dot(UV - 0.5, UV - 0.5) * 0.06;
 		out_col = final_color(grade(col), 1.5 / 255.0 * u_dither, frag);
 	}
 	COLOR = vec4(out_col, 1.0);

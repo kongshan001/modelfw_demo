@@ -25,7 +25,11 @@
 - 输入: `godot-interactive-ground-fog/docs/art-review/雾气整改brief.md`（2026-12-01 就绪；P0 参数/验收/S-M-L 见 brief）；先确认方向 A/B（A=高调清晨雾港，B=保留黄昏）
 - 约束: 不改玩法/交互规则（保留现有车+机器人+参数台）；原创；参考帧不入库；Godot 4.6 GL Compatibility
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued（depends_on T-20261201-014 done）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-015/result.md
+- 关键数据: P0-1 俯视 L* 60.6 / 乳白 92.7%；P0-2 08 前景 50.9、跨度 15.1、16px 步进 4.6；P0-3 远段 `#8A9796` ΔE1.8 H175.1°、雾-地 ΔL* 19.4；P0-4 车下保留 47%、回弹 1.05×/1.13×、尾流 ΔL* −3.9；性能中 50.4 FPS/P95 28.9ms（verify 44.7/30.5）、高 41–43；smoke 127 checks、headless/GPU 600 帧 0 ERROR
+- 关键发现: canvas sRGB 直出（雾色写显示色）；仿真 RT 也需 HDR-2D（尾流记忆 A 通道）；本机 GL 直接光≈0（ambient-only）；目标清薄替代每步乘性清薄
+- 未达成: 尾流视觉处于参考下沿（−3.9）；低机位仍有轻微横向明暗层（无 <L*30）
 
 ## T-20261201-013 · 复刻「空心脸错觉 + 蒙娜丽莎效应」交互 Demo（B 站 BV14j1QzpEF9）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/A91jboQ → https://www.bilibili.com/video/BV14j1QzpEF9）

@@ -54,6 +54,8 @@ func _run() -> void:
 	_check(_scene.world_viewport.size == Vector2i(1280, 720), "world viewport should be 1280x720")
 	_check(_scene.fog_viewport.size == Vector2i(640, 360), "fog RT should be 640x360 at medium")
 	_check(_scene.fog_viewport.use_hdr_2d, "fog RT must use HDR 2D for precise alpha (T)")
+	_check(fog_sim._sim_a.use_hdr_2d and fog_sim._sim_b.use_hdr_2d,
+			"sim ping-pong RTs must use HDR 2D for the wake-memory alpha")
 	_check(_scene.composite_material != null, "composite material missing")
 	_check(_scene.fog_material != null, "fog volume material missing")
 	_check(_scene.composite_material.get_shader_parameter("u_fog_rt") != null,
@@ -83,10 +85,13 @@ func _run() -> void:
 	_check(vol_shader.code.contains("u_steps"), "volume shader missing step count")
 	_check(vol_shader.code.contains("smoothstep"), "volume shader missing height profile")
 	_check(vol_shader.code.contains("exp(-sigma"), "volume shader missing Beer-Lambert")
+	_check(vol_shader.code.contains("u_extinction"), "volume shader missing u_extinction")
+	_check(vol_shader.code.contains("bayer4"), "volume shader missing stable Bayer dither")
 
 	# 参数默认值与范围夹取。
 	var params: Dictionary = _scene.get_params()
-	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind", "fog_color"]:
+	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind",
+			"extinction", "detail", "fog_color"]:
 		_check(params.has(key), "missing param " + key)
 	_scene.set_param("height", 99.0)
 	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
@@ -104,18 +109,32 @@ func _run() -> void:
 	_check(_near(float(_scene.get_params()["recovery"]), 1.5), "recovery should clamp to 1.5")
 	_scene.set_param("wind", 99.0)
 	_check(_near(float(_scene.get_params()["wind"]), 1.2), "wind should clamp to 1.2")
+	_scene.set_param("extinction", 9.0)
+	_check(_near(float(_scene.get_params()["extinction"]), 1.80), "extinction should clamp to 1.80")
+	_scene.set_param("extinction", 0.1)
+	_check(_near(float(_scene.get_params()["extinction"]), 0.40), "extinction should clamp to 0.40")
+	_scene.set_param("detail", 9.0)
+	_check(_near(float(_scene.get_params()["detail"]), 0.60), "detail should clamp to 0.60")
+	_scene.set_param("detail", -1.0)
+	_check(_near(float(_scene.get_params()["detail"]), 0.0), "detail should clamp to 0.0")
 	_scene.set_param("height", 3.1)
 	_scene.set_param("density", 1.05)
 	_scene.set_param("noise_scale", 1.8)
-	_scene.set_param("interact_radius", 4.2)
-	_scene.set_param("recovery", 0.22)
+	_scene.set_param("interact_radius", 2.8)
+	_scene.set_param("recovery", 0.24)
 	_scene.set_param("wind", 0.4)
+	_scene.set_param("extinction", 1.2)
+	_scene.set_param("detail", 0.4)
 	_check(_near(float(_scene.fog_material.get_shader_parameter("u_max_height")), 3.1),
 			"height should reach fog volume uniform")
 	_check(_near(float(_scene.fog_material.get_shader_parameter("u_density")), 1.05),
 			"density should reach fog volume uniform")
 	_check(_near(float(_scene.fog_material.get_shader_parameter("u_noise_scale")), 1.8),
 			"noise scale should reach fog volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_extinction")), 1.2),
+			"extinction should reach fog volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_detail_amount")), 0.4),
+			"detail should reach fog volume uniform")
 
 	# 恢复常数与回弹参考模型（与 fog_sim.gdshader 的 mix(density, base, rate*dt) 同式）。
 	_check(_near(FogSimScript.relaxation_alpha(0.5, 1.0 / 60.0), 0.5 / 60.0), "relax alpha formula wrong")
@@ -135,17 +154,24 @@ func _run() -> void:
 	_check(f2 > 0.4 and f2 < 0.6, "falloff at half radius should be ~0.5")
 	_check(f0 > f2 and f2 > f4, "falloff must be monotonic")
 
-	# CPU 参考：交互清雾 / 回弹（与 shader 的 falloff + clear + relax 同口径）。
+	# CPU 参考：交互清雾 / 回弹（T-015 目标清薄：保留 38–55%，不是黑洞）。
 	var grid := _make_grid(32, 0.55)
 	var center := Vector2i(16, 16)
-	_apply_mover_reference(grid, center, 4.0, 1.0, 60)
+	_apply_mover_reference(grid, center, 4.0, 0.35, 60)
 	var center_d: float = grid[center.y * 32 + center.x]
 	var edge_d: float = grid[(2) * 32 + 2]
+	var keep_frac := center_d / maxf(edge_d, 0.001)
+	_check(keep_frac >= 0.38 and keep_frac <= 0.55,
+			"mover should keep 38-55%% density, got %.3f" % keep_frac)
 	_check(center_d < edge_d - 0.20, "interaction should clear density at mover (%.3f vs %.3f)" % [
 			center_d, edge_d])
-	_relax_reference(grid, 0.55, 0.8, 240)
+	_relax_reference(grid, 0.55, 0.24, 600)
 	center_d = grid[center.y * 32 + center.x]
-	_check(absf(center_d - 0.55) < 0.06, "density should relax back to baseline (%.3f)" % center_d)
+	_check(absf(center_d - 0.55) < 0.05, "density should relax back to baseline (%.3f)" % center_d)
+	# 参考模型与运行时公式一致（静止强度下限 0.8 → clear=1.76）。
+	var keep_model := FogSimScript.mover_keep_fraction(1.76)
+	_check(keep_model > 0.40 and keep_model < 0.46,
+			"mover_keep_fraction(1.76) should be ~0.43, got %.3f" % keep_model)
 
 	# 旋涡生命周期。
 	fog_sim.reset_fog()
@@ -171,14 +197,15 @@ func _run() -> void:
 	# 质量档：RT 分辨率 / 步数 / 仿真频率。
 	_scene.set_quality(0)
 	_check(_scene.fog_viewport.size == Vector2i(480, 270), "low quality fog RT should be 480x270")
-	_check(int(_scene.get_render_state()["steps"]) == 10, "low quality steps should be 10")
+	_check(int(_scene.get_render_state()["steps"]) == 12, "low quality steps should be 12")
 	_check(_near(float(fog_sim.update_hz), 30.0), "low quality sim should run at 30 Hz")
 	_scene.set_quality(2)
-	_check(_scene.fog_viewport.size == Vector2i(640, 360), "high quality fog RT should be 640x360")
-	_check(int(_scene.get_render_state()["steps"]) == 26, "high quality steps should be 26")
+	_check(_scene.fog_viewport.size == Vector2i(720, 405), "high quality fog RT should be 720x405")
+	_check(int(_scene.get_render_state()["steps"]) == 32, "high quality steps should be 32")
 	_check(_near(float(fog_sim.update_hz), 60.0), "high quality sim should run at 60 Hz")
 	_scene.set_quality(1)
-	_check(int(_scene.get_render_state()["steps"]) == 18, "medium quality steps should be 18")
+	_check(_scene.fog_viewport.size == Vector2i(640, 360), "medium quality fog RT should be 640x360")
+	_check(int(_scene.get_render_state()["steps"]) == 24, "medium quality steps should be 24")
 
 	# 暂停 / 继续：仿真帧不应推进。
 	_scene.toggle_pause()
@@ -211,7 +238,8 @@ func _run() -> void:
 	# 视图模式与 HUD 接线。
 	_check(int(_scene.cycle_view_mode()) == 1, "view mode should cycle to density field")
 	_scene.set_view_mode(0)
-	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind"]:
+	for key in ["height", "density", "extinction", "noise_scale", "detail",
+			"interact_radius", "recovery", "wind"]:
 		_check(hud._sliders.has(key), "hud missing slider " + key)
 	_check(hud._quality_option.get_item_count() == 3, "quality option should have 3 items")
 	_check(hud._view_button != null and hud._pause_button != null and hud._reset_button != null,
@@ -264,12 +292,14 @@ func _make_grid(size: int, value: float) -> PackedFloat32Array:
 
 func _apply_mover_reference(grid: PackedFloat32Array, center: Vector2i, radius_m: float,
 		strength: float, steps: int) -> void:
-	# 与 fog_sim.gdshader 同口径：每步先按 falloff 清薄，再向基准密度回弹。
+	# 与 fog_sim.gdshader 同口径：目标清薄（保留 38–55%）+ 快速趋近 + 缓慢回弹。
 	const WORLD := 72.0
 	const BASE := 0.55
 	var size := 32
 	var cell_m := WORLD / float(size)
-	var relax := FogSimScript.relaxation_alpha(0.20, 1.0 / 60.0)
+	var relax := FogSimScript.relaxation_alpha(0.24, 1.0 / 60.0)
+	var approach := clampf((1.0 / 60.0) * 8.0, 0.0, 1.0)
+	var w_clear := maxf(strength, 0.8)
 	for i in steps:
 		for y in size:
 			for x in size:
@@ -278,7 +308,8 @@ func _apply_mover_reference(grid: PackedFloat32Array, center: Vector2i, radius_m
 				var d := sqrt(dx * dx + dy * dy)
 				var f := FogSimScript.interaction_falloff(d, radius_m)
 				var idx := y * size + x
-				grid[idx] *= 1.0 - clampf(f * strength * 1.15 * 0.92, 0.0, 0.92)
+				var keep := FogSimScript.mover_keep_fraction(f * w_clear * 2.2)
+				grid[idx] = lerpf(grid[idx], BASE * keep, approach)
 				grid[idx] = lerpf(grid[idx], BASE, relax)
 
 

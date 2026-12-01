@@ -151,7 +151,7 @@ func _build_ui() -> void:
 	_stats_label.size = Vector2(320.0, 20.0)
 	_stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_ui.add_child(_stats_label)
-	_state_label = _label("仿真 256² · 60 Hz · 16 步", 11, C_MUTED, _font_mono)
+	_state_label = _label("仿真 256² · 60 Hz · 24 步", 12, C_MUTED, _font_mono)
 	_state_label.position = Vector2(W - 338.0, 42.0)
 	_state_label.size = Vector2(320.0, 18.0)
 	_state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -186,14 +186,16 @@ func _build_ui() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
-	var tag := _label("实时 · 可拖动", 10, C_MUTED)
+	var tag := _label("实时 · 可拖动", 11, C_MUTED)
 	head.add_child(tag)
 
-	_add_slider("height", "雾高度", 0.4, 6.0, 0.1, 2.8, "m")
-	_add_slider("density", "密度", 0.10, 2.0, 0.01, 0.95, "")
-	_add_slider("noise_scale", "噪声尺度", 0.5, 3.5, 0.05, 1.6, "")
-	_add_slider("interact_radius", "交互半径", 0.6, 6.0, 0.1, 4.2, "m")
-	_add_slider("recovery", "恢复速度", 0.05, 1.5, 0.01, 0.20, "/s")
+	_add_slider("height", "雾高度", 0.4, 6.0, 0.1, 5.2, "m")
+	_add_slider("density", "密度", 0.10, 2.0, 0.01, 1.15, "")
+	_add_slider("extinction", "消光", 0.40, 1.80, 0.01, 0.75, "")
+	_add_slider("noise_scale", "噪声尺度", 0.5, 3.5, 0.05, 0.9, "")
+	_add_slider("detail", "细节量", 0.0, 0.60, 0.01, 0.30, "")
+	_add_slider("interact_radius", "交互半径", 0.6, 6.0, 0.1, 2.8, "m")
+	_add_slider("recovery", "恢复速度", 0.05, 1.5, 0.01, 0.24, "/s")
 	_add_slider("wind", "风强度", 0.0, 1.2, 0.01, 0.35, "")
 
 	var color_row := HBoxContainer.new()
@@ -203,7 +205,7 @@ func _build_ui() -> void:
 	color_row.add_child(color_label)
 	_color_button = ColorPickerButton.new()
 	_color_button.name = "FogColor"
-	_color_button.color = Color(0.62, 0.72, 0.78)
+	_color_button.color = Color(0.518, 0.573, 0.573)
 	_color_button.custom_minimum_size = Vector2(0.0, 26.0)
 	_color_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_color_button.edit_alpha = false
@@ -221,7 +223,7 @@ func _build_ui() -> void:
 	_quality_option.add_theme_font_override("font", _font_ui)
 	_quality_option.add_theme_font_size_override("font_size", 12)
 	for q in QUALITY_NAMES:
-		_quality_option.add_item("低 / 10 步" if q == "低" else ("中 / 18 步" if q == "中" else "高 / 26 步"))
+		_quality_option.add_item("低 / 12 步" if q == "低" else ("中 / 24 步" if q == "中" else "高 / 32 步"))
 	_quality_option.item_selected.connect(_on_quality_selected)
 	quality_row.add_child(_quality_option)
 
@@ -259,7 +261,7 @@ func _build_ui() -> void:
 	hide_btn.pressed.connect(func() -> void: set_panel_visible(false))
 	row2.add_child(hide_btn)
 
-	var footer := _label("车辆拨雾 → 尾流 / 旋涡 → 缓慢回弹基准噪声场", 10, C_MUTED)
+	var footer := _label("车辆拨雾 → 软暗槽 / 尾流 → 缓慢回弹基准噪声场", 11, C_MUTED)
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_panel_body.add_child(footer)
 
@@ -277,7 +279,7 @@ func _add_slider(key: String, title: String, min_v: float, max_v: float, step_v:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	_panel_body.add_child(row)
-	var lbl := _label(title, 12, C_MUTED)
+	var lbl := _label(title, 13, C_MUTED)
 	lbl.custom_minimum_size.x = 84.0
 	row.add_child(lbl)
 	var slider := HSlider.new()
@@ -302,7 +304,7 @@ func _add_slider(key: String, title: String, min_v: float, max_v: float, step_v:
 	slider.add_theme_stylebox_override("grabber_area", fill)
 	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
 	row.add_child(slider)
-	var value_lbl := _label(_format_value(value, suffix), 11, C_ACCENT, _font_mono)
+	var value_lbl := _label(_format_value(value, suffix), 12, C_ACCENT, _font_mono)
 	value_lbl.custom_minimum_size.x = 62.0
 	value_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(value_lbl)

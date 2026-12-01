@@ -1,15 +1,15 @@
 shader_type sky;
 
-// 原创黄昏天空：冷灰蓝顶、暖橙地平线、低太阳圆盘与薄云带。
-// 与贴地雾的冷暖对比是本 demo 的可读性核心。
+// 原创清晨雾港天空：灰绿高调、低对比、柔和云带（T-015 方向 A）。
+// 与乳白贴地雾同一明度区间，避免“暗场 + 白雾”的冲突。
 
-uniform vec3 top_color : source_color = vec3(0.10, 0.145, 0.175);
-uniform vec3 horizon_color : source_color = vec3(0.55, 0.52, 0.47);
-uniform vec3 ground_color : source_color = vec3(0.17, 0.18, 0.17);
-uniform vec3 sun_color : source_color = vec3(1.0, 0.62, 0.36);
-uniform vec3 sun_dir = vec3(-0.45, 0.12, 0.88);
-uniform float sun_size = 0.0018;
-uniform float cloud_amount = 0.22;
+uniform vec3 top_color : source_color = vec3(0.22, 0.30, 0.31);
+uniform vec3 horizon_color : source_color = vec3(0.46, 0.51, 0.48);
+uniform vec3 ground_color : source_color = vec3(0.36, 0.40, 0.38);
+uniform vec3 sun_color : source_color = vec3(1.0, 0.92, 0.78);
+uniform vec3 sun_dir = vec3(-0.45, 0.35, 0.82);
+uniform float sun_size = 0.0012;
+uniform float cloud_amount = 0.16;
 
 float hash21(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -36,9 +36,10 @@ void sky() {
 	col = mix(ground_color, col, smoothstep(-0.16, 0.015, h));
 
 	float sun_align = max(dot(d, normalize(sun_dir)), 0.0);
-	col += sun_color * pow(sun_align, 32.0) * 0.28;
-	col += sun_color * pow(sun_align, 6.0) * 0.10;
-	col = mix(col, sun_color * 1.6, smoothstep(1.0 - sun_size, 1.0, sun_align));
+	// P1-2：去光轴/强光晕，只留很弱的漫射方向感。
+	col += sun_color * pow(sun_align, 32.0) * 0.10;
+	col += sun_color * pow(sun_align, 6.0) * 0.05;
+	col = mix(col, sun_color * 1.5, smoothstep(1.0 - sun_size, 1.0, sun_align));
 
 	// 薄云带：投影到天顶平面上的两层噪声，贴近地平线更密。
 	vec2 cuv = d.xz / max(d.y + 0.18, 0.06);

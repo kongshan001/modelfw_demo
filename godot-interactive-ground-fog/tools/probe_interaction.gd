@@ -39,27 +39,31 @@ func _initialize() -> void:
 	_scene.set_player_pose(AWAY_WORLD, 0.0)
 	await create_timer(2.6).timeout
 	var baseline := await _sample(TEST_WORLD)
-	# 2) 玩家停在测试点，雾被拨开。
+	# 2) 玩家停在测试点，雾被拨开（目标：保留 38–60%，不是黑洞）。
 	_scene.set_player_pose(TEST_WORLD, 0.0)
 	await create_timer(1.6).timeout
 	var cleared := await _sample(TEST_WORLD)
-	# 3) 玩家离开，等待回弹。
+	# 3) 玩家离开：2.5s / 6.5s 两次采样回弹。
 	_scene.set_player_pose(AWAY_WORLD, 0.0)
-	await create_timer(4.5).timeout
-	var recovered := await _sample(TEST_WORLD)
+	await create_timer(2.5).timeout
+	var recovered_2p5 := await _sample(TEST_WORLD)
+	await create_timer(4.0).timeout
+	var recovered_6p5 := await _sample(TEST_WORLD)
 
-	var drop := baseline - cleared
-	var regain := recovered - cleared
-	var fraction := regain / maxf(drop, 0.0001)
-	print("INTERACTION baseline=%.3f cleared=%.3f recovered=%.3f drop=%.3f regain=%.3f fraction=%.2f"
-			% [baseline, cleared, recovered, drop, regain, fraction])
+	var cleared_ratio := cleared / maxf(baseline, 0.0001)
+	var regain_2p5 := recovered_2p5 / maxf(baseline, 0.0001)
+	var regain_6p5 := recovered_6p5 / maxf(baseline, 0.0001)
+	print("INTERACTION baseline=%.3f cleared=%.3f ratio_clear=%.2f recover2.5=%.3f (%.2fx) recover6.5=%.3f (%.2fx)"
+			% [baseline, cleared, cleared_ratio, recovered_2p5, regain_2p5,
+			recovered_6p5, regain_6p5])
 
-	if drop < 0.06:
-		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL density did not clear under the truck")
+	if cleared_ratio < 0.36 or cleared_ratio > 0.62:
+		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL truck should keep 38-60%% density (got %.2f)" % cleared_ratio)
 		quit(1)
 		return
-	if regain < 0.04 or fraction < 0.55:
-		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL density did not recover after the truck left")
+	if regain_2p5 < 0.70 or regain_6p5 < 0.85:
+		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL recovery below target (2.5s %.2f / 6.5s %.2f)"
+				% [regain_2p5, regain_6p5])
 		quit(1)
 		return
 
@@ -77,8 +81,8 @@ func _initialize() -> void:
 		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL mouse stir did not change density")
 		quit(1)
 		return
-	print("GROUND_FOG_INTERACTION_PROBE_OK cleared=%.3f recovered=%.3f fraction=%.2f stir=%.3f"
-			% [cleared, recovered, fraction, stirred])
+	print("GROUND_FOG_INTERACTION_PROBE_OK cleared=%.3f keep=%.2f recover2.5=%.2f recover6.5=%.2f stir=%.3f"
+			% [cleared, cleared_ratio, regain_2p5, regain_6p5, stirred])
 	quit(0)
 
 

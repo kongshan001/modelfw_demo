@@ -17,9 +17,9 @@ var paused := false
 var quality := 1
 var update_hz := 60.0
 
-var noise_scale := 1.6
+var noise_scale := 0.9
 var wind_strength := 0.35
-var recovery := 0.42
+var recovery := 0.24
 var interact_radius := 2.8
 
 var _sim_a: SubViewport
@@ -60,6 +60,9 @@ func _build_viewport(first: bool) -> void:
 	vp.disable_3d = true
 	vp.transparent_bg = false
 	vp.msaa_2d = Viewport.MSAA_DISABLED
+	# 关键（与雾体 RT 同源）：非 HDR 的 2D SubViewport 是 RGB10_A2，A 只有 2 bit。
+	# A 通道现在存尾流记忆，必须用 HDR 2D 才能平滑衰减（否则 0.667 永不下降）。
+	vp.use_hdr_2d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(vp)
 	var rect := ColorRect.new()
@@ -162,6 +165,12 @@ static func interaction_falloff(dist_m: float, radius_m: float) -> float:
 ## 回弹模型参考：每帧按 clamp(rate*dt, 0, 1) 向基准密度混合。
 static func relaxation_alpha(rate: float, dt: float) -> float:
 	return clampf(rate * dt, 0.0, 1.0)
+
+
+## 清薄目标：与 fog_sim.gdshader 的 1-0.72*(1-exp(-clear*0.9)) 同口径。
+## 返回车下保留的密度比例（0.38–1.0），用于 smoke 校验“软暗槽不是黑洞”。
+static func mover_keep_fraction(clear_sum: float) -> float:
+	return 1.0 - 0.72 * (1.0 - exp(-clear_sum * 0.9))
 
 
 func debug_update(dt: float) -> void:

@@ -43,8 +43,8 @@ func update(dt: float, snap := false) -> void:
 	var desired_look := Vector3.ZERO
 	match mode:
 		1:
-			# 高角度 3/4 俯视：既能看到 2.5D 密度场，又不被仓库屋顶遮挡。
-			desired_pos = tpos + Vector3(9.0, 15.5, 12.5)
+			# 高角度 3/4 hero：约 52° 俯角 / 24m 视距（brief P2-1）。
+			desired_pos = tpos + Vector3(9.0, 19.0, 12.0)
 			desired_look = tpos + Vector3(0.0, 0.7, 0.0)
 			camera.fov = 48.0
 		2:
@@ -52,10 +52,10 @@ func update(dt: float, snap := false) -> void:
 			desired_look = tpos + Vector3(0.0, 0.72, 0.0) + forward * 2.4
 			camera.fov = 62.0
 		3:
-			# 垂直俯视：看 2.5D 流场在场地上的投影；北朝上。
-			desired_pos = tpos + Vector3(0.0, 24.0, 0.02)
+			# 垂直俯视：看整场雾幕与尾流投影；北朝上。抬高到 27m 覆盖更大场坪。
+			desired_pos = tpos + Vector3(0.0, 27.0, 0.02)
 			desired_look = tpos + Vector3(0.0, 0.4, 0.0)
-			camera.fov = 46.0
+			camera.fov = 50.0
 		_:
 			desired_pos = tpos + Vector3(0.0, follow_height, 0.0) - forward * follow_distance
 			desired_look = tpos + Vector3(0.0, 1.05, 0.0) + forward * 2.2

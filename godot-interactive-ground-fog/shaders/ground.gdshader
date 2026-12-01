@@ -4,11 +4,12 @@ render_mode diffuse_lambert, specular_schlick_ggx;
 // 原创程序化堆场地面：混凝土板缝、沥青外圈、停车位与安全线、污渍与灯下微光。
 // 全部世界坐标生成，无贴图、无 UV 接缝。
 
-uniform vec3 concrete : source_color = vec3(0.37, 0.40, 0.39);
-uniform vec3 concrete_dark : source_color = vec3(0.27, 0.30, 0.29);
-uniform vec3 asphalt : source_color = vec3(0.13, 0.15, 0.15);
-uniform vec3 paint : source_color = vec3(0.76, 0.78, 0.70);
-uniform vec3 safety : source_color = vec3(0.78, 0.55, 0.20);
+// T-015 方向 A：地面反照率抬到目标 L* 38–45；标线降对比（#9FA9A4 附近）。
+uniform vec3 concrete : source_color = vec3(0.54, 0.57, 0.54);
+uniform vec3 concrete_dark : source_color = vec3(0.42, 0.45, 0.43);
+uniform vec3 asphalt : source_color = vec3(0.30, 0.33, 0.32);
+uniform vec3 paint : source_color = vec3(0.62, 0.65, 0.60);
+uniform vec3 safety : source_color = vec3(0.70, 0.52, 0.24);
 uniform vec2 apron_center = vec2(0.0, 2.0);
 uniform vec2 apron_half = vec2(20.0, 14.0);
 
@@ -86,20 +87,20 @@ void fragment() {
 	// 场边白线（双线）与四角安全漆。
 	float border = rect_border(ap, apron_half - vec2(0.6), 0.10);
 	float border2 = rect_border(ap, apron_half - vec2(1.0), 0.05);
-	col = mix(col, paint, border * 0.75 + border2 * 0.4);
+	col = mix(col, paint, border * 0.55 + border2 * 0.30);
 
 	// 东西向停车位：每 3.2m 一条短线 + 端头横线。
 	float bay_x = abs(fract((ap.x + 1.6) / 3.2 + 0.5) - 0.5) * 3.2;
 	float bays = (1.0 - smoothstep(0.06, 0.10, bay_x))
 			* step(abs(ap.y - 9.0), 4.0) * (1.0 - smoothstep(0.0, 0.06, outside));
 	float head_line = line_mask(ap.y, 12.6, 0.055) * (1.0 - smoothstep(0.0, 0.06, outside));
-	col = mix(col, paint, bays * 0.55 + head_line * 0.55);
+	col = mix(col, paint, bays * 0.42 + head_line * 0.42);
 
 	// 中央黄色安全线：两段虚线。
 	float dash = step(0.5, fract(p.y / 4.0));
 	float safety_line = line_mask(ap.x, 0.0, 0.07) * dash
 			* step(abs(ap.y), apron_half.y - 3.0) * (1.0 - smoothstep(0.0, 0.06, outside));
-	col = mix(col, safety, safety_line * 0.8);
+	col = mix(col, safety, safety_line * 0.6);
 
 	// 墙面/货箱落影的近似：沿场边压暗。
 	float edge_shade = 1.0 - smoothstep(apron_half.y - 4.0, apron_half.y - 0.2, abs(ap.y)) * 0.10;

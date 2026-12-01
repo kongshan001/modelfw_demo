@@ -17,25 +17,28 @@ uniform float u_aspect = 1.7778;
 uniform vec2 u_world_origin = vec2(-36.0, -36.0);
 uniform float u_world_size = 72.0;
 
-uniform float u_max_height = 2.8;
-uniform float u_density = 0.95;
-uniform float u_extinction = 0.40;
-uniform vec3 u_color_low : source_color = vec3(0.70, 0.78, 0.82);
-uniform vec3 u_color_high : source_color = vec3(0.92, 0.95, 0.96);
-uniform float u_color_lift = 0.09;
+uniform float u_max_height = 5.2;
+uniform float u_density = 1.15;
+uniform float u_extinction = 0.75;
+// 关键：GL Compatibility 的 canvas pass 按 sRGB 直出（实测 screen = scene_sRGB*T + scatter），
+// 因此这里写目标显示色 #8A9A97 / #AEB8B3，而不是线性值。
+uniform vec3 u_color_low : source_color = vec3(0.518, 0.573, 0.573);
+uniform vec3 u_color_high : source_color = vec3(0.518, 0.573, 0.573);
+uniform float u_color_lift = 0.0;
 
 uniform vec3 u_sun_dir = vec3(-0.45, 0.35, 0.82);
-uniform vec3 u_sun_color : source_color = vec3(1.0, 0.68, 0.42);
-uniform float u_sun_strength = 0.50;
+uniform vec3 u_sun_color : source_color = vec3(0.91, 0.82, 0.72);
+uniform float u_sun_strength = 0.02;
 uniform vec4 u_lamps[6];
 uniform int u_lamp_count = 0;
-uniform vec3 u_lamp_color : source_color = vec3(1.0, 0.66, 0.30);
-uniform float u_lamp_strength = 1.25;
+// 灯色目标 #E8C9A8（sRGB）；强度 1.25→0.10，只保留很弱的暖池。
+uniform vec3 u_lamp_color : source_color = vec3(0.91, 0.79, 0.66);
+uniform float u_lamp_strength = 0.10;
 
-uniform int u_steps = 18;
-uniform int u_detail = 2;
-uniform float u_detail_amount = 0.62;
-uniform float u_noise_scale = 1.6;
+uniform int u_steps = 24;
+uniform int u_detail = 1;
+uniform float u_detail_amount = 0.30;
+uniform float u_noise_scale = 0.9;
 uniform vec2 u_wind = vec2(0.62, 0.18);
 uniform float u_time = 0.0;
 uniform vec2 u_resolution = vec2(640.0, 360.0);
@@ -61,7 +64,7 @@ float vnoise(vec2 p) {
 }
 
 float detail_noise(vec3 p) {
-	vec2 q = p.xz * u_noise_scale * 0.62 + vec2(p.y * 1.15);
+	vec2 q = p.xz * u_noise_scale * 0.45 + vec2(p.y * 1.15);
 	q += u_wind * u_time * 0.045;
 	float n = 0.0;
 	float amp = 0.55;
@@ -72,13 +75,18 @@ float detail_noise(vec3 p) {
 	}
 	if (u_detail >= 2) {
 		n += vnoise(q) * amp;
-		q = q * 2.11 + vec2(1.7, 9.2);
-		amp *= 0.5;
-	}
-	if (u_detail >= 3) {
-		n += vnoise(q) * amp;
 	}
 	return n;
+}
+
+// 稳定 4×4 Bayer（无时间项）：半分辨率放大后仍是固定细纹，不会闪。
+float bayer2(vec2 a) {
+	a = floor(a);
+	return fract(a.x / 2.0 + a.y * a.y * 0.75);
+}
+
+float bayer4(vec2 a) {
+	return bayer2(0.5 * a) * 0.25 + bayer2(a);
 }
 
 void fragment() {
@@ -113,13 +121,25 @@ void fragment() {
 		} else {
 			int steps = clamp(u_steps, 6, 48);
 			float step_len = slab_len / float(steps);
-			// 半分辨率缓冲再进行双线性放大：逐像素抖动会放大成可见网点，
-			// 因此固定半步起点，让密度场自身的噪声负责细节。
-			float t = t_enter + step_len * 0.5;
+			// 稳定 4×4 Bayer 只打散积分量化；固定图案随半分辨率放大，不随时间闪烁。
+			float jitter = (bayer4(frag) - 0.5) * step_len * 0.7;
+			float t = t_enter + step_len * 0.5 + jitter;
 
 			float transmittance = 1.0;
 			vec3 scatter = vec3(0.0);
 			float phase = pow(max(dot(rd, u_sun_dir), 0.0), 7.0);
+
+			// 灯池在薄板内变化很小：整条射线只算一次（原为每步 × 每灯 exp）。
+			vec3 lamp_mid = ro + rd * (t_enter + slab_len * 0.5);
+			vec3 lamp_add = vec3(0.0);
+			for (int j = 0; j < 6; j++) {
+				if (j >= u_lamp_count) {
+					break;
+				}
+				vec3 dl = lamp_mid - u_lamps[j].xyz;
+				float glow = exp(-dot(dl, dl) * u_lamps[j].w);
+				lamp_add += u_lamp_color * glow * u_lamp_strength;
+			}
 
 			for (int i = 0; i < 48; i++) {
 				if (i >= steps || transmittance < 0.012) {
@@ -128,33 +148,28 @@ void fragment() {
 				vec3 p = ro + rd * t;
 				float h = clamp((p.y - y0) / (y1 - y0), 0.0, 1.0);
 				float profile = 1.0 - smoothstep(0.0, 1.0, h);
-				profile *= mix(1.0, 0.82, smoothstep(0.0, 0.08, h));
+				// 顶部 6% 柔化，避免低机位看到一条平直雾顶。
+				profile *= 1.0 - smoothstep(0.94, 1.0, h);
+				profile *= mix(1.0, 0.88, smoothstep(0.0, 0.08, h));
 
 				vec2 suv = (p.xz - u_world_origin) / u_world_size;
 				vec2 warp = vec2(0.0);
 				float dn = 0.0;
 				if (u_detail > 0) {
 					dn = detail_noise(p);
-					vec2 wob = vec2(detail_noise(p + vec3(11.3, 0.0, 4.7)),
-							detail_noise(p + vec3(-7.9, 0.0, 2.1))) - dn;
-					warp = wob * 0.020;
+					float dn2 = vnoise(p.xz * u_noise_scale * 0.72
+							+ vec2(p.y * 1.35) + vec2(-3.7, 5.1));
+					warp = (vec2(dn, dn2) - 0.5) * 0.012;
 				}
 				float density = texture(u_fog_tex, clamp(suv + warp, vec2(0.0015), vec2(0.9985))).b;
 				if (u_detail > 0) {
-					density *= mix(1.0, clamp(0.30 + 1.40 * dn, 0.0, 1.7), u_detail_amount);
+					density *= mix(1.0, clamp(0.35 + 1.30 * dn, 0.0, 1.7), u_detail_amount);
 				}
 				density = clamp(density * profile, 0.0, 1.6);
 
 				vec3 fog_col = mix(u_color_low, u_color_high, h) + vec3(u_color_lift);
 				fog_col += u_sun_color * phase * u_sun_strength;
-				for (int j = 0; j < 6; j++) {
-					if (j >= u_lamp_count) {
-						break;
-					}
-					vec3 dl = p - u_lamps[j].xyz;
-					float glow = exp(-dot(dl, dl) * u_lamps[j].w);
-					fog_col += u_lamp_color * glow * u_lamp_strength;
-				}
+				fog_col += lamp_add;
 
 				float sigma = density * u_density * u_extinction;
 				float step_t = exp(-sigma * step_len);
