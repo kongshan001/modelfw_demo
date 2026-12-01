@@ -7,27 +7,16 @@ Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻：俯视 2D 密
 
 ## 效果展示
 
-同一机位的雾前 / 雾后（真实 GPU 1280×720）：
-
-![雾前（仅场景）](docs/screenshots/01_fog_before.png)
-![雾后（2.5D 贴地雾）](docs/screenshots/02_fog_after.png)
-
-车后拨雾通道（左）→ 等待 6s 后回弹（右）：
-
-![拨开尾流](docs/screenshots/04_wake.png)
-![回弹](docs/screenshots/05_recovery.png)
-
-低机位穿雾 + 参数面板：
-
-![低机位雾中](docs/screenshots/08_wake_low.png)
-![参数面板](docs/screenshots/06_panel.png)
+![2.5D 贴地雾](docs/screenshots/02_fog_after.png)
+![车后拨雾通道](docs/screenshots/04_wake.png)
+![低机位穿雾](docs/screenshots/08_wake_low.png)
 
 10 秒演示（自动圆弧路线 + 三机位 + 鼠标拖拽）：
 
 ![10s 演示](docs/ground_fog_10s.gif)
 
 MP4：[`docs/ground_fog_10s.mp4`](docs/ground_fog_10s.mp4)（1280×720 / 30fps / 10s）
-更多截图：[`docs/screenshots/`](docs/screenshots/)（雾前、雾后、低机位、尾流、低角度、回弹、面板、2.5D 流场、3/4 尾流、垂直俯视）
+对比与更多截图：[`docs/screenshots/`](docs/screenshots/)（雾前/雾后同机位、6s 回弹、参数面板、2.5D 流场、3/4 尾流、垂直俯视）
 
 ## 玩法 / 操作
 
