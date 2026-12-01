@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Interactive Ground Fog — clean-room 2.5D advection fog study.
+; Original code, meshes, materials and procedural textures only.
+
+config_version=5
+
+[application]
+
+config/name="贴地交互雾 · Interactive Ground Fog"
+config/description="A clean-room Godot study of a 2.5D advection ground fog: top-down flow simulation, ping-pong textures, object vortices and a raymarched height volume."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.055, 0.075, 0.085, 1)

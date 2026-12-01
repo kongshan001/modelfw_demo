@@ -22,7 +22,11 @@
 - 交付: `godot-interactive-ground-fog/` 可运行 demo；`docs/原理拆解.md`（视频帧分析 + Unity→Godot 映射 + 管线图）；README/TECH/迭代记录/CREDITS；截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
 - 约束: 不复制视频代码/资产；开源参考须核许可；参考帧不入库；默认 Godot 4.6 GL Compatibility（视频为 Unity，做跨引擎映射并在 TECH 写例外）；1280×720，Intel 30fps+
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: `/Users/ks_128/.cc-connect/tasks/done/T-20261201-012/result.md`；项目 `godot-interactive-ground-fog/`（代码/原理拆解/TECH/迭代记录/CREDITS/11 张截图/10s MP4+GIF）
+- 关键数据: 原理=2.5D 平流雾（俯视双 RT 乒乓 + 反向追溯 + 高度带 raymarch + Beer–Lambert）；中档 46.1/38.7 FPS（P95 25.2/31.4ms，两次采样；Intel HD 6000 / 1280×720 / 共享负载）；低 69.4 / 场景 82.4；高 29.1（可选，如实记录）；smoke 111 checks；headless/GPU 600 帧 0 ERROR；GPU 读回拨雾 0.220→0.004→回弹 0.296、鼠标 0.248→0.009→0.218
+- 复用: `tech_refs=GT-R05（两段式 Viewport/GL 深度限制）+ GT-R02（value-noise 风格）`；`asset_ids=无`（全程序化原创，未用 game-assets）
+- 结论: 交付可交互 3D 贴地雾 demo；GL Compatibility 无屏幕深度，采用半分辨率 HDR-2D 雾体 RT + 全分辨率合成（修复非 HDR 2D SubViewport 的 2-bit alpha 网点）；2.5D 无法做上升烟柱（与参考视频一致），对象级遮挡为近似
 
 ## T-20261201-011 · 整改后独立美术复评（T-006 follow-up）
 - 线程: T-20261201-006（灯湾旅店）
@@ -68,7 +72,7 @@
 - 线程: T-20261201-006（复刻《我的游戏正式上线了！》/ 灯湾旅店）
 - 父任务: T-20261201-006（done）
 - 类型: game-demo（美术独立复评 / 资产差距）
-- 目标: 用户贴本项目 `shots/02_patio.png` 反馈「这个美术资产效果不行」；对比参考视频与本项目 10 张截图，评审角色/场景/道具/材质/光照/色调/UI/风格一致性，量化资产与画面指标，找出「假/平/廉价感」根因，输出 P0–P2 整改 brief 与资产管线
+- 目标: 用户贴本项目 `shots/02_patio.png` 反馈「这个美术资产效果不行」；对比参考视频与本项目 11 张截图，评审角色/场景/道具/材质/光照/色调/UI/风格一致性，量化资产与画面指标，找出「假/平/廉价感」根因，输出 P0–P2 整改 brief 与资产管线
 - 交付: `godot-launch-replica/docs/art-review/美术复评.md` + `美术整改brief.md` + 并排对比图；不实现
 - 约束: 客观评分+证据；参考帧仅本地研究不入库；不复制原作资产/UI/品牌；方案须原创/CC0 并记录许可
 - 指派: game-art-director worker（dispatcher）

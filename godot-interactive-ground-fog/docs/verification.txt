@@ -1,0 +1,110 @@
+贴地交互雾 · T-20261201-012 · 验收原始输出
+日期：2026-12-01
+机器：macOS / Intel(R) HD Graphics 6000 / OpenGL 4.1 INTEL-18.8.16 / GL Compatibility
+窗口：1280×720，垂直同步关，Engine.max_fps=0
+环境：共享机器，同时有其它任务 worker 运行；性能采样时 load average ≈ 3–5。
+
+== 1. 导入（headless editor）==
+$ godot --headless --path . --editor --quit
+grep -cE "SCRIPT ERROR|Parse Error" → 0
+
+== 2. headless smoke ==
+$ godot --headless --path . -s tools/smoke_ground_fog.gd
+GROUND_FOG_SMOKE_OK checks=111 shaders=6
+覆盖：项目/窗口设置、World/FogVolume 视口尺寸、HDR-2D、5+1 盏雾灯、6 个 shader 编译、
+参数夹取（6 个）、回弹参考模型、交互遮罩衰减、CPU 清雾/回弹参考、旋涡生命周期/上限/重置、
+mover 数（5）、质量档（RT/步数/仿真 Hz）、暂停/继续、相机三模式、视图循环、HUD 接线与隐藏、
+自动演示、set_player_pose。
+
+== 3. headless 600 帧 ==
+$ godot --headless --path . --quit-after 600
+日志仅 2 行（Godot 头 + 空行）；0 SCRIPT ERROR / 0 ERROR / 0 SHADER ERROR。
+
+== 4. 真实 GPU 600 帧 ==
+$ godot --path . --resolution 1280x720 --quit-after 600
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+日志无 SCRIPT ERROR / ERROR / SHADER ERROR。
+
+== 5. 首步仿真管线探针 ==
+$ godot --path . --resolution 1280x720 -s tools/probe_sim_pipeline.gd
+SIM_PROBE headless=false readback=true frame=231 mover_array=true prev_sampler=true
+SIM_PROBE density center base=0.501 pushed=0.093 recovered=0.483 edge base=0.492 pushed=0.492
+SIM_PIPELINE_PROBE_OK readback=true center_push_delta=-0.408 recovered=0.483
+
+$ godot --headless --path . -s tools/probe_sim_pipeline.gd
+SIM_PROBE headless=true readback=false frame=231 mover_array=true prev_sampler=true
+SIM_PIPELINE_PROBE_OK readback=false (headless dummy renderer, pixel checks skipped)
+
+结论：GL Compatibility 下双 SubViewport 乒乓、PackedVector4Array、反向追溯、交互清雾/回弹均可用；
+headless 仅缺像素读回，不影响逻辑验收。
+
+== 6. 真实 GPU 交互探针（直接读回 256² 仿真纹理）==
+$ godot --path . --resolution 1280x720 -s tools/probe_interaction.gd
+INTERACTION baseline=0.220 cleared=0.004 recovered=0.296 drop=0.216 regain=0.292 fraction=1.35
+STIR pre=0.248 stirred=0.009 recovered=0.218
+GROUND_FOG_INTERACTION_PROBE_OK cleared=0.004 recovered=0.296 fraction=1.35 stir=0.009
+
+说明：机器人停在四角、关闭自动演示；玩家先远离（基线），再停在测试点（拨开），再离开 4.5s（回弹）。
+鼠标搅动：持续注入 0.4s，4s 后回弹。
+
+== 7. 性能探针（1280×720，240 帧/档）==
+$ godot --path . --resolution 1280x720 -s tools/probe_ground_fog.gd
+GPU=Intel(R) HD Graphics 6000
+PROBE 中 fps=46.1 avg_ms=21.70 p95_ms=25.23 max_ms=38.61 dc=191 prims=7860
+PROBE 高 fps=29.1 avg_ms=34.37 p95_ms=40.86 max_ms=86.34 dc=141 prims=5966
+PROBE 低 fps=69.4 avg_ms=14.42 p95_ms=20.81 max_ms=48.49 dc=156 prims=6866
+PROBE 仅场景 fps=82.4 avg_ms=12.14 p95_ms=20.39 max_ms=22.24 dc=142 prims=6746
+PROBE 密度场 fps=79.8 avg_ms=12.53 p95_ms=20.63 max_ms=22.58 dc=134 prims=6220
+GROUND_FOG_SUMMARY medium_avg=46.1 medium_p95=25.2 high_avg=29.1 low_avg=69.4 scene_avg=82.4 density_avg=79.8
+GROUND_FOG_PROBE_OK quality=medium fps=46.1 p95=25.2ms dc=191 prims=7860
+
+口径：默认中档（640×360 fog RT / 18 步 / 60Hz 仿真 / HUD 开 / 自动演示）。
+高质量档在共享负载下 29.1 FPS，低于 30，作为可选画质档如实记录。
+低档（480×270 / 10 步 / 30Hz 仿真）69.4 FPS。
+DC 含 HUD；3D 本体约 80–90 dc。
+
+== 8. 截图（真实 GPU，1280×720）==
+$ godot --path . --resolution 1280x720 -s tools/screenshot_ground_fog.gd
+01_fog_before.png        雾前（view mode 2，仅场景）
+02_fog_after.png         雾后（同机位）
+03_inside_fog.png        低机位雾中
+04_wake.png              南北向穿场后的拨雾通道（跟随机位）
+08_wake_low.png          低角度贴近尾流
+04b_wake_pose.png        同一跟随机位（04 的稳定帧）
+05_recovery.png          等待 6s 后的回弹
+09_wake_overhead.png     高角度 3/4 尾流
+06_panel.png             参数面板（中档，FPS 46）
+07_flow_field.png        2.5D 密度/流速场（等密线 + 网格）
+10_topdown.png           相机模式 3 垂直俯视（雾层/尾流投影）
+11 张全部 1280×720；真实 GPU 渲染，非离屏合成示意。
+
+== 9. 媒体 ==
+$ ./tools/build_media.sh
+GROUND_FOG_CAPTURE_OK frames=300 fps=30 size=1280x720
+GROUND_FOG_MEDIA_OK
+docs/ground_fog_10s.mp4  duration=10.000000  size=2,694,227 B  (2.6 MB)
+docs/ground_fog_10s.gif  duration=10.000000  size=7,541,346 B  (7.2 MB)
+内容：0–3.6s 第三人称跟随；3.6–7.2s 高角度 3/4；7.2–10s 贴地低机位；
+1.8–2.9s 脚本化鼠标拖拽；四台机器人持续拨雾。
+
+== 10. 已知测试环境噪声 ==
+- 共享 macOS，Intel HD 6000；同一轮性能测试受其它 worker 影响，低/高分布有波动。
+- 早期全分辨率 raymarch 实验中档仅 34.5 FPS；半分辨率雾体 RT 后为 46.1 FPS（同负载）。
+- 高质量档 29.1 FPS 不再对外宣称 30+；默认中档满足 ≥30 FPS 目标。
+
+== 11. verify.sh 全量复跑（同日，负载更高时）==
+$ ./tools/verify.sh
+导入 0 错误；smoke 111 checks；headless/GPU 600 帧无错误；
+INTERACTION baseline=0.224 cleared=0.005 recovered=0.296 fraction=1.33；STIR 0.249→0.010→0.219；
+PROBE 中 fps=38.7 p95=31.42ms dc=154；高 26.1 / 43.74ms；低 60.3 / 22.22ms；仅场景 75.3；密度场 77.0；
+11 张截图 1280×720；MP4/GIF 各 10.000s；GROUND_FOG_VERIFY_OK。
+
+说明：复跑时共享机负载上升（load≈4.5–5），中档从 46.1 降至 38.7 FPS，但仍 ≥30；
+默认中档两次采样均通过门禁。高档两次均 <30，作为可选画质档，不对外宣称 30+。
+
+== 12. 最终构建复检（加入垂直俯视相机后）==
+- headless smoke：GROUND_FOG_SMOKE_OK checks=111 shaders=6
+- headless 600 帧：0 SCRIPT ERROR / 0 ERROR
+- 真实 GPU 600 帧：0 SCRIPT ERROR / 0 ERROR
+- 截图：11 张 1280×720（新增 10_topdown.png，相机模式 3 垂直俯视）
+- 说明：完整 verify.sh 已在加入俯视相机前跑通；相机模式为纯 CPU 变换，不涉及 shader/合成改动，最终构建按上述最小集复检。

@@ -1,0 +1,300 @@
+extends SceneTree
+
+# 无头验收：项目/视口/着色器编译、6 个参数范围、质量档、交互遮罩衰减、
+# 旋涡生命周期、回弹参考模型、车辆打包、暂停/重置、相机/视图、HUD 接线。
+# 末行必须为 GROUND_FOG_SMOKE_OK。
+# 用法：godot --headless --path godot-interactive-ground-fog -s tools/smoke_ground_fog.gd
+
+const FogSimScript = preload("res://scripts/fog_sim.gd")
+
+var _fails: Array[String] = []
+var _checks := 0
+var _scene
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _check(cond: bool, msg: String) -> void:
+	_checks += 1
+	if not cond:
+		_fails.append(msg)
+		printerr("FAIL: ", msg)
+
+
+func _near(a: float, b: float, eps := 0.001) -> bool:
+	return absf(a - b) <= eps
+
+
+func _run() -> void:
+	# 渲染器/窗口设置。
+	_check(ProjectSettings.get_setting("rendering/renderer/rendering_method") == "gl_compatibility",
+			"renderer should be gl_compatibility")
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_width")) == 1280,
+			"viewport width should be 1280")
+	_check(int(ProjectSettings.get_setting("display/window/size/viewport_height")) == 720,
+			"viewport height should be 720")
+
+	_scene = load("res://scenes/main.tscn").instantiate()
+	root.add_child(_scene)
+	await process_frame
+	await process_frame
+	await create_timer(0.35).timeout
+	await process_frame
+
+	var hud = _scene.get_hud()
+	var fog_sim = _scene.get_fog_sim()
+	var player = _scene.get_player()
+	var camera_rig = _scene.get_camera_rig()
+	_check(hud != null, "hud missing")
+	_check(fog_sim != null, "fog sim missing")
+	_check(player != null, "player missing")
+	_check(camera_rig != null, "camera rig missing")
+	_check(_scene.world_viewport.size == Vector2i(1280, 720), "world viewport should be 1280x720")
+	_check(_scene.fog_viewport.size == Vector2i(640, 360), "fog RT should be 640x360 at medium")
+	_check(_scene.fog_viewport.use_hdr_2d, "fog RT must use HDR 2D for precise alpha (T)")
+	_check(_scene.composite_material != null, "composite material missing")
+	_check(_scene.fog_material != null, "fog volume material missing")
+	_check(_scene.composite_material.get_shader_parameter("u_fog_rt") != null,
+			"composite must sample the fog RT")
+	_check(int(_scene.fog_material.get_shader_parameter("u_lamp_count")) == 5,
+			"fog lights should be 4 static + truck headlight")
+
+	# 着色器编译 + 代码检查（headless dummy renderer 仍会编译）。
+	var shader_paths := _find_shaders("res://shaders")
+	_check(shader_paths.size() >= 6, "expected at least 6 shaders, got %d" % shader_paths.size())
+	for path in shader_paths:
+		var shader := load(path) as Shader
+		_check(shader != null, "cannot load shader " + path)
+		if shader != null:
+			var uniforms := shader.get_shader_uniform_list()
+			_check(uniforms.size() > 0, "shader has no uniforms " + path)
+			_check(not shader.code.contains("hint_depth_texture"),
+					"shader must not depend on screen depth: " + path)
+			_check(not shader.code.contains("hint_screen_texture"),
+					"shader must not depend on screen texture: " + path)
+	var sim_shader := load("res://shaders/fog_sim.gdshader") as Shader
+	_check(sim_shader.code.contains("u_movers"), "sim shader missing u_movers")
+	_check(sim_shader.code.contains("u_vortices"), "sim shader missing u_vortices")
+	_check(sim_shader.code.contains("baseline_density"), "sim shader missing baseline field")
+	_check(sim_shader.code.contains("u_relax"), "sim shader missing recovery uniform")
+	var vol_shader := load("res://shaders/fog_volume.gdshader") as Shader
+	_check(vol_shader.code.contains("u_steps"), "volume shader missing step count")
+	_check(vol_shader.code.contains("smoothstep"), "volume shader missing height profile")
+	_check(vol_shader.code.contains("exp(-sigma"), "volume shader missing Beer-Lambert")
+
+	# 参数默认值与范围夹取。
+	var params: Dictionary = _scene.get_params()
+	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind", "fog_color"]:
+		_check(params.has(key), "missing param " + key)
+	_scene.set_param("height", 99.0)
+	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
+	_scene.set_param("height", 0.01)
+	_check(_near(float(_scene.get_params()["height"]), 0.4), "height should clamp to 0.4")
+	_scene.set_param("density", -3.0)
+	_check(_near(float(_scene.get_params()["density"]), 0.10), "density should clamp to 0.10")
+	_scene.set_param("density", 9.0)
+	_check(_near(float(_scene.get_params()["density"]), 2.0), "density should clamp to 2.0")
+	_scene.set_param("noise_scale", 99.0)
+	_check(_near(float(_scene.get_params()["noise_scale"]), 3.5), "noise should clamp to 3.5")
+	_scene.set_param("interact_radius", 0.01)
+	_check(_near(float(_scene.get_params()["interact_radius"]), 0.6), "radius should clamp to 0.6")
+	_scene.set_param("recovery", 99.0)
+	_check(_near(float(_scene.get_params()["recovery"]), 1.5), "recovery should clamp to 1.5")
+	_scene.set_param("wind", 99.0)
+	_check(_near(float(_scene.get_params()["wind"]), 1.2), "wind should clamp to 1.2")
+	_scene.set_param("height", 3.1)
+	_scene.set_param("density", 1.05)
+	_scene.set_param("noise_scale", 1.8)
+	_scene.set_param("interact_radius", 4.2)
+	_scene.set_param("recovery", 0.22)
+	_scene.set_param("wind", 0.4)
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_max_height")), 3.1),
+			"height should reach fog volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_density")), 1.05),
+			"density should reach fog volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_noise_scale")), 1.8),
+			"noise scale should reach fog volume uniform")
+
+	# 恢复常数与回弹参考模型（与 fog_sim.gdshader 的 mix(density, base, rate*dt) 同式）。
+	_check(_near(FogSimScript.relaxation_alpha(0.5, 1.0 / 60.0), 0.5 / 60.0), "relax alpha formula wrong")
+	# start=0、base=1：返回值即“已恢复比例”。
+	var fast := _recover_value(0.0, 1.0, 0.5, 360)
+	var slow := _recover_value(0.0, 1.0, 0.05, 360)
+	_check(fast > slow, "faster recovery should recover more")
+	_check(fast > 0.93, "recovery 0.5/s over 6 s should exceed 93%% (got %.3f)" % fast)
+	_check(slow < 0.50, "recovery 0.05/s over 6 s should stay below 50%% (got %.3f)" % slow)
+
+	# 交互遮罩：半径内推、半径外 0、单调衰减。
+	var f0: float = FogSimScript.interaction_falloff(0.0, 4.0)
+	var f2: float = FogSimScript.interaction_falloff(2.0, 4.0)
+	var f4: float = FogSimScript.interaction_falloff(4.0, 4.0)
+	_check(_near(f0, 1.0), "falloff at center should be 1")
+	_check(_near(f4, 0.0), "falloff at radius should be 0")
+	_check(f2 > 0.4 and f2 < 0.6, "falloff at half radius should be ~0.5")
+	_check(f0 > f2 and f2 > f4, "falloff must be monotonic")
+
+	# CPU 参考：交互清雾 / 回弹（与 shader 的 falloff + clear + relax 同口径）。
+	var grid := _make_grid(32, 0.55)
+	var center := Vector2i(16, 16)
+	_apply_mover_reference(grid, center, 4.0, 1.0, 60)
+	var center_d: float = grid[center.y * 32 + center.x]
+	var edge_d: float = grid[(2) * 32 + 2]
+	_check(center_d < edge_d - 0.20, "interaction should clear density at mover (%.3f vs %.3f)" % [
+			center_d, edge_d])
+	_relax_reference(grid, 0.55, 0.8, 240)
+	center_d = grid[center.y * 32 + center.x]
+	_check(absf(center_d - 0.55) < 0.06, "density should relax back to baseline (%.3f)" % center_d)
+
+	# 旋涡生命周期。
+	fog_sim.reset_fog()
+	fog_sim.spawn_vortex(Vector3(0.0, 0.0, 6.0), 2.0, 4.0)
+	_check(int(fog_sim.get_state()["vortex_count"]) == 1, "vortex should spawn")
+	fog_sim.debug_update(1.2)
+	_check(int(fog_sim.get_state()["vortex_count"]) == 1, "vortex should survive 1.2 s")
+	fog_sim.debug_update(1.6)
+	_check(int(fog_sim.get_state()["vortex_count"]) == 0, "vortex should expire after life")
+	for i in 12:
+		fog_sim.spawn_vortex(Vector3(float(i), 0.0, 2.0), 1.5, 3.0)
+	_check(int(fog_sim.get_state()["vortex_count"]) == 8, "vortex pool should cap at 8")
+	fog_sim.reset_fog()
+	_check(int(fog_sim.get_state()["vortex_count"]) == 0, "reset should clear vortices")
+	_check(int(fog_sim.get_state()["seed_steps"]) > 0, "reset should reseed the field")
+
+	# movers：玩家 + 4 台机器人。
+	await process_frame
+	var fs: Dictionary = fog_sim.get_state()
+	_check(int(fs["mover_count"]) == 5, "expected 5 movers, got %d" % int(fs["mover_count"]))
+	_check(_scene.get_bots().size() == 4, "expected 4 bots")
+
+	# 质量档：RT 分辨率 / 步数 / 仿真频率。
+	_scene.set_quality(0)
+	_check(_scene.fog_viewport.size == Vector2i(480, 270), "low quality fog RT should be 480x270")
+	_check(int(_scene.get_render_state()["steps"]) == 10, "low quality steps should be 10")
+	_check(_near(float(fog_sim.update_hz), 30.0), "low quality sim should run at 30 Hz")
+	_scene.set_quality(2)
+	_check(_scene.fog_viewport.size == Vector2i(640, 360), "high quality fog RT should be 640x360")
+	_check(int(_scene.get_render_state()["steps"]) == 26, "high quality steps should be 26")
+	_check(_near(float(fog_sim.update_hz), 60.0), "high quality sim should run at 60 Hz")
+	_scene.set_quality(1)
+	_check(int(_scene.get_render_state()["steps"]) == 18, "medium quality steps should be 18")
+
+	# 暂停 / 继续：仿真帧不应推进。
+	_scene.toggle_pause()
+	_check(_scene.is_paused(), "pause flag should be true")
+	var frame0 := int(fog_sim.get_state()["frame"])
+	for i in 12:
+		await process_frame
+	_check(int(fog_sim.get_state()["frame"]) == frame0, "paused sim should not advance")
+	_scene.toggle_pause()
+	for i in 8:
+		await process_frame
+	_check(int(fog_sim.get_state()["frame"]) > frame0, "sim should advance after unpause")
+
+	# 相机模式与位置。
+	_scene.set_camera_mode(1)
+	await process_frame
+	camera_rig.update(0.0, true)
+	var cam: Camera3D = camera_rig.camera
+	_check(cam.global_position.y > player.global_position.y + 10.0, "overhead camera should be high")
+	_scene.set_camera_mode(2)
+	camera_rig.update(0.0, true)
+	_check(cam.global_position.y < 2.0, "low camera should be near the fog layer")
+	_scene.set_camera_mode(3)
+	camera_rig.update(0.0, true)
+	_check(cam.global_position.y > 20.0, "top-down camera should be high and vertical")
+	_scene.set_camera_mode(0)
+	_check(int(_scene.cycle_camera()) == 1, "cycle camera should go 0 -> 1")
+	_scene.set_camera_mode(0)
+
+	# 视图模式与 HUD 接线。
+	_check(int(_scene.cycle_view_mode()) == 1, "view mode should cycle to density field")
+	_scene.set_view_mode(0)
+	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind"]:
+		_check(hud._sliders.has(key), "hud missing slider " + key)
+	_check(hud._quality_option.get_item_count() == 3, "quality option should have 3 items")
+	_check(hud._view_button != null and hud._pause_button != null and hud._reset_button != null,
+			"hud buttons missing")
+	hud.set_panel_visible(false)
+	_check(not hud.is_panel_visible(), "panel hide failed")
+	hud.set_panel_visible(true)
+	_check(hud.is_panel_visible(), "panel show failed")
+	hud.set_ui_visible(false)
+	_check(not hud.is_ui_visible(), "ui hide failed")
+	hud.set_ui_visible(true)
+	await create_timer(0.3).timeout
+	_check(hud._stats_label.text.length() > 5, "stats label should update")
+
+	# 自动演示与脚本驾驶 API 不影响结构。
+	_scene.set_auto_demo(true)
+	await create_timer(0.2).timeout
+	_check(bool(_scene.get_state()["auto_demo"]), "auto demo flag should be set")
+	_scene.set_auto_demo(false)
+	_scene.set_player_pose(Vector3(2.0, 0.0, 4.0), 0.7)
+	_check(_near(player.global_position.x, 2.0) and _near(player.global_position.z, 4.0),
+			"set_player_pose should move the truck")
+
+	if _fails.is_empty():
+		print("GROUND_FOG_SMOKE_OK checks=%d shaders=%d" % [_checks, shader_paths.size()])
+		quit(0)
+	else:
+		printerr("GROUND_FOG_SMOKE_FAIL checks=%d fails=%d" % [_checks, _fails.size()])
+		for f in _fails:
+			printerr(" - ", f)
+		quit(1)
+
+
+# ── 参考模型（与 shader 同式，仅用于 headless 验证，不参与运行时渲染）────────
+
+func _recover_value(start: float, base: float, rate: float, steps: int) -> float:
+	var v := start
+	var a := FogSimScript.relaxation_alpha(rate, 1.0 / 60.0)
+	for i in steps:
+		v = lerpf(v, base, a)
+	return v
+
+
+func _make_grid(size: int, value: float) -> PackedFloat32Array:
+	var g := PackedFloat32Array()
+	g.resize(size * size)
+	g.fill(value)
+	return g
+
+
+func _apply_mover_reference(grid: PackedFloat32Array, center: Vector2i, radius_m: float,
+		strength: float, steps: int) -> void:
+	# 与 fog_sim.gdshader 同口径：每步先按 falloff 清薄，再向基准密度回弹。
+	const WORLD := 72.0
+	const BASE := 0.55
+	var size := 32
+	var cell_m := WORLD / float(size)
+	var relax := FogSimScript.relaxation_alpha(0.20, 1.0 / 60.0)
+	for i in steps:
+		for y in size:
+			for x in size:
+				var dx := (float(x) - float(center.x)) * cell_m
+				var dy := (float(y) - float(center.y)) * cell_m
+				var d := sqrt(dx * dx + dy * dy)
+				var f := FogSimScript.interaction_falloff(d, radius_m)
+				var idx := y * size + x
+				grid[idx] *= 1.0 - clampf(f * strength * 1.15 * 0.92, 0.0, 0.92)
+				grid[idx] = lerpf(grid[idx], BASE, relax)
+
+
+func _relax_reference(grid: PackedFloat32Array, base: float, rate: float, steps: int) -> void:
+	var a := FogSimScript.relaxation_alpha(rate, 1.0 / 60.0)
+	for i in steps:
+		for j in grid.size():
+			grid[j] = lerpf(grid[j], base, a)
+
+
+func _find_shaders(dir: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for f in DirAccess.get_files_at(dir):
+		if f.get_extension() == "gdshader":
+			found.append(dir.path_join(f))
+	for sub in DirAccess.get_directories_at(dir):
+		if not sub.begins_with("."):
+			found.append_array(_find_shaders(dir.path_join(sub)))
+	return found
