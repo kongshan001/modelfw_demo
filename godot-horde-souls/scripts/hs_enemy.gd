@@ -4,6 +4,8 @@ extends CharacterBody3D
 # 精英与 Boss：盾骸卫 / 重骸 / 潮骸君王。
 # 共同规则：可读前摇（地面预警 + 武器发光 + HUD 提示）→ 命中帧 → 恢复；
 # 弹反造成长硬直并开放处决；精英与 Boss 共享攻击令牌，保证同一时刻只有一个重攻击。
+# 精英霸体：轻击不打断、不积累韧性；重击可打断前摇并积累韧性。
+# Break 架势条 0–100：重击 +15、完美闪避反击 +30；破防 3s 内受到伤害 +50%。
 # Boss 三阶段（100–66% / 66–33% / 33–0%），阶段切换带不可弹反的怒吼 AoE。
 
 signal died
@@ -57,6 +59,13 @@ const BOSS_SEQ_1 := ["boss_sweep", "boss_slam"]
 const BOSS_SEQ_2 := ["boss_sweep", "boss_shock", "boss_slam", "boss_sweep"]
 const BOSS_SEQ_3 := ["boss_combo", "boss_sweep", "boss_shock", "boss_dash", "boss_slam"]
 
+const BREAK_MAX := 100.0
+const BREAK_HEAVY_GAIN := 15.0
+const BREAK_PERFECT_DODGE_GAIN := 30.0
+const BREAK_DURATION := 3.0
+const BREAK_DAMAGE_MULT := 1.5
+const BREAK_DECAY := 2.5
+
 var game: HsGame
 var kind: Kind = Kind.SHIELD
 var state: State = State.SPAWN
@@ -75,6 +84,8 @@ var attack_index := 0
 var attack_cooldown := 0.0
 var stagger_time := 0.0
 var riposte_open := false
+var break_meter := 0.0
+var broken_time := 0.0
 var token_held := false
 var hits_landed := 0
 var _combo_left := 0
@@ -102,6 +113,9 @@ var _telegraph_disc_mat: StandardMaterial3D
 var _health_root: Node3D
 var _health_fill: MeshInstance3D
 var _health_fill_mat: StandardMaterial3D
+var _break_fill: MeshInstance3D
+var _break_fill_mat: StandardMaterial3D
+var _bar_width := 1.05
 var _name_label: Label3D
 var _current_anim := ""
 
@@ -115,19 +129,20 @@ func setup(enemy_kind: Kind, game_ref: HsGame) -> void:
 			max_hp = 180.0
 			max_poise = 70.0
 			move_speed = 2.15
-			_model_scale = 1.06
+			_model_scale = 2.3
 		Kind.HEAVY:
 			display_name = "重骸 · 裂地者"
 			max_hp = 220.0
 			max_poise = 92.0
 			move_speed = 1.8
-			_model_scale = 1.16
+			_model_scale = 2.7
 		Kind.BOSS:
 			display_name = "潮骸君王 · 渊牙"
 			max_hp = 560.0
 			max_poise = 145.0
 			move_speed = 2.05
-			_model_scale = 1.55
+			# 原 1.55 × 2.2 ≈ 3.41（玩法 P0-5：Boss 体积 ×2.2）
+			_model_scale = 3.41
 	hp = max_hp
 
 
@@ -136,10 +151,11 @@ func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 1
 	floor_snap_length = 0.3
+	var body_scale := _model_scale / (1.55 if kind == Kind.BOSS else (1.16 if kind == Kind.HEAVY else 1.06))
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.42 if kind != Kind.BOSS else 0.66
-	capsule.height = 1.75 if kind != Kind.BOSS else 2.75
+	capsule.radius = (0.42 if kind != Kind.BOSS else 0.66) * body_scale
+	capsule.height = (1.75 if kind != Kind.BOSS else 2.75) * body_scale
 	shape.shape = capsule
 	shape.position = Vector3(0.0, capsule.height * 0.5, 0.0)
 	add_child(shape)
@@ -147,7 +163,7 @@ func _ready() -> void:
 	_build_weapon()
 	_build_telegraph()
 	_build_health_bar()
-	HsMeshKit.blob_shadow(self, 1.8 if kind != Kind.BOSS else 2.8)
+	HsMeshKit.blob_shadow(self, (1.8 if kind != Kind.BOSS else 2.8) * body_scale)
 	state = State.SPAWN
 	state_time = 0.0
 	_spawn_offset = 1.6
@@ -289,13 +305,13 @@ func _build_weapon() -> void:
 	_weapon = Node3D.new()
 	_weapon.name = "EnemyWeapon"
 	add_child(_weapon)
-	var scale := 1.0
+	var scale := _model_scale
 	if kind == Kind.BOSS:
-		scale = 1.55
+		scale = _model_scale
 	elif kind == Kind.HEAVY:
-		scale = 1.2
+		scale = _model_scale * 1.03
 	else:
-		scale = 0.9
+		scale = _model_scale * 0.85
 	var steel := Color(0.5, 0.54, 0.55)
 	var ember := Color(1.0, 0.48, 0.16)
 	if kind == Kind.SHIELD:
@@ -335,6 +351,7 @@ func _build_weapon() -> void:
 	if kind == Kind.SHIELD:
 		var shield_root := Node3D.new()
 		shield_root.name = "TowerShield"
+		shield_root.scale = Vector3.ONE * (_model_scale / 1.06)
 		add_child(shield_root)
 		var disc := CylinderMesh.new()
 		disc.top_radius = 0.55
@@ -364,6 +381,8 @@ func _build_telegraph() -> void:
 	_telegraph_disc_mat.albedo_color = Color(1.0, 0.42, 0.2, 0.0)
 	_telegraph_disc_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_telegraph_disc_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	_telegraph_disc_mat.no_depth_test = true
+	_telegraph_disc_mat.render_priority = 2
 	_telegraph_disc.material_override = _telegraph_disc_mat
 	_telegraph_disc.rotation.x = -PI * 0.5
 	_telegraph_disc.position.y = 0.045
@@ -382,10 +401,12 @@ func _build_telegraph() -> void:
 func _build_health_bar() -> void:
 	_health_root = Node3D.new()
 	_health_root.name = "HealthBar"
-	_health_root.position = Vector3(0.0, 2.55 if kind != Kind.BOSS else 3.35, 0.0)
+	var bar_factor := clampf(_model_scale * 0.55, 1.0, 1.8)
+	_bar_width = 1.05 * bar_factor
+	_health_root.position = Vector3(0.0, 1.75 * _model_scale + 0.55, 0.0)
 	add_child(_health_root)
 	var back := QuadMesh.new()
-	back.size = Vector2(1.05, 0.11)
+	back.size = Vector2(_bar_width + 0.06, 0.11 * bar_factor + 0.05)
 	var back_mat := HsMeshKit.unshaded(Color(0.05, 0.06, 0.07, 0.85))
 	back_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	back_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -395,22 +416,35 @@ func _build_health_bar() -> void:
 	_health_fill_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_health_fill = MeshInstance3D.new()
 	var fill := QuadMesh.new()
-	fill.size = Vector2(1.0, 0.07)
+	fill.size = Vector2(_bar_width * 0.95, 0.07 * bar_factor)
 	_health_fill.mesh = fill
 	_health_fill.material_override = _health_fill_mat
 	_health_fill.position = Vector3(0.0, 0.0, 0.01)
 	_health_fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_health_root.add_child(_health_fill)
+	# Break 架势条：HP 条下方的细条，重击/完美闪避反击积累。
+	_break_fill_mat = HsMeshKit.unshaded(Color(0.36, 0.86, 0.9, 0.9), Color(0.2, 0.7, 0.8), 0.5)
+	_break_fill_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	_break_fill_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_break_fill = MeshInstance3D.new()
+	var break_quad := QuadMesh.new()
+	break_quad.size = Vector2(_bar_width * 0.95, 0.035 * bar_factor)
+	_break_fill.mesh = break_quad
+	_break_fill.material_override = _break_fill_mat
+	_break_fill.position = Vector3(0.0, -0.075 * bar_factor, 0.01)
+	_break_fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_break_fill.visible = false
+	_health_root.add_child(_break_fill)
 	var label := Label3D.new()
 	label.text = display_name
 	label.font = HsMeshKit.chinese_font()
 	label.font_size = 34
-	label.pixel_size = 0.0035
+	label.pixel_size = 0.010
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.modulate = Color(0.94, 0.91, 0.84)
 	label.outline_size = 8
 	label.outline_modulate = Color(0.03, 0.04, 0.05, 0.9)
-	label.position.y = 0.16
+	label.position.y = 0.2 * bar_factor
 	_name_label = label
 	_health_root.add_child(label)
 	if kind == Kind.BOSS:
@@ -423,6 +457,12 @@ func _physics_process(delta: float) -> void:
 	_flash_left = maxf(0.0, _flash_left - delta)
 	_update_flash()
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	if broken_time > 0.0:
+		broken_time = maxf(0.0, broken_time - delta)
+		if broken_time <= 0.0:
+			break_meter = 0.0
+	elif break_meter > 0.0:
+		break_meter = maxf(0.0, break_meter - BREAK_DECAY * delta)
 	if kind == Kind.BOSS:
 		_health_root.visible = false
 	match state:
@@ -741,31 +781,73 @@ func take_damage(damage: float, poise_damage: float, source_pos: Vector3, heavy:
 		_health_root.visible = false
 	if state == State.DEAD or state == State.SPAWN:
 		return {"damage": 0.0, "blocked": false, "killed": false}
+	var broken := broken_time > 0.0
 	var blocked := false
-	var actual := damage
+	var actual := damage * (BREAK_DAMAGE_MULT if broken else 1.0)
 	if kind == Kind.SHIELD and state != State.STAGGER:
 		var diff := source_pos - global_position
 		diff.y = 0.0
 		var forward := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y))
 		if diff.length() > 0.01 and forward.dot(diff.normalized()) > 0.05:
 			blocked = true
-			actual = damage * 0.12
+			actual = damage * 0.12 * (BREAK_DAMAGE_MULT if broken else 1.0)
 			poise_damage *= 0.25
 	hp -= actual
 	_flash_left = 0.13
-	poise += poise_damage
 	var killed := false
 	if hp <= 0.0:
 		hp = 0.0
 		_die()
-		killed = true
-	elif poise >= max_poise:
-		poise = 0.0
-		stagger(1.35 if kind != Kind.BOSS else 1.0)
-	else:
-		if kind == Kind.BOSS:
+		return {"damage": actual, "blocked": blocked, "killed": true}
+	if heavy:
+		add_break(BREAK_HEAVY_GAIN)
+	if kind == Kind.BOSS:
+		poise += poise_damage
+		if poise >= max_poise:
+			poise = 0.0
+			stagger(1.0)
+		else:
 			_check_phase()
+	else:
+		# 精英霸体：轻击不打断、不积累韧性；重击打断前摇并积累韧性。
+		if heavy:
+			poise += poise_damage
+			if state == State.WINDUP or state == State.STRIKE:
+				_interrupt_attack()
+			if poise >= max_poise and state != State.STAGGER:
+				poise = 0.0
+				stagger(0.9)
+	if break_meter >= BREAK_MAX and broken_time <= 0.0:
+		_trigger_break()
 	return {"damage": actual, "blocked": blocked, "killed": killed}
+
+
+func add_break(amount: float) -> void:
+	if state == State.DEAD or state == State.SPAWN or broken_time > 0.0:
+		return
+	break_meter = minf(BREAK_MAX, break_meter + amount)
+	if break_meter >= BREAK_MAX:
+		_trigger_break()
+
+
+func _trigger_break() -> void:
+	break_meter = BREAK_MAX
+	broken_time = BREAK_DURATION
+	stagger(BREAK_DURATION)
+	if game != null:
+		game.on_enemy_broken(self)
+
+
+func _interrupt_attack() -> void:
+	if state != State.WINDUP and state != State.STRIKE:
+		return
+	state = State.RECOVER
+	state_time = 0.0
+	attack_cooldown = _cooldown()
+	_hide_telegraph()
+	_release_token()
+	if _weapon_glow != null:
+		_weapon_glow.emission_energy_multiplier = 1.0
 
 
 func take_execute_damage() -> void:
@@ -938,13 +1020,25 @@ func _update_health_bar() -> void:
 		return
 	var ratio := clampf(hp / max_hp, 0.0, 1.0)
 	_health_fill.scale.x = maxf(0.001, ratio)
-	_health_fill.position.x = -0.5 * (1.0 - ratio)
-	if state == State.STAGGER:
+	_health_fill.position.x = -_bar_width * 0.475 * (1.0 - ratio)
+	if broken_time > 0.0:
+		_health_fill_mat.albedo_color = Color(0.95, 0.78, 0.4, 0.98)
+	elif state == State.STAGGER:
 		_health_fill_mat.albedo_color = Color(0.55, 0.9, 1.0, 0.98)
 	else:
 		_health_fill_mat.albedo_color = Color(0.9, 0.48, 0.26, 0.95)
+	var break_ratio := clampf(break_meter / BREAK_MAX, 0.0, 1.0)
+	_break_fill.visible = break_ratio > 0.01
+	_break_fill.scale.x = maxf(0.001, break_ratio)
+	_break_fill.position.x = -_bar_width * 0.475 * (1.0 - break_ratio)
+	_break_fill_mat.albedo_color = Color(0.95, 0.82, 0.42, 0.95) if broken_time > 0.0 else Color(0.36, 0.86, 0.9, 0.9)
 	if _name_label != null:
-		_name_label.text = display_name if state != State.STAGGER else "%s · 失衡" % display_name
+		if broken_time > 0.0:
+			_name_label.text = "%s · 破防" % display_name
+		elif state == State.STAGGER:
+			_name_label.text = "%s · 失衡" % display_name
+		else:
+			_name_label.text = display_name
 
 
 func _update_flash() -> void:

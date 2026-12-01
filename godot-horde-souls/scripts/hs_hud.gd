@@ -41,6 +41,7 @@ var _threat_left := 0.0
 var _threat_parryable := true
 var _parry_flash := 0.0
 var _hit_flash := 0.0
+var _perfect_flash := 0.0
 var _intro_left := 8.0
 
 
@@ -90,6 +91,10 @@ func flash_hit() -> void:
 	_hit_flash = 0.35
 
 
+func flash_perfect() -> void:
+	_perfect_flash = 0.32
+
+
 func clear_overlays() -> void:
 	_banner_left = 0.0
 	_banner_text = ""
@@ -108,6 +113,7 @@ func _process(delta: float) -> void:
 	_threat_left = maxf(0.0, _threat_left - delta)
 	_parry_flash = maxf(0.0, _parry_flash - delta)
 	_hit_flash = maxf(0.0, _hit_flash - delta)
+	_perfect_flash = maxf(0.0, _perfect_flash - delta)
 	if game != null and game.player != null:
 		var ratio := clampf(game.player.hp / HsPlayer.MAX_HP, 0.0, 1.0)
 		_hp_ghost = lerpf(_hp_ghost, ratio, clampf(delta * 3.0, 0.0, 1.0))
@@ -141,6 +147,7 @@ func _draw() -> void:
 	_draw_threat()
 	_draw_execute_prompt()
 	_draw_boss_bar()
+	_draw_damage_numbers()
 	_draw_banner()
 	_draw_toast()
 	_draw_controls()
@@ -285,9 +292,46 @@ func _draw_boss_bar() -> void:
 	_text(Vector2(rect.position.x, rect.position.y - 10.0), "潮骸君王 · 渊牙", 15, COL_CREAM)
 	_text(Vector2(rect.position.x + rect.size.x, rect.position.y - 10.0), "阶段 %d / 3" % game.boss_phase_display(), 12, COL_EMBER, HORIZONTAL_ALIGNMENT_RIGHT, 220.0)
 	for i in 3:
-		var center := Vector2(rect.position.x + rect.size.x * (0.33 * float(i) + 0.165), rect.position.y + rect.size.y + 9.0)
+		var center := Vector2(rect.position.x + rect.size.x * (0.33 * float(i) + 0.165), rect.position.y + rect.size.y + 8.0)
 		var active := (i + 1) <= game.boss_phase_display()
 		draw_circle(center, 3.0, COL_EMBER if active else Color(0.4, 0.36, 0.32, 0.8))
+	# Break 架势条 0–100
+	var break_rect := Rect2(rect.position.x, rect.position.y + rect.size.y + 15.0, rect.size.x, 6.0)
+	var break_ratio := clampf(boss.break_meter / HsEnemy.BREAK_MAX, 0.0, 1.0)
+	draw_rect(Rect2(break_rect.position - Vector2(1.0, 1.0), break_rect.size + Vector2(2.0, 2.0)), Color(0.02, 0.03, 0.04, 0.9))
+	draw_rect(break_rect, Color(0.12, 0.15, 0.16, 0.9))
+	var break_color := Color(0.95, 0.78, 0.4, 0.95) if boss.broken_time > 0.0 else Color(0.36, 0.86, 0.9, 0.95)
+	draw_rect(Rect2(break_rect.position, Vector2(break_rect.size.x * break_ratio, break_rect.size.y)), break_color)
+	var break_label := "架势 %d%%" % int(round(break_ratio * 100.0))
+	if boss.broken_time > 0.0:
+		break_label = "破防 %.1fs · 伤害 +50%%" % boss.broken_time
+	_text(Vector2(rect.position.x, break_rect.position.y + 16.0), break_label, 10, break_color, HORIZONTAL_ALIGNMENT_RIGHT, rect.size.x)
+
+
+func _draw_damage_numbers() -> void:
+	var camera := game.camera
+	if camera == null or game.fx == null:
+		return
+	var visible_count := 0
+	for i in HsFx.DAMAGE_POOL:
+		var life: float = game.fx.dn_life[i]
+		if life <= 0.0:
+			continue
+		var max_life: float = maxf(game.fx.dn_max_life[i], 0.01)
+		var t := clampf(life / max_life, 0.0, 1.0)
+		var world: Vector3 = game.fx.dn_pos[i] + Vector3.UP * (1.1 * (1.0 - t))
+		if camera.is_position_behind(world):
+			continue
+		var screen := camera.unproject_position(world) / maxf(hud_scale, 0.001)
+		var alpha := clampf(t / 0.28, 0.0, 1.0)
+		var size := 34 if game.fx.dn_crit[i] == 1 else 25
+		var color: Color = game.fx.dn_color[i]
+		color.a *= alpha
+		var text := str(game.fx.dn_value[i])
+		draw_string_outline(font_ui, screen + Vector2(-50.0, -6.0), text, HORIZONTAL_ALIGNMENT_CENTER, 100.0, size, 5, Color(0.02, 0.03, 0.04, 0.9 * alpha))
+		draw_string(font_ui, screen + Vector2(-50.0, -6.0), text, HORIZONTAL_ALIGNMENT_CENTER, 100.0, size, color)
+		visible_count += 1
+	game.fx.note_visible_damage_numbers(visible_count)
 
 
 func _draw_banner() -> void:
@@ -313,8 +357,8 @@ func _draw_toast() -> void:
 
 func _draw_controls() -> void:
 	var base := Vector2(24.0, 690.0)
-	_text(base, "WASD 移动 · 鼠标环绕 · Q/Tab 锁定 · Shift 冲刺", 10, Color(COL_MUTED.r, COL_MUTED.g, COL_MUTED.b, 0.9))
-	_text(base + Vector2(0.0, 15.0), "左键 轻击三连 · F 重击 · 右键 举盾/弹反 · 空格 翻滚 · E 处决 · H 余烬 · R 重试 · Esc 暂停", 10, Color(COL_MUTED.r, COL_MUTED.g, COL_MUTED.b, 0.75))
+	_text(base, "WASD 移动 · 鼠标环绕 · V 切换 2.5D/三人称 · Q/Tab 锁定 · Shift 冲刺", 10, Color(COL_MUTED.r, COL_MUTED.g, COL_MUTED.b, 0.9))
+	_text(base + Vector2(0.0, 15.0), "左键 四段轻击（末段回旋斩）· F 重击 · 右键 举盾/弹反 · 空格 翻滚 · E 处决 · H 余烬 · R 重试 · Esc 暂停", 10, Color(COL_MUTED.r, COL_MUTED.g, COL_MUTED.b, 0.75))
 
 
 func _draw_intro() -> void:
@@ -344,6 +388,10 @@ func _draw_flash() -> void:
 	if _hit_flash > 0.0:
 		var a2 := clampf(_hit_flash / 0.35, 0.0, 1.0)
 		draw_rect(Rect2(0.0, 0.0, W, H), Color(0.6, 0.05, 0.05, 0.2 * a2))
+	if _perfect_flash > 0.0:
+		var a3 := clampf(_perfect_flash / 0.32, 0.0, 1.0)
+		draw_rect(Rect2(0.0, 0.0, W, H), Color(0.25, 0.9, 0.82, 0.08 * a3))
+		draw_arc(Vector2(W * 0.5, H * 0.5), 170.0 * (1.5 - a3), 0.0, TAU, 56, Color(0.5, 0.95, 0.9, 0.55 * a3), 2.0)
 
 
 func _draw_death() -> void:
@@ -362,8 +410,9 @@ func _draw_victory() -> void:
 		"击杀 %d" % game.total_kills,
 		"陨落 %d" % game.deaths,
 		"弹反 %d" % game.player.parry_success_count,
-		"闪避 %d" % game.player.dodge_success_count,
+		"完美闪避 %d" % game.player.perfect_dodge_count,
 		"处决 %d" % game.player.executions,
+		"破防 %d" % game.break_count,
 	]
 	for i in stats.size():
 		var col := i % 2

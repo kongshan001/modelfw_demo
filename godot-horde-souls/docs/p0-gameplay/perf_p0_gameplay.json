@@ -1,0 +1,50 @@
+{
+  "api": "4.1 INTEL-18.8.16",
+  "boss": {
+    "avg_fps": 80.3863604817323,
+    "draw_calls": 93,
+    "enemies": 1,
+    "frames": 483,
+    "objects": 279,
+    "p95_fps": 59.3225366316664,
+    "p95_ms": 16.857,
+    "p99_ms": 21.063,
+    "primitives": 37110,
+    "seconds": 6.008482
+  },
+  "camera": "2.5D orthographic size=16.5, pitch -55deg",
+  "dc_pass_150": true,
+  "device": "Intel(R) Core(TM) i7-5650U CPU @ 2.20GHz",
+  "loadavg": "{ 6.53 7.55 8.43 }",
+  "max_fps": 0,
+  "note": "real window; frames sampled over 8s/6s after 60-frame warmup; HUD visible; topdown rig",
+  "p95_pass_33_3ms": true,
+  "peak_enemies": 92,
+  "renderer": "Intel(R) HD Graphics 6000",
+  "resolution": "1280x720",
+  "stress_92": {
+    "avg_fps": 53.9512280898068,
+    "draw_calls": 115,
+    "enemies": 92,
+    "frames": 324,
+    "objects": 293,
+    "p95_fps": 44.8994252873563,
+    "p95_ms": 22.272,
+    "p99_ms": 31.279,
+    "primitives": 76423,
+    "seconds": 6.005424
+  },
+  "vsync": "disabled",
+  "wave3_peak": {
+    "avg_fps": 62.1424392055401,
+    "draw_calls": 107,
+    "enemies": 74,
+    "frames": 498,
+    "objects": 276,
+    "p95_fps": 48.5154279060741,
+    "p95_ms": 20.612,
+    "p99_ms": 25.225,
+    "primitives": 64123,
+    "seconds": 8.013847
+  }
+}

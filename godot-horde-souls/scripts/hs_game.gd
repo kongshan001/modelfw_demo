@@ -2,23 +2,43 @@ class_name HsGame
 extends Node3D
 
 # 《灰潮 · 断锋》主控：三波潮骸割草 → 精英 → 潮骸君王三阶段。
-# 镜头为第三人称 SpringArm 环绕；锁定 Q/Tab；轻重击/格挡/弹反/翻滚/处决与精力管理。
+# 默认 2.5D 斜俯视（正交近似，V 可切回第三人称）；锁定 Q/Tab；
+# 轻重击四段/格挡/弹反/翻滚/完美闪避/处决与精力管理。
 # 原创名称/关卡/UI/程序化资产；角色为 KayKit CC0（CREDITS.md）。
 
 enum RunState { WAVE, BOSS, DEAD, VICTORY }
+enum CameraMode { TOPDOWN, THIRD_PERSON }
 
+# 每波 = 一段持续压力 + 清场：initial 只决定开场密度，target 是持续补位上限，
+# duration 是刷怪时长；清空后进入下一波。5 分钟局总击杀目标 ≥1200。
 const WAVE_SETUP := [
-	{"husks": 14, "elites": [], "radius_min": 9.5, "radius_max": 13.0},
-	{"husks": 16, "elites": ["shield"], "radius_min": 9.5, "radius_max": 13.5},
-	{"husks": 20, "elites": ["shield", "heavy"], "radius_min": 9.5, "radius_max": 14.0},
+	{"initial": 40, "target": 52, "duration": 90.0, "cluster_min": 8, "cluster_max": 12, "elites": [], "radius_min": 4.5, "radius_max": 8.5},
+	{"initial": 44, "target": 62, "duration": 100.0, "cluster_min": 9, "cluster_max": 12, "elites": ["shield"], "radius_min": 4.5, "radius_max": 8.5},
+	{"initial": 48, "target": 72, "duration": 110.0, "cluster_min": 10, "cluster_max": 12, "elites": ["shield", "heavy"], "radius_min": 4.5, "radius_max": 8.5},
 ]
+const SPAWN_INTERVAL := 0.9
+const SPAWN_EDGE_MIN := 6.5
+const SPAWN_EDGE_MAX := 9.5
 const WAVE_CLEAR_DELAY := 2.6
 const DEATH_RESPAWN_TIME := 3.0
 const BOSS_VICTORY_DELAY := 2.2
-const CAMERA_DISTANCE := 6.3
-const CAMERA_PITCH := -0.44
 const CAMERA_SENSITIVITY := 0.0028
+const TOP_CAMERA_DISTANCE := 15.0
+const TOP_CAMERA_PITCH := -0.96
+const TOP_CAMERA_SIZE := 16.5
+const TOP_CAMERA_SIZE_BOSS := 21.0
+const TOP_PIVOT_HEIGHT := 0.9
+const THIRD_CAMERA_DISTANCE := 6.3
+const THIRD_CAMERA_PITCH := -0.44
+const THIRD_CAMERA_FOV := 66.0
+const THIRD_PIVOT_HEIGHT := 1.62
+const FINISHER_DURATION := 2.6
+const TOP_LOOKAHEAD := 0.3
+const BOSS_LOOKAHEAD := 3.5
+const SLOW_MOTION_SCALE := 0.35
+const SLOW_MOTION_PERFECT := 0.5
 const AUTOPLAY_LIMIT := 480.0
+const KPI_SECONDS := 300.0
 
 var player: HsPlayer
 var horde: HsHorde
@@ -31,14 +51,17 @@ var cam_yaw_node: Node3D
 var spring: SpringArm3D
 
 var run_state: RunState = RunState.WAVE
+var camera_mode: CameraMode = CameraMode.TOPDOWN
 var paused := false
 var capture_mode := false
 var autoplay := false
 var hold_mode := false
 var hitstop_enabled := true
+var spawner_enabled := true
 var wave_index := 0
 var checkpoint_wave := 0
 var wave_clear_left := 0.0
+var wave_time_left := 0.0
 var death_timer := 0.0
 var victory_timer := -1.0
 var run_time := 0.0
@@ -50,14 +73,30 @@ var attack_token: HsEnemy = null
 var enemies: Array[HsEnemy] = []
 var boss: HsEnemy = null
 var boss_phase_seen := 1
+var autoplay_peak_alive := 0
+var autoplay_peak_visible := 0
+var autoplay_swing_hits: Array[int] = []
+var break_count := 0
+var autoplay_perfect_dodges := 0
 
 var _mob_lock: Node3D
 var _rng := RandomNumberGenerator.new()
 var _cam_yaw := 0.0
-var _cam_pitch := CAMERA_PITCH
+var _cam_pitch := TOP_CAMERA_PITCH
 var _shake := 0.0
 var _shake_time := 0.0
 var _hitstop_until_ms := 0
+var _slowmo_until_ms := 0
+var _base_time_scale := 1.0
+var _spawn_accumulator := 0.0
+var _wave_end_announced := false
+var _kpi_sample_t := 0.0
+var _kpi_300_logged := false
+var _finisher_left := 0.0
+var _finisher_active := false
+var _finisher_saved_mode: CameraMode = CameraMode.TOPDOWN
+var _bot_mob_block_left := 0.0
+var _bot_mob_block_cd := 0.0
 var _film_camera := false
 var _film_pos := Vector3.ZERO
 var _film_look := Vector3.ZERO
@@ -84,6 +123,7 @@ func _ready() -> void:
 	_rng.seed = 20261130
 	autoplay = OS.get_cmdline_user_args().has("--autoplay")
 	if autoplay and OS.get_cmdline_user_args().has("--autoplay-fast"):
+		_base_time_scale = 2.5
 		Engine.time_scale = 2.5
 	_setup_input()
 	_build_world()
@@ -123,6 +163,7 @@ func _setup_input() -> void:
 	_key("restart", KEY_R)
 	_key("pause", KEY_ESCAPE)
 	_key("pause", KEY_P)
+	_key("camera_mode", KEY_V)
 	_mouse("attack", MOUSE_BUTTON_LEFT)
 	_mouse("block", MOUSE_BUTTON_RIGHT)
 	_mouse("lock_on", MOUSE_BUTTON_MIDDLE)
@@ -181,14 +222,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not capture_mode:
 		_cam_yaw -= (event as InputEventMouseMotion).relative.x * CAMERA_SENSITIVITY
-		_cam_pitch = clampf(_cam_pitch - (event as InputEventMouseMotion).relative.y * 0.0022, -0.95, -0.06)
+		if camera_mode == CameraMode.THIRD_PERSON:
+			_cam_pitch = clampf(_cam_pitch - (event as InputEventMouseMotion).relative.y * 0.0022, -0.95, -0.06)
 		get_viewport().set_input_as_handled()
 		return
 	if run_state != RunState.WAVE and run_state != RunState.BOSS:
 		return
 	if run_state == RunState.DEAD:
 		return
-	if event.is_action_pressed("lock_on"):
+	if event.is_action_pressed("camera_mode"):
+		toggle_camera_mode()
+	elif event.is_action_pressed("lock_on"):
 		toggle_lock()
 	elif event.is_action_pressed("attack"):
 		player.request_attack()
@@ -267,23 +311,25 @@ func _build_camera() -> void:
 	cam_pivot.name = "CameraPivot"
 	cam_pivot.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(cam_pivot)
-	cam_pivot.global_position = player.global_position + Vector3.UP * 1.62
+	cam_pivot.global_position = player.global_position + Vector3.UP * TOP_PIVOT_HEIGHT
 	cam_yaw_node = Node3D.new()
 	cam_yaw_node.name = "CameraYaw"
 	cam_pivot.add_child(cam_yaw_node)
 	spring = SpringArm3D.new()
 	spring.name = "SpringArm3D"
-	spring.spring_length = CAMERA_DISTANCE
+	spring.spring_length = TOP_CAMERA_DISTANCE
 	spring.margin = 0.24
-	spring.collision_mask = 1
+	spring.collision_mask = 0
 	spring.rotation.x = _cam_pitch
 	cam_yaw_node.add_child(spring)
 	spring.add_excluded_object(player.get_rid())
 	camera = Camera3D.new()
 	camera.name = "Camera3D"
-	camera.fov = 66.0
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = TOP_CAMERA_SIZE
+	camera.fov = THIRD_CAMERA_FOV
 	camera.near = 0.08
-	camera.far = 180.0
+	camera.far = 220.0
 	camera.current = true
 	spring.add_child(camera)
 
@@ -303,6 +349,8 @@ func _begin_wave(index: int, revive: bool) -> void:
 	wave_index = clampi(index, 0, 2)
 	checkpoint_wave = wave_index
 	run_state = RunState.WAVE
+	if camera_mode == CameraMode.TOPDOWN and camera != null:
+		camera.size = TOP_CAMERA_SIZE
 	wave_clear_left = 0.0
 	victory_timer = -1.0
 	death_timer = 0.0
@@ -314,19 +362,30 @@ func _begin_wave(index: int, revive: bool) -> void:
 		player.revive_full(HsLevel.PLAYER_SPAWN, 0.0)
 	player.lock_target = null
 	var setup: Dictionary = WAVE_SETUP[wave_index]
-	var husks := int(setup["husks"])
+	var initial := int(setup["initial"])
 	var radius_min := float(setup["radius_min"])
 	var radius_max := float(setup["radius_max"])
-	var center := Vector3(0.0, 0.05, -2.0)
-	horde.spawn_batch(husks, center, radius_min, radius_max, wave_index)
+	# 开场簇贴着玩家前方 1.5m 生成，保证 2.5D 视野内立即有可读的 40+ 敌。
+	var center := player.global_position - player.get_facing() * 1.5
+	center.y = 0.05
+	var flat_center := Vector2(center.x, center.z)
+	var center_limit := HsHorde.ARENA_LIMIT - 2.0
+	if flat_center.length() > center_limit:
+		flat_center = flat_center.normalized() * center_limit
+		center.x = flat_center.x
+		center.z = flat_center.y
+	horde.spawn_batch(initial, center, radius_min, radius_max, wave_index)
 	var elite_names: Array = setup["elites"]
 	for i in elite_names.size():
 		var kind: String = String(elite_names[i])
 		var angle := -0.5 if i == 0 else 0.6
-		var pos := center + Vector3(sin(angle) * 9.0, 0.0, -cos(angle) * 9.0)
+		var pos := center + Vector3(sin(angle) * 5.5, 0.0, -cos(angle) * 5.5)
 		var elite := _spawn_elite(kind, pos)
 		if elite != null:
 			elite.global_rotation.y = atan2(-(player.global_position.x - pos.x), -(player.global_position.z - pos.z))
+	wave_time_left = float(setup["duration"])
+	_spawn_accumulator = SPAWN_INTERVAL * 0.5
+	_wave_end_announced = false
 	if wave_index > 0:
 		player.heal_after_wave(30.0)
 	var elite_hint := ""
@@ -334,10 +393,10 @@ func _begin_wave(index: int, revive: bool) -> void:
 		elite_hint = "盾骸卫出现 · 正面免疫，弹反或绕背"
 	elif wave_index == 2:
 		elite_hint = "重骸与盾骸卫同场 · 先读招，再清群"
-	hud.show_banner("第 %d 波 · 潮骸" % (wave_index + 1), Color(0.9, 0.78, 0.56), 2.4, "余敌 %d%s" % [remaining_enemies(), (" · " + elite_hint) if elite_hint != "" else ""])
+	hud.show_banner("第 %d 波 · 潮骸" % (wave_index + 1), Color(0.9, 0.78, 0.56), 2.4, "同屏 %d · 持续补位%s" % [horde.alive_count(), (" · " + elite_hint) if elite_hint != "" else ""])
 	hud.push_toast("第 %d 波开始 · 检查点已记录" % (wave_index + 1), Color(0.8, 0.86, 0.82), 1.6)
 	if autoplay:
-		print("AUTOPLAY wave_start index=%d husks=%d elites=%d" % [wave_index + 1, horde.alive_count(), enemies.size()])
+		print("AUTOPLAY wave_start index=%d initial=%d target=%d elites=%d duration=%.0f" % [wave_index + 1, horde.alive_count(), int(setup["target"]), enemies.size(), wave_time_left])
 
 
 func _spawn_elite(kind: String, pos: Vector3) -> HsEnemy:
@@ -359,6 +418,9 @@ func _spawn_elite(kind: String, pos: Vector3) -> HsEnemy:
 func _begin_boss(preserve_progress: bool = false) -> void:
 	wave_index = 3
 	run_state = RunState.BOSS
+	# 参考的 Boss 战镜头更远：俯视正交从 16.5m 拉到 21m，完整容纳 ×3.41 Boss 与 7.6m AoE。
+	if camera_mode == CameraMode.TOPDOWN and camera != null:
+		camera.size = TOP_CAMERA_SIZE_BOSS
 	wave_clear_left = 0.0
 	victory_timer = -1.0
 	_clear_enemies()
@@ -428,9 +490,7 @@ func boss_phase_display() -> int:
 func _physics_process(delta: float) -> void:
 	if paused:
 		return
-	if _hitstop_until_ms > 0 and Time.get_ticks_msec() >= _hitstop_until_ms:
-		Engine.time_scale = 1.0
-		_hitstop_until_ms = 0
+	_update_time_scale()
 	if run_state == RunState.WAVE or run_state == RunState.BOSS:
 		run_time += delta
 	combo_timer = maxf(0.0, combo_timer - delta)
@@ -452,9 +512,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if _hitstop_until_ms > 0 and Time.get_ticks_msec() >= _hitstop_until_ms:
-		Engine.time_scale = 1.0
-		_hitstop_until_ms = 0
+	_update_time_scale()
+	if _finisher_active:
+		_finisher_left = maxf(0.0, _finisher_left - delta)
+		if _finisher_left <= 0.0:
+			_finisher_active = false
+			set_camera_mode(_finisher_saved_mode)
 	_update_camera(delta)
 
 
@@ -482,7 +545,17 @@ func _update_wave(delta: float) -> void:
 			else:
 				_begin_boss()
 		return
-	if horde.alive_count() == 0 and remaining_enemies() == 0:
+	if wave_time_left > 0.0:
+		wave_time_left = maxf(0.0, wave_time_left - delta)
+		if spawner_enabled:
+			_spawn_accumulator += delta
+			if _spawn_accumulator >= SPAWN_INTERVAL:
+				_spawn_accumulator = 0.0
+				_pressure_spawn()
+		if wave_time_left <= 0.0 and not _wave_end_announced:
+			_wave_end_announced = true
+			hud.push_toast("潮汐退去 · 清空余敌", Color(0.72, 0.86, 0.9), 1.6)
+	if (wave_time_left <= 0.0 or not spawner_enabled) and horde.alive_count() == 0 and remaining_enemies() == 0:
 		wave_clear_left = WAVE_CLEAR_DELAY
 		player.heal_after_wave(22.0)
 		if wave_index < 2:
@@ -490,6 +563,28 @@ func _update_wave(delta: float) -> void:
 		else:
 			hud.show_banner("潮骸尽散", Color(0.72, 0.9, 0.82), 2.2, "大地在震动 · 君王即将苏醒")
 		hud.push_toast("波次清空 · 检查点更新", Color(0.7, 0.92, 0.82), 1.4)
+
+
+func _pressure_spawn() -> void:
+	var setup: Dictionary = WAVE_SETUP[wave_index]
+	var target := int(setup["target"])
+	var alive := horde.alive_count()
+	if alive >= target:
+		return
+	var amount := mini(target - alive, _rng.randi_range(int(setup["cluster_min"]), int(setup["cluster_max"])))
+	if amount <= 0:
+		return
+	var angle := _rng.randf() * TAU
+	var dist := _rng.randf_range(SPAWN_EDGE_MIN, SPAWN_EDGE_MAX)
+	var center := player.global_position + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
+	center.y = 0.05
+	var flat := Vector2(center.x, center.z)
+	var limit := HsHorde.ARENA_LIMIT - 2.0
+	if flat.length() > limit:
+		flat = flat.normalized() * limit
+		center.x = flat.x
+		center.z = flat.y
+	horde.spawn_cluster(center, amount, wave_index, 2.0)
 
 
 func _update_boss(delta: float) -> void:
@@ -511,9 +606,11 @@ func _enter_victory() -> void:
 	if autoplay and not _autoplay_finished:
 		_autoplay_finished = true
 		print("HORDE_SOULS_AUTOPLAY_WIN time=%.1f deaths=%d kills=%d parries=%d" % [run_time, deaths, total_kills, player.parry_success_count])
+		print(_kpi_line("WIN"))
+		print("HORDE_SOULS_AUTOPLAY_KPI_%s" % ("PASS" if _kpi_pass() else "FAIL"))
 		await get_tree().create_timer(1.6, true, false, true).timeout
 		if is_inside_tree():
-			get_tree().quit(0)
+			get_tree().quit(0 if _kpi_pass() else 3)
 
 
 func _on_player_died() -> void:
@@ -568,6 +665,16 @@ func restart_run() -> void:
 	checkpoint_wave = 0
 	boss_phase_seen = 1
 	boss_checkpoint_ratio = 1.0
+	autoplay_peak_alive = 0
+	autoplay_peak_visible = 0
+	autoplay_swing_hits.clear()
+	break_count = 0
+	autoplay_perfect_dodges = 0
+	_kpi_300_logged = false
+	_kpi_sample_t = 0.0
+	if fx != null:
+		fx.damage_numbers_peak = 0
+		fx.damage_numbers_visible_peak = 0
 	_clear_enemies()
 	horde.clear()
 	player.revive_full(HsLevel.PLAYER_SPAWN, 0.0)
@@ -578,7 +685,7 @@ func restart_run() -> void:
 
 # ------------------------------------------------------------------ 战斗接线
 
-func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: float, poise: float, heavy: bool) -> void:
+func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: float, poise: float, heavy: bool, spin: bool = false) -> void:
 	if source == null:
 		return
 	if autoplay:
@@ -586,7 +693,7 @@ func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: fl
 	var origin := source.global_position
 	var forward := source.get_facing()
 	var yaw := source.rotation.y
-	fx.slash(origin, yaw, Color(1.0, 0.66, 0.3) if heavy else Color(0.62, 0.92, 0.86), reach, heavy)
+	fx.slash(origin, yaw, Color(1.0, 0.66, 0.3) if heavy else (Color(0.95, 0.9, 0.55) if spin else Color(0.62, 0.92, 0.86)), reach, heavy, spin)
 	var result := horde.damage_sector(origin, forward, reach, half_angle, damage)
 	var hits := int(result["hits"])
 	var killed := int(result["kills"])
@@ -612,20 +719,21 @@ func player_attack(source: HsPlayer, reach: float, half_angle: float, damage: fl
 				hud.push_toast("盾骸卫格挡 · 绕背或弹反", Color(0.55, 0.9, 0.85), 0.9)
 			if bool(enemy_result["killed"]):
 				killed += 1
+	if autoplay:
+		autoplay_hits += hits
+		autoplay_swing_hits.append(hits)
 	if hits > 0:
-		if autoplay:
-			autoplay_hits += hits
 		combo_count += hits
 		combo_timer = 1.0
 		hitstop(0.075 if heavy else 0.045)
 		camera_shake(0.16 if heavy else 0.085)
-		for i in mini(hit_positions.size(), 4):
+		for i in mini(hit_positions.size(), 10):
 			var pos: Vector3 = hit_positions[i]
 			fx.damage_number(pos, int(damage), Color(1.0, 0.78, 0.4) if heavy else Color(0.84, 0.96, 0.92), heavy)
-		for i in mini(hit_positions.size(), 6):
+		for i in mini(hit_positions.size(), 8):
 			fx.sparks(hit_positions[i], Color(1.0, 0.62, 0.28) if not blocked_any else Color(0.4, 0.9, 0.85), 10)
 		if killed > 0:
-			camera_shake(0.11)
+			camera_shake(0.11 + minf(float(killed) * 0.008, 0.08))
 	if blocked_any:
 		camera_shake(0.06)
 
@@ -665,11 +773,51 @@ func on_dodge_success() -> void:
 	hud.push_toast("翻滚无敌帧", Color(0.6, 0.9, 0.94), 0.45)
 
 
+func on_perfect_dodge(source_pos: Vector3) -> void:
+	autoplay_perfect_dodges += 1
+	slow_motion(SLOW_MOTION_PERFECT)
+	camera_shake(0.12)
+	hud.flash_perfect()
+	hud.push_toast("完美闪避 · 反击 +30 架势 · 精力 +10", Color(0.62, 0.95, 0.9), 1.3)
+	fx.ring(player.global_position + Vector3.UP * 0.9, Color(0.45, 0.95, 0.88), 1.5, 0.4)
+	fx.sparks(player.global_position + Vector3.UP, Color(0.55, 0.95, 0.9), 16, 5.0)
+	var target := _nearest_enemy_to(source_pos, 4.5)
+	if target != null:
+		target.add_break(HsEnemy.BREAK_PERFECT_DODGE_GAIN)
+		if boss == target:
+			hud.push_toast("Flash Counter · Boss 架势 +30", Color(0.7, 0.92, 0.98), 1.2)
+
+
+func on_enemy_broken(enemy: HsEnemy) -> void:
+	if enemy == null or not is_instance_valid(enemy):
+		return
+	break_count += 1
+	slow_motion(0.35)
+	camera_shake(0.22)
+	hud.show_banner("架势崩溃", Color(0.62, 0.92, 0.95), 1.8, "%s · 3s 内受到伤害 +50%%" % enemy.display_name)
+	fx.ring(enemy.global_position + Vector3.UP * 0.8, Color(0.45, 0.92, 0.95), 2.2, 0.55)
+	fx.sparks(enemy.global_position + Vector3.UP * 1.5, Color(0.5, 0.92, 0.95), 22, 6.0)
+
+
+func _nearest_enemy_to(point: Vector3, max_dist: float) -> HsEnemy:
+	var best: HsEnemy = null
+	var best_dist := max_dist
+	for enemy in enemies:
+		if enemy == null or not is_instance_valid(enemy) or not enemy.is_alive():
+			continue
+		var dist := point.distance_to(enemy.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = enemy
+	return best
+
+
 func on_enemy_died(enemy: HsEnemy) -> void:
 	total_kills += 1
 	if enemy == boss:
 		boss_phase_seen = enemy.phase
 		hud.show_banner("君王陨落", Color(0.9, 0.74, 0.5), 2.4, "潮汐失去主人")
+		play_finisher_camera(enemy)
 		victory_timer = BOSS_VICTORY_DELAY
 	else:
 		hud.push_toast("精英击破 · +1 余烬瓶", Color(0.95, 0.78, 0.45), 1.2)
@@ -689,7 +837,7 @@ func on_boss_phase(phase: int) -> void:
 
 func _on_mob_killed(pos: Vector3) -> void:
 	total_kills += 1
-	fx.dust(pos, Color(0.55, 0.7, 0.68), 8)
+	fx.death_burst(pos, Color(0.55, 0.8, 0.74))
 
 
 func request_attack_token(enemy: HsEnemy) -> bool:
@@ -827,10 +975,12 @@ func _update_camera(delta: float) -> void:
 		camera.global_position = _film_pos
 		camera.look_at(_film_look, Vector3.UP)
 		return
-	var target_pos := player.global_position + Vector3.UP * 1.62
+	var target_pos := player.global_position + Vector3.UP * _pivot_height()
+	if camera_mode == CameraMode.TOPDOWN:
+		target_pos += _camera_lookahead()
 	cam_pivot.global_position = cam_pivot.global_position.lerp(target_pos, clampf(delta * 10.0, 0.0, 1.0))
 	var locked := player.lock_target
-	if locked != null and is_instance_valid(locked):
+	if camera_mode == CameraMode.THIRD_PERSON and locked != null and is_instance_valid(locked):
 		var pos := _candidate_position(locked)
 		var dx := pos.x - player.global_position.x
 		var dz := pos.z - player.global_position.z
@@ -850,6 +1000,81 @@ func _update_camera(delta: float) -> void:
 		camera.v_offset = 0.0
 
 
+func _pivot_height() -> float:
+	if camera_mode == CameraMode.THIRD_PERSON:
+		return THIRD_PIVOT_HEIGHT
+	return TOP_PIVOT_HEIGHT
+
+
+func _camera_lookahead() -> Vector3:
+	# 常规割草只前探 0.3m；Boss 战把镜头目标前移到 Boss 方向 3.5m，
+	# 让 ×3.41 Boss 与 7.6m AoE 完整入画（参考的 Boss 镜头也更远）。
+	if run_state == RunState.BOSS and boss != null and is_instance_valid(boss):
+		var diff := boss.global_position - player.global_position
+		diff.y = 0.0
+		if diff.length_squared() > 0.01:
+			return diff.normalized() * BOSS_LOOKAHEAD
+		return Vector3.ZERO
+	return player.get_facing() * TOP_LOOKAHEAD
+
+
+func set_camera_mode(mode: CameraMode) -> void:
+	camera_mode = mode
+	_finisher_active = false
+	_finisher_left = 0.0
+	if camera == null or spring == null:
+		return
+	if mode == CameraMode.THIRD_PERSON:
+		camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+		camera.fov = THIRD_CAMERA_FOV
+		spring.spring_length = THIRD_CAMERA_DISTANCE
+		spring.collision_mask = 1
+		_cam_pitch = THIRD_CAMERA_PITCH
+	else:
+		camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+		camera.size = TOP_CAMERA_SIZE_BOSS if run_state == RunState.BOSS else TOP_CAMERA_SIZE
+		spring.spring_length = TOP_CAMERA_DISTANCE
+		spring.collision_mask = 0
+		_cam_pitch = TOP_CAMERA_PITCH
+	spring.rotation.x = _cam_pitch
+
+
+func toggle_camera_mode() -> void:
+	if _finisher_active:
+		return
+	if camera_mode == CameraMode.TOPDOWN:
+		set_camera_mode(CameraMode.THIRD_PERSON)
+		hud.push_toast("镜头 · 第三人称", Color(0.7, 0.86, 0.9), 1.1)
+	else:
+		set_camera_mode(CameraMode.TOPDOWN)
+		hud.push_toast("镜头 · 2.5D 俯视", Color(0.7, 0.86, 0.9), 1.1)
+
+
+func camera_mode_name() -> String:
+	return "third" if camera_mode == CameraMode.THIRD_PERSON else "top"
+
+
+func play_finisher_camera(target: Node3D) -> void:
+	# Boss 处决/终结专用第三人称演出：2.6s 后回到原镜头模式。
+	if target == null or not is_instance_valid(target) or _finisher_active:
+		return
+	_finisher_saved_mode = camera_mode
+	_finisher_active = true
+	_finisher_left = FINISHER_DURATION
+	set_camera_mode(CameraMode.THIRD_PERSON)
+	_finisher_active = true
+	_finisher_left = FINISHER_DURATION
+	spring.spring_length = 7.0
+	_cam_pitch = -0.35
+	spring.rotation.x = _cam_pitch
+	camera.fov = 62.0
+	var dx := target.global_position.x - player.global_position.x
+	var dz := target.global_position.z - player.global_position.z
+	if absf(dx) + absf(dz) > 0.01:
+		_cam_yaw = atan2(-dx, -dz)
+	hud.push_toast("终结镜头", Color(0.92, 0.72, 0.4), 1.2)
+
+
 func camera_shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 
@@ -858,7 +1083,26 @@ func hitstop(seconds: float) -> void:
 	if not hitstop_enabled or seconds <= 0.0:
 		return
 	_hitstop_until_ms = maxi(_hitstop_until_ms, Time.get_ticks_msec() + int(seconds * 1000.0))
-	Engine.time_scale = minf(Engine.time_scale, 0.08)
+	_update_time_scale()
+
+
+func slow_motion(seconds: float) -> void:
+	_slowmo_until_ms = maxi(_slowmo_until_ms, Time.get_ticks_msec() + int(seconds * 1000.0))
+	_update_time_scale()
+
+
+func _update_time_scale() -> void:
+	var now := Time.get_ticks_msec()
+	if _hitstop_until_ms > 0 and now >= _hitstop_until_ms:
+		_hitstop_until_ms = 0
+	if _slowmo_until_ms > 0 and now >= _slowmo_until_ms:
+		_slowmo_until_ms = 0
+	if _hitstop_until_ms > 0:
+		Engine.time_scale = 0.08
+	elif _slowmo_until_ms > 0:
+		Engine.time_scale = SLOW_MOTION_SCALE
+	else:
+		Engine.time_scale = _base_time_scale
 
 
 func get_move_direction(input: Vector2) -> Vector3:
@@ -895,11 +1139,13 @@ func _autoplay_tick(delta: float) -> void:
 	if run_time > AUTOPLAY_LIMIT:
 		_autoplay_finished = true
 		print("HORDE_SOULS_AUTOPLAY_FAIL timeout wave=%d kills=%d deaths=%d hp=%.0f" % [wave_index + 1, total_kills, deaths, player.hp])
+		print(_kpi_line("TIMEOUT"))
 		get_tree().quit(2)
 		return
 	if deaths > 8:
 		_autoplay_finished = true
 		print("HORDE_SOULS_AUTOPLAY_FAIL deaths=%d wave=%d kills=%d" % [deaths, wave_index + 1, total_kills])
+		print(_kpi_line("DEATHS"))
 		get_tree().quit(2)
 		return
 	_bot_attack_cd = maxf(0.0, _bot_attack_cd - delta)
@@ -910,10 +1156,24 @@ func _autoplay_tick(delta: float) -> void:
 	_autoplay_log_t += delta
 	_bot_heal_tick = maxf(0.0, _bot_heal_tick - delta)
 	_bot_recover_left = maxf(0.0, _bot_recover_left - delta)
+	_bot_mob_block_left = maxf(0.0, _bot_mob_block_left - delta)
+	_bot_mob_block_cd = maxf(0.0, _bot_mob_block_cd - delta)
+	_kpi_sample_t += delta
+	if _kpi_sample_t >= 0.25:
+		_kpi_sample_t = 0.0
+		autoplay_peak_alive = maxi(autoplay_peak_alive, horde.alive_count())
+		autoplay_peak_visible = maxi(autoplay_peak_visible, _visible_horde_count())
+	if not _kpi_300_logged and run_time >= KPI_SECONDS:
+		_kpi_300_logged = true
+		print(_kpi_line("T300"))
 	if player.state == HsPlayer.State.ATTACK or player.state == HsPlayer.State.ROLL or player.state == HsPlayer.State.EXECUTE or player.state == HsPlayer.State.HEAL:
 		_bot_no_attack_t = 0.0
 	else:
 		_bot_no_attack_t += delta
+	if player.state == HsPlayer.State.FREE and player.hp < 80.0 and player.stamina > 12.0 and _bot_mob_block_left <= 0.0 and _bot_mob_block_cd <= 0.0:
+		if horde.windup_min(player.global_position, 3.2) < 0.16:
+			_bot_mob_block_left = 0.32
+			_bot_mob_block_cd = 1.6
 	if player.stamina < 22.0 and player.state == HsPlayer.State.FREE and _bot_recover_left <= 0.0:
 		_bot_recover_left = 0.75
 	if _autoplay_log_t >= 10.0:
@@ -922,11 +1182,16 @@ func _autoplay_tick(delta: float) -> void:
 		for enemy in enemies:
 			if enemy != null and is_instance_valid(enemy) and enemy.is_alive():
 				elite_info += "k%d:s%d:hp%d:d%.1f " % [enemy.kind, enemy.state, int(enemy.hp), player.global_position.distance_to(enemy.global_position)]
-		print("AUTOPLAY t=%.0f wave=%d/%s kills=%d deaths=%d hp=%.0f sta=%.0f boss_hp=%.0f alive=%d swings=%d hits=%d state=%d noatk=%.1f front=%s elites=[%s]" % [
+		var tgt := _nearest_enemy_node()
+		print("AUTOPLAY t=%.0f wave=%d/%s kills=%d deaths=%d hp=%.0f sta=%.0f boss_hp=%.0f alive=%d swings=%d hits=%d state=%d noatk=%.1f front=%s tgt=%s mv=(%.2f,%.2f) rec=%.2f mobblk=%.2f heal=%d pos=(%.1f,%.1f) elites=[%s]" % [
 			run_time, wave_index + 1, "BOSS" if run_state == RunState.BOSS else "WAVE",
 			total_kills, deaths, player.hp, player.stamina,
 			(boss.hp if boss != null and is_instance_valid(boss) else 0.0),
-			horde.alive_count(), autoplay_swings, autoplay_hits, player.state, _bot_no_attack_t, str(_bot_dbg_front), elite_info,
+			horde.alive_count(), autoplay_swings, autoplay_hits, player.state, _bot_no_attack_t, str(_bot_dbg_front),
+			("enemy" if tgt is HsEnemy else ("mob" if tgt != null else "null")),
+			player._bot_move.x, player._bot_move.z, _bot_recover_left, _bot_mob_block_left, player.heal_charges,
+
+			player.global_position.x, player.global_position.z, elite_info,
 		])
 	if player.state == HsPlayer.State.FREE and _bot_execute_cd <= 0.0:
 		var exec_target := find_execute_target(HsPlayer.EXECUTE_RANGE)
@@ -949,16 +1214,21 @@ func _autoplay_tick(delta: float) -> void:
 	to_target.y = 0.0
 	var dist := to_target.length()
 	var move_dir := Vector3.ZERO
+	var threat_dist := 99.0
+	if threat_enemy != null:
+		threat_dist = player.global_position.distance_to(threat_enemy.global_position)
 	var retreating := player.hp < 50.0 and player.heal_charges > 0
 	if retreating and target != null and dist > 0.1:
 		move_dir = -to_target.normalized()
-		if dist > 5.0 and _bot_heal_cd <= 0.0 and player.state == HsPlayer.State.FREE:
-			player.request_heal()
-			_bot_heal_cd = 4.0
+		# 高压下“退到 5m 外再喝药”不可达：2.2m 外、附近没有起手就喝。
+		if dist > 2.2 and _bot_heal_cd <= 0.0 and player.state == HsPlayer.State.FREE:
+			if horde.windup_min(player.global_position, 3.0) > 0.3 and (threat_enemy == null or threat_dist > 3.0):
+				player.request_heal()
+				_bot_heal_cd = 4.0
 	if _bot_recover_left > 0.0 and not retreating:
 		if target != null and dist > 0.1 and dist < 3.4:
 			move_dir = -to_target.normalized()
-	if target != null and not retreating and _bot_recover_left <= 0.0:
+	if target != null:
 		if target is HsEnemy:
 			var enemy := target as HsEnemy
 			if enemy.is_staggered() and dist < HsPlayer.EXECUTE_RANGE + 0.3 and _bot_execute_cd <= 0.0:
@@ -993,7 +1263,7 @@ func _autoplay_tick(delta: float) -> void:
 					player.request_attack()
 					_bot_attack_cd = 0.26
 		else:
-			if dist > 2.35:
+			if dist > 2.35 and not retreating:
 				move_dir = to_target.normalized()
 			if dist <= 2.8 and _bot_attack_cd <= 0.0 and player.state == HsPlayer.State.FREE:
 				player.request_attack()
@@ -1011,18 +1281,21 @@ func _autoplay_tick(delta: float) -> void:
 		if to_home.length() > 2.0:
 			move_dir = to_home.normalized()
 	player.set_bot_move(move_dir)
-	player.set_sprint(retreating)
-	if _bot_block_left > 0.0:
+	# 持续高压下不冲刺：冲刺会在 0 精力时锁死回复，机器人必须保持可攻击。
+	player.set_sprint(false)
+	if _bot_block_left > 0.0 or _bot_mob_block_left > 0.0:
 		player.set_block(true)
 	elif player.state == HsPlayer.State.BLOCK:
 		player.set_block(false)
-	var threat_dist := 99.0
-	if threat_enemy != null:
-		threat_dist = player.global_position.distance_to(threat_enemy.global_position)
 	if player.hp < 62.0 and player.heal_charges > 0 and _bot_heal_cd <= 0.0 and player.state == HsPlayer.State.FREE and not retreating:
 		if (threat_enemy == null or threat_dist > 4.5) and dist > 4.0:
 			player.request_heal()
 			_bot_heal_cd = 4.0
+	# 高压补位下允许“空窗喝药”：附近没有起手时才读 0.5s 条。
+	if player.hp < 50.0 and player.heal_charges > 0 and _bot_heal_cd <= 0.0 and player.state == HsPlayer.State.FREE:
+		if horde.windup_min(player.global_position, 3.2) > 0.38 and (threat_enemy == null or threat_dist > 3.6):
+			player.request_heal()
+			_bot_heal_cd = 3.5
 	if wave_clear_left > 0.0 and player.state == HsPlayer.State.FREE and player.hp < 100.0 and player.heal_charges > 0 and _bot_heal_tick <= 0.0:
 		player.request_heal()
 		_bot_heal_tick = 1.2
@@ -1080,6 +1353,44 @@ func _autoplay_target_position(target: Node3D) -> Vector3:
 	return target.global_position
 
 
+func _visible_horde_count() -> int:
+	if camera == null:
+		return 0
+	var view := get_viewport().get_visible_rect().size
+	var total := 0
+	for i in horde.count:
+		if horde.state[i] == HsHorde.MobState.DYING:
+			continue
+		var point := horde.pos[i] + Vector3.UP * 0.8
+		if camera.is_position_behind(point):
+			continue
+		var screen := camera.unproject_position(point)
+		if screen.x >= -48.0 and screen.x <= view.x + 48.0 and screen.y >= -48.0 and screen.y <= view.y + 48.0:
+			total += 1
+	return total
+
+
+func _median_swing_hits() -> float:
+	if autoplay_swing_hits.is_empty():
+		return 0.0
+	var sorted_hits := autoplay_swing_hits.duplicate()
+	sorted_hits.sort()
+	return float(sorted_hits[sorted_hits.size() / 2])
+
+
+func _kpi_line(label: String) -> String:
+	return "HORDE_SOULS_AUTOPLAY_KPI %s time=%.1f kills=%d peak_alive=%d peak_visible=%d median_hits=%.1f dn_peak=%d dn_visible_peak=%d swings=%d hits=%d parries=%d perfect=%d breaks=%d deaths=%d" % [
+		label, run_time, total_kills, autoplay_peak_alive, autoplay_peak_visible,
+		_median_swing_hits(), fx.damage_numbers_peak, fx.damage_numbers_visible_peak,
+		autoplay_swings, autoplay_hits, player.parry_success_count,
+		player.perfect_dodge_count, break_count, deaths,
+	]
+
+
+func _kpi_pass() -> bool:
+	return total_kills >= 1200 and autoplay_peak_alive >= 60 and _median_swing_hits() >= 8.0 and fx.damage_numbers_visible_peak >= 12
+
+
 func _incoming_threat(target: Node3D) -> float:
 	if target == null or target == _mob_lock:
 		# 普通潮骸：近距离起手时降低进攻频率
@@ -1099,7 +1410,7 @@ func debug_teleport_player(pos: Vector3, yaw: float = 0.0) -> void:
 	player.spawn_at(pos, yaw)
 	player.lock_target = null
 	if cam_pivot != null:
-		cam_pivot.global_position = player.global_position + Vector3.UP * 1.62
+		cam_pivot.global_position = player.global_position + Vector3.UP * _pivot_height()
 	_cam_yaw = yaw
 
 

@@ -22,8 +22,8 @@
 - 约束: 本轮只动玩法/相机/性能脚本与场景，不改美术资产方向（T-005 负责）；参考帧不入库；原创
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
-- 产出: `godot-launch-replica/`（Godot 4.6 GL Compatibility 可玩垂直切片《灯湾旅店》）；`docs/参考拆解.md`；README/TECH/迭代记录/CREDITS；`shots/` 10 张 1280×720；`media/lantern_bay_10s.mp4`（10.0 s）+ GIF（4.6 MB）；smoke 69/69 `LANTERN_BAY_SMOKE_OK` + `LAUNCH_SMOKE_OK`；真实 GPU autoplay 完整一局（最终构建）win=true 金币 352 / 服务 17 / 302.9 s / 0 ERROR；720p 多轮白天 59.6–68.1 FPS / P95 22.0–28.8 ms，夜晚 57.1–68.2 FPS / P95 22.4–27.3 ms（Intel HD 6000，loadavg 6–10）
-- 产出（T-20261201-004）: `godot-horde-souls/`（2.5D 默认相机 + 192 池/簇状补位/空间哈希 + 四段回旋 + Break/完美闪避/霸体 + HUD 伤害数字池）；证据 `godot-horde-souls/docs/p0-gameplay/`（KPI.md、shots/01..10、ab_camera.gif 7.2MB、ab_camera_side.mp4、p0_gameplay.mp4、perf_p0_gameplay.json、verification-autoplay.txt）；README/TECH/迭代记录已更新。验收：smoke 159；真实 GPU autoplay T300 1,613 击杀 / 峰值 62/62 / 中位 18 / 数字 20（1 死亡）；headless 完整局 354.4s/2,051/0 死亡；72 敌 P95 24.52ms / 116 dc。风险：真实 GPU 480s 全 Run 因 2 次死亡重置波次超时；92 敌压测 P95 60.18ms。
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-004/result.md
+- 产出（T-20261201-004）: `godot-horde-souls/`（2.5D 正交 16.5m/−55° 默认相机、玩家屏高 6.1%、Boss 战 21m+前探 3.5m + 三人称终结镜头；192 池/簇状补位/空间哈希；四段回旋；Break/完美闪避/霸体；HUD 伤害数字池）；证据 `godot-horde-souls/docs/p0-gameplay/`（KPI.md、shots/01..11、ab_camera.gif 7.3MB、ab_camera_side.mp4、p0_gameplay.mp4 4.7MB、perf_p0_gameplay.json、verification-autoplay.txt）；README/TECH/迭代记录已更新。验收：smoke 160；真实 GPU autoplay T300 **2,495 击杀 / 峰值 72/72 / 中位 25 / 数字 20 / 0 死亡**，完整局 **350.9s / 2,700 击杀 / 0 死亡 / KPI_PASS**；headless 交叉验证 459.6s/3,307/1 死亡；74 敌 **P95 20.61ms / 107 dc**，92 敌 **P95 22.27ms / 115 dc**。风险：无 5 人盲测；完美闪避/Break 未被机器人自然触发；>100 敌/1080p 未测。
 
 ## T-20261201-005 · 美术 P0 整改：身份剪影 / 值结构 / VFX / UI kit（T-014 follow-up）
 - 线程: T-20261130-014（复刻割草+类魂）

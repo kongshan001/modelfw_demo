@@ -96,6 +96,9 @@ static func additive_ring_material(color: Color) -> StandardMaterial3D:
 	mat.albedo_color = color
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	# 预警环必须完整可见：不被敌人/玩家身体遮挡（P0-5）。
+	mat.no_depth_test = true
+	mat.render_priority = 2
 	return mat
 
 

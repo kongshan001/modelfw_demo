@@ -1,7 +1,8 @@
 class_name HsPlayer
 extends CharacterBody3D
 
-# 断锋行者：三连轻击、重击、翻滚 i-frames、举盾格挡、0.22s 弹反窗、处决与精力管理。
+# 断锋行者：四段轻击（末段 360° 回旋斩）、重击、翻滚 i-frames、完美闪避、
+# 举盾格挡、0.22s 弹反窗、处决与精力管理。
 # 命中帧与时间窗全部由公开常量驱动；动画只做表现，不决定判定。
 
 signal died
@@ -16,31 +17,34 @@ const MAX_STAMINA := 100.0
 const MAX_HEAL_CHARGES := 3
 const HEAL_AMOUNT := 42.0
 
-const MOVE_SPEED := 4.6
-const LOCK_MOVE_SPEED := 3.8
-const BLOCK_MOVE_SPEED := 1.65
-const SPRINT_SPEED := 6.5
+const MOVE_SPEED := 6.4
+const LOCK_MOVE_SPEED := 5.4
+const BLOCK_MOVE_SPEED := 2.0
+const SPRINT_SPEED := 8.0
 const SPRINT_DRAIN := 14.0
 const GRAVITY := 22.0
 
-const LIGHT_COSTS := [10.0, 11.0, 14.0]
-const LIGHT_DAMAGE := [22.0, 24.0, 30.0]
-const LIGHT_POISE := [12.0, 14.0, 22.0]
-const LIGHT_IMPACT := [0.14, 0.16, 0.24]
-const LIGHT_TOTAL := [0.42, 0.48, 0.64]
-const LIGHT_RANGE := [3.2, 3.3, 3.6]
-const LIGHT_HALF_ANGLE := 1.35
+const LIGHT_COSTS := [10.0, 11.0, 14.0, 20.0]
+const LIGHT_DAMAGE := [22.0, 24.0, 30.0, 35.0]
+const LIGHT_POISE := [12.0, 14.0, 22.0, 30.0]
+const LIGHT_IMPACT := [0.14, 0.16, 0.24, 0.30]
+const LIGHT_TOTAL := [0.42, 0.48, 0.64, 0.76]
+const LIGHT_RANGE := [4.2, 4.3, 4.4, 5.0]
+const LIGHT_HALF_ANGLE := 1.75
+const LIGHT_SPIN_HALF_ANGLE := PI
 
 const HEAVY_COST := 25.0
 const HEAVY_DAMAGE := 55.0
 const HEAVY_POISE := 34.0
 const HEAVY_IMPACT := 0.36
 const HEAVY_TOTAL := 0.86
-const HEAVY_RANGE := 4.0
-const HEAVY_HALF_ANGLE := 1.15
+const HEAVY_RANGE := 4.4
+const HEAVY_HALF_ANGLE := 1.75
 
 const ROLL_COST := 20.0
 const ROLL_IFRAMES := 0.28
+const PERFECT_DODGE_WINDOW := 0.14
+const PERFECT_DODGE_STAMINA := 10.0
 const ROLL_TOTAL := 0.5
 const ROLL_SPEED := 9.4
 
@@ -76,6 +80,7 @@ var attack_impact_done := false
 var attack_queued := false
 var parry_success_count := 0
 var dodge_success_count := 0
+var perfect_dodge_count := 0
 var hits_taken := 0
 var executions := 0
 
@@ -317,7 +322,7 @@ func request_attack() -> void:
 	if not controls_enabled or state == State.DEAD:
 		return
 	if state == State.ATTACK:
-		if not attack_heavy and attack_stage < 2:
+		if not attack_heavy and attack_stage < LIGHT_COSTS.size() - 1:
 			attack_queued = true
 		return
 	if state == State.FREE or state == State.BLOCK:
@@ -531,7 +536,7 @@ func _advance_attack(delta: float) -> void:
 	if not attack_impact_done and state_time >= impact:
 		attack_impact_done = true
 		_resolve_attack()
-	if attack_queued and not attack_heavy and attack_stage < 2 and state_time >= impact + 0.11:
+	if attack_queued and not attack_heavy and attack_stage < LIGHT_COSTS.size() - 1 and state_time >= impact + 0.11:
 		if stamina >= float(LIGHT_COSTS[attack_stage + 1]):
 			_start_light(attack_stage + 1)
 			return
@@ -625,6 +630,7 @@ func _advance_execute(delta: float) -> void:
 	if not _execute_done and state_time >= 0.26:
 		_execute_done = true
 		if _execute_target != null and is_instance_valid(_execute_target):
+			var executing_boss: bool = _execute_target.has_method("is_boss") and bool(_execute_target.call("is_boss"))
 			if _execute_target.has_method("take_execute_damage"):
 				_execute_target.call("take_execute_damage")
 			hp = minf(MAX_HP, hp + EXECUTE_HEAL)
@@ -634,6 +640,8 @@ func _advance_execute(delta: float) -> void:
 				game.camera_shake(0.26)
 				game.fx.sparks(_execute_target.global_position + Vector3.UP, Color(1.0, 0.55, 0.25), 24, 6.0)
 				game.fx.ring(_execute_target.global_position, Color(0.95, 0.5, 0.24), 1.6, 0.5)
+				if executing_boss:
+					game.play_finisher_camera(_execute_target)
 	if state_time >= 0.58:
 		state = State.FREE
 		state_time = 0.0
@@ -669,9 +677,8 @@ func _start_light(stage: int) -> void:
 		if dir.length_squared() > 0.01:
 			_face_direction(dir, 1.0, 100.0)
 	_lunge = get_facing() * (2.2 + 0.25 * float(stage))
-	var clips := ["1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Slice_Diagonal", "2H_Melee_Attack_Spin"]
-	var totals := [0.42, 0.48, 0.64]
-	_play_anim(clips[stage], totals[stage], 0.05)
+	var clips := ["1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Chop", "2H_Melee_Attack_Spin"]
+	_play_anim(clips[stage], float(LIGHT_TOTAL[stage]), 0.05)
 
 
 func _start_heavy() -> void:
@@ -697,8 +704,9 @@ func _resolve_attack() -> void:
 	var damage := HEAVY_DAMAGE if heavy else float(LIGHT_DAMAGE[stage])
 	var poise := HEAVY_POISE if heavy else float(LIGHT_POISE[stage])
 	var reach := HEAVY_RANGE if heavy else float(LIGHT_RANGE[stage])
-	var half_angle := HEAVY_HALF_ANGLE if heavy else LIGHT_HALF_ANGLE
-	game.player_attack(self, reach, half_angle, damage, poise, heavy)
+	var half_angle := HEAVY_HALF_ANGLE if heavy else (LIGHT_SPIN_HALF_ANGLE if stage == 3 else LIGHT_HALF_ANGLE)
+	var spin := not heavy and stage == 3
+	game.player_attack(self, reach, half_angle, damage, poise, heavy, spin)
 
 
 func _exit_block() -> void:
@@ -724,6 +732,13 @@ func receive_attack(damage: float, source_pos: Vector3, parryable: bool, kind: S
 		return "ignored"
 	if state == State.ROLL and dodge_elapsed <= ROLL_IFRAMES:
 		dodge_success_count += 1
+		if dodge_elapsed <= PERFECT_DODGE_WINDOW:
+			perfect_dodge_count += 1
+			stamina = minf(MAX_STAMINA, stamina + PERFECT_DODGE_STAMINA)
+			_stamina_delay = STAMINA_DELAY
+			if game != null:
+				game.on_perfect_dodge(source_pos)
+			return "perfect_dodged"
 		if game != null:
 			game.on_dodge_success()
 		return "dodged"
@@ -935,7 +950,7 @@ func _pose_equipment(_delta: float) -> void:
 			pitch = lerpf(-1.15, 0.95, clampf(t / 1.6, 0.0, 1.0))
 			swing_yaw = yaw + 0.1
 			sword_pos = global_position + Vector3.UP * (1.25 + 0.2 * sin(t * PI)) + right * 0.18 + forward * 0.5
-		elif attack_stage == 2:
+		elif attack_stage == 3:
 			swing_yaw = yaw + t * TAU
 			pitch = 0.05
 			sword_pos = global_position + Vector3.UP * 1.08 + right * 0.25 + forward * 0.3

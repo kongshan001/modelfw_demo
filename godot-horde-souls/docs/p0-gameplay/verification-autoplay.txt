@@ -1,0 +1,51 @@
+# T-20261201-004 · 真实 GPU autoplay 原始日志（最终构建）
+# 命令：godot --path godot-horde-souls --resolution 1280x720 -- --autoplay
+# 设备：Intel HD Graphics 6000 / OpenGL 4.1 / Godot 4.6 GL Compatibility
+# 结果：T300 2495 kills / peak 72 / median 25 / numbers 20 / 0 deaths；WIN 350.9s / 2700 kills / 0 deaths / KPI_PASS
+
+^DGodot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+AUTOPLAY wave_start index=1 initial=40 target=52 elites=0 duration=90
+AUTOPLAY t=10 wave=1/WAVE kills=69 deaths=0 hp=111 sta=15 boss_hp=0 alive=52 swings=12 hits=119 state=4 noatk=1.3 front=false tgt=mob mv=(0.00,0.00) rec=0.00 mobblk=0.00 heal=3 pos=(1.1,16.1) elites=[]
+AUTOPLAY t=20 wave=1/WAVE kills=173 deaths=0 hp=102 sta=4 boss_hp=0 alive=32 swings=19 hits=299 state=0 noatk=0.4 front=false tgt=mob mv=(-0.68,0.74) rec=0.68 mobblk=0.00 heal=3 pos=(5.3,19.2) elites=[]
+AUTOPLAY t=30 wave=1/WAVE kills=236 deaths=0 hp=86 sta=8 boss_hp=0 alive=47 swings=23 hits=409 state=0 noatk=2.0 front=false tgt=mob mv=(-0.57,0.82) rec=0.18 mobblk=0.00 heal=3 pos=(1.5,20.1) elites=[]
+AUTOPLAY t=40 wave=1/WAVE kills=335 deaths=0 hp=76 sta=1 boss_hp=0 alive=52 swings=30 hits=577 state=0 noatk=0.4 front=false tgt=mob mv=(0.54,0.84) rec=0.72 mobblk=0.00 heal=3 pos=(-5.7,18.7) elites=[]
+AUTOPLAY t=50 wave=1/WAVE kills=412 deaths=0 hp=62 sta=5 boss_hp=0 alive=40 swings=34 hits=701 state=0 noatk=0.6 front=false tgt=mob mv=(-0.73,0.68) rec=0.13 mobblk=0.00 heal=3 pos=(-3.7,19.8) elites=[]
+AUTOPLAY t=60 wave=1/WAVE kills=510 deaths=0 hp=52 sta=8 boss_hp=0 alive=31 swings=41 hits=869 state=0 noatk=0.5 front=false tgt=mob mv=(-0.97,0.22) rec=0.25 mobblk=0.00 heal=3 pos=(-6.4,19.1) elites=[]
+AUTOPLAY t=70 wave=1/WAVE kills=560 deaths=0 hp=35 sta=1 boss_hp=0 alive=29 swings=43 hits=964 state=5 noatk=0.0 front=false tgt=mob mv=(0.49,0.87) rec=0.28 mobblk=0.00 heal=1 pos=(-6.4,19.2) elites=[]
+AUTOPLAY t=80 wave=1/WAVE kills=604 deaths=0 hp=59 sta=0 boss_hp=0 alive=52 swings=45 hits=1033 state=4 noatk=1.4 front=false tgt=mob mv=(-0.34,0.94) rec=0.46 mobblk=0.00 heal=1 pos=(-10.1,17.1) elites=[]
+AUTOPLAY t=90 wave=1/WAVE kills=655 deaths=0 hp=43 sta=11 boss_hp=0 alive=52 swings=47 hits=1125 state=0 noatk=4.1 front=false tgt=mob mv=(-0.44,0.90) rec=0.75 mobblk=0.00 heal=1 pos=(-11.6,16.0) elites=[]
+AUTOPLAY wave_start index=2 initial=44 target=62 elites=1 duration=100
+AUTOPLAY t=100 wave=2/WAVE kills=707 deaths=0 hp=120 sta=35 boss_hp=0 alive=44 swings=52 hits=1202 state=1 noatk=0.0 front=false tgt=mob mv=(0.00,0.00) rec=0.00 mobblk=0.00 heal=3 pos=(-9.7,17.7) elites=[k0:s0:hp180:d6.9 ]
+AUTOPLAY t=110 wave=2/WAVE kills=782 deaths=0 hp=110 sta=0 boss_hp=0 alive=62 swings=60 hits=1339 state=2 noatk=1.0 front=true tgt=mob mv=(0.08,1.00) rec=0.33 mobblk=0.00 heal=3 pos=(-11.3,16.7) elites=[k0:s3:hp172:d2.7 ]
+AUTOPLAY t=120 wave=2/WAVE kills=860 deaths=0 hp=110 sta=5 boss_hp=0 alive=44 swings=65 hits=1461 state=0 noatk=0.5 front=true tgt=mob mv=(0.95,-0.32) rec=0.30 mobblk=0.00 heal=3 pos=(-7.9,18.5) elites=[]
+AUTOPLAY t=130 wave=2/WAVE kills=950 deaths=0 hp=98 sta=6 boss_hp=0 alive=50 swings=69 hits=1629 state=0 noatk=0.5 front=true tgt=mob mv=(0.21,0.98) rec=0.47 mobblk=0.00 heal=3 pos=(-5.0,19.6) elites=[]
+AUTOPLAY t=140 wave=2/WAVE kills=1046 deaths=0 hp=90 sta=7 boss_hp=0 alive=62 swings=76 hits=1779 state=0 noatk=1.1 front=true tgt=mob mv=(-0.19,0.98) rec=0.03 mobblk=0.00 heal=3 pos=(4.1,19.8) elites=[]
+AUTOPLAY t=150 wave=2/WAVE kills=1138 deaths=0 hp=74 sta=6 boss_hp=0 alive=62 swings=81 hits=1939 state=0 noatk=3.9 front=true tgt=mob mv=(-0.01,1.00) rec=0.70 mobblk=0.00 heal=3 pos=(0.6,20.2) elites=[]
+AUTOPLAY t=160 wave=2/WAVE kills=1232 deaths=0 hp=61 sta=0 boss_hp=0 alive=62 swings=85 hits=2096 state=0 noatk=2.0 front=true tgt=mob mv=(0.02,1.00) rec=0.62 mobblk=0.00 heal=3 pos=(7.4,18.8) elites=[]
+AUTOPLAY t=170 wave=2/WAVE kills=1302 deaths=0 hp=87 sta=6 boss_hp=0 alive=62 swings=88 hits=2218 state=4 noatk=0.3 front=true tgt=mob mv=(-0.32,0.95) rec=0.43 mobblk=0.00 heal=2 pos=(3.5,19.6) elites=[]
+AUTOPLAY t=180 wave=2/WAVE kills=1388 deaths=0 hp=74 sta=8 boss_hp=0 alive=41 swings=92 hits=2376 state=0 noatk=0.5 front=true tgt=mob mv=(0.36,0.93) rec=0.23 mobblk=0.00 heal=2 pos=(-0.8,20.2) elites=[]
+AUTOPLAY t=190 wave=2/WAVE kills=1461 deaths=0 hp=56 sta=0 boss_hp=0 alive=51 swings=95 hits=2494 state=4 noatk=1.4 front=true tgt=mob mv=(0.39,0.92) rec=0.31 mobblk=0.22 heal=2 pos=(1.1,20.2) elites=[]
+AUTOPLAY t=200 wave=2/WAVE kills=1528 deaths=0 hp=40 sta=5 boss_hp=0 alive=62 swings=98 hits=2609 state=0 noatk=2.7 front=true tgt=mob mv=(0.80,0.59) rec=0.68 mobblk=0.00 heal=1 pos=(0.8,20.0) elites=[]
+AUTOPLAY wave_start index=3 initial=48 target=72 elites=2 duration=110
+AUTOPLAY t=210 wave=3/WAVE kills=1647 deaths=0 hp=120 sta=0 boss_hp=0 alive=37 swings=107 hits=2798 state=0 noatk=0.9 front=true tgt=mob mv=(0.69,0.72) rec=0.65 mobblk=0.00 heal=3 pos=(-8.5,18.3) elites=[k0:s5:hp174:d4.9 k1:s2:hp198:d4.0 ]
+AUTOPLAY t=220 wave=3/WAVE kills=1727 deaths=0 hp=104 sta=4 boss_hp=0 alive=47 swings=111 hits=2959 state=0 noatk=0.8 front=true tgt=mob mv=(-0.98,0.19) rec=0.72 mobblk=0.00 heal=3 pos=(-15.3,13.2) elites=[k0:s5:hp164:d3.9 k1:s2:hp154:d5.7 ]
+AUTOPLAY t=230 wave=3/WAVE kills=1796 deaths=0 hp=102 sta=1 boss_hp=0 alive=72 swings=115 hits=3067 state=2 noatk=2.0 front=true tgt=mob mv=(-0.15,0.99) rec=0.50 mobblk=0.00 heal=3 pos=(-13.1,15.4) elites=[k1:s4:hp110:d2.3 ]
+AUTOPLAY t=240 wave=3/WAVE kills=1915 deaths=0 hp=96 sta=7 boss_hp=0 alive=40 swings=122 hits=3267 state=0 noatk=0.5 front=true tgt=mob mv=(-0.94,-0.33) rec=0.42 mobblk=0.00 heal=3 pos=(-15.7,12.7) elites=[]
+AUTOPLAY t=250 wave=3/WAVE kills=1995 deaths=0 hp=86 sta=4 boss_hp=0 alive=72 swings=128 hits=3407 state=0 noatk=1.2 front=true tgt=mob mv=(-0.88,-0.48) rec=0.68 mobblk=0.00 heal=3 pos=(-16.9,10.6) elites=[]
+AUTOPLAY t=260 wave=3/WAVE kills=2111 deaths=0 hp=72 sta=1 boss_hp=0 alive=54 swings=132 hits=3623 state=1 noatk=0.0 front=true tgt=mob mv=(-0.12,0.99) rec=0.21 mobblk=0.00 heal=3 pos=(-18.7,7.3) elites=[]
+AUTOPLAY t=270 wave=3/WAVE kills=2205 deaths=0 hp=59 sta=1 boss_hp=0 alive=67 swings=136 hits=3769 state=1 noatk=0.0 front=true tgt=mob mv=(-0.98,0.21) rec=0.32 mobblk=0.00 heal=3 pos=(-19.6,4.7) elites=[]
+AUTOPLAY t=280 wave=3/WAVE kills=2306 deaths=0 hp=45 sta=5 boss_hp=0 alive=36 swings=140 hits=3951 state=1 noatk=0.0 front=true tgt=mob mv=(-0.33,0.95) rec=0.10 mobblk=0.00 heal=2 pos=(-19.7,3.7) elites=[]
+AUTOPLAY t=290 wave=3/WAVE kills=2383 deaths=0 hp=72 sta=1 boss_hp=0 alive=72 swings=143 hits=4079 state=4 noatk=1.4 front=true tgt=mob mv=(-0.71,-0.70) rec=0.45 mobblk=0.00 heal=1 pos=(-19.5,4.4) elites=[]
+HORDE_SOULS_AUTOPLAY_KPI T300 time=300.0 kills=2495 peak_alive=72 peak_visible=72 median_hits=25.0 dn_peak=20 dn_visible_peak=20 swings=147 hits=4261 parries=9 perfect=0 breaks=0 deaths=0
+AUTOPLAY t=300 wave=3/WAVE kills=2495 deaths=0 hp=58 sta=12 boss_hp=0 alive=46 swings=147 hits=4261 state=0 noatk=1.3 front=true tgt=mob mv=(-0.17,0.99) rec=0.10 mobblk=0.00 heal=1 pos=(-19.5,4.4) elites=[]
+AUTOPLAY t=310 wave=3/WAVE kills=2596 deaths=0 hp=84 sta=4 boss_hp=0 alive=31 swings=151 hits=4435 state=4 noatk=0.3 front=true tgt=mob mv=(0.00,0.00) rec=0.00 mobblk=0.00 heal=0 pos=(-19.5,3.9) elites=[]
+AUTOPLAY t=320 wave=3/WAVE kills=2627 deaths=0 hp=70 sta=5 boss_hp=0 alive=72 swings=154 hits=4487 state=4 noatk=2.7 front=true tgt=mob mv=(0.00,0.00) rec=0.00 mobblk=0.00 heal=0 pos=(-19.0,5.6) elites=[]
+AUTOPLAY boss_start hp=560
+AUTOPLAY t=330 wave=4/BOSS kills=2699 deaths=0 hp=120 sta=100 boss_hp=560 alive=0 swings=158 hits=4601 state=0 noatk=4.4 front=false tgt=enemy mv=(0.68,-0.74) rec=0.00 mobblk=0.00 heal=3 pos=(-5.0,-2.1) elites=[k2:s3:hp560:d3.9 ]
+AUTOPLAY t=340 wave=4/BOSS kills=2699 deaths=0 hp=108 sta=30 boss_hp=208 alive=0 swings=171 hits=4614 state=0 noatk=1.1 front=false tgt=enemy mv=(-0.68,0.74) rec=0.40 mobblk=0.00 heal=3 pos=(-4.7,-2.4) elites=[k2:s3:hp208:d3.5 ]
+AUTOPLAY t=350 wave=4/BOSS kills=2700 deaths=0 hp=108 sta=36 boss_hp=0 alive=0 swings=179 hits=4622 state=0 noatk=1.1 front=false tgt=null mv=(-0.31,0.95) rec=0.00 mobblk=0.00 heal=3 pos=(-5.9,3.3) elites=[]
+HORDE_SOULS_AUTOPLAY_WIN time=350.9 deaths=0 kills=2700 parries=15
+HORDE_SOULS_AUTOPLAY_KPI WIN time=350.9 kills=2700 peak_alive=72 peak_visible=72 median_hits=22.0 dn_peak=20 dn_visible_peak=20 swings=179 hits=4622 parries=15 perfect=0 breaks=0 deaths=0
+HORDE_SOULS_AUTOPLAY_KPI_PASS

@@ -1,13 +1,14 @@
 class_name HsHorde
 extends Node3D
 
-# 潮骸群：扁平数组 + 3 个 MultiMesh（本体 / 软影 / 起手警告环）的轻量群体模拟。
+# 潮骸群：扁平数组 + 4 个 MultiMesh（本体 / 软影 / 起手警告环）的轻量群体模拟。
 # 参考 GT-G01 的“逻辑与渲染分离、节点数不随单位数增长”；但本作需要近战读招，
-# 因此保留逐单位 FSM（spawn/chase/windup/recover/stagger/dying），上限 48 个。
+# 因此保留逐单位 FSM（spawn/chase/windup/recover/stagger/dying），上限 192 个。
+# 分离力使用固定网格空间哈希：峰值 72 时不再做 O(n²) 成对比较。
 
 signal mob_killed(pos: Vector3)
 
-const MAX_MOBS := 64
+const MAX_MOBS := 192
 const MOB_HP := 26.0
 const MOB_DAMAGE := 2.0
 const MOB_SPEED_MIN := 2.1
@@ -20,6 +21,9 @@ const RECOVER_TIME := 0.55
 const STRIKE_TIME := 0.12
 const MAX_SIMULTANEOUS_WINDUP := 2
 const ARENA_LIMIT := 19.6
+const GRID_CELL := 1.2
+const GRID_HALF_EXTENT := 24.0
+const GRID_N := 40
 
 enum MobState { SPAWN, CHASE, WINDUP, STRIKE, RECOVER, STAGGER, DYING }
 
@@ -49,6 +53,8 @@ var _push := PackedVector3Array()
 var _rng := RandomNumberGenerator.new()
 var _anim_time := 0.0
 var _attackers: Array[int] = []
+var _grid_head := PackedInt32Array()
+var _grid_next := PackedInt32Array()
 var _body_instance: MultiMeshInstance3D
 var _crawler_instance: MultiMeshInstance3D
 var _shadow_instance: MultiMeshInstance3D
@@ -84,6 +90,9 @@ func _alloc_arrays() -> void:
 	flash.resize(MAX_MOBS)
 	speed.resize(MAX_MOBS)
 	_push.resize(MAX_MOBS)
+	_grid_head.resize(GRID_N * GRID_N)
+	_grid_head.fill(-1)
+	_grid_next.resize(MAX_MOBS)
 
 
 func _build_visuals() -> void:
@@ -151,33 +160,54 @@ func spawn_batch(amount: int, center: Vector3, radius_min: float, radius_max: fl
 	var spawned := 0
 	var base_angle := _rng.randf() * TAU
 	for k in amount:
-		if count >= MAX_MOBS:
-			break
-		var i := count
-		count += 1
 		var angle := base_angle + TAU * float(k) / float(maxi(amount, 1)) + _rng.randf_range(-0.16, 0.16)
 		var radius := _rng.randf_range(radius_min, radius_max)
 		var position := center + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 		position.y = 0.05
-		pos[i] = position
-		vel[i] = Vector3.ZERO
-		var is_crawler := k % 3 == 2
-		type[i] = 1 if is_crawler else 0
-		max_hp[i] = (18.0 if is_crawler else MOB_HP) * (1.0 + 0.07 * float(wave))
-		hp[i] = max_hp[i]
-		state[i] = MobState.SPAWN
-		timer[i] = 0.7 + _rng.randf_range(0.0, 0.35)
-		attack_cd[i] = _rng.randf_range(0.5, 1.4)
-		yaw[i] = atan2(-(center.x - position.x), -(center.z - position.z))
-		phase[i] = _rng.randf() * TAU
-		spawn_t[i] = 0.0
-		flash[i] = 0.0
-		windup_max[i] = 0.4 if is_crawler else WINDUP_TIME
-		speed[i] = _rng.randf_range(3.0, 3.5) if is_crawler else _rng.randf_range(MOB_SPEED_MIN, MOB_SPEED_MAX)
-		spawned += 1
+		if _spawn_one(position, wave, k):
+			spawned += 1
 	peak_simultaneous = maxi(peak_simultaneous, count)
 	_update_visuals()
 	return spawned
+
+
+func spawn_cluster(center: Vector3, amount: int, wave: int, spread: float = 2.4) -> int:
+	# 簇状补位：每簇 8–12 只，围绕一个视野边缘的簇心随机散开，而不是均匀撒环。
+	var spawned := 0
+	for k in amount:
+		var angle := _rng.randf() * TAU
+		var radius := sqrt(_rng.randf()) * spread
+		var position := center + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+		position.y = 0.05
+		if _spawn_one(position, wave, k):
+			spawned += 1
+	peak_simultaneous = maxi(peak_simultaneous, count)
+	_update_visuals()
+	return spawned
+
+
+func _spawn_one(position: Vector3, wave: int, batch_index: int) -> bool:
+	if count >= MAX_MOBS:
+		return false
+	var i := count
+	count += 1
+	var is_crawler := batch_index % 3 == 2
+	pos[i] = position
+	vel[i] = Vector3.ZERO
+	type[i] = 1 if is_crawler else 0
+	max_hp[i] = (18.0 if is_crawler else MOB_HP) * (1.0 + 0.07 * float(wave))
+	hp[i] = max_hp[i]
+	state[i] = MobState.SPAWN
+	timer[i] = 0.7 + _rng.randf_range(0.0, 0.35)
+	attack_cd[i] = _rng.randf_range(0.5, 1.4)
+	var face := player.global_position if player != null and is_instance_valid(player) else Vector3.ZERO
+	yaw[i] = atan2(-(face.x - position.x), -(face.z - position.z))
+	phase[i] = _rng.randf() * TAU
+	spawn_t[i] = 0.0
+	flash[i] = 0.0
+	windup_max[i] = 0.4 if is_crawler else WINDUP_TIME
+	speed[i] = _rng.randf_range(3.0, 3.5) if is_crawler else _rng.randf_range(MOB_SPEED_MIN, MOB_SPEED_MAX)
+	return true
 
 
 func clear() -> void:
@@ -224,6 +254,7 @@ func _physics_process(delta: float) -> void:
 			_attackers.append(i)
 	for k in MAX_MOBS:
 		_push[k] = Vector3.ZERO
+	_build_grid()
 	for i in count:
 		flash[i] = maxf(0.0, flash[i] - delta)
 		attack_cd[i] = maxf(0.0, attack_cd[i] - delta)
@@ -257,18 +288,8 @@ func _physics_process(delta: float) -> void:
 					state[i] = MobState.CHASE
 			MobState.DYING:
 				timer[i] -= delta
-		# 分离力（n≤48，O(n²) 276–1128 对；本作峰值 <30，成本可忽略）
-		for j in range(i + 1, count):
-			if state[i] == MobState.DYING or state[j] == MobState.DYING:
-				continue
-			var diff := pos[j] - pos[i]
-			diff.y = 0.0
-			var dist := diff.length()
-			var min_dist := MOB_RADIUS * 2.0
-			if dist > 0.001 and dist < min_dist:
-				var push := diff / dist * (min_dist - dist) * 6.5
-				_push[i] -= push
-				_push[j] += push
+		# 分离力：固定网格空间哈希，只比较 3×3 邻格；峰值 192 也是 O(n·邻域)。
+		_separation_push(i)
 		if state[i] != MobState.DYING:
 			var to_player := ppos - pos[i]
 			to_player.y = 0.0
@@ -334,6 +355,49 @@ func _strike(i: int, ppos: Vector3) -> void:
 		var result: String = game.player_receive_attack(damage, pos[i], true, "mob")
 		if result == "parried":
 			stagger(i, 1.45)
+
+
+func _build_grid() -> void:
+	_grid_head.fill(-1)
+	for i in count:
+		if state[i] == MobState.DYING:
+			continue
+		var idx := _grid_index(pos[i])
+		_grid_next[i] = _grid_head[idx]
+		_grid_head[idx] = i
+
+
+func _grid_index(point: Vector3) -> int:
+	var gx := clampi(int((point.x + GRID_HALF_EXTENT) / GRID_CELL), 0, GRID_N - 1)
+	var gz := clampi(int((point.z + GRID_HALF_EXTENT) / GRID_CELL), 0, GRID_N - 1)
+	return gz * GRID_N + gx
+
+
+func _separation_push(i: int) -> void:
+	if state[i] == MobState.DYING:
+		return
+	var gx := clampi(int((pos[i].x + GRID_HALF_EXTENT) / GRID_CELL), 0, GRID_N - 1)
+	var gz := clampi(int((pos[i].z + GRID_HALF_EXTENT) / GRID_CELL), 0, GRID_N - 1)
+	var min_dist := MOB_RADIUS * 2.0
+	for dz in [-1, 0, 1]:
+		var nz: int = gz + int(dz)
+		if nz < 0 or nz >= GRID_N:
+			continue
+		for dx in [-1, 0, 1]:
+			var nx: int = gx + int(dx)
+			if nx < 0 or nx >= GRID_N:
+				continue
+			var j := _grid_head[nz * GRID_N + nx]
+			while j != -1:
+				if j > i and state[j] != MobState.DYING:
+					var diff := pos[j] - pos[i]
+					diff.y = 0.0
+					var dist := diff.length()
+					if dist > 0.001 and dist < min_dist:
+						var push := diff / dist * (min_dist - dist) * 6.5
+						_push[i] -= push
+						_push[j] += push
+				j = _grid_next[j]
 
 
 func _clamp_arena(i: int) -> void:

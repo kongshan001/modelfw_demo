@@ -1,17 +1,47 @@
 class_name HsFx
 extends Node3D
 
-# 轻量战斗特效：斩击弧、火花、地面环、残影、伤害数字。
-# 全部程序化几何 + Tween，不依赖第三方资源；单次事件 1–2 个节点，0.2–0.6s 自动释放。
+# 轻量战斗特效：斩击弧、火花、地面环、残影、伤害数字、击杀爆散。
+# 伤害数字走固定 24 槽数据池，由 HUD 统一投影绘制（0 额外 Label3D draw call）；
+# 击杀爆散走单个 MultiMesh（192 片 / 1 draw call），避免每杀生成 CPUParticles。
+# 其余瞬时特效仍为 1–2 个节点、0.2–0.6s 自动释放。
 
+const DAMAGE_POOL := 24
+const DAMAGE_LIFE := 0.75
+const BURST_POOL := 192
+const BURST_MIN := 4
+const BURST_MAX := 8
+
+var dn_pos := PackedVector3Array()
+var dn_value := PackedInt32Array()
+var dn_color := PackedColorArray()
+var dn_crit := PackedByteArray()
+var dn_life := PackedFloat32Array()
+var dn_max_life := PackedFloat32Array()
+var damage_numbers_peak := 0
+var damage_numbers_visible_peak := 0
+var damage_numbers_spawned := 0
+
+var _dn_cursor := 0
+var _burst_pos := PackedVector3Array()
+var _burst_vel := PackedVector3Array()
+var _burst_life := PackedFloat32Array()
+var _burst_max_life := PackedFloat32Array()
+var _burst_color := PackedColorArray()
+var _burst_cursor := 0
+var _burst_instance: MultiMeshInstance3D
+var _burst_mm: MultiMesh
 var _spark_mesh: QuadMesh
 var _spark_material: StandardMaterial3D
 var _slash_mesh: ArrayMesh
+var _spin_mesh: ArrayMesh
 var _ring_mesh: TorusMesh
 var _afterimage_texture: ImageTexture
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	_rng.seed = 4417
 	_spark_mesh = QuadMesh.new()
 	_spark_mesh.size = Vector2(0.08, 0.08)
 	_spark_material = StandardMaterial3D.new()
@@ -21,37 +51,115 @@ func _ready() -> void:
 	_spark_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_spark_material.albedo_color = Color(1.0, 0.85, 0.45, 1.0)
 	_spark_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_slash_mesh = _build_slash_mesh()
+	_slash_mesh = _build_slash_mesh(0.16, 1.55)
+	_spin_mesh = _build_slash_mesh(-0.02, PI)
 	_ring_mesh = TorusMesh.new()
 	_ring_mesh.inner_radius = 0.94
 	_ring_mesh.outer_radius = 1.0
 	_ring_mesh.rings = 24
 	_ring_mesh.ring_segments = 48
 	_afterimage_texture = HsMeshKit.radial_texture(64, 1.5)
+	_alloc_damage_pool()
+	_build_burst_pool()
 
 
-func _build_slash_mesh() -> ArrayMesh:
-	# 水平弧形刀光：内半径 0.32、外半径 1.0，跨度约 132°，外缘更亮。
+func _alloc_damage_pool() -> void:
+	dn_pos.resize(DAMAGE_POOL)
+	dn_value.resize(DAMAGE_POOL)
+	dn_color.resize(DAMAGE_POOL)
+	dn_crit.resize(DAMAGE_POOL)
+	dn_life.resize(DAMAGE_POOL)
+	dn_max_life.resize(DAMAGE_POOL)
+	dn_life.fill(0.0)
+	dn_max_life.fill(DAMAGE_LIFE)
+
+
+func _build_burst_pool() -> void:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.16, 0.16)
+	_burst_mm = MultiMesh.new()
+	_burst_mm.transform_format = MultiMesh.TRANSFORM_3D
+	_burst_mm.use_colors = true
+	_burst_mm.mesh = quad
+	_burst_mm.instance_count = BURST_POOL
+	_burst_mm.visible_instance_count = BURST_POOL
+	var mat := HsMeshKit.unshaded(Color(1.0, 1.0, 1.0, 1.0))
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	_burst_instance = MultiMeshInstance3D.new()
+	_burst_instance.name = "KillBursts"
+	_burst_instance.multimesh = _burst_mm
+	_burst_instance.material_override = mat
+	_burst_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_burst_instance)
+	_burst_pos.resize(BURST_POOL)
+	_burst_vel.resize(BURST_POOL)
+	_burst_life.resize(BURST_POOL)
+	_burst_max_life.resize(BURST_POOL)
+	_burst_color.resize(BURST_POOL)
+	_burst_life.fill(0.0)
+	var hidden := Basis.from_scale(Vector3(0.001, 0.001, 0.001))
+	for i in BURST_POOL:
+		_burst_mm.set_instance_transform(i, Transform3D(hidden, Vector3(0.0, -100.0, 0.0)))
+		_burst_mm.set_instance_color(i, Color(0.0, 0.0, 0.0, 0.0))
+
+
+func _process(delta: float) -> void:
+	_age_damage_numbers(delta)
+	_age_bursts(delta)
+
+
+func _age_damage_numbers(delta: float) -> void:
+	var active := 0
+	for i in DAMAGE_POOL:
+		if dn_life[i] <= 0.0:
+			continue
+		dn_life[i] = maxf(0.0, dn_life[i] - delta)
+		if dn_life[i] > 0.0:
+			active += 1
+	damage_numbers_peak = maxi(damage_numbers_peak, active)
+
+
+func _age_bursts(delta: float) -> void:
+	for i in BURST_POOL:
+		if _burst_life[i] <= 0.0:
+			continue
+		_burst_life[i] = maxf(0.0, _burst_life[i] - delta)
+		_burst_vel[i].y -= 9.0 * delta
+		_burst_pos[i] += _burst_vel[i] * delta
+		var t := _burst_life[i] / maxf(_burst_max_life[i], 0.001)
+		var scale := 0.05 + 0.22 * t
+		var basis := Basis(Vector3.RIGHT, -PI * 0.5).scaled(Vector3.ONE * scale)
+		_burst_mm.set_instance_transform(i, Transform3D(basis, _burst_pos[i]))
+		var color := _burst_color[i]
+		_burst_mm.set_instance_color(i, Color(color.r, color.g, color.b, t))
+		if _burst_life[i] <= 0.0:
+			_burst_mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -100.0, 0.0)))
+
+
+func _build_slash_mesh(inner: float, half_angle: float) -> ArrayMesh:
+	# 水平弧形刀光：默认内半径 0.16、外半径 1.0、跨度约 178°；回旋斩用整圈。
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var segments := 18
-	var angle_start := -1.15
-	var angle_end := 1.15
+	var segments := 28 if half_angle < PI - 0.01 else 40
+	var angle_start := -half_angle
+	var angle_end := half_angle
+	var outer := 1.0
 	for i in segments:
 		var t0 := float(i) / float(segments)
 		var t1 := float(i + 1) / float(segments)
 		var a0 := lerpf(angle_start, angle_end, t0)
 		var a1 := lerpf(angle_start, angle_end, t1)
-		var inner := 0.34
-		var outer := 1.0
 		var p0 := Vector3(sin(a0) * inner, 0.0, -cos(a0) * inner)
 		var p1 := Vector3(sin(a1) * inner, 0.0, -cos(a1) * inner)
 		var p2 := Vector3(sin(a1) * outer, 0.0, -cos(a1) * outer)
 		var p3 := Vector3(sin(a0) * outer, 0.0, -cos(a0) * outer)
-		var c_inner := Color(1.0, 1.0, 1.0, 0.03)
-		var c_outer := Color(1.0, 1.0, 1.0, 0.85) * Color(1, 1, 1, 1)
-		var mid := 0.55 + 0.45 * sin(t0 * PI)
-		c_outer = Color(1.0, 1.0, 1.0, 0.55 * mid)
+		var c_inner := Color(1.0, 1.0, 1.0, 0.02)
+		var mid := 0.6 + 0.4 * sin(t0 * PI)
+		var c_outer := Color(1.0, 1.0, 1.0, 0.62 * mid)
 		_tri(st, p0, p1, p2, c_inner, c_outer, c_outer)
 		_tri(st, p0, p2, p3, c_inner, c_outer, c_inner)
 	return st.commit()
@@ -73,9 +181,9 @@ func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Co
 	st.add_vertex(c)
 
 
-func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool = false) -> void:
+func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool = false, spin: bool = false) -> void:
 	var instance := MeshInstance3D.new()
-	instance.mesh = _slash_mesh
+	instance.mesh = _spin_mesh if spin else _slash_mesh
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -88,12 +196,13 @@ func slash(origin: Vector3, yaw: float, color: Color, reach: float, heavy: bool 
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	instance.position = origin + Vector3(0.0, 1.0 if not heavy else 1.12, 0.0)
 	instance.rotation = Vector3(-0.12, yaw, 0.0)
-	instance.scale = Vector3.ONE * reach
+	# 刀光视觉外径 ×1.5（配合 4.2–5.0m 判定，屏宽约 ×2）；命中判定仍由玩家常量决定。
+	instance.scale = Vector3.ONE * reach * 1.5
 	add_child(instance)
 	var tween := create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(instance, "scale", Vector3.ONE * reach * 1.16, 0.22)
-	tween.tween_property(mat, "albedo_color", Color(color.r, color.g, color.b, 0.0), 0.22)
+	tween.tween_property(instance, "scale", Vector3.ONE * reach * 1.75, 0.24)
+	tween.tween_property(mat, "albedo_color", Color(color.r, color.g, color.b, 0.0), 0.24)
 	tween.chain().tween_callback(instance.queue_free)
 
 
@@ -171,6 +280,25 @@ func dust(pos: Vector3, color: Color = Color(0.62, 0.58, 0.5), amount: int = 6) 
 	get_tree().create_timer(1.1).timeout.connect(particles.queue_free)
 
 
+func death_burst(pos: Vector3, color: Color = Color(0.5, 0.85, 0.78)) -> void:
+	# 击杀爆散 4–8 片，池化在 1 个 MultiMesh 里；不新建节点。
+	var amount := BURST_MIN + _rng.randi_range(0, BURST_MAX - BURST_MIN)
+	for k in amount:
+		var i := _burst_cursor
+		_burst_cursor = (_burst_cursor + 1) % BURST_POOL
+		var angle := _rng.randf() * TAU
+		var speed := _rng.randf_range(1.2, 3.2)
+		_burst_pos[i] = pos + Vector3(0.0, 0.5 + _rng.randf_range(0.0, 0.6), 0.0)
+		_burst_vel[i] = Vector3(cos(angle) * speed, _rng.randf_range(1.6, 3.2), sin(angle) * speed)
+		_burst_life[i] = _rng.randf_range(0.34, 0.52)
+		_burst_max_life[i] = _burst_life[i]
+		var tint := color.lerp(Color(0.85, 0.55, 0.3), _rng.randf() * 0.5)
+		_burst_color[i] = tint
+		var basis := Basis(Vector3.RIGHT, -PI * 0.5).scaled(Vector3.ONE * 0.2)
+		_burst_mm.set_instance_transform(i, Transform3D(basis, _burst_pos[i]))
+		_burst_mm.set_instance_color(i, Color(tint.r, tint.g, tint.b, 1.0))
+
+
 func afterimage(pos: Vector3, yaw: float, color: Color) -> void:
 	var instance := MeshInstance3D.new()
 	var quad := QuadMesh.new()
@@ -197,22 +325,27 @@ func afterimage(pos: Vector3, yaw: float, color: Color) -> void:
 
 
 func damage_number(pos: Vector3, value: int, color: Color, critical: bool = false) -> void:
-	var label := Label3D.new()
-	label.text = str(value)
-	label.font_size = 60 if critical else 42
-	label.pixel_size = 0.004
-	label.no_depth_test = true
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.modulate = color
-	label.outline_size = 9
-	label.outline_modulate = Color(0.03, 0.045, 0.06, 0.92)
-	label.position = pos + Vector3(0.0, 1.65, 0.0)
-	add_child(label)
-	var tween := create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(label, "position:y", label.position.y + 0.8, 0.6)
-	tween.tween_property(label, "modulate", Color(color.r, color.g, color.b, 0.0), 0.62)
-	tween.chain().tween_callback(label.queue_free)
+	var i := _dn_cursor
+	_dn_cursor = (_dn_cursor + 1) % DAMAGE_POOL
+	dn_pos[i] = pos + Vector3(0.0, 1.65, 0.0)
+	dn_value[i] = value
+	dn_color[i] = color
+	dn_crit[i] = 1 if critical else 0
+	dn_life[i] = DAMAGE_LIFE
+	dn_max_life[i] = DAMAGE_LIFE
+	damage_numbers_spawned += 1
+
+
+func note_visible_damage_numbers(count: int) -> void:
+	damage_numbers_visible_peak = maxi(damage_numbers_visible_peak, count)
+
+
+func active_damage_numbers() -> int:
+	var active := 0
+	for i in DAMAGE_POOL:
+		if dn_life[i] > 0.0:
+			active += 1
+	return active
 
 
 func burst_light(pos: Vector3, color: Color, energy: float = 2.8, light_range: float = 4.5) -> void:
@@ -230,4 +363,13 @@ func burst_light(pos: Vector3, color: Color, energy: float = 2.8, light_range: f
 
 func clear_effects() -> void:
 	for child in get_children():
+		if child == _burst_instance:
+			continue
 		child.queue_free()
+	for i in DAMAGE_POOL:
+		dn_life[i] = 0.0
+	for i in BURST_POOL:
+		_burst_life[i] = 0.0
+		_burst_mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -100.0, 0.0)))
+	damage_numbers_peak = active_damage_numbers()
+	damage_numbers_visible_peak = 0
