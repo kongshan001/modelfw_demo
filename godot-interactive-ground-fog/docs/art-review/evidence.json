@@ -1,0 +1,564 @@
+{
+ "note": "Reference frames live only in /tmp; boxes are [x0,y0,x1,y1] in source pixels. Ours 1280x720; reference 1920x1080.",
+ "target_fog_hex": "#8A9A97",
+ "ours_fog_effect_01_02": {
+  "name": "ours 01->02",
+  "fog_mask_fraction_frame": 0.536,
+  "fog_mask_fraction_top_third": 0.537,
+  "fog_mask_fraction_bottom_third": 0.203,
+  "fog_added_hex": "#78807D",
+  "fog_added_L_median": 52.9,
+  "base_L_median": 14.9,
+  "delta_L_median": 33.6,
+  "bbox_mask": [
+   0,
+   106,
+   1279,
+   719
+  ]
+ },
+ "ours_patches": [
+  {
+   "name": "ours fog over pavement (02 right-mid)",
+   "box": [
+    940,
+    330,
+    1160,
+    470
+   ],
+   "hex_median": "#656D6D",
+   "hex_central60": "#677071",
+   "hue_deg": 184.9,
+   "L_median": 45.4,
+   "L_p05": 30.8,
+   "L_p95": 50.5,
+   "L_iqr": 8.4,
+   "sat_median": 0.094,
+   "hf_std": 0.58
+  },
+  {
+   "name": "ours clear pavement (02 foreground)",
+   "box": [
+    60,
+    560,
+    320,
+    700
+   ],
+   "hex_median": "#244040",
+   "hex_central60": "#22393A",
+   "hue_deg": 179.3,
+   "L_median": 25.8,
+   "L_p05": 13.1,
+   "L_p95": 57.4,
+   "L_iqr": 15.2,
+   "sat_median": 0.208,
+   "hf_std": 3.84
+  },
+  {
+   "name": "ours fog top-right (10 topdown)",
+   "box": [
+    950,
+    30,
+    1200,
+    260
+   ],
+   "hex_median": "#2A3335",
+   "hex_central60": "#283132",
+   "hue_deg": 189.2,
+   "L_median": 20.5,
+   "L_p05": 14.0,
+   "L_p95": 31.5,
+   "L_iqr": 7.2,
+   "sat_median": 0.204,
+   "hf_std": 1.78
+  },
+  {
+   "name": "ours open lot (10 topdown left)",
+   "box": [
+    20,
+    380,
+    380,
+    560
+   ],
+   "hex_median": "#323A3B",
+   "hex_central60": "#32393A",
+   "hue_deg": 179.3,
+   "L_median": 23.9,
+   "L_p05": 17.4,
+   "L_p95": 40.3,
+   "L_iqr": 4.9,
+   "sat_median": 0.149,
+   "hf_std": 2.44
+  },
+  {
+   "name": "ours low fog band (08)",
+   "box": [
+    60,
+    330,
+    480,
+    420
+   ],
+   "hex_median": "#C4C6BD",
+   "hex_central60": "#C8C9C2",
+   "hue_deg": 49.4,
+   "L_median": 79.5,
+   "L_p05": 53.1,
+   "L_p95": 93.7,
+   "L_iqr": 17.5,
+   "sat_median": 0.078,
+   "hf_std": 0.8
+  },
+  {
+   "name": "ours far fog band (02)",
+   "box": [
+    0,
+    100,
+    1279,
+    220
+   ],
+   "hex_median": "#94A3AB",
+   "hex_central60": "#95A5AD",
+   "hue_deg": 199.1,
+   "L_median": 66.1,
+   "L_p05": 27.0,
+   "L_p95": 73.6,
+   "L_iqr": 7.2,
+   "sat_median": 0.157,
+   "hf_std": 1.47
+  }
+ ],
+ "ours_scene_stats": [
+  {
+   "name": "ours 02 play area below sky",
+   "box": [
+    0,
+    100,
+    1279,
+    719
+   ],
+   "L_p05": 14.4,
+   "L_p50": 41.8,
+   "L_p95": 71.7,
+   "L_range_p05_p95": 57.2,
+   "frac_below_L30": 0.387,
+   "frac_above_L70": 0.077
+  },
+  {
+   "name": "ours 02 foreground",
+   "box": [
+    0,
+    520,
+    1279,
+    719
+   ],
+   "L_p05": 13.5,
+   "L_p50": 19.1,
+   "L_p95": 43.0,
+   "L_range_p05_p95": 29.5,
+   "frac_below_L30": 0.882,
+   "frac_above_L70": 0.003
+  },
+  {
+   "name": "ours 10 topdown",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "L_p05": 13.3,
+   "L_p50": 25.5,
+   "L_p95": 43.3,
+   "L_range_p05_p95": 30.0,
+   "frac_below_L30": 0.725,
+   "frac_above_L70": 0.002
+  }
+ ],
+ "ours_veil": [
+  {
+   "name": "ours open lot (10)",
+   "box": [
+    20,
+    380,
+    380,
+    560
+   ],
+   "veil_fraction": 0.0,
+   "L_median": 23.9,
+   "sat_median": 0.149
+  },
+  {
+   "name": "ours fog top-right (10)",
+   "box": [
+    950,
+    30,
+    1200,
+    260
+   ],
+   "veil_fraction": 0.002,
+   "L_median": 20.5,
+   "sat_median": 0.204
+  },
+  {
+   "name": "ours ground half (02)",
+   "box": [
+    60,
+    300,
+    1240,
+    700
+   ],
+   "veil_fraction": 0.089,
+   "L_median": 27.0,
+   "sat_median": 0.133
+  }
+ ],
+ "ours_wake_patches": [
+  {
+   "name": "ours 09 wake below truck",
+   "box": [
+    600,
+    420,
+    760,
+    560
+   ],
+   "hex_median": "#2E3636",
+   "hex_central60": "#2F3737",
+   "hue_deg": 179.3,
+   "L_median": 21.9,
+   "L_p05": 16.8,
+   "L_p95": 26.7,
+   "L_iqr": 3.7,
+   "sat_median": 0.145,
+   "hf_std": 0.57
+  },
+  {
+   "name": "ours 09 fog left of truck",
+   "box": [
+    250,
+    300,
+    500,
+    450
+   ],
+   "hex_median": "#444F52",
+   "hex_central60": "#434F52",
+   "hue_deg": 192.0,
+   "L_median": 32.8,
+   "L_p05": 28.9,
+   "L_p95": 41.8,
+   "L_iqr": 4.0,
+   "sat_median": 0.173,
+   "hf_std": 0.72
+  },
+  {
+   "name": "ours 09 fog right of truck",
+   "box": [
+    800,
+    300,
+    1100,
+    450
+   ],
+   "hex_median": "#67675E",
+   "hex_central60": "#64645D",
+   "hue_deg": 53.6,
+   "L_median": 43.3,
+   "L_p05": 36.8,
+   "L_p95": 57.5,
+   "L_iqr": 7.8,
+   "sat_median": 0.106,
+   "hf_std": 1.23
+  },
+  {
+   "name": "ours 09 foreground lower-left",
+   "box": [
+    250,
+    500,
+    500,
+    650
+   ],
+   "hex_median": "#3B4445",
+   "hex_central60": "#3C4547",
+   "hue_deg": 189.2,
+   "L_median": 28.1,
+   "L_p05": 20.6,
+   "L_p95": 34.0,
+   "L_iqr": 6.6,
+   "sat_median": 0.161,
+   "hf_std": 1.1
+  }
+ ],
+ "ours_rows": {
+  "name": "ours 08 left strip rows (fog->foreground)",
+  "box": [
+   30,
+   250,
+   300,
+   650
+  ],
+  "rows_sampled": 400,
+  "L_min": 19.1,
+  "L_max": 85.3,
+  "L_span": 66.1,
+  "max_row_delta_per_16px": -13.6,
+  "max_delta_at_y": 448,
+  "profile_step_24px": [
+   48.5,
+   57.7,
+   69.4,
+   84.5,
+   82.4,
+   79.4,
+   69.4,
+   58.8,
+   43.0,
+   26.9,
+   23.7,
+   23.8,
+   22.3,
+   21.1,
+   24.6,
+   20.1,
+   19.6
+  ]
+ },
+ "ref_patches": [
+  {
+   "name": "ref open field left (t=30s)",
+   "box": [
+    360,
+    520,
+    600,
+    770
+   ],
+   "hex_median": "#7B8D8E",
+   "hex_central60": "#7D8F90",
+   "hue_deg": 169.4,
+   "L_median": 57.5,
+   "L_p05": 44.2,
+   "L_p95": 66.4,
+   "L_iqr": 9.6,
+   "sat_median": 0.102,
+   "hf_std": 0.84
+  },
+  {
+   "name": "ref open field center (t=30s)",
+   "box": [
+    700,
+    620,
+    950,
+    780
+   ],
+   "hex_median": "#8A9A97",
+   "hex_central60": "#8E9C99",
+   "hue_deg": 173.6,
+   "L_median": 62.4,
+   "L_p05": 42.0,
+   "L_p95": 75.5,
+   "L_iqr": 11.9,
+   "sat_median": 0.094,
+   "hf_std": 3.02
+  },
+  {
+   "name": "ref open field (t=5.5s)",
+   "box": [
+    350,
+    500,
+    700,
+    750
+   ],
+   "hex_median": "#718480",
+   "hex_central60": "#748783",
+   "hue_deg": 166.6,
+   "L_median": 53.5,
+   "L_p05": 43.4,
+   "L_p95": 64.5,
+   "L_iqr": 15.8,
+   "sat_median": 0.153,
+   "hf_std": 2.2
+  },
+  {
+   "name": "ref trail (t=5.5s)",
+   "box": [
+    790,
+    520,
+    880,
+    600
+   ],
+   "hex_median": "#7D8E8B",
+   "hex_central60": "#7C8D8A",
+   "hue_deg": 168.0,
+   "L_median": 57.7,
+   "L_p05": 48.6,
+   "L_p95": 66.0,
+   "L_iqr": 8.5,
+   "sat_median": 0.106,
+   "hf_std": 1.4
+  },
+  {
+   "name": "ref trail (t=7.0s)",
+   "box": [
+    850,
+    540,
+    940,
+    620
+   ],
+   "hex_median": "#798386",
+   "hex_central60": "#7C8789",
+   "hue_deg": 189.2,
+   "L_median": 54.0,
+   "L_p05": 43.6,
+   "L_p95": 59.4,
+   "L_iqr": 7.5,
+   "sat_median": 0.094,
+   "hf_std": 2.87
+  },
+  {
+   "name": "ref trail (t=8.0s)",
+   "box": [
+    850,
+    540,
+    940,
+    620
+   ],
+   "hex_median": "#808A8C",
+   "hex_central60": "#808B8C",
+   "hue_deg": 189.2,
+   "L_median": 56.7,
+   "L_p05": 49.6,
+   "L_p95": 64.6,
+   "L_iqr": 5.8,
+   "sat_median": 0.09,
+   "hf_std": 1.34
+  }
+ ],
+ "ref_scene_stats": [
+  {
+   "name": "ref t=30s play area (UI excluded)",
+   "box": [
+    330,
+    80,
+    1360,
+    800
+   ],
+   "L_p05": 38.9,
+   "L_p50": 58.0,
+   "L_p95": 68.3,
+   "L_range_p05_p95": 29.4,
+   "frac_below_L30": 0.021,
+   "frac_above_L70": 0.013
+  },
+  {
+   "name": "ref t=5.5s play area (UI excluded)",
+   "box": [
+    330,
+    80,
+    1360,
+    800
+   ],
+   "L_p05": 39.7,
+   "L_p50": 54.4,
+   "L_p95": 68.1,
+   "L_range_p05_p95": 28.4,
+   "frac_below_L30": 0.01,
+   "frac_above_L70": 0.034
+  }
+ ],
+ "ref_veil": [
+  {
+   "name": "ref open field left (t=30)",
+   "box": [
+    360,
+    520,
+    600,
+    770
+   ],
+   "veil_fraction": 0.608,
+   "L_median": 57.5,
+   "sat_median": 0.102
+  },
+  {
+   "name": "ref open field center (t=30)",
+   "box": [
+    700,
+    620,
+    950,
+    780
+   ],
+   "veil_fraction": 0.667,
+   "L_median": 62.4,
+   "sat_median": 0.094
+  }
+ ],
+ "ref_rows": {
+  "name": "ref 30 game rows",
+  "box": [
+   340,
+   150,
+   1260,
+   800
+  ],
+  "rows_sampled": 650,
+  "L_min": 41.8,
+  "L_max": 66.5,
+  "L_span": 24.8,
+  "max_row_delta_per_16px": 4.8,
+  "max_delta_at_y": 444,
+  "profile_step_24px": [
+   41.8,
+   42.6,
+   43.4,
+   43.8,
+   44.6,
+   47.1,
+   50.4,
+   52.6,
+   53.1,
+   55.7,
+   55.0,
+   56.4,
+   61.8,
+   62.7,
+   64.3,
+   65.3,
+   66.0,
+   65.4,
+   64.3,
+   66.2,
+   66.4,
+   65.3,
+   62.7,
+   62.2,
+   60.8,
+   60.1,
+   59.1,
+   59.1
+  ]
+ },
+ "ref_drift": [
+  {
+   "name": "ref 30->31 field",
+   "dt_s": 1.0,
+   "shift_px": [
+    0,
+    0
+   ],
+   "peak": 0.89,
+   "px_per_s": 0.0
+  },
+  {
+   "name": "ref 30->32 field",
+   "dt_s": 2.0,
+   "shift_px": [
+    0,
+    0
+   ],
+   "peak": 0.769,
+   "px_per_s": 0.0
+  }
+ ],
+ "target_deltaE": {
+  "ours_far_band": 7.3,
+  "ours_low_band": 18.3,
+  "ref_open_field_left": 5.5,
+  "ref_open_field_center": 0.0
+ }
+}

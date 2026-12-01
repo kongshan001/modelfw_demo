@@ -2,6 +2,31 @@
 
 ## 进行中
 
+## T-20261201-014 · 雾气效果对比复评 + 整改 brief（T-012 follow-up）
+- 线程: T-20261201-012（Unity 贴地交互雾）
+- 父任务: T-20261201-012（done）
+- 类型: game-demo（VFX/视觉独立复评）
+- 目标: 用户反馈「效果不太好」；把参考视频效果与我们的 `godot-interactive-ground-fog` 截图/GIF 同尺寸对比，评审雾的形态/高度/密度/颜色/流动、交互拨开/尾流/恢复、边缘/伪影、与场景光照融合、构图/UI，找根因并给 P0–P2 参数化 brief
+- 交付: `godot-interactive-ground-fog/docs/art-review/雾气效果对比复评.md` + `雾气整改brief.md` + `evidence.json` + 4×/剖面证据 + 3 张并排对比图（仅发飞书）；不实现
+- 约束: 只评审；参考帧仅本地研究不入库；不复制参考场景/资产；按视频证据给参数
+- 指派: game-art-director worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-014/result.md
+- 关键数据: **加权 4.1/10（外放门槛 7.0）→ REJECT**；P0×4（俯视无雾：覆盖代理 0.0% vs 参考 61–67%；低机位 L* 19–85 硬白带，参考 42–66；雾色 #94A3AB 偏蓝、地面 L* 20–26；清雾 98%、尾流 ΔL* −11…−21 vs 参考 −3.6…−9.5）；参考帧复用父任务 `/tmp/fog_video` 并补抽 36 张 1080p 到 `/tmp/fog_art_frames`，未入库
+- 结论: 机制成立、观感不成立；下一轮先做「高调乳白雾幕」look pass（方向 A，需用户确认），再补齐噪声/灯光/条带；完整参数与 S/M/L 见 brief
+
+## T-20261201-015 · 雾气效果优化（T-012 follow-up）
+- 线程: T-20261201-012（Unity 贴地交互雾）
+- 父任务: T-20261201-012（done）；依据: T-20261201-014 brief；依赖: T-20261201-014
+- 类型: game-demo（Shader/仿真/性能优化）
+- 目标: 按复评 brief 优化雾效果：密度/高度/颜色/噪声/风场/交互力/尾流/恢复、边缘与伪影、光照融合、相机/参数；先写工程可行性与优化计划，再实现 P0（及可行 P1）
+- 交付: 更新 `godot-interactive-ground-fog/`；before/after 同机位截图 + 10s GIF/MP4；`docs/art-review/` 量化证据；smoke/autoplay/性能不回归；媒体发送
+- 验收: brief P0 指标逐项通过；720p Intel 30fps+ / P95 ≤33.3ms；0 ERROR；视觉与参考效果显著接近
+- 输入: `godot-interactive-ground-fog/docs/art-review/雾气整改brief.md`（2026-12-01 就绪；P0 参数/验收/S-M-L 见 brief）；先确认方向 A/B（A=高调清晨雾港，B=保留黄昏）
+- 约束: 不改玩法/交互规则（保留现有车+机器人+参数台）；原创；参考帧不入库；Godot 4.6 GL Compatibility
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued（depends_on T-20261201-014 done）
+
 ## T-20261201-013 · 复刻「空心脸错觉 + 蒙娜丽莎效应」交互 Demo（B 站 BV14j1QzpEF9）
 - 来源: 飞书消息（2026-12-01，https://b23.tv/A91jboQ → https://www.bilibili.com/video/BV14j1QzpEF9）
 - 类型: game-demo（3D 交互 / 视觉错觉科普）
@@ -27,6 +52,7 @@
 - 关键数据: 原理=2.5D 平流雾（俯视双 RT 乒乓 + 反向追溯 + 高度带 raymarch + Beer–Lambert）；中档 46.1/38.7 FPS（P95 25.2/31.4ms，两次采样；Intel HD 6000 / 1280×720 / 共享负载）；低 69.4 / 场景 82.4；高 29.1（可选，如实记录）；smoke 111 checks；headless/GPU 600 帧 0 ERROR；GPU 读回拨雾 0.220→0.004→回弹 0.296、鼠标 0.248→0.009→0.218
 - 复用: `tech_refs=GT-R05（两段式 Viewport/GL 深度限制）+ GT-R02（value-noise 风格）`；`asset_ids=无`（全程序化原创，未用 game-assets）
 - 结论: 交付可交互 3D 贴地雾 demo；GL Compatibility 无屏幕深度，采用半分辨率 HDR-2D 雾体 RT + 全分辨率合成（修复非 HDR 2D SubViewport 的 2-bit alpha 网点）；2.5D 无法做上升烟柱（与参考视频一致），对象级遮挡为近似
+- 后续: T-20261201-014 雾气效果对比复评 + T-20261201-015 效果优化（2026-12-01 用户反馈「感觉这个效果不太好，你对比原游戏效果优化下」）
 
 ## T-20261201-011 · 整改后独立美术复评（T-006 follow-up）
 - 线程: T-20261201-006（灯湾旅店）
