@@ -44,9 +44,9 @@
 - 约束: 参考为 Web/Three.js，允许 Three.js（TECH 写例外理由）；只复刻抽象视觉/交互，不复制第三方代码/资产/品牌；开源复用须核许可并署名；Intel 30fps+；必须写明选中与被否理由
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
-- 产出: `threejs-top20-lab/`（`docs/TOP20拆解.md` 20 条总表 + 选中 Top19；`demo/` 可运行 Three.js「PRISM VESSEL / 棱镜容器」；README/TECH/迭代记录/CREDITS；`game-tech/SOLUTIONS/rendering/R14-glass-smoke-raymarch.md` + INDEX）
-- 验收: `node demo/tools/verify.cjs` **18/18 PASS**；Intel HD Graphics 6000 / 1280×720：高 57.5 FPS / P95 20.2ms，中 59.0 FPS / P95 18.7ms，低 ≈58 FPS；关 vsync/限帧中档 327.5 FPS；0 console error/warning、0 page error、0 外部请求；8 张截图（7×1280×720 + 1×720×1280）；MP4 10.0s/4.4MB；GIF 720×450/7.0s/6.35MB
-- 关键参数: Top19 选中；5 个 SDF 玻璃体 + 256² RGBA 烟噪图集三投影 + IOR 1.46 + 半分辨率 HalfFloat + 1/3 bloom + ACES；画质 0.46/0.58/0.64 倍率，96/112 物体步、16/20 烟步、28/36 反射步；默认中档；自动降档
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-003/result.md
+- 验收: `node demo/tools/verify.cjs` **19/19 PASS**；Intel HD Graphics 6000 / 1280×720：高 60.0 FPS / P95 18.6ms，中 59.5 FPS / P95 18.6ms，低 ≈60 FPS；关 vsync/限帧中档 358.9 FPS；0 console error/warning、0 page error、0 外部请求；8 张截图（7×1280×720 + 1×720×1280）；MP4 10.0s/4.73MB；GIF 720×405/7.0s/6.70MB
+- 关键参数: Top19 选中；5 个 SDF 玻璃体 + 256² RGBA 烟噪图集三投影 + IOR 1.46 + 半分辨率 HalfFloat + 1/3 bloom + ACES；画质 0.46/0.58/0.62 倍率，96/104 物体步、16/18 烟步、28/32 反射步；默认中档；自动降档
 - 备注: 20 条边界用 yt-dlp + ffmpeg 1fps + macOS Vision OCR 交叉核对；Top17（等距盆景）为备选点单 #1（可复用 GT-S03）；Top13 扫描资产、Top18 真实地名/招牌风险高；参考帧只在 `/tmp/top20-recon`，仓库 0 参考帧；tech_refs GT-T01/GT-S03（已读未用），直接复用 three.js r180 vendor（MIT）与 threejs-water-clouds 半分辨率 HDR 模式；asset_ids 空
 
 ## T-20261201-001 · 玩法对比分析：参考「割草+类魂」vs godot-horde-souls（T-014 follow-up）

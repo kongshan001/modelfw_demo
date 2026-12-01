@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050308" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23050308%22/%3E%3Cpath d=%22M16 5l9 11-9 11-9-11z%22 fill=%22none%22 stroke=%22%23f0a35e%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%23b78cff%22/%3E%3C/svg%3E" />
+    <title>棱镜容器 · PRISM VESSEL</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="烟与玻璃实时体积着色实验"></canvas>
+
+    <div id="hud">
+      <header class="brand">
+        <div class="brand-zh">棱镜容器</div>
+        <div class="brand-en">PRISM VESSEL</div>
+        <div class="brand-sub">烟 × 玻璃 · 实时体积着色实验</div>
+        <div class="brand-tag">TOP 19 · CLEAN-ROOM STUDY</div>
+      </header>
+
+      <div class="stats" aria-live="polite">
+        <span class="stat"><b id="fps">60</b><i>FPS</i></span>
+        <span class="stat"><b id="scale">0.58×</b><i>RENDER</i></span>
+        <span class="stat"><b id="steps">96 / 16 / 28</b><i>MARCH</i></span>
+      </div>
+
+      <div class="hint">
+        拖拽环绕 · 滚轮缩放 · 指针扰动烟雾 · <kbd>Space</kbd> 暂停 · <kbd>H</kbd> 隐藏
+      </div>
+
+      <aside id="panel" aria-label="参数面板">
+        <div class="panel-head">
+          <span>控制台</span>
+          <button id="panel-toggle" type="button" aria-label="展开或收起参数面板">▾</button>
+        </div>
+        <div class="panel-body">
+          <div class="group">
+            <div class="group-label">画质预设</div>
+            <div class="seg" role="group" aria-label="画质预设">
+              <button type="button" data-quality="low">低</button>
+              <button type="button" data-quality="medium" class="active">中</button>
+              <button type="button" data-quality="high">高</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">配色</div>
+            <div class="seg" role="group" aria-label="配色">
+              <button type="button" data-palette="0" class="active">极光</button>
+              <button type="button" data-palette="1">冰蓝</button>
+              <button type="button" data-palette="2">余烬</button>
+            </div>
+          </div>
+
+          <label class="row">
+            <span>烟雾浓度</span>
+            <input id="density" type="range" min="0.4" max="1.8" step="0.01" />
+            <output id="density-value"></output>
+          </label>
+          <label class="row">
+            <span>流动速度</span>
+            <input id="flow" type="range" min="0" max="2" step="0.01" />
+            <output id="flow-value"></output>
+          </label>
+          <label class="row">
+            <span>折射强度</span>
+            <input id="refraction" type="range" min="0" max="1" step="0.01" />
+            <output id="refraction-value"></output>
+          </label>
+          <label class="row">
+            <span>泛光</span>
+            <input id="bloom" type="range" min="0" max="1.8" step="0.01" />
+            <output id="bloom-value"></output>
+          </label>
+          <label class="row">
+            <span>渲染倍率</span>
+            <input id="render-scale" type="range" min="0.4" max="0.8" step="0.01" />
+            <output id="render-scale-value"></output>
+          </label>
+
+          <label class="check">
+            <input id="adaptive" type="checkbox" checked />
+            <span>自动降档（低于 28 FPS 时）</span>
+          </label>
+
+          <div class="actions">
+            <button id="pause" type="button">暂停</button>
+            <button id="reset" type="button">重置</button>
+          </div>
+        </div>
+      </aside>
+
+      <div id="toast" role="status"></div>
+      <div id="cursor-glow"></div>
+    </div>
+
+    <div id="loading">
+      <div class="loading-mark"></div>
+      <div class="loading-title">PRISM VESSEL</div>
+      <div id="loading-text">编译体积着色器…</div>
+    </div>
+
+    <div id="fallback" role="alert"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

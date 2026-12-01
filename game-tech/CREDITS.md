@@ -8,7 +8,7 @@
 | 组件 | 版本/来源 | 许可 | 使用方式 | 注意 |
 | --- | --- | --- | --- | --- |
 | Godot Engine | 4.6 stable | MIT | 所有 Godot 项目/代码链接 | 不复制引擎源码 |
-| three.js | r180（本地 vendor） | MIT | Foliage Forge / threejs-water-clouds | 无 CDN；保留 `vendor/LICENSE-three.txt` |
+| three.js | r180（本地 vendor） | MIT | Foliage Forge / threejs-water-clouds / threejs-top20-lab | 无 CDN；保留 `vendor/LICENSE-three.txt` |
 | Blender | 3.4.1 / 4.2 | GPL | 资产后处理/预览/导出（工具） | 不复制 Blender 源码；输出资产按资产许可 |
 | Tripo | CLI 0.11.2 / API v3 | 商业服务条款 | 原创参考图 → 生成 GLB | key 只走 `TRIPO_API_KEY`；生成物按服务条款 |
 | MediaPipe | 0.10.9（Pose/Hand Landmarker） | Apache-2.0 | 动捕 fast-mode 复现 | 模型文件随 MediaPipe 分发，保留 notices |

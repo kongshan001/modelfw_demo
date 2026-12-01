@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-12-01T05:58:47.992Z",
+  "url": "http://127.0.0.1:8791/",
+  "loadavg": [
+    6.8251953125,
+    7.86767578125,
+    8.69677734375
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "requestFailures": [],
+  "screenshots": [
+    {
+      "file": "shots/01_hero_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1634831
+    },
+    {
+      "file": "shots/02_glacier_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1607792
+    },
+    {
+      "file": "shots/03_ember_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1607799
+    },
+    {
+      "file": "shots/04_side_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1584245
+    },
+    {
+      "file": "shots/05_high_angle_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1597586
+    },
+    {
+      "file": "shots/06_pointer_vortex_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1630205
+    },
+    {
+      "file": "shots/07_ui_1280x720.png",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1618172
+    },
+    {
+      "file": "shots/08_portrait_720x1280.png",
+      "width": 720,
+      "height": 1280,
+      "fps": "25/1",
+      "duration": 0,
+      "bytes": 1650464
+    }
+  ],
+  "checks": {
+    "webgl2": {
+      "ok": true,
+      "detail": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "hardwareGpu": {
+      "ok": true,
+      "detail": {
+        "vendor": "Google Inc. (Intel Inc.)",
+        "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    "programs": {
+      "ok": true,
+      "detail": 4
+    },
+    "canvas1280x720": {
+      "ok": true,
+      "detail": {}
+    },
+    "fpsHigh": {
+      "ok": true,
+      "detail": {
+        "fps": 59.967018140023,
+        "avgMs": 16.67583333333333,
+        "p95Ms": 18.599999999999454,
+        "p99Ms": 19.899999999999636,
+        "frames": 240,
+        "state": {
+          "scale": 0.62,
+          "steps": {
+            "max": 104,
+            "smoke": 18,
+            "reflection": 32
+          },
+          "drawCalls": 5
+        }
+      }
+    },
+    "fpsMedium": {
+      "ok": true,
+      "detail": {
+        "fps": 59.51339051286539,
+        "avgMs": 16.80294117647059,
+        "p95Ms": 18.600000000000364,
+        "p99Ms": 19.299999999999272,
+        "frames": 238,
+        "state": {
+          "scale": 0.58,
+          "steps": {
+            "max": 96,
+            "smoke": 16,
+            "reflection": 28
+          },
+          "drawCalls": 5
+        }
+      }
+    },
+    "dragOrbit": {
+      "ok": true,
+      "detail": {
+        "before": 0.2576105,
+        "after": -0.9423894999999999
+      }
+    },
+    "wheelZoom": {
+      "ok": true,
+      "detail": {
+        "before": 4.3,
+        "after": 5.874465180026763
+      }
+    },
+    "pointerVortex": {
+      "ok": true,
+      "detail": {
+        "x": 0.07934849629732162,
+        "y": 1.0148475750143315,
+        "strength": 0.8554079680998068,
+        "ndcX": 0.12,
+        "ndcY": 0.08
+      }
+    },
+    "pauseFreezesTime": {
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "t1": 12.429600000000011,
+        "t2": 12.429600000000011
+      }
+    },
+    "resumeAdvancesTime": {
+      "ok": true,
+      "detail": 12.729800000000017
+    },
+    "paletteButtons": {
+      "ok": true,
+      "detail": {
+        "pal1": 1,
+        "pal2": 2
+      }
+    },
+    "screenshots6": {
+      "ok": true,
+      "detail": 8
+    },
+    "console": {
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "pageErrors": []
+      }
+    },
+    "consoleWarnings": {
+      "ok": true,
+      "detail": []
+    },
+    "externalRequests": {
+      "ok": true,
+      "detail": []
+    },
+    "requestFailures": {
+      "ok": true,
+      "detail": []
+    },
+    "videoMp4": {
+      "ok": true,
+      "detail": {
+        "width": 1280,
+        "height": 720,
+        "fps": "25/1",
+        "duration": 10,
+        "bytes": 4728776
+      }
+    },
+    "videoGif": {
+      "ok": true,
+      "detail": {
+        "width": 720,
+        "height": 405,
+        "fps": "12/1",
+        "duration": 7,
+        "bytes": 6698613
+      }
+    }
+  },
+  "perf": {
+    "high": {
+      "fps": 59.967018140023,
+      "avgMs": 16.67583333333333,
+      "p95Ms": 18.599999999999454,
+      "p99Ms": 19.899999999999636,
+      "frames": 240,
+      "state": {
+        "scale": 0.62,
+        "steps": {
+          "max": 104,
+          "smoke": 18,
+          "reflection": 32
+        },
+        "drawCalls": 5
+      }
+    },
+    "medium": {
+      "fps": 59.51339051286539,
+      "avgMs": 16.80294117647059,
+      "p95Ms": 18.600000000000364,
+      "p99Ms": 19.299999999999272,
+      "frames": 238,
+      "state": {
+        "scale": 0.58,
+        "steps": {
+          "max": 96,
+          "smoke": 16,
+          "reflection": 28
+        },
+        "drawCalls": 5
+      }
+    },
+    "uncappedMedium": {
+      "fps": 358.8646412779917,
+      "avgMs": 2.7865659777424483,
+      "p95Ms": 10.300000000000182,
+      "p99Ms": 20.099999999999454,
+      "frames": 1258
+    },
+    "finalLoadavg": [
+      8.7802734375,
+      8.13671875,
+      8.70166015625
+    ]
+  },
+  "video": {
+    "raw": "shots/video-raw/page@223f6545917d0c55f701129f8667ffad.webm",
+    "rawDuration": 14.88,
+    "trimFrom": 4.280000000000001,
+    "mp4": {
+      "file": "media/prism-vessel-10s.mp4",
+      "width": 1280,
+      "height": 720,
+      "fps": "25/1",
+      "duration": 10,
+      "bytes": 4728776
+    },
+    "gif": {
+      "file": "media/prism-vessel-7s.gif",
+      "width": 720,
+      "height": 405,
+      "fps": "12/1",
+      "duration": 7,
+      "bytes": 6698613
+    },
+    "stateAtEnd": {
+      "fps": 25.532458137407172,
+      "scale": 0.62,
+      "palette": "极光"
+    },
+    "note": "Playwright recordVideo adds overhead; FPS here is not a performance result.",
+    "wallSeconds": 51.334
+  },
+  "failures": [],
+  "gpu": {
+    "vendor": "Google Inc. (Intel Inc.)",
+    "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "finishedAt": "2026-12-01T06:00:24.474Z",
+  "pass": true
+}

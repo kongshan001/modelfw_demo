@@ -1,6 +1,6 @@
 # game-tech · 方案索引
 
-> 20 条方案：**rendering 13 / gameplay 3 / systems 3 / tools 1**。状态口径见 [`README.md`](README.md) §4；每条的统一结构见 [`templates/tech-extraction.md`](templates/tech-extraction.md)。
+> 21 条方案：**rendering 14 / gameplay 3 / systems 3 / tools 1**。R14 为 2026-12-01 新增。状态口径见 [`README.md`](README.md) §4；每条的统一结构见 [`templates/tech-extraction.md`](templates/tech-extraction.md)。
 >
 > 检索方式：先看 §1 总表，再按 §2 领域、§3 引擎、§4 来源任务/线程过滤。代码位置只给**主入口**，完整文件列表在条目内。
 
@@ -21,6 +21,7 @@
 | [GT-R11](SOLUTIONS/rendering/R11-radar-scan-afterglow.md) | rendering | 雷达扫描 / 角度窗口 / 解析命中 / 指数余辉 | Godot 4.6 · GL Compatibility | T-20261130-003；T-20261127-002（queued） | [`radar_scan.gdshader`](../godot-radar-scan-afterglow/shaders/radar_scan.gdshader) | 已验证；连锁闪电未实现 | 88 checks；151.6 FPS / 6.60 ms / 140 dc |
 | [GT-R12](SOLUTIONS/rendering/R12-3d-trail-3to2.md) | rendering | 3D 拖尾 / 3渲2 角色 R1–R5 落层 | 引擎无关（Godot 映射） | T-20261127-013 / 014 / 015 | [`docs/2d-map-3d-trail-3to2-pipeline.md`](../docs/2d-map-3d-trail-3to2-pipeline.md) | 研究/决策；无生产实现 | PoC：跨相机 Δ145px → 10.5px；GIF 96 帧 |
 | [GT-R13](SOLUTIONS/rendering/R13-forest-stream-full-render.md) | rendering | 溪流完整渲染对照（Mobile/Vulkan） | Godot 4.6 · Forward Mobile | T-20261130-001 / 004 / 002 | [`main.gd`](../godot-forest-stream-render/scripts/main.gd) | 已实现；外放 REJECT | 54.7 / 32.3 FPS；79 dc；5.6/10 |
+| [GT-R14](SOLUTIONS/rendering/R14-glass-smoke-raymarch.md) | rendering | 玻璃烟雾实时 raymarch + 黑镜地板 + 半分辨率泛光 | three.js r180 · WebGL2 | T-20261201-003 | [`shaders.js`](../threejs-top20-lab/demo/src/shaders.js) | 已验证 | 19/19 检查；1280p 59.5–60 FPS；5 dc；0 console |
 | [GT-G01](SOLUTIONS/gameplay/G01-swarm-3000-units.md) | gameplay | Swarmforge 3000 单位实例化 / 压测 | Godot 4.6 · GL Compatibility | T-20261126-017 / 025 / 026 / 033 | [`swarm_battle_view.gd`](../godot-swarm-autobattler/scripts/swarm_battle_view.gd) | 2D 已验证；3D WIP | 2932 单位 1080p 94.0 FPS / 125 dc；123 checks |
 | [GT-G02](SOLUTIONS/gameplay/G02-legionfall-rts-td-rogue.md) | gameplay | Legionfall：RTS + TD + 肉鸽 | Godot 4.6 · GL Compatibility | T-20261127-017 → 023 | [`legion_game.gd`](../godot-legion-td/scripts/legion_game.gd) | 已实现；外放 REJECT | 36.8/727 → 41.1/292；峰值 22.4/642；6.4/10 |
 | [GT-G03](SOLUTIONS/gameplay/G03-cultivation-battle-hub.md) | gameplay | 修仙 auto-battler + 宗门 Hub | Godot 4.6 · GL Compatibility | T-20261128-001 → 005；T-20261129-007 → 011 | [`battle_sim.gd`](../godot-cultivation-autobattler/scripts/battle_sim.gd) | 已实现；QA/AD REJECT；Hub 美术 pass | 111/122 checks；720p 113.5 FPS；Hub 1080 95.3 FPS |
@@ -40,6 +41,7 @@
 | 光照 / 影子 | R08, R09 | 2D 日照/影长；日月接力/并集影/高度图遮挡 |
 | 遮挡 / 拖尾 | R10, R12 | 4 种角色遮挡（未实现）；3渲2 拖尾 R1–R5 |
 | VFX / 扫描 | R02, R11 | 池底光斑；雷达扫描/余辉；连锁闪电可复用角度扫描（未实现） |
+| 体积玻璃 / 烟雾 | R14 | 2D FBM 三投影烟 + SDF 玻璃 + 镜面地板 + 半分辨率泛光 |
 | 大规模实体 | G01, G02 | MultiMesh/扁平数组；RTS+TD 的 Node/dc 结构问题 |
 | 玩法/场景 | G02, G03 | RTS+TD+rogue；auto-battler + 宗门 Hub |
 | 资产/动画 | S01, S02, S03 | Tripo/Blender；Action Forge/MediaPipe；程序化植被 |
@@ -51,7 +53,7 @@
 | --- | --- | --- |
 | Godot 4.6 · GL Compatibility | R01–R12, G01–G03 | `Trail3D` 4.8+ 才有；GL SubViewport 下 `hint_depth_texture` 可能恒 0；`:=` 对 Variant 容器会 Parse Error |
 | Godot 4.6 · Forward Mobile (Vulkan) | R13 | 本机 GL 直射光/阴影异常，Mobile 才拿到真实方向光；换环境需复测 |
-| three.js r180（本地 vendor） | S03 | 上游基线 r187；`DRACO_GLTF_CONFIG` r185+，r180 不可用 |
+| three.js r180（本地 vendor） | S03, R14 | 上游基线 r187；`DRACO_GLTF_CONFIG` r185+，r180 不可用；R14 用 WebGL2 GLSL，不是 WebGPU |
 | Blender 3.4.1 / 4.2 | S01, S02, S03 | 3.4.1 用于 Intel Mac 渲染/导出；4.2 EEVEE Next 在 Intel HD 6000 会崩 |
 | Tripo CLI / H3.1 / P2 | S01 | 生成结果需重拓扑/UV/绑骨才能进游戏；key 只走 env |
 | Action Forge Beta / MediaPipe | S02 | Action Forge 闭源 Beta；MediaPipe Apache-2.0；Mixamo 样例不可再分发 |
@@ -84,6 +86,7 @@
 | T-20261129-007→011 宗门 Hub | G03 | 美术 pass done；玩法/QA/复评按计划 |
 | T-20261130-001/004/002 溪流渲染 | R13 | T-001 failed → T-004 续跑；AD 5.6/10 REJECT |
 | T-20261130-003 雷达 | R11 | done |
+| T-20261201-003 Top20 玻璃烟雾 | R14 | done；19/19；Intel HD 6000 59.5–60 FPS |
 
 ## 5. 未实现 / 排除项（不要把方案当已验收）
 

@@ -1,6 +1,6 @@
 # game-tech · 通用游戏技术方案库
 
-**与游戏项目平级的可复用技术方案库。** 首批 **20 条**方案（渲染 13 / 玩法 3 / 系统 3 / 工程 1），从已完成或已验收的复刻项目中抽取。每条只写**问题 → 方案/公式/参数 → 代码链接 → 引擎/版本 → 性能/证据 → 坑 → 复用 checklist → 许可**，不复制整段代码或资产。
+**与游戏项目平级的可复用技术方案库。** 首批 20 条 + 2026-12-01 新增 R14，共 **21 条**方案（渲染 14 / 玩法 3 / 系统 3 / 工程 1），从已完成或已验收的复刻项目中抽取。每条只写**问题 → 方案/公式/参数 → 代码链接 → 引擎/版本 → 性能/证据 → 坑 → 复用 checklist → 许可**，不复制整段代码或资产。
 
 > 目的：下一次复刻先查方案、再决定是否重复造轮子；把“这个项目里踩过的坑”变成“下一个项目的默认值”。条目状态与证据强度见 [`INDEX.md`](INDEX.md)。
 
@@ -8,7 +8,7 @@
 
 ![game-tech 结构图：4 个领域、20 条方案、来源项目与维护流程](tech-map.png)
 
-> 结构图由本次任务用 Pillow 生成，数据来自 `INDEX.md`（不是游戏截图）；图中的 FPS/验收数字均可回到来源项目文档复核。
+> 结构图由本次任务用 Pillow 生成，是**首批 20 条**的快照；2026-12-01 新增的 R14 见 [`INDEX.md`](INDEX.md)。图中的 FPS/验收数字均可回到来源项目文档复核。
 
 ## 1. 与 `game-assets/`、`docs/` 的分工
 
@@ -26,11 +26,11 @@
 ```text
 game-tech/
 ├── README.md                 # 本文件：用途 / 分工 / 使用 / 维护 / 校验 / 许可
-├── INDEX.md                  # 20 条方案索引：按领域 / 引擎 / 任务 / 状态检索
+├── INDEX.md                  # 21 条方案索引：按领域 / 引擎 / 任务 / 状态检索
 ├── CREDITS.md                # 引用到的第三方组件、许可与不可商用边界
 ├── tech-map.png              # README 结构图（Pillow 生成）
 ├── SOLUTIONS/
-│   ├── rendering/            # 13：水体、焦散、海洋、雨/积水、3D 像素、法线受光、日照、日月影、遮挡、雷达、拖尾、溪流
+│   ├── rendering/            # 14：水体、焦散、海洋、雨/积水、3D 像素、法线受光、日照、日月影、遮挡、雷达、拖尾、溪流、玻璃烟雾
 │   ├── gameplay/             # 3：Swarmforge 3000 单位、Legionfall RTS+TD+rogue、修仙 auto-battler/hub
 │   ├── systems/              # 3：Tripo/Blender 资产、Action Forge/MediaPipe 动画、Foliage Forge 植被
 │   └── tools/                # 1：技能路由 + 任务调度 + 资产库 + README 媒体 + QA 门禁
@@ -111,14 +111,14 @@ PY
 # 2) 密钥 / 会话 ID / 参考素材扫描
 grep -RInE 'ghp_|sk-[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|ou_[A-Za-z0-9]{20,}|oc_[A-Za-z0-9]{20,}' game-tech || true
 
-# 3) 索引与条目一致（20 条、ID 唯一、文件存在）
+# 3) 索引与条目一致（21 条、ID 唯一、文件存在）
 python3 - <<'PY'
 import re, pathlib
 idx = pathlib.Path('game-tech/INDEX.md').read_text(encoding='utf-8')
 ids = re.findall(r'GT-[A-Z]\d{2}', idx)
 files = sorted(pathlib.Path('game-tech/SOLUTIONS').glob('*/*.md'))
 print('index_ids', len(set(ids)), 'entry_files', len(files))
-assert len(set(ids)) == len(files) == 20
+assert len(set(ids)) == len(files) == 21
 for f in files:
     assert f.read_text(encoding='utf-8').startswith('# '), f
 print('INDEX_OK')
@@ -138,7 +138,7 @@ python3 tools/sync_game_task.py --target ../game_task --dry-run
 
 ## 8. 已知边界
 
-- 20 条中 **R10 遮挡 4 种**、**R11 的连锁闪电部分**、**R08 的昼夜窗户专项**仍是 queued/方案状态，没有实现与性能数据；条目已明确标注，不能当验收依据。
+- 21 条中 **R10 遮挡 4 种**、**R11 的连锁闪电部分**、**R08 的昼夜窗户专项**仍是 queued/方案状态，没有实现与性能数据；条目已明确标注，不能当验收依据。
 - 多数性能数据来自 Intel HD Graphics 6000 / macOS / Godot 4.6 GL Compatibility；换设备/渲染器必须复测。
 - 代码链接指向源项目当前路径；重构/改名后要跑 §6 的链接检查。
 - 本库不能替代 QA、独立美术复评与真实 GPU 截图；它只提供“起点与坑”。
@@ -148,3 +148,4 @@ python3 tools/sync_game_task.py --target ../game_task --dry-run
 - 首批来源：`docs/workflows/game-replication-playbook.md`、`docs/experience/*.md`、`docs/task-plans/*.md`、各项目 `docs/TECH.md` / `docs/迭代记录.md` / QA/art-review。
 - 工作流接入：`docs/workflows/agent-routing.md`、`docs/workflows/game-replication-playbook.md`、`tools/sync_game_task.py`。
 - 2026-11-30：首批 20 条建立；`tech_refs` 与“完成后抽取”规则写入 agent-routing / playbook；`game-tech/` 加入 game_task 归档。
+- 2026-12-01：新增 **R14 玻璃烟雾 raymarch**（T-20261201-003，three.js r180/WebGL2，19/19 检查、Intel HD 6000 59.5–60 FPS）；INDEX/CREDITS 同步。
