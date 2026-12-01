@@ -1,0 +1,37 @@
+; Engine configuration file.
+; 灯湾旅店 · Lantern Bay Inn — 复刻自 B 站《我的游戏正式上线了！》参考作品的抽象玩法
+; （轻度生存 + 旅店经营），代码/美术/UI/文案均为原创。
+
+config_version=5
+
+[application]
+
+config/name="灯湾旅店"
+config/description="轻度生存 + 旅店经营 · 垂直切片（原创致敬实现）"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.96, 0.9, 0.78, 1)
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+environment/defaults/default_clear_color=Color(0.66, 0.84, 0.88, 1)
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false

@@ -2,6 +2,53 @@
 
 ## 进行中
 
+## T-20261201-006 · 复刻「我的游戏正式上线了！」（B 站 BV1bNEy6pEtz）
+- 来源: 飞书消息（2026-12-01，https://b23.tv/k6gvC15 → https://www.bilibili.com/video/BV1bNEy6pEtz）
+- 类型: game-demo（视频复刻）
+- 目标: 下载参考视频/预告，区分实机与宣传片，识别游戏类型与核心循环，复刻最有证据的可玩 vertical slice（开始→核心循环→胜负/结算→重开）；证据不足的部分明确标注推断，不凭空补
+- 交付: `godot-launch-replica/` 可玩项目；`docs/参考拆解.md`（游戏名/类型/视角/操作/关卡/经济/UI/单局时长/实机 vs 动画）；README/TECH/迭代记录/CREDITS；1280×720 真实 GPU 截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
+- 约束: 默认 Godot 4.6 GL Compatibility（2D/3D 按参考，TECH 写理由）；1280×720，Intel 30fps+；只复刻抽象玩法，不复制原游戏美术/UI/品牌/音频；原创或 CC0/仓库素材并记录；先读 playbook/INDEX/MANIFEST
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-006/result.md
+
+## T-20261201-004 · 玩法 P0 整改：2.5D 相机 + 割草密度 + 精英/Boss 可读性（T-014 follow-up）
+- 线程: T-20261130-014（复刻割草+类魂）
+- 父任务: T-20261130-014（done）；依据: T-20261201-001 玩法分析
+- 类型: game-demo（相机/割草密度/可读性/性能整改）
+- 目标: 按 P0-A/P0-C 实施：①默认 2.5D 斜俯视相机（pitch −55~−60°、距离 14–16m、FOV 35–40 或正交近似；输入相机相对；默认不锁定；保留三人称处决镜头）+ 同场景 A/B 10s GIF；②同屏 60–90：MultiMesh 池 64→192、簇状补位、轻击 4.2–4.6m/100–110°、第 4 段回旋斩、伤害数字池、刀光 ×2、击杀粒子、空间哈希分离；③精英 ×2.2–2.8 霸体、Boss ×2.2、Break 条、完美闪避 0.12–0.15s + 慢动作 + Flash Counter 提示、预警完整可见
+- 交付: 更新 `godot-horde-souls/`；`docs/p0-gameplay/` 证据（A/B GIF、KPI、截图、perf）；README/TECH/迭代记录；媒体发送
+- 验收: 5 分钟 autoplay 击杀 ≥1200（≥4/s）、同屏峰值 ≥60、单挥命中中位数 ≥8、同屏伤害数字 ≥12；720p P95 ≤33.3ms、dc ≤150、0 ERROR；A/B 10s GIF
+- 约束: 本轮只动玩法/相机/性能脚本与场景，不改美术资产方向（T-005 负责）；参考帧不入库；原创
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: `godot-launch-replica/`（Godot 4.6 GL Compatibility 可玩垂直切片《灯湾旅店》）；`docs/参考拆解.md`；README/TECH/迭代记录/CREDITS；`shots/` 10 张 1280×720；`media/lantern_bay_10s.mp4`（10.0 s）+ GIF（4.6 MB）；smoke 69/69 `LANTERN_BAY_SMOKE_OK` + `LAUNCH_SMOKE_OK`；真实 GPU autoplay 完整一局（最终构建）win=true 金币 352 / 服务 17 / 302.9 s / 0 ERROR；720p 多轮白天 59.6–68.1 FPS / P95 22.0–28.8 ms，夜晚 57.1–68.2 FPS / P95 22.4–27.3 ms（Intel HD 6000，loadavg 6–10）
+- 产出（T-20261201-004）: `godot-horde-souls/`（2.5D 默认相机 + 192 池/簇状补位/空间哈希 + 四段回旋 + Break/完美闪避/霸体 + HUD 伤害数字池）；证据 `godot-horde-souls/docs/p0-gameplay/`（KPI.md、shots/01..10、ab_camera.gif 7.2MB、ab_camera_side.mp4、p0_gameplay.mp4、perf_p0_gameplay.json、verification-autoplay.txt）；README/TECH/迭代记录已更新。验收：smoke 159；真实 GPU autoplay T300 1,613 击杀 / 峰值 62/62 / 中位 18 / 数字 20（1 死亡）；headless 完整局 354.4s/2,051/0 死亡；72 敌 P95 24.52ms / 116 dc。风险：真实 GPU 480s 全 Run 因 2 次死亡重置波次超时；92 敌压测 P95 60.18ms。
+
+## T-20261201-005 · 美术 P0 整改：身份剪影 / 值结构 / VFX / UI kit（T-014 follow-up）
+- 线程: T-20261130-014（复刻割草+类魂）
+- 父任务: T-20261130-014（done）；依据: T-20261201-002 美术整改 brief；依赖: T-20261201-004（相机锁定）
+- 类型: game-demo（美术资产/呈现整改）
+- 目标: 实施 P0×4：①身份剪影（玩家背旗+刃光、盾骸卫塔盾+盔缨、重骸驼背巨武器、Boss 专属剪影珊瑚冠/锚形巨剑/破布下摆、<12k tris；视工期加 2 个新 body plan）；②明度结构（地面/雾/暗角/光池/接触影/辉光探针或 additive 假辉光，ΔL* 达标）；③VFX 每击 ≥4 层（核心/辉光/粒子/地面；刀光 40–85% 屏宽；伤害数字样式）；④UI kit（8px 网格、OFL 字体、≥12 图标、玩家面板 360×96、Boss 条 52% 屏宽、敌血条、对比度 ≥4.5:1）
+- 交付: 更新 `godot-horde-souls/` 资产/材质/场景/UI；before/after 同机位截图 + 10s GIF/MP4；`docs/p0-art/` 量化证据（L*/HSV/WCAG/VFX 层数）；README/TECH/迭代记录/CREDITS；媒体发送
+- 验收: 美术加权 ≥6.2；ΔL* 门槛、L* p90 50+、VFX 层数/刀光屏宽、UI 对比度/字号、dc 增量 ≤8；25% 缩略可辨玩家/精英/Boss
+- 约束: 原创/CC0/仓库资产并记录许可/IP；不复制参考资产/UI/品牌；依赖 T-004 相机锁定；参考帧不入库
+- 指派: game-artist worker（dispatcher）
+- 状态: queued（depends_on T-20261201-004）
+
+## T-20261201-003 · 复刻「AI & Three.js & 3D 每日精选 Top 20（第30期）」（B 站 BV1mF1ozBEeH）
+- 来源: 飞书消息（2026-12-01，https://b23.tv/bE3nFr1 → https://www.bilibili.com/video/BV1mF1ozBEeH）
+- 类型: game-demo（Three.js / 3D 交互 Demo / 视频精选复刻）
+- 目标: 视频为 Top 20 合集、用户「复刻试试」未指定条目：先索引 20 条（名称/时间码/技术/视觉/交互/许可/可复刻性），按视觉冲击+新意+可落地+原创可行排序，选 1 条最值得的做可运行 Three.js demo；其余条目整理成拆解表供后续点单
+- 交付: `threejs-top20-lab/`（`docs/TOP20拆解.md` + `demo/` 选中条目的可运行复刻）；README/TECH/迭代记录/CREDITS；1280×720 真实 GPU 截图 ≥6 + GIF/MP4；浏览器 console 0 + 自动交互检查
+- 约束: 参考为 Web/Three.js，允许 Three.js（TECH 写例外理由）；只复刻抽象视觉/交互，不复制第三方代码/资产/品牌；开源复用须核许可并署名；Intel 30fps+；必须写明选中与被否理由
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: `threejs-top20-lab/`（`docs/TOP20拆解.md` 20 条总表 + 选中 Top19；`demo/` 可运行 Three.js「PRISM VESSEL / 棱镜容器」；README/TECH/迭代记录/CREDITS；`game-tech/SOLUTIONS/rendering/R14-glass-smoke-raymarch.md` + INDEX）
+- 验收: `node demo/tools/verify.cjs` **18/18 PASS**；Intel HD Graphics 6000 / 1280×720：高 57.5 FPS / P95 20.2ms，中 59.0 FPS / P95 18.7ms，低 ≈58 FPS；关 vsync/限帧中档 327.5 FPS；0 console error/warning、0 page error、0 外部请求；8 张截图（7×1280×720 + 1×720×1280）；MP4 10.0s/4.4MB；GIF 720×450/7.0s/6.35MB
+- 关键参数: Top19 选中；5 个 SDF 玻璃体 + 256² RGBA 烟噪图集三投影 + IOR 1.46 + 半分辨率 HalfFloat + 1/3 bloom + ACES；画质 0.46/0.58/0.64 倍率，96/112 物体步、16/20 烟步、28/36 反射步；默认中档；自动降档
+- 备注: 20 条边界用 yt-dlp + ffmpeg 1fps + macOS Vision OCR 交叉核对；Top17（等距盆景）为备选点单 #1（可复用 GT-S03）；Top13 扫描资产、Top18 真实地名/招牌风险高；参考帧只在 `/tmp/top20-recon`，仓库 0 参考帧；tech_refs GT-T01/GT-S03（已读未用），直接复用 three.js r180 vendor（MIT）与 threejs-water-clouds 半分辨率 HDR 模式；asset_ids 空
+
 ## T-20261201-001 · 玩法对比分析：参考「割草+类魂」vs godot-horde-souls（T-014 follow-up）
 - 线程: T-20261130-014（复刻割草+类魂）
 - 父任务: T-20261130-014（done）
@@ -47,7 +94,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
 - 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-014/result.md
-- 后续: T-20261201-001 玩法对比分析 + T-20261201-002 美术资产对比分析（2026-12-01 用户反馈「复刻效果太差，对比分析别人的玩法和美术资产」）
+- 后续: T-20261201-001 玩法对比分析 + T-20261201-002 美术资产对比分析（2026-12-01 用户反馈「复刻效果太差，对比分析别人的玩法和美术资产」）；T-20261201-004 玩法 P0 整改 + T-20261201-005 美术 P0 整改（2026-12-01 用户追问「优化后的效果呢」）
 
 ## T-20261130-013 · 复刻「Fable5.2 制作的仅 1M 的 3D 塔防」（B 站 BV1oa1SzYEEe）
 - 来源: 飞书消息（2026-11-30，https://b23.tv/ZBPSup0 → https://www.bilibili.com/video/BV1oa1SzYEEe）

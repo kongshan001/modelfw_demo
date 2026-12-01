@@ -1,0 +1,5 @@
+.godot/
+*.tmp
+shots/dbg_*
+shots/*.import
+media/*.import
