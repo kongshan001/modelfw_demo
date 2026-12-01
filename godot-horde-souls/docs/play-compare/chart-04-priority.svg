@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1280" height="720" fill="#faf8f3"/>
+  <text x="40" y="42" font-size="26" font-weight="700" fill="#1f2a2e">整改优先级：收益 × 工作量</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b66">先做左上/中上：玩家一上手就能感知、且不依赖新美术的改动。L 项后置到核心循环验证之后。</text>
+
+  <!-- 图例 -->
+  <g font-size="12">
+    <rect x="920" y="28" width="14" height="14" rx="3" fill="#b23a2e"/><text x="942" y="40" fill="#5b6b66">P0 必须</text>
+    <rect x="1010" y="28" width="14" height="14" rx="3" fill="#c98a2e"/><text x="1032" y="40" fill="#5b6b66">P1 下一轮</text>
+    <rect x="1108" y="28" width="14" height="14" rx="3" fill="#8a948f"/><text x="1130" y="40" fill="#5b6b66">P2/后置</text>
+  </g>
+
+  <!-- 背景分区 -->
+  <rect x="100" y="100" width="1100" height="170" fill="#fdf5f1"/>
+  <rect x="100" y="270" width="1100" height="170" fill="#fbfaf6"/>
+  <rect x="100" y="440" width="1100" height="160" fill="#f1efe8"/>
+  <line x1="450" y1="100" x2="450" y2="600" stroke="#d9d2c3" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="800" y1="100" x2="800" y2="600" stroke="#d9d2c3" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="100" y1="270" x2="1200" y2="270" stroke="#d9d2c3" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="100" y1="440" x2="1200" y2="440" stroke="#d9d2c3" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="100" y1="600" x2="1200" y2="600" stroke="#9b9486" stroke-width="2"/>
+  <line x1="100" y1="100" x2="100" y2="600" stroke="#9b9486" stroke-width="2"/>
+
+  <text x="275" y="94" text-anchor="middle" font-size="13" fill="#7a8783" font-weight="700">工作量 S（1–2 天）</text>
+  <text x="625" y="94" text-anchor="middle" font-size="13" fill="#7a8783" font-weight="700">工作量 M（3–5 天）</text>
+  <text x="1000" y="94" text-anchor="middle" font-size="13" fill="#7a8783" font-weight="700">工作量 L（1–2 周）</text>
+  <text x="88" y="185" text-anchor="end" font-size="13" fill="#7a8783" font-weight="700">感知收益 高</text>
+  <text x="88" y="355" text-anchor="end" font-size="13" fill="#7a8783" font-weight="700">中</text>
+  <text x="88" y="525" text-anchor="end" font-size="13" fill="#7a8783" font-weight="700">低</text>
+
+  <!-- 高收益 / S -->
+  <g font-size="12" font-weight="700">
+    <rect x="120" y="120" width="200" height="36" rx="8" fill="#b23a2e"/>
+    <text x="220" y="143" text-anchor="middle" fill="#ffffff">相机改 2.5D 俯视</text>
+    <rect x="335" y="120" width="96" height="36" rx="8" fill="#b23a2e"/>
+    <text x="383" y="143" text-anchor="middle" fill="#ffffff">伤害数字池</text>
+    <rect x="120" y="168" width="200" height="36" rx="8" fill="#b23a2e"/>
+    <text x="220" y="191" text-anchor="middle" fill="#ffffff">完美闪避/Flash</text>
+    <rect x="335" y="168" width="96" height="36" rx="8" fill="#b23a2e"/>
+    <text x="383" y="191" text-anchor="middle" fill="#ffffff">刀光 ×2</text>
+    <rect x="120" y="216" width="200" height="36" rx="8" fill="#b23a2e"/>
+    <text x="220" y="239" text-anchor="middle" fill="#ffffff">Boss 检查点关闭</text>
+  </g>
+
+  <!-- 高收益 / M -->
+  <g font-size="12" font-weight="700">
+    <rect x="470" y="120" width="150" height="36" rx="8" fill="#b23a2e"/>
+    <text x="545" y="143" text-anchor="middle" fill="#ffffff">同屏 60–90</text>
+    <rect x="632" y="120" width="150" height="36" rx="8" fill="#b23a2e"/>
+    <text x="707" y="143" text-anchor="middle" fill="#ffffff">5–6 分钟连续局</text>
+    <rect x="470" y="168" width="150" height="36" rx="8" fill="#b23a2e"/>
+    <text x="545" y="191" text-anchor="middle" fill="#ffffff">升级三选一</text>
+    <rect x="632" y="168" width="150" height="36" rx="8" fill="#b23a2e"/>
+    <text x="707" y="191" text-anchor="middle" fill="#ffffff">精英/Boss ×2.2 + Break</text>
+    <rect x="470" y="216" width="150" height="36" rx="8" fill="#b23a2e"/>
+    <text x="545" y="239" text-anchor="middle" fill="#ffffff">目标事件 ×3</text>
+    <rect x="632" y="216" width="150" height="36" rx="8" fill="#c98a2e"/>
+    <text x="707" y="239" text-anchor="middle" fill="#ffffff">HUD 等级/计时</text>
+  </g>
+
+  <!-- 高收益 / L：后置 -->
+  <g font-size="12" font-weight="700">
+    <rect x="830" y="120" width="160" height="36" rx="8" fill="#8a948f" opacity="0.75"/>
+    <text x="910" y="143" text-anchor="middle" fill="#ffffff">多武器（5 种）</text>
+    <rect x="1002" y="120" width="160" height="36" rx="8" fill="#8a948f" opacity="0.75"/>
+    <text x="1082" y="143" text-anchor="middle" fill="#ffffff">局外 Meta/天赋</text>
+    <text x="830" y="180" font-size="12" fill="#8a948f">标签：验证 5 分钟核心局后再投；否则范围蔓延。</text>
+  </g>
+
+  <!-- 中收益 / S -->
+  <g font-size="12" font-weight="700">
+    <rect x="120" y="292" width="200" height="36" rx="8" fill="#c98a2e"/>
+    <text x="220" y="315" text-anchor="middle" fill="#ffffff">移速/体力经济</text>
+    <rect x="335" y="292" width="96" height="36" rx="8" fill="#c98a2e"/>
+    <text x="383" y="315" text-anchor="middle" fill="#ffffff">拾取球</text>
+  </g>
+
+  <!-- 中收益 / M -->
+  <g font-size="12" font-weight="700">
+    <rect x="470" y="292" width="150" height="36" rx="8" fill="#c98a2e"/>
+    <text x="545" y="315" text-anchor="middle" fill="#ffffff">4 段连击/冲刺攻击</text>
+    <rect x="632" y="292" width="150" height="36" rx="8" fill="#c98a2e"/>
+    <text x="707" y="315" text-anchor="middle" fill="#ffffff">敌人种类 4+2</text>
+    <rect x="470" y="340" width="150" height="36" rx="8" fill="#c98a2e"/>
+    <text x="545" y="363" text-anchor="middle" fill="#ffffff">小地图/技能格</text>
+    <rect x="632" y="340" width="150" height="36" rx="8" fill="#c98a2e"/>
+    <text x="707" y="363" text-anchor="middle" fill="#ffffff">手柄</text>
+  </g>
+
+  <!-- 低收益 -->
+  <g font-size="12" font-weight="700">
+    <rect x="120" y="470" width="200" height="36" rx="8" fill="#8a948f"/>
+    <text x="220" y="493" text-anchor="middle" fill="#ffffff">音频 6 个临时音效</text>
+    <rect x="335" y="470" width="96" height="36" rx="8" fill="#8a948f"/>
+    <text x="383" y="493" text-anchor="middle" fill="#ffffff">连杀反馈</text>
+    <rect x="470" y="470" width="150" height="36" rx="8" fill="#8a948f"/>
+    <text x="545" y="493" text-anchor="middle" fill="#ffffff">完整混音/音乐</text>
+    <rect x="840" y="470" width="310" height="36" rx="8" fill="#8a948f" opacity="0.6"/>
+    <text x="995" y="493" text-anchor="middle" fill="#ffffff">Hub / 章节 / 联机 / 排行榜（砍/后置）</text>
+  </g>
+
+  <!-- 先做标记 -->
+  <g>
+    <path d="M 120 268 L 120 252 L 136 260 Z" fill="#b23a2e"/>
+    <text x="144" y="265" font-size="12" font-weight="700" fill="#b23a2e">先做：相机 + 密度 + 完美闪避</text>
+  </g>
+
+  <text x="100" y="642" font-size="12" fill="#5b6b66">工作量：S≈1–2 天、M≈3–5 天、L≈1–2 周（单工程师粗估；不含美术/音频制作）。收益：以“玩家 10 秒内能否感知”为准，不以实现难度为准。</text>
+  <text x="100" y="664" font-size="12" fill="#5b6b66">P0 五项（相机/密度/构筑/单局/精英-Boss）必须在同一轮 MVP 内闭合；P0 未关不进入美术精修，也不扩武器/章节。</text>
+  <text x="100" y="692" font-size="12" font-weight="700" fill="#b23a2e">Kill 条件：P0 后 5 人盲测 ≥4/5 仍说“不像割草”→ 停止堆美术，重新评估产品方向。</text>
+</svg>

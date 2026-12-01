@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1280" height="780" fill="#faf8f3"/>
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#1f2a2e">同一把尺子：参考 vs 灰潮·断锋</text>
+  <text x="40" y="72" font-size="14" fill="#5b6b66">参考 = 视频抽样/结算页/武器页；本项目 = autoplay 日志 / 代码常量 / 文档。参考为剪辑蒙太奇，非连续逐秒采样。</text>
+
+  <!-- Panel 1 -->
+  <g transform="translate(40,100)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">击杀密度</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">击杀 / 分钟</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fde8e1"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#b23a2e">×24</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="240" height="26" rx="4" fill="#2a9d8f"/>
+    <text x="330" y="97" font-size="16" font-weight="700" fill="#1f2a2e">851</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="10" height="26" rx="3" fill="#e76f51"/>
+    <text x="100" y="143" font-size="16" font-weight="700" fill="#b23a2e">35</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：14,298 击杀 / 16:48（结算页 f_010）</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：54 击杀 / 91.9s（autoplay）</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">差距 24 倍，不是 24%</text>
+  </g>
+
+  <!-- Panel 2 -->
+  <g transform="translate(450,100)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">同屏敌人峰值</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">抽样帧可见实体数</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fde8e1"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#b23a2e">≈3–4×</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="160" height="26" rx="4" fill="#bfe3dc"/>
+    <rect x="240" y="78" width="80" height="26" rx="4" fill="#2a9d8f"/>
+    <line x1="240" y1="72" x2="240" y2="110" stroke="#1f6f63" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="330" y="97" font-size="16" font-weight="700" fill="#1f2a2e">60–90</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="59" height="26" rx="3" fill="#e76f51"/>
+    <text x="149" y="143" font-size="16" font-weight="700" fill="#b23a2e">22</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：f_002/f_003/f_005 目测 60–90（含边缘）</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：峰值 22；34 敌压测非默认</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">一屏装不下，割草感就不成立</text>
+  </g>
+
+  <!-- Panel 3 -->
+  <g transform="translate(860,100)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">每次挥击命中</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">单帧伤害数字 / 同帧敌人</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fde8e1"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#b23a2e">≈7–14×</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="115" height="26" rx="4" fill="#bfe3dc"/>
+    <rect x="195" y="78" width="125" height="26" rx="4" fill="#2a9d8f"/>
+    <line x1="195" y1="72" x2="195" y2="110" stroke="#1f6f63" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="330" y="97" font-size="16" font-weight="700" fill="#1f2a2e">12–25</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="14" height="26" rx="3" fill="#e76f51"/>
+    <text x="104" y="143" font-size="16" font-weight="700" fill="#b23a2e">1.2–1.7</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：f_004 同帧 126×12；f_005 149×20</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：autoplay swings/hits = 1.2–1.7</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">按键频率相近，命中产出差一个数量级</text>
+  </g>
+
+  <!-- Panel 4 -->
+  <g transform="translate(40,380)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">单局时长</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">从进入到结算</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fde8e1"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#b23a2e">×11</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="240" height="26" rx="4" fill="#2a9d8f"/>
+    <text x="330" y="97" font-size="16" font-weight="700" fill="#1f2a2e">16:48</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="22" height="26" rx="3" fill="#e76f51"/>
+    <text x="112" y="143" font-size="16" font-weight="700" fill="#b23a2e">91.9s</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：结算页 f_010“存活时间 16:48”</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：autoplay 91.9s（人类估计 2–4 min）</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">切片做成了 Boss rush，不是一局冒险</text>
+  </g>
+
+  <!-- Panel 5 -->
+  <g transform="translate(450,380)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">基础移动速度</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">m/s</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fdf0e3"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#9a5a1f">×1.7</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="240" height="26" rx="4" fill="#2a9d8f"/>
+    <text x="330" y="97" font-size="16" font-weight="700" fill="#1f2a2e">7.8</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="142" height="26" rx="3" fill="#e76f51"/>
+    <line x1="200" y1="120" x2="200" y2="156" stroke="#9a5a1f" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="230" y="143" font-size="14" font-weight="700" fill="#b23a2e">4.6（冲刺 6.5）</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：武器页 f_045/f_050 移动速度 7.8 m/s</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：hs_player.gd MOVE_SPEED 4.6 / SPRINT 6.5</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">连冲刺都追不上参考的走路</text>
+  </g>
+
+  <!-- Panel 6 -->
+  <g transform="translate(860,380)">
+    <rect width="380" height="250" rx="10" fill="#ffffff" stroke="#d9d2c3"/>
+    <text x="20" y="34" font-size="20" font-weight="700" fill="#1f2a2e">体力 / 精力回复</text>
+    <text x="20" y="55" font-size="12" fill="#7a8783">每秒回复；越高越宽松</text>
+    <rect x="250" y="16" width="110" height="28" rx="14" fill="#fdf0e3"/>
+    <text x="305" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#9a5a1f">×0.57</text>
+    <text x="20" y="96" font-size="13" fill="#2a9d8f" font-weight="700">参考</text>
+    <rect x="80" y="78" width="137" height="26" rx="4" fill="#2a9d8f"/>
+    <text x="227" y="97" font-size="16" font-weight="700" fill="#1f2a2e">20/s</text>
+    <text x="20" y="142" font-size="13" fill="#e76f51" font-weight="700">我们</text>
+    <rect x="80" y="124" width="240" height="26" rx="3" fill="#e76f51"/>
+    <text x="330" y="143" font-size="16" font-weight="700" fill="#b23a2e">35/s</text>
+    <text x="20" y="184" font-size="11" fill="#8a948f">参考：武器页 f_045“体力恢复速度 20/s”</text>
+    <text x="20" y="202" font-size="11" fill="#8a948f">我们：35/s，0.35s 延迟（hs_player.gd:53-54）</text>
+    <text x="20" y="228" font-size="11" fill="#b23a2e">我们的资源更宽松，类魂压力更低</text>
+  </g>
+
+  <text x="40" y="676" font-size="13" font-weight="700" fill="#1f2a2e">读法</text>
+  <text x="90" y="676" font-size="12" fill="#5b6b66">青色 = 参考；橙色 = 本项目。每格独立刻度，条形长度只在格内比较；右侧数字为原始值。</text>
+  <text x="40" y="702" font-size="12" fill="#5b6b66">参考数字来自视频画面/结算页/武器页；本项目来自 autoplay 日志、代码常量与文档。参考帧只在 /tmp，未入库。</text>
+  <text x="40" y="724" font-size="12" fill="#5b6b66">同屏 60–90 为抽样帧目测（含小型单位与边缘不完整单位）；单挥 12–25 为同帧伤害数字计数，均为估计值。</text>
+  <text x="40" y="750" font-size="12" fill="#b23a2e" font-weight="700">结论：先改画幅与密度；在 22 敌 / 1.2 命中的条件下调 hit-stop，只会更精致地不好玩。</text>
+</svg>

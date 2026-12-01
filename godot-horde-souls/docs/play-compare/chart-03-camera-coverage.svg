@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <clipPath id="rightClip"><rect x="680" y="140" width="560" height="400" rx="14"/></clipPath>
+  </defs>
+  <rect width="1280" height="740" fill="#faf8f3"/>
+  <text x="40" y="42" font-size="26" font-weight="700" fill="#1f2a2e">画幅决定可读性：360° 俯视 vs 66° 第三人称（示意）</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b66">示意比例按 1280×720 估算；不是参考画面，也不是实机截图。左侧代表参考的斜俯视语言，右侧代表本项目当前镜头。</text>
+
+  <!-- 左：俯视 360° -->
+  <text x="60" y="104" font-size="18" font-weight="700" fill="#1f6f63">参考：斜俯视 360°</text>
+  <text x="60" y="126" font-size="12" fill="#5b6b66">玩家居中；一屏 60–90 敌；地面 AoE 全可见；无锁定</text>
+  <rect x="60" y="140" width="520" height="400" rx="14" fill="#e8f3ef" stroke="#8fc7bb" stroke-width="2"/>
+  <circle cx="320" cy="340" r="80" fill="none" stroke="#7f918b" stroke-width="9" stroke-dasharray="2 23"/>
+  <circle cx="320" cy="340" r="140" fill="none" stroke="#7f918b" stroke-width="9" stroke-dasharray="2 24"/>
+  <circle cx="320" cy="340" r="188" fill="none" stroke="#7f918b" stroke-width="9" stroke-dasharray="2 25"/>
+  <circle cx="410" cy="250" r="96" fill="rgba(42,157,143,0.14)" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="410" y="246" text-anchor="middle" font-size="11" fill="#1f6f63">地面 AoE</text>
+  <text x="410" y="262" text-anchor="middle" font-size="11" fill="#1f6f63">全可见</text>
+  <circle cx="320" cy="340" r="54" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="320" cy="340" r="15" fill="#2a9d8f" stroke="#ffffff" stroke-width="3"/>
+  <line x1="320" y1="340" x2="350" y2="310" stroke="#1f4a3f" stroke-width="4" stroke-linecap="round"/>
+  <text x="320" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#1f6f63">360° 可视</text>
+  <g fill="#5b6b66">
+    <circle cx="320" cy="300" r="4"/><circle cx="370" cy="340" r="4"/><circle cx="320" cy="380" r="4"/><circle cx="270" cy="340" r="4"/>
+  </g>
+  <circle cx="150" cy="210" r="11" fill="#b23a2e"/>
+  <circle cx="150" cy="210" r="18" fill="none" stroke="#b23a2e" stroke-width="2"/>
+  <text x="150" y="186" text-anchor="middle" font-size="11" fill="#b23a2e">精英（约 40% 屏高）</text>
+  <text x="60" y="562" font-size="12" fill="#5b6b66">玩家占屏高 6–12% · 同屏 60–90 敌（示意）· 背后敌人也可见 · 无需锁定</text>
+
+  <!-- 右：第三人称 66° -->
+  <text x="680" y="104" font-size="18" font-weight="700" fill="#b23a2e">本项目：第三人称 66°</text>
+  <text x="680" y="126" font-size="12" fill="#5b6b66">玩家靠下；视锥约 66°；背后/两侧不可见；锁定补视角</text>
+  <rect x="680" y="140" width="560" height="400" rx="14" fill="#fdf0ea" stroke="#e8b7a7" stroke-width="2"/>
+  <g clip-path="url(#rightClip)">
+    <polygon points="720,530 1200,530 1240,140 680,140" fill="rgba(231,111,81,0.10)" stroke="#e76f51" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M 930 530 A 90 90 0 0 1 990 530" fill="none" stroke="#b23a2e" stroke-width="2"/>
+    <text x="960" y="512" text-anchor="middle" font-size="11" fill="#b23a2e">66°</text>
+    <rect x="946" y="420" width="28" height="86" rx="12" fill="#e76f51" opacity="0.9"/>
+    <circle cx="960" cy="428" r="16" fill="#b23a2e"/>
+    <line x1="960" y1="470" x2="1010" y2="440" stroke="#7a3b2c" stroke-width="5" stroke-linecap="round"/>
+    <text x="1040" y="470" font-size="11" font-weight="700" fill="#7a3b2c">玩家屏高 16–26%</text>
+    <line x1="1036" y1="420" x2="1036" y2="506" stroke="#7a3b2c" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <g fill="#5b6b66">
+      <circle cx="820" cy="400" r="5"/><circle cx="870" cy="340" r="5"/><circle cx="930" cy="300" r="5"/>
+      <circle cx="1010" cy="330" r="5"/><circle cx="1080" cy="390" r="5"/><circle cx="1150" cy="470" r="5"/>
+      <circle cx="760" cy="470" r="5"/><circle cx="900" cy="420" r="5"/><circle cx="1040" cy="420" r="5"/>
+      <circle cx="1120" cy="320" r="5"/><circle cx="1000" cy="250" r="5"/><circle cx="880" cy="250" r="5"/>
+    </g>
+    <g stroke="#9a5a1f" stroke-width="3" fill="none">
+      <path d="M 996 316 L 1024 316 L 1024 344 L 996 344 Z"/>
+      <line x1="1010" y1="308" x2="1010" y2="316"/><line x1="1010" y1="344" x2="1010" y2="352"/>
+      <line x1="988" y1="330" x2="996" y2="330"/><line x1="1024" y1="330" x2="1032" y2="330"/>
+    </g>
+    <text x="1036" y="326" font-size="11" fill="#9a5a1f">锁定</text>
+    <g fill="none" stroke="#a9a29a" stroke-width="2" stroke-dasharray="3 3">
+      <circle cx="720" cy="500" r="7"/><circle cx="760" cy="565" r="7"/><circle cx="860" cy="570" r="7"/>
+      <circle cx="1120" cy="570" r="7"/><circle cx="1210" cy="500" r="7"/><circle cx="700" cy="300" r="7"/>
+    </g>
+    <circle cx="1010" cy="545" r="95" fill="rgba(178,58,46,0.10)" stroke="#b23a2e" stroke-width="2" stroke-dasharray="7 5"/>
+  </g>
+  <polygon points="960,545 950,566 970,566" fill="#b23a2e"/>
+  <text x="680" y="562" font-size="12" fill="#5b6b66">玩家占屏高 16–26% · 同屏 22 敌（压测 34）· 相机 6.3m / 25° / FOV 66</text>
+  <text x="680" y="584" font-size="12" fill="#8a948f">灰色虚线 = 背后/镜头外不可见；红色虚线 = Boss AoE 7.6m，常有一半在镜头外</text>
+
+  <!-- 建议 -->
+  <rect x="40" y="608" width="1200" height="88" rx="10" fill="#fde8e1" stroke="#e8b7a7"/>
+  <text x="60" y="636" font-size="16" font-weight="700" fill="#b23a2e">建议：下一轮默认 2.5D 斜俯视（pitch −55°~−60°，距离 14–16m，FOV 35–40）</text>
+  <text x="60" y="660" font-size="13" fill="#7a3b2c">第三人称 SpringArm 保留为 Boss 终结/处决镜头，不参与常规战斗。改动 S–M：相机/输入/关卡/UI；玩家 FSM、数值、群怪 MultiMesh、精英/Boss AI 全部保留。</text>
+  <text x="60" y="682" font-size="12" fill="#8a948f">若产品必须保留第三人称：请同步放弃“60+ 割草”目标，改为 20 敌以内的类魂决斗——这是二选一，不是调参。</text>
+
+  <text x="40" y="722" font-size="11" fill="#8a948f">示意图；参考帧只在 /tmp，未入库。屏高比例来自本项目 8 张截图与参考抽样帧的目测区间。</text>
+</svg>

@@ -2,6 +2,26 @@
 
 ## 进行中
 
+## T-20261201-001 · 玩法对比分析：参考「割草+类魂」vs godot-horde-souls（T-014 follow-up）
+- 线程: T-20261130-014（复刻割草+类魂）
+- 父任务: T-20261130-014（done）
+- 类型: game-demo（玩法拆解 / 差距分析）
+- 目标: 用户反馈复刻效果差；对参考视频与 `godot-horde-souls/` 做玩法层深度对比：类型/视角/核心循环/单局与元进度、招式与手感参数、敌人/关卡/节奏/数值/反馈层数，输出 P0–P2 差距清单与下一轮 MVP 整改范围
+- 交付: `godot-horde-souls/docs/play-compare/玩法对比分析.md` + 自绘标注/对比图表；不写代码/不画资产
+- 约束: 只分析不实现；参考视频帧仅本地研究，仓库不提交参考帧；引用原作资料只做拆解；不改玩法代码
+- 指派: game-designer worker（dispatcher）
+- 状态: done
+
+## T-20261201-002 · 美术资产对比分析 + 整改 brief（T-014 follow-up）
+- 线程: T-20261130-014（复刻割草+类魂）
+- 父任务: T-20261130-014（done）
+- 类型: game-demo（美术评审 / 资产差距）
+- 目标: 用户反馈复刻效果差；对参考视频与 `godot-horde-souls/` 做美术资产/呈现的独立对比评审：角色/敌人/Boss/场景/VFX/光照色调/UI/风格一致性；量化色板、剪影、动画、VFX 层数、UI 尺寸；输出 P0–P2 参数化整改 brief 与资产管线建议
+- 交付: `godot-horde-souls/docs/art-compare/美术对比分析.md` + `美术整改brief.md` + 并排对比图；不实现代码/不产出最终资产
+- 约束: 客观评分+证据；参考帧仅本地研究、不提交；不复制原作资产/UI/品牌；方案须原创/可授权（CC0/Tripo 原创图）；复用记录 asset_ids
+- 指派: game-art-director worker（dispatcher）
+- 状态: running
+
 ## T-20261130-015 · 复刻「养鸡打魔物」玩法（B 站 BV1btsr6aEZS）
 - 来源: 飞书消息（2026-11-30，https://b23.tv/feFRNe8 → https://www.bilibili.com/video/BV1btsr6aEZS）
 - 类型: game-demo（养殖/经营 + 战斗 / 视频复刻）
@@ -23,6 +43,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
 - 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-014/result.md
+- 后续: T-20261201-001 玩法对比分析 + T-20261201-002 美术资产对比分析（2026-12-01 用户反馈「复刻效果太差，对比分析别人的玩法和美术资产」）
 
 ## T-20261130-013 · 复刻「Fable5.2 制作的仅 1M 的 3D 塔防」（B 站 BV1oa1SzYEEe）
 - 来源: 飞书消息（2026-11-30，https://b23.tv/ZBPSup0 → https://www.bilibili.com/video/BV1oa1SzYEEe）
