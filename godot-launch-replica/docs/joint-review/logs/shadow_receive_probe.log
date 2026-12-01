@@ -1,0 +1,21 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+PROBE_SAMPLE light_dir=(0.379039, -0.788011, -0.485148) shadow=(579.8411, 416.2773) front=(640.0, 366.4898) top=(640.0, 270.6608) lit=(640.0, 543.4305)
+PROBE_SNAP std_light_off    1280x720 err=0
+PROBE std_light_off    frames=938 fps=468.7 dc=2
+PROBE_SNAP std_light_on     1280x720 err=0
+PROBE std_light_on     frames=894 fps=446.6 dc=2
+PROBE_SNAP std_shadow_on    1280x720 err=0
+PROBE std_shadow_on    frames=322 fps=160.8 dc=4
+PROBE_STD off=[0.0, 0.0, 0.0, 0.0] on=[0.0, 0.0, 0.0, 0.0] shadow=[0.0, 0.0, 0.0, 0.0]
+PROBE_SNAP toon_light_off   1280x720 err=0
+PROBE toon_light_off   frames=837 fps=418.4 dc=2
+PROBE_SNAP toon_light_on    1280x720 err=0
+PROBE toon_light_on    frames=861 fps=430.5 dc=2
+PROBE_SNAP toon_shadow_on   1280x720 err=0
+PROBE toon_shadow_on   frames=302 fps=150.6 dc=4
+PROBE_TOON off=[0.0, 0.0, 0.0, 0.0] on=[0.0, 0.0, 0.0, 0.0] shadow=[0.0, 0.0, 0.0, 0.0]
+PROBE_SNAP std_unshaded     1280x720 err=0
+PROBE_UNSHADED_CHECK shadow=201.8 front=115.7 lit=201.8
+SHADOW_RECEIVE_PROBE_OK

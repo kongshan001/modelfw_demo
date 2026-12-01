@@ -1,0 +1,19 @@
+| 来源 | 贴图 | 尺寸 | RGBA8+mip 上限 | 备注 |
+| --- | --- | --- | ---: | --- |
+| art | `trim_env.png` | 1024×1024 | 5.33 MB | PNG |
+| art | `ui_button.png` | 128×64 | 0.04 MB | PNG |
+| art | `ui_button_hover.png` | 128×64 | 0.04 MB | PNG |
+| art | `ui_grade.png` | 512×288 | 0.75 MB | PNG |
+| art | `ui_icons.png` | 1024×1024 | 5.33 MB | PNG |
+| art | `ui_panel.png` | 256×128 | 0.17 MB | PNG |
+| art | `ui_panel_dark.png` | 256×128 | 0.17 MB | PNG |
+| art | `ui_parchment.png` | 512×512 | 1.33 MB | PNG |
+| art | `ui_vignette.png` | 512×288 | 0.75 MB | PNG |
+| glb | `kaykit-knight/Knight.glb#0` | 1024×1024 | 5.33 MB | image/png |
+| glb | `kaykit-mage/Mage.glb#0` | 1024×1024 | 5.33 MB | image/png |
+| glb | `kaykit-rogue/Rogue.glb#0` | 1024×1024 | 5.33 MB | image/png |
+| glb | `kaykit-rogue-hooded/Rogue_Hooded.glb#0` | 1024×1024 | 5.33 MB | image/png |
+| glb | `khronos-fox/Fox.glb#0` | 1024×1024 | 5.33 MB | image/png |
+
+合计（未压缩 RGBA8 + mip）：**40.58 MB**；若 BC/ETC 压缩按 1/4 估算 **10.15 MB**。
+贴图数：14；VRAM 上限 1536 MB（Intel HD 6000 动态显存）下占 2.6%。

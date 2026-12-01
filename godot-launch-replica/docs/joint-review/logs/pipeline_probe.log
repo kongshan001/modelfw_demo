@@ -1,0 +1,18 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+PROBE viewport=(1280, 720) renderer=gl_compatibility
+PROBE day_base             frames=310 avg_ms=12.92 p95_ms=18.54 p99_ms=24.56 fps=77.4 dc=243 prims=93205
+PROBE_SNAP day_base             1280x720 err=0
+PROBE day_glow             frames=227 avg_ms=17.63 p95_ms=29.10 p99_ms=38.73 fps=56.7 dc=243 prims=93205
+PROBE_SNAP day_glow             1280x720 err=0
+PROBE night_base           frames=279 avg_ms=14.35 p95_ms=19.41 p99_ms=23.52 fps=69.7 dc=255 prims=93991
+PROBE_SNAP night_base           1280x720 err=0
+PROBE night_glow           frames=241 avg_ms=16.62 p95_ms=20.94 p99_ms=23.56 fps=60.2 dc=255 prims=93991
+PROBE_SNAP night_glow           1280x720 err=0
+PROBE day_shadow_ground    frames=224 avg_ms=17.91 p95_ms=24.39 p99_ms=28.45 fps=55.8 dc=345 prims=132192
+PROBE_SNAP day_shadow_ground    1280x720 err=0
+PROBE day_shadowmap_off    frames=279 avg_ms=14.36 p95_ms=19.57 p99_ms=23.02 fps=69.6 dc=238 prims=93119
+PROBE_SNAP day_shadowmap_off    1280x720 err=0
+PROBE casters=29 sun_dir=(-0.42, 0.82, -0.46) glow=SCREEN thr=0.90
+PIPELINE_PROBE_OK

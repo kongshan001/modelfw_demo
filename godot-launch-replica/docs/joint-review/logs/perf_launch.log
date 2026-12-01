@@ -1,0 +1,6 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+LANTERN_BAY_PERF720_DAY res=1280x720 frames=583 avg_ms=13.74 p95_ms=19.68 p99_ms=25.33 fps=72.8 dc=243 nodes=535 prims=93205 guests=3
+LANTERN_BAY_PERF720_NIGHT res=1280x720 frames=425 avg_ms=18.89 p95_ms=35.33 p99_ms=71.56 fps=52.9 dc=255 nodes=535 prims=93991 guests=3
+LANTERN_BAY_PERF720_FAIL avg/p95 低于 30fps 门槛
