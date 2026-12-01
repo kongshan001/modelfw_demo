@@ -20,7 +20,11 @@
 - 交付: `godot-horde-souls/docs/art-compare/美术对比分析.md` + `美术整改brief.md` + 并排对比图；不实现代码/不产出最终资产
 - 约束: 客观评分+证据；参考帧仅本地研究、不提交；不复制原作资产/UI/品牌；方案须原创/可授权（CC0/Tripo 原创图）；复用记录 asset_ids
 - 指派: game-art-director worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-002/result.md
+- 验收: **3.8/10 REJECT**（外放门槛 7.0）；13 维加权评分 + 量化表（L* 中位/p90、L*>75、S>0.5、accent%、角色 vs 地面 ΔL*、角色屏高、同屏密度、VFX 层数、UI 尺寸/字号/WCAG、dc/P95）；P0×4（身份剪影/值结构/VFX 分层/UI kit）+ P1×4 + P2×4；资产管线（KayKit/CC0/Tripo→Blender）+ 许可矩阵 + 下一轮 MVP S/M/L 分工
+- 关键结论: 角色与地面 ΔL* 玩家 +1.7 / Boss −4.2 / 盾骸卫 −0.3；L* p90 28–34（参考 50–66）；L*>75 0.6–1.2%（参考 3.8–6.3%）；控制提示 2.27:1；玩家/Boss 同模 KayKit。P0 全关目标 6.2，外放 7.0 需第二轮资产替换
+- 备注: 参考帧只在 `/tmp/art_cmp_frames`（1080p 前 119s 实帧 + 720p 后段 HTTP-seek 静帧），仓库 0 参考帧；未改代码/资产；美术相机主方案与 T-20261201-001 的 2.5D 建议一致，Plan B 三人称参数已附
 
 ## T-20261130-015 · 复刻「养鸡打魔物」玩法（B 站 BV1btsr6aEZS）
 - 来源: 飞书消息（2026-11-30，https://b23.tv/feFRNe8 → https://www.bilibili.com/video/BV1btsr6aEZS）

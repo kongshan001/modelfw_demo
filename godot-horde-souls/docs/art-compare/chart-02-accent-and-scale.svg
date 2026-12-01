@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif">
+<rect width="960" height="470" fill="#0f1417"/>
+<text x="40" y="44" font-size="20" fill="#e8e4d8" text-anchor="start" font-weight="bold">发光色能量与角色屏高：差距不在“颜色数量”，在“能量配比”</text>
+<text x="40" y="68" font-size="12" fill="#9fb0ae" text-anchor="start" font-weight="normal">accent = V>0.55 且 S>0.35 的像素占比（本项目以更宽阈值 V>0.45/S>0.25 计）；屏高按 720p 计</text>
+<text x="150" y="104" font-size="14" fill="#e8e4d8" text-anchor="start" font-weight="600">发光/高饱和像素占比</text>
+<rect x="150" y="120" width="72" height="24" rx="3" fill="#4fe0c2"/>
+<text x="230" y="137" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">10.9%</text>
+<text x="138" y="137" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·割草 4s</text>
+<rect x="150" y="164" width="29" height="24" rx="3" fill="#4fe0c2"/>
+<text x="187" y="181" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">4.4%</text>
+<text x="138" y="181" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·Boss 20s</text>
+<rect x="150" y="208" width="272" height="24" rx="3" fill="#4fe0c2"/>
+<text x="430" y="225" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">40.9%</text>
+<text x="138" y="225" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·精英 AoE</text>
+<rect x="150" y="252" width="12" height="24" rx="3" fill="#ffb45a"/>
+<text x="170" y="269" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">1.9%</text>
+<text x="138" y="269" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">我们·02 连击</text>
+<rect x="150" y="296" width="24" height="24" rx="3" fill="#ffb45a"/>
+<text x="182" y="313" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">3.6%</text>
+<text x="138" y="313" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">我们·05 Boss</text>
+<text x="560" y="104" font-size="14" fill="#e8e4d8" text-anchor="start" font-weight="600">角色屏幕高度（720p）</text>
+<rect x="680" y="126" width="21" height="22" rx="3" fill="#4fe0c2" opacity="0.9"/>
+<text x="890" y="142" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">≈7%</text>
+<text x="668" y="142" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·玩家(战斗)</text>
+<rect x="680" y="164" width="43" height="22" rx="3" fill="#4fe0c2" opacity="0.9"/>
+<text x="890" y="180" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">≈14%</text>
+<text x="668" y="180" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·玩家(Hub)</text>
+<rect x="680" y="202" width="200" height="22" rx="3" fill="#4fe0c2" opacity="0.9"/>
+<text x="890" y="218" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">≈65%</text>
+<text x="668" y="218" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">参考·Boss(最大)</text>
+<rect x="680" y="240" width="80" height="22" rx="3" fill="#ffb45a" opacity="0.9"/>
+<text x="890" y="256" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">26%</text>
+<text x="668" y="256" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">我们·玩家</text>
+<rect x="680" y="278" width="98" height="22" rx="3" fill="#ffb45a" opacity="0.9"/>
+<text x="890" y="294" font-size="12" fill="#e8e4d8" text-anchor="start" font-weight="600">≈32%</text>
+<text x="668" y="294" font-size="12" fill="#9fb0ae" text-anchor="end" font-weight="normal">我们·Boss</text>
+<text x="40" y="446" font-size="12.5" fill="#ffd86b" text-anchor="start" font-weight="normal">结论：玩家占屏是参考的 2–3.7 倍，Boss 上限低 2 倍；发光能量只有参考的 1/2–1/20。</text></svg>
