@@ -2,6 +2,24 @@
 
 ## 进行中
 
+## T-20261201-013 · 复刻「空心脸错觉 + 蒙娜丽莎效应」交互 Demo（B 站 BV14j1QzpEF9）
+- 来源: 飞书消息（2026-12-01，https://b23.tv/A91jboQ → https://www.bilibili.com/video/BV14j1QzpEF9）
+- 类型: game-demo（3D 交互 / 视觉错觉科普）
+- 目标: 拆解视频中的空心脸错觉与蒙娜丽莎效应，做单页 Three.js 交互 demo + 中文讲解：凹面面具被感知为凸面、眼睛看似跟随、揭示真实几何/失效阈值；可旋转、调光照、切换凹凸与真实/固定眼球
+- 交付: `threejs-face-illusions/` 单页 Web（本地 three.module.js，无 CDN）；`docs/原理拆解.md`；README/TECH/迭代记录/CREDITS；真实 GPU 截图 ≥6 + GIF/MP4；console 0
+- 约束: 参考为科普视频，交付形态为交互式 Web 讲解，允许 Three.js（TECH 写例外理由）；原创低模/程序化/CC0，不复制视频角色/画面/文案；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261201-012 · 复刻「Unity 贴地交互雾」原理（B 站 BV1HJW36aEYT）
+- 来源: 飞书消息（2026-12-01，https://b23.tv/yETwmuH → https://www.bilibili.com/video/BV1HJW36aEYT）
+- 类型: game-demo（3D 渲染 / Shader 技术复刻）
+- 目标: 拆解 40s 视频中 Unity 贴地交互雾实现原理（高度雾/深度重建/交互遮罩/噪声扰动等），在 Godot 4.6 GL Compatibility 复刻可交互 3D 地面雾 demo：角色/物体经过时雾被拨开、留轨迹并恢复，参数可调
+- 交付: `godot-interactive-ground-fog/` 可运行 demo；`docs/原理拆解.md`（视频帧分析 + Unity→Godot 映射 + 管线图）；README/TECH/迭代记录/CREDITS；截图 ≥6 + GIF/MP4；headless smoke + GPU autoplay 0 ERROR
+- 约束: 不复制视频代码/资产；开源参考须核许可；参考帧不入库；默认 Godot 4.6 GL Compatibility（视频为 Unity，做跨引擎映射并在 TECH 写例外）；1280×720，Intel 30fps+
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
 ## T-20261201-011 · 整改后独立美术复评（T-006 follow-up）
 - 线程: T-20261201-006（灯湾旅店）
 - 父任务: T-20261201-006（done）；依据: T-20261201-008 整改结果 + 美术 brief；依赖: T-20261201-008（done）
@@ -37,7 +55,10 @@
 - 交付: `godot-launch-replica/docs/joint-review/Tripo资产提案.md` + 原创概念图/灰模；不调用 Tripo API、不产生费用
 - 约束: 原创参考图，不得用参考游戏角色/品牌；记录预算/许可；批准前不生成
 - 指派: game-artist worker（dispatcher）
-- 状态: queued（depends_on T-20261201-008 + T-20261201-009，均已 done）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261201-010/result.md
+- 关键结论: Tripo 只批 2–3 件有机道具（T1 香草烤鱼 + T2 展示组优先；T3 蛋篮可选；T4 香草束跳过）；角色/客人/动物/建筑/UI/植被不做 Tripo（老板 3.5–4 头身走 Blender + KayKit 41 骨）；推荐 180 credits（硬上限 250）；未调用 API、0 费用，等待用户批准
+- 备注: 批准后执行 J5（artist 生成/清理 → engineer 导入/合批 → QA/AD 验收）；未批准不生成
 
 ## T-20261201-007 · 美术复评 + 整改 brief：灯湾旅店 vs 参考《梦境搁浅》（T-006 follow-up）
 - 线程: T-20261201-006（复刻《我的游戏正式上线了！》/ 灯湾旅店）

@@ -1,0 +1,23 @@
+{
+  "api_base": "https://openapi.tripo3d.ai/v3",
+  "proxy": "http://127.0.0.1:7897",
+  "model": "tripo-v3.1",
+  "texture": true,
+  "pbr": true,
+  "quad": false,
+  "face_limit": 50000,
+  "key_present": false,
+  "note": "key value is never printed or written",
+  "image": {
+    "path": "/Users/ks_128/Documents/modelfw_demo/godot-launch-replica/docs/joint-review/tripo/tripo_input_01_grilled_fish.png",
+    "bytes": 66080,
+    "sha256": "9852e8c45a64664e8680ebe21e200a069019ef85d22061730acb7dae6418aa47",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "format": "PNG"
+  },
+  "estimated_credits": "20-30 (image-to-3D standard; verify in console)",
+  "will_submit": false,
+  "status": "dry-run"
+}
