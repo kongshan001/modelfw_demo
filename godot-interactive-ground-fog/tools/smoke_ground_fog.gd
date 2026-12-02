@@ -81,6 +81,13 @@ func _run() -> void:
 	_check(sim_shader.code.contains("u_vortices"), "sim shader missing u_vortices")
 	_check(sim_shader.code.contains("baseline_density"), "sim shader missing baseline field")
 	_check(sim_shader.code.contains("u_relax"), "sim shader missing recovery uniform")
+	# T-20261202-001 物理交互核心项。
+	for token in ["u_momentum", "u_turbulence", "u_diffuse", "u_wake_floor", "u_pile"]:
+		_check(sim_shader.code.contains(token), "sim shader missing physics uniform " + token)
+	_check(sim_shader.code.contains("dip"), "sim shader missing dipole momentum source")
+	_check(not sim_shader.code.contains("keep = 1.0 - 0.72 * clear_n")
+			or sim_shader.code.contains("min(density, base * keep)"),
+			"solid exclusion should cap density, not write a clearing target")
 	var vol_shader := load("res://shaders/fog_volume.gdshader") as Shader
 	_check(vol_shader.code.contains("u_steps"), "volume shader missing step count")
 	_check(vol_shader.code.contains("smoothstep"), "volume shader missing height profile")
@@ -91,7 +98,8 @@ func _run() -> void:
 	# 参数默认值与范围夹取。
 	var params: Dictionary = _scene.get_params()
 	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind",
-			"extinction", "detail", "fog_color"]:
+			"extinction", "detail", "fog_color",
+			"momentum", "street_gain", "strouhal", "turbulence", "refill"]:
 		_check(params.has(key), "missing param " + key)
 	_scene.set_param("height", 99.0)
 	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
@@ -117,6 +125,28 @@ func _run() -> void:
 	_check(_near(float(_scene.get_params()["detail"]), 0.60), "detail should clamp to 0.60")
 	_scene.set_param("detail", -1.0)
 	_check(_near(float(_scene.get_params()["detail"]), 0.0), "detail should clamp to 0.0")
+	# 物理交互参数范围 + 接线（主控 → FogSim）。
+	_scene.set_param("momentum", 99.0)
+	_check(_near(float(_scene.get_params()["momentum"]), 3.0), "momentum should clamp to 3.0")
+	_scene.set_param("street_gain", -1.0)
+	_check(_near(float(_scene.get_params()["street_gain"]), 0.0), "street_gain should clamp to 0.0")
+	_scene.set_param("strouhal", 5.0)
+	_check(_near(float(_scene.get_params()["strouhal"]), 0.80), "strouhal should clamp to 0.80")
+	_scene.set_param("turbulence", -2.0)
+	_check(_near(float(_scene.get_params()["turbulence"]), 0.0), "turbulence should clamp to 0.0")
+	_scene.set_param("refill", 9.0)
+	_check(_near(float(_scene.get_params()["refill"]), 1.5), "refill should clamp to 1.5")
+	_scene.set_param("momentum", 1.0)
+	_scene.set_param("street_gain", 1.0)
+	_scene.set_param("strouhal", 0.35)
+	_scene.set_param("turbulence", 0.45)
+	_scene.set_param("refill", 0.45)
+	_check(_near(float(fog_sim.momentum), 1.0), "momentum should reach FogSim")
+	_check(_near(float(fog_sim.street_gain), 1.0), "street_gain should reach FogSim")
+	_check(_near(float(fog_sim.strouhal), 0.35), "strouhal should reach FogSim")
+	_check(_near(float(fog_sim.turbulence), 0.45), "turbulence should reach FogSim")
+	_check(_near(float(fog_sim.refill), 0.45), "refill should reach FogSim")
+
 	_scene.set_param("height", 3.1)
 	_scene.set_param("density", 1.05)
 	_scene.set_param("noise_scale", 1.8)
@@ -173,17 +203,41 @@ func _run() -> void:
 	_check(keep_model > 0.40 and keep_model < 0.46,
 			"mover_keep_fraction(1.76) should be ~0.43, got %.3f" % keep_model)
 
-	# 旋涡生命周期。
+	# Strouhal 涡街 / 尾流亏损参考模型（T-20261202-001）。
+	var sf2 := FogSimScript.strouhal_frequency(2.0, 4.2, 0.35)
+	var sf5 := FogSimScript.strouhal_frequency(5.0, 4.2, 0.35)
+	var sf8 := FogSimScript.strouhal_frequency(8.0, 4.2, 0.35)
+	_check(sf2 < sf5 and sf5 < sf8, "shedding frequency should grow with speed (%.3f/%.3f/%.3f)"
+			% [sf2, sf5, sf8])
+	_check(sf5 > 0.35 and sf5 < 0.50, "St=0.35 / U=5 / D=4.2 should shed at ~0.42 Hz")
+	_check(_near(FogSimScript.strouhal_frequency(0.0, 4.2, 0.35), 0.05),
+			"static mover should clamp to the minimum shedding frequency")
+	var st2 := FogSimScript.street_strength(2.0, 4.2, 1.0)
+	var st5 := FogSimScript.street_strength(5.0, 4.2, 1.0)
+	var st8 := FogSimScript.street_strength(8.0, 4.2, 1.0)
+	_check(st2 < st5 and st5 < st8, "street strength should grow with speed")
+	_check(_near(FogSimScript.street_strength(5.0, 4.2, 2.0), st5 * 2.0),
+			"street gain should scale strength")
+	_check(_near(FogSimScript.wake_deficit_floor(1.0), 0.70, 0.001),
+			"wake deficit should cap at 30% (not a black hole)")
+
+	# 旋涡生命周期 / 符号 / 涡池上限。
 	fog_sim.reset_fog()
 	fog_sim.spawn_vortex(Vector3(0.0, 0.0, 6.0), 2.0, 4.0)
 	_check(int(fog_sim.get_state()["vortex_count"]) == 1, "vortex should spawn")
 	fog_sim.debug_update(1.2)
 	_check(int(fog_sim.get_state()["vortex_count"]) == 1, "vortex should survive 1.2 s")
-	fog_sim.debug_update(1.6)
+	fog_sim.debug_update(FogSimScript.VORTEX_LIFE)
 	_check(int(fog_sim.get_state()["vortex_count"]) == 0, "vortex should expire after life")
-	for i in 12:
+	fog_sim.reset_fog()
+	fog_sim.spawn_vortex(Vector3(0.0, 0.0, 6.0), 2.0, -4.0)
+	_check(fog_sim._pack_vortices() == 1 and fog_sim._vortex_pack[0].z < 0.0,
+			"vortex sign should be preserved for alternating street")
+	fog_sim.reset_fog()
+	for i in FogSimScript.VORTEX_LIMIT + 4:
 		fog_sim.spawn_vortex(Vector3(float(i), 0.0, 2.0), 1.5, 3.0)
-	_check(int(fog_sim.get_state()["vortex_count"]) == 8, "vortex pool should cap at 8")
+	_check(int(fog_sim.get_state()["vortex_count"]) == FogSimScript.VORTEX_LIMIT,
+			"vortex pool should cap at VORTEX_LIMIT")
 	fog_sim.reset_fog()
 	_check(int(fog_sim.get_state()["vortex_count"]) == 0, "reset should clear vortices")
 	_check(int(fog_sim.get_state()["seed_steps"]) > 0, "reset should reseed the field")
@@ -237,9 +291,12 @@ func _run() -> void:
 
 	# 视图模式与 HUD 接线。
 	_check(int(_scene.cycle_view_mode()) == 1, "view mode should cycle to density field")
+	_scene.set_view_mode(99)
+	_check(int(_scene.view_mode) == 6, "view mode should clamp to physics overlay (6)")
 	_scene.set_view_mode(0)
 	for key in ["height", "density", "extinction", "noise_scale", "detail",
-			"interact_radius", "recovery", "wind"]:
+			"interact_radius", "recovery", "wind",
+			"momentum", "street_gain", "strouhal", "turbulence", "refill"]:
 		_check(hud._sliders.has(key), "hud missing slider " + key)
 	_check(hud._quality_option.get_item_count() == 3, "quality option should have 3 items")
 	_check(hud._view_button != null and hud._pause_button != null and hud._reset_button != null,
@@ -292,7 +349,7 @@ func _make_grid(size: int, value: float) -> PackedFloat32Array:
 
 func _apply_mover_reference(grid: PackedFloat32Array, center: Vector2i, radius_m: float,
 		strength: float, steps: int) -> void:
-	# 与 fog_sim.gdshader 同口径：目标清薄（保留 38–55%）+ 快速趋近 + 缓慢回弹。
+	# 旧“目标清薄”口径参考（T-015 保留）：T-001 运行时改为固体排除封顶 + 平流/扩散回填。
 	const WORLD := 72.0
 	const BASE := 0.55
 	var size := 32

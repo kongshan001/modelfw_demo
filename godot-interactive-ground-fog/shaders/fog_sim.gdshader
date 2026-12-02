@@ -2,10 +2,11 @@ shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 
 // 2.5D 平流雾仿真（俯视 256×256，HDR-2D RGBA16F）：
-//   RG = 流速（±2.5 m/s 编码），B = 密度，A = 尾流记忆（0–1，缓慢衰减）。
-// 每帧只渲染目标 SubViewport 一次，读取上一张 ViewportTexture，避免同帧读写。
-// 流向 = 风 + 密度梯度涡量 + 旋涡（带生命周期）+ 车体推力/拖曳 + 鼠标搅动；
-// 输运 = 半拉格朗日反向追溯；扰动后按恢复速度回弹到基准噪声场。
+//   RG = 流速（±VMAX=4 m/s 编码），B = 密度，A = 尾流卷吸年龄（0–1，缓慢衰减）。
+// T-20261202-001 物理交互模型（见 docs/TECH.md §3.4）：
+//   速度 = 风 + 密度梯度涡量 + curl 噪声 + 偶极势流动量源（车/机器人）+ 交替符号涡街 + 鼠标；
+//   密度 = 半拉格朗日平流 + 连续性修正 + 扩散回填 + 基准回弹 + 固体排除边界；
+//   车体不再直接“清薄”，低密度由排除边界产生并被动量场输运成尾流。
 
 uniform sampler2D u_prev : filter_linear, repeat_disable;
 uniform bool u_seed = false;
@@ -20,20 +21,26 @@ uniform vec2 u_wind = vec2(0.62, 0.18);
 uniform float u_swirl_gain = 0.30;
 uniform float u_vorticity_gain = 0.75;
 uniform float u_damping = 0.982;
-uniform float u_relax = 0.42;
+uniform float u_relax = 0.30;
 
 uniform float u_push = 2.4;
 uniform float u_drag = 1.4;
 uniform float u_clear = 1.00;
+uniform float u_momentum = 1.0;       // 动量强度（0–3）
+uniform float u_turbulence = 0.45;    // curl 噪声强度（0–1.5）
+uniform float u_diffuse = 0.45;       // 扩散回填（0–1.5 /s）
+uniform float u_continuity = 0.60;    // 连续性修正增益
+uniform float u_pile = 1.0;           // 车头/侧缘堆积增益
+uniform float u_wake_floor = 0.42;    // 尾流卷吸亏损上限
 uniform vec4 u_movers[8];      // xy = uv, z = radius(uv), w = strength
 uniform vec4 u_mover_vel[8];   // xy = world velocity m/s
 uniform int u_mover_count = 0;
-uniform vec4 u_vortices[8];    // xy = uv, z = strength, w = radius(uv)
+uniform vec4 u_vortices[16];   // xy = uv, z = signed strength, w = radius(uv)
 uniform int u_vortex_count = 0;
 uniform vec4 u_mouse = vec4(0.5, 0.5, 0.0, 0.0);  // xy = uv, z = strength, w = radius(uv)
 uniform vec2 u_mouse_vel = vec2(0.0);
 
-const float VMAX = 2.5;
+const float VMAX = 4.0;
 const float EDGE = 0.0025;
 
 float hash21(vec2 p) {
@@ -51,6 +58,17 @@ float vnoise(vec2 p) {
 	float c = hash21(i + vec2(0.0, 1.0));
 	float d = hash21(i + vec2(1.0, 1.0));
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm2(vec2 p) {
+	float v = 0.0;
+	float amp = 0.6;
+	for (int i = 0; i < 2; i++) {
+		v += vnoise(p) * amp;
+		p = p * 2.03 + vec2(11.7, 7.3);
+		amp *= 0.5;
+	}
+	return v;
 }
 
 float fbm3(vec2 p) {
@@ -113,9 +131,17 @@ void fragment() {
 		vel = vec2(0.0);
 	}
 	float density = advected.b;
-	// A = 尾流记忆（0–1）：只由移动尾流/旋涡写入，缓慢衰减并随流输运。
+	// A = 尾流卷吸年龄（0–1）：只由移动尾流/旋涡写入，缓慢衰减并随流输运。
 	float wake = advected.a;
 	float wake_src = 0.0;
+
+	// 邻域采样（同一批读取用于密度梯度 / 速度散度 / 扩散回填）。
+	float texel_uv = 1.0 / 256.0;
+	vec2 tuv = vec2(texel_uv, 0.0);
+	vec4 s_l = texture(u_prev, clamp(back_uv - tuv.xy, vec2(EDGE), vec2(1.0 - EDGE)));
+	vec4 s_r = texture(u_prev, clamp(back_uv + tuv.xy, vec2(EDGE), vec2(1.0 - EDGE)));
+	vec4 s_d = texture(u_prev, clamp(back_uv - tuv.yx, vec2(EDGE), vec2(1.0 - EDGE)));
+	vec4 s_u = texture(u_prev, clamp(back_uv + tuv.yx, vec2(EDGE), vec2(1.0 - EDGE)));
 
 	vec2 world = uv * u_world_size + u_world_origin;
 	vec2 force = u_wind * u_wind_strength;
@@ -128,18 +154,26 @@ void fragment() {
 	force += vec2(s1 - 0.5, s2 - 0.5) * u_swirl_gain;
 
 	// 密度梯度涡量：沿等密度线旋转，保持大团块边缘卷曲。
-	float texel_world = u_world_size / 256.0;
-	float d_l = texture(u_prev, clamp(uv - vec2(texel_world / u_world_size, 0.0), vec2(EDGE), vec2(1.0 - EDGE))).b;
-	float d_r = texture(u_prev, clamp(uv + vec2(texel_world / u_world_size, 0.0), vec2(EDGE), vec2(1.0 - EDGE))).b;
-	float d_d = texture(u_prev, clamp(uv - vec2(0.0, texel_world / u_world_size), vec2(EDGE), vec2(1.0 - EDGE))).b;
-	float d_u = texture(u_prev, clamp(uv + vec2(0.0, texel_world / u_world_size), vec2(EDGE), vec2(1.0 - EDGE))).b;
-	vec2 grad = vec2(d_r - d_l, d_u - d_d);
+	vec2 grad = vec2(s_r.b - s_l.b, s_u.b - s_d.b);
 	force += vec2(-grad.y, grad.x) * u_vorticity_gain;
 
-	// 车体：径向推开 + 沿速度拖曳 + 目标清薄；被挤开的雾在边缘堆起一圈亮边。
-	// T-015：静止车辆仍按 0.8 强度“占据体积”，清薄走目标值而不是每步乘零。
+	// curl 噪声：小尺度无散度湍流（2 层 value noise 的前向差分）。
+	if (u_turbulence > 0.001) {
+		vec2 tq = world * u_noise_scale * 0.55 + drift * 0.08 + vec2(0.0, u_time * 0.03);
+		float e = 0.35;
+		float p0 = fbm2(tq);
+		float px = fbm2(tq + vec2(e, 0.0));
+		float py = fbm2(tq + vec2(0.0, e));
+		vec2 curl = vec2(py - p0, -(px - p0)) / e;
+		force += curl * u_turbulence * 0.60;
+	}
+
+	// 车体/机器人：偶极势流动量源（前方滞止、两侧绕流）+ 静止局部排开。
+	// 清薄项只作为“固体排除”边界（见文件末密度封顶），不再直接擦除。
 	float clear = 0.0;
 	float rim = 0.0;
+	float vortex_core = 0.0;
+	float vortex_shell = 0.0;
 	for (int i = 0; i < 8; i++) {
 		if (i >= u_mover_count) {
 			break;
@@ -147,27 +181,57 @@ void fragment() {
 		vec2 d = (uv - u_movers[i].xy) * u_world_size;
 		float dist = length(d);
 		float radius = max(u_movers[i].z * u_world_size, 0.05);
-		float f = 1.0 - smoothstep(0.0, radius, dist);
+		float f_body = 1.0 - smoothstep(0.0, radius, dist);
 		vec2 dir = d / max(dist, 0.001);
-		float w_clear = max(u_movers[i].w, 0.8);
-		force += dir * u_push * f * u_movers[i].w;
-		force += u_mover_vel[i].xy * u_drag * f;
-		clear += f * w_clear * 2.2;
-		rim += smoothstep(0.16, 0.42, f) * (1.0 - smoothstep(0.42, 0.80, f)) * u_movers[i].w;
-		// 尾流：在车后 0.12s 的位置再挖一道更窄的沟，拉出持续轨迹。
-		// 0.55→2.4：在高光学厚度下仍能读出 ΔL* −4…−10 的软暗槽；
-		// 速度因子避免静止时“尾流”与车体重叠把密度清成黑洞。
-		vec2 trail_uv = u_movers[i].xy - u_mover_vel[i].xy * (0.12 / u_world_size);
+		float w = clamp(u_movers[i].w, 0.0, 1.4);
+		vec2 mv = u_mover_vel[i].xy;
+		float mspd = length(mv);
+		float moving = smoothstep(0.03, 0.25, mspd);
+		vec2 un = mspd > 0.05 ? mv / mspd : vec2(0.0);
+
+		if (mspd > 0.05) {
+			vec2 flow = mv * 0.55 + u_wind * u_wind_strength * 0.25;
+			float flow_spd = length(flow);
+			float r2s = dot(d, d) + 0.30 * radius * radius;
+			vec2 dip = flow * (radius * radius)
+					* (un * r2s - 2.0 * dot(d, un) * d) / (r2s * r2s);
+			vec2 target = clamp(flow + dip, vec2(-VMAX * 0.85), vec2(VMAX * 0.85));
+			float mask = 1.0 - smoothstep(radius * 0.85, radius * 1.5, dist);
+			float kappa = u_momentum * w * mix(1.1, 3.2, moving);
+			force += (target - vel) * mask * kappa;
+			// 车体拖曳：沿速度的弱动量射流（与偶极子分工，不重复计算）。
+			force += mv * u_drag * 0.02 * f_body * w;
+		}
+		// 静止物体：弱径向排开，只影响局部。
+		force += dir * u_push * 0.20 * f_body * w * (1.0 - moving);
+
+		clear += f_body * max(w, 0.8) * 2.2;
+		vec2 trail_uv = u_movers[i].xy - mv * (0.12 / u_world_size);
 		vec2 dt2 = (uv - trail_uv) * u_world_size;
 		float ft = 1.0 - smoothstep(0.0, radius * 0.82, length(dt2));
-		float trail_speed = clamp(length(u_mover_vel[i].xy) / 2.0, 0.0, 1.0);
-		clear += ft * w_clear * 2.4 * trail_speed;
-		wake_src = max(wake_src, ft * trail_speed * w_clear * 1.10);
+		float trail_speed = clamp(mspd / 7.0, 0.0, 1.0);
+		float front = clamp(dot(-dir, mv / max(mspd, 0.001)) * 0.5 + 0.5, 0.0, 1.0);
+		float ring = smoothstep(0.16, 0.42, f_body) * (1.0 - smoothstep(0.42, 0.80, f_body));
+		rim += ring * w * (0.4 + 0.6 * front) * (0.35 + 0.65 * moving);
+		// 卷吸年龄只由移动尾流写入；静止车辆不写。
+		wake_src = max(wake_src, ft * trail_speed * w * 1.00);
+		// 尾流带：沿 −速度方向写入一条速度相关长度的卷吸亏损带
+		// （τ_wake ≈ 1.6·U，2/5/8 m/s → 3.2/8.0/12.8m），让快速车辆留下更长的稀薄尾流。
+		if (mspd > 0.4) {
+			vec2 side_dir = vec2(-un.y, un.x);
+			vec2 rel = (uv - u_movers[i].xy) * u_world_size;
+			float along = -dot(rel, un);
+			float lateral = abs(dot(rel, side_dir));
+			float wlen = clamp(mspd * 1.6, 2.5, 16.0);
+			float band = (1.0 - smoothstep(radius * 0.65, radius * 1.25, lateral))
+					* smoothstep(-radius * 0.30, radius * 0.30, along)
+					* (1.0 - smoothstep(wlen * 0.70, wlen, along));
+			wake_src = max(wake_src, band * trail_speed * w);
+		}
 	}
 
-	// 旋涡：切向力 + 轻度持续清薄；强度由 CPU 按生命周期衰减后传入。
-	// 清薄项让尾流在车离开后仍保留 2–3s 的软暗槽（参考 7–8s 尾流仍在）。
-	for (int i = 0; i < 8; i++) {
+	// 涡街：交替符号涡量；只注入切向力 + 轻微卷吸，不清薄密度。
+	for (int i = 0; i < 16; i++) {
 		if (i >= u_vortex_count) {
 			break;
 		}
@@ -175,13 +239,22 @@ void fragment() {
 		float dist = length(d);
 		float radius = max(u_vortices[i].w * u_world_size, 0.05);
 		float f = 1.0 - smoothstep(0.0, radius, dist);
+		float strength = u_vortices[i].z;
 		vec2 tangent = vec2(-d.y, d.x) / max(dist, 0.001);
-		force += tangent * u_vortices[i].z * f;
-		clear += f * clamp(u_vortices[i].z * 0.15, 0.0, 1.2);
-		wake_src = max(wake_src, f * clamp(u_vortices[i].z * 0.30, 0.0, 1.0));
+		force += tangent * strength * f;
+		// 涡核离心排开：雾被甩向涡外缘（密度由平流形成“清核 + 亮环”）。
+		force += (d / max(dist, 0.001)) * abs(strength) * 0.10 * f;
+		// 低压涡核的亚网格密度响应：核心稀薄 + 外环轻微堆积（随 |Γ| 增大），
+		// 让打旋在成片里可读；只封顶/抬底，不逐帧乘性衰减。
+		float core = 1.0 - smoothstep(0.0, radius * 0.55, dist);
+		float shell = smoothstep(radius * 0.42, radius * 0.62, dist)
+				* (1.0 - smoothstep(radius * 0.62, radius * 0.95, dist));
+		vortex_core = max(vortex_core, core * clamp(abs(strength) * 0.28, 0.0, 1.0));
+		vortex_shell = max(vortex_shell, shell * clamp(abs(strength) * 0.20, 0.0, 1.0));
+		wake_src = max(wake_src, f * clamp(abs(strength) * 0.35, 0.0, 1.0));
 	}
 
-	// 鼠标搅动。
+	// 鼠标搅动：动量注入 + 轻微混合稀释（保持拖拽可读）。
 	if (u_mouse.z > 0.0) {
 		vec2 d = (uv - u_mouse.xy) * u_world_size;
 		float dist = length(d);
@@ -189,25 +262,44 @@ void fragment() {
 		float f = 1.0 - smoothstep(0.0, radius, dist);
 		force += (d / max(dist, 0.001)) * u_mouse.z * f * 1.5;
 		force += u_mouse_vel * 0.55 * f;
-		clear += f * min(u_mouse.z, 1.0) * 0.55;
+		clear += f * min(u_mouse.z, 1.0) * 0.12;
 	}
 
 	vel = (vel + force * u_dt) * u_damping;
 	vel = clamp(vel, vec2(-VMAX), vec2(VMAX));
 
 	float base = baseline_density(uv);
-	// 目标清薄：车下保留 ~43%（brief 40–55%），尾流/车后到 ~38% 以读出 ΔL* −4…−10。
-	// 趋近速率 8/s；离开后由 u_relax 回弹到基准噪声场。
+	// 连续性修正：辐散变薄、辐合增厚（用上一帧邻域速度的中心差分）。
+	vec2 v_l = decode_vel(s_l.rg);
+	vec2 v_r = decode_vel(s_r.rg);
+	vec2 v_d = decode_vel(s_d.rg);
+	vec2 v_u = decode_vel(s_u.rg);
+	float cell = u_world_size / 256.0;
+	float div = (v_r.x - v_l.x + v_u.y - v_d.y) / (2.0 * cell);
+	density *= clamp(1.0 - div * u_continuity * u_dt, 0.92, 1.08);
+
+	// 扩散回填：向邻域平均密度混合（侧向/底部补给，指数平滑）。
+	float diff_alpha = clamp(u_diffuse * u_dt, 0.0, 0.35);
+	float avg_neighbor = (s_l.b + s_r.b + s_d.b + s_u.b) * 0.25;
+	density = mix(density, avg_neighbor, diff_alpha);
+
+	// 基准噪声回弹：平滑填回，不突变；尾流内略微抑制（湍流卷吸让亏损保持更久）。
+	float relax_local = u_relax * (1.0 - 0.30 * clamp(wake, 0.0, 1.0));
+	density = mix(density, base, clamp(relax_local * u_dt, 0.0, 1.0));
+
+	// 固体排除边界：车身占据体积，密度只封顶不下挖（keep 默认 ~0.43）。
 	float clear_n = 1.0 - exp(-clear * u_clear * 0.9);
 	float keep = 1.0 - 0.72 * clear_n;
-	density = mix(density, base * keep, clamp(u_dt * 8.0, 0.0, 1.0));
-	// 边缘堆积：rim 每步累加，0.0008 与 0.24/s 回弹平衡在 ~0.003 量级。
-	density = clamp(density + rim * 0.0008, 0.0, 1.0);
-	density = mix(density, base, clamp(u_relax * u_dt, 0.0, 1.0));
-	// 尾流记忆：移动尾流/旋涡写入，0.14/s 衰减；让软暗槽在车离开后仍保留数秒。
+	density = min(density, base * keep);
+	// 尾流卷吸亏损（轻微，A 通道只是年龄，不再写 70% 下限）。
 	wake = max(wake * exp(-0.18 * u_dt), wake_src);
-	// 目标下限而非每帧乘性衰减，避免把尾流累积成黑洞（brief 40–55% 保留）。
-	density = min(density, base * (1.0 - 0.70 * clamp(wake, 0.0, 1.0)));
+	float wake_floor = 1.0 - u_wake_floor * clamp(wake, 0.0, 1.0);
+	density = min(density, base * wake_floor);
+	// 涡核低压：核心密度上限随 |Γ| 加深（≤45%），外环轻微堆积（小量加色，不覆盖尾流封顶）。
+	density = min(density, base * (1.0 - 0.60 * vortex_core));
+	density = clamp(density + vortex_shell * 0.0015, 0.0, 1.0);
+	// 车头/侧缘堆积：与基准回弹平衡，避免亮环。
+	density = clamp(density + rim * 0.0008 * u_pile, 0.0, 1.0);
 	density = clamp(density, 0.0, 1.0);
 	if (u_seed) {
 		density = base;

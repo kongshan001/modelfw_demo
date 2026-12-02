@@ -39,10 +39,12 @@ func _initialize() -> void:
 	_scene.set_player_pose(AWAY_WORLD, 0.0)
 	await create_timer(2.6).timeout
 	var baseline := await _sample(TEST_WORLD)
-	# 2) 玩家停在测试点，雾被拨开（目标：保留 38–60%，不是黑洞）。
+	# 2) 玩家停在测试点，雾被拨开（目标：保留 38–60% 环境密度，不是黑洞）。
+	# 动量驱动的密度场有平流/湍流起伏，用同一时刻 8m 外的环境点作分母更稳健。
 	_scene.set_player_pose(TEST_WORLD, 0.0)
 	await create_timer(1.6).timeout
 	var cleared := await _sample(TEST_WORLD)
+	var ambient := await _sample(TEST_WORLD + Vector3(8.0, 0.0, 3.0))
 	# 3) 玩家离开：2.5s / 6.5s 两次采样回弹。
 	_scene.set_player_pose(AWAY_WORLD, 0.0)
 	await create_timer(2.5).timeout
@@ -50,15 +52,16 @@ func _initialize() -> void:
 	await create_timer(4.0).timeout
 	var recovered_6p5 := await _sample(TEST_WORLD)
 
-	var cleared_ratio := cleared / maxf(baseline, 0.0001)
+	var ratio_temporal := cleared / maxf(baseline, 0.0001)
+	var cleared_ratio := cleared / maxf(ambient, 0.0001)
 	var regain_2p5 := recovered_2p5 / maxf(baseline, 0.0001)
 	var regain_6p5 := recovered_6p5 / maxf(baseline, 0.0001)
-	print("INTERACTION baseline=%.3f cleared=%.3f ratio_clear=%.2f recover2.5=%.3f (%.2fx) recover6.5=%.3f (%.2fx)"
-			% [baseline, cleared, cleared_ratio, recovered_2p5, regain_2p5,
-			recovered_6p5, regain_6p5])
+	print("INTERACTION baseline=%.3f ambient=%.3f cleared=%.3f ratio_clear=%.2f (temporal %.2f) recover2.5=%.3f (%.2fx) recover6.5=%.3f (%.2fx)"
+			% [baseline, ambient, cleared, cleared_ratio, ratio_temporal, recovered_2p5,
+			regain_2p5, recovered_6p5, regain_6p5])
 
 	if cleared_ratio < 0.36 or cleared_ratio > 0.62:
-		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL truck should keep 38-60%% density (got %.2f)" % cleared_ratio)
+		printerr("GROUND_FOG_INTERACTION_PROBE_FAIL truck should keep 38-60%% ambient density (got %.2f)" % cleared_ratio)
 		quit(1)
 		return
 	if regain_2p5 < 0.70 or regain_6p5 < 0.85:

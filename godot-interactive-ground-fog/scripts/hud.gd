@@ -1,5 +1,5 @@
 extends CanvasLayer
-## 参数台：6 个连续参数 + 雾色 + 质量档 + 视图切换 + 暂停/重置/相机；
+## 参数台：13 个连续参数 + 雾色 + 质量档 + 视图切换 + 暂停/重置/相机；
 ## 右上角实时 FPS / 帧时间 / draw calls / 仿真状态。全中文，只使用系统字体。
 
 const W := 1280.0
@@ -17,7 +17,7 @@ const FONT_UI := ["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
 const FONT_DISPLAY := ["Songti SC", "STSong", "Noto Serif CJK SC", "Serif"]
 const FONT_MONO := ["Menlo", "SF Mono", "Monaco", "Consolas", "Monospace"]
 
-const VIEW_NAMES := ["成片", "密度场", "场景", "雾体"]
+const VIEW_NAMES := ["成片", "密度场", "场景", "雾体", "速度场", "涡量场", "物理叠加"]
 const QUALITY_NAMES := ["低", "中", "高"]
 
 var main: Node
@@ -160,8 +160,8 @@ func _build_ui() -> void:
 	# 参数面板。
 	_panel = PanelContainer.new()
 	_panel.name = "ParamPanel"
-	_panel.position = Vector2(W - 338.0, 70.0)
-	_panel.size = Vector2(320.0, 600.0)
+	_panel.position = Vector2(W - 338.0, 62.0)
+	_panel.size = Vector2(320.0, 646.0)
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style := StyleBoxFlat.new()
 	style.bg_color = C_PANEL
@@ -176,7 +176,7 @@ func _build_ui() -> void:
 	_ui.add_child(_panel)
 
 	_panel_body = VBoxContainer.new()
-	_panel_body.add_theme_constant_override("separation", 7)
+	_panel_body.add_theme_constant_override("separation", 6)
 	_panel.add_child(_panel_body)
 
 	var head := HBoxContainer.new()
@@ -195,8 +195,14 @@ func _build_ui() -> void:
 	_add_slider("noise_scale", "噪声尺度", 0.5, 3.5, 0.05, 0.9, "")
 	_add_slider("detail", "细节量", 0.0, 0.60, 0.01, 0.30, "")
 	_add_slider("interact_radius", "交互半径", 0.6, 6.0, 0.1, 2.8, "m")
-	_add_slider("recovery", "恢复速度", 0.05, 1.5, 0.01, 0.24, "/s")
+	_add_slider("recovery", "恢复速度", 0.05, 1.5, 0.01, 0.30, "/s")
 	_add_slider("wind", "风强度", 0.0, 1.2, 0.01, 0.35, "")
+	# T-20261202-001 物理交互参数。
+	_add_slider("momentum", "动量强度", 0.0, 3.0, 0.05, 1.0, "")
+	_add_slider("street_gain", "涡街强度", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("strouhal", "涡街频率", 0.10, 0.80, 0.01, 0.35, "St")
+	_add_slider("turbulence", "湍流", 0.0, 1.5, 0.05, 0.45, "")
+	_add_slider("refill", "回填速度", 0.0, 1.5, 0.01, 0.45, "/s")
 
 	var color_row := HBoxContainer.new()
 	_panel_body.add_child(color_row)
@@ -261,7 +267,8 @@ func _build_ui() -> void:
 	hide_btn.pressed.connect(func() -> void: set_panel_visible(false))
 	row2.add_child(hide_btn)
 
-	var footer := _label("车辆拨雾 → 软暗槽 / 尾流 → 缓慢回弹基准噪声场", 11, C_MUTED)
+	var footer := _label("动量注入 → 绕流 / 交替涡街 → 扩散回填基准噪声场（不再直接清薄）",
+			11, C_MUTED)
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_panel_body.add_child(footer)
 
@@ -367,14 +374,20 @@ func sync_from_main() -> void:
 	for key in _sliders:
 		if params.has(key):
 			(_sliders[key] as HSlider).set_value_no_signal(float(params[key]))
-			var suffix := "m" if (key == "height" or key == "interact_radius") else ("/s" if key == "recovery" else "")
+			var suffix := ""
+			if key == "height" or key == "interact_radius":
+				suffix = "m"
+			elif key == "recovery" or key == "refill":
+				suffix = "/s"
+			elif key == "strouhal":
+				suffix = "St"
 			(_value_labels[key] as Label).text = _format_value(float(params[key]), suffix)
 	if params.has("fog_color"):
 		_color_button.color = params["fog_color"]
 	if params.has("quality"):
 		_quality_option.select(clampi(int(params["quality"]), 0, 2))
 	if params.has("view_mode"):
-		_view_button.text = VIEW_NAMES[clampi(int(params["view_mode"]), 0, 3)]
+		_view_button.text = VIEW_NAMES[clampi(int(params["view_mode"]), 0, VIEW_NAMES.size() - 1)]
 	sync_pause(main.is_paused())
 
 
@@ -422,9 +435,10 @@ func _process(delta: float) -> void:
 	_stats_label.text = "FPS %02d   %5.1f ms   DC %03d" % [fps, _frame_ms, dc]
 	if main != null and main.has_method("get_render_state"):
 		var st: Dictionary = main.get_render_state()
-		_state_label.text = "仿真 %s · %d Hz · %d 步 · %s" % [
+		_state_label.text = "仿真 %s · %d Hz · %d 步 · %s · 涡 %d" % [
 			st.get("sim_res", "256²"), int(st.get("sim_hz", 60)),
-			int(st.get("steps", 16)), st.get("quality", "中")]
+			int(st.get("steps", 16)), st.get("quality", "中"),
+			int(st.get("vortices", 0))]
 
 
 func get_state() -> Dictionary:

@@ -2,14 +2,16 @@ class_name FogSim
 extends Node
 ## 2.5D 平流雾仿真控制：两张 256×256 SubViewport 乒乓渲染 fog_sim.gdshader。
 ## 每帧只渲染目标视口（读取上一张），主合成的雾纹理始终取“上一帧已完成”的那张，
-## 避免同帧读写反馈。CPU 侧维护车辆推力参数、旋涡生命周期与鼠标搅动。
+## 避免同帧读写反馈。CPU 侧维护 mover 动量参数、Strouhal 涡街调度、旋涡生命周期与鼠标搅动。
 
 const RES := 256
 const WORLD_SIZE := 72.0
 const WORLD_ORIGIN := Vector2(-36.0, -36.0)
 const MOVER_LIMIT := 8
-const VORTEX_LIMIT := 8
-const VORTEX_LIFE := 2.6
+const VORTEX_LIMIT := 16
+const VORTEX_LIFE := 4.0
+const STREET_LIFE := 4.0
+const WIND_BASE := Vector2(0.62, 0.18)
 
 var time := 0.0
 var frame := 0
@@ -19,8 +21,16 @@ var update_hz := 60.0
 
 var noise_scale := 0.9
 var wind_strength := 0.35
-var recovery := 0.24
+var recovery := 0.30
 var interact_radius := 2.8
+# T-20261202-001 物理交互参数（见 docs/TECH.md §3.4）。
+var momentum := 1.0
+var street_gain := 1.0
+var strouhal := 0.35
+var turbulence := 0.45
+var refill := 0.45
+var continuity := 0.60
+var pile := 1.0
 
 var _sim_a: SubViewport
 var _sim_b: SubViewport
@@ -34,7 +44,10 @@ var _headless := false
 
 var _movers := PackedVector4Array()
 var _mover_vel := PackedVector4Array()
+var _mover_yaw := PackedFloat32Array()
 var _mover_count := 0
+var _street_phase := PackedFloat32Array()
+var _street_side := PackedInt32Array()
 var _vortices: Array[Dictionary] = []
 var _vortex_pack := PackedVector4Array()
 
@@ -48,6 +61,13 @@ func setup() -> void:
 	_headless = DisplayServer.get_name() == "headless"
 	_movers.resize(MOVER_LIMIT)
 	_mover_vel.resize(MOVER_LIMIT)
+	_mover_yaw.resize(MOVER_LIMIT)
+	_mover_yaw.fill(0.0)
+	_street_phase.resize(MOVER_LIMIT)
+	# 半相位起步：车辆启动后约半个 shedding 周期就出现第一对涡，中速即可读出结构。
+	_street_phase.fill(0.5)
+	_street_side.resize(MOVER_LIMIT)
+	_street_side.fill(1)
 	_vortex_pack.resize(VORTEX_LIMIT)
 	_build_viewport(true)
 	_build_viewport(false)
@@ -61,7 +81,7 @@ func _build_viewport(first: bool) -> void:
 	vp.transparent_bg = false
 	vp.msaa_2d = Viewport.MSAA_DISABLED
 	# 关键（与雾体 RT 同源）：非 HDR 的 2D SubViewport 是 RGB10_A2，A 只有 2 bit。
-	# A 通道现在存尾流记忆，必须用 HDR 2D 才能平滑衰减（否则 0.667 永不下降）。
+	# A 通道现在存尾流卷吸年龄，必须用 HDR 2D 才能平滑衰减（否则 0.667 永不下降）。
 	vp.use_hdr_2d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(vp)
@@ -87,6 +107,10 @@ func get_texture() -> ViewportTexture:
 
 
 func get_state() -> Dictionary:
+	var street := 0
+	for v in _vortices:
+		if String(v.get("source", "")).begins_with("street"):
+			street += 1
 	return {
 		"frame": frame,
 		"time": time,
@@ -97,7 +121,14 @@ func get_state() -> Dictionary:
 		"wind_strength": wind_strength,
 		"recovery": recovery,
 		"interact_radius": interact_radius,
+		"momentum": momentum,
+		"street_gain": street_gain,
+		"strouhal": strouhal,
+		"turbulence": turbulence,
+		"refill": refill,
 		"vortex_count": _vortices.size(),
+		"street_vortices": street,
+		"vortex_limit": VORTEX_LIMIT,
 		"mover_count": _mover_count,
 		"seed_steps": _seed_steps,
 	}
@@ -118,6 +149,16 @@ func set_param(key: String, value: Variant) -> void:
 			recovery = clampf(float(value), 0.02, 4.0)
 		"interact_radius":
 			interact_radius = clampf(float(value), 0.2, 12.0)
+		"momentum":
+			momentum = clampf(float(value), 0.0, 3.0)
+		"street_gain":
+			street_gain = clampf(float(value), 0.0, 2.0)
+		"strouhal":
+			strouhal = clampf(float(value), 0.10, 0.80)
+		"turbulence":
+			turbulence = clampf(float(value), 0.0, 1.5)
+		"refill":
+			refill = clampf(float(value), 0.0, 1.5)
 
 
 func set_mouse_world(world_pos: Vector3, world_vel: Vector3, strength: float, radius_m: float) -> void:
@@ -134,15 +175,22 @@ func clear_mouse() -> void:
 
 
 func spawn_vortex(world_pos: Vector3, radius_m: float, strength: float) -> void:
+	var uv := (Vector2(world_pos.x, world_pos.z) - WORLD_ORIGIN) / WORLD_SIZE
+	_add_vortex(uv, radius_m, strength, Vector2.ZERO, VORTEX_LIFE, "manual")
+
+
+func _add_vortex(uv: Vector2, radius_m: float, strength: float, drift: Vector2,
+		life: float, source: String) -> void:
 	if _vortices.size() >= VORTEX_LIMIT:
 		_vortices.pop_front()
-	var uv := (Vector2(world_pos.x, world_pos.z) - WORLD_ORIGIN) / WORLD_SIZE
 	_vortices.append({
-		"uv": uv,
+		"uv": uv.clamp(Vector2(0.005, 0.005), Vector2(0.995, 0.995)),
 		"radius": clampf(radius_m, 0.3, 8.0) / WORLD_SIZE,
-		"strength": clampf(strength, 0.0, 12.0),
+		"strength": clampf(strength, -12.0, 12.0),
 		"age": 0.0,
-		"life": VORTEX_LIFE,
+		"life": maxf(life, 0.2),
+		"drift": drift,
+		"source": source,
 	})
 
 
@@ -167,22 +215,38 @@ static func relaxation_alpha(rate: float, dt: float) -> float:
 	return clampf(rate * dt, 0.0, 1.0)
 
 
-## 清薄目标：与 fog_sim.gdshader 的 1-0.72*(1-exp(-clear*0.9)) 同口径。
-## 返回车下保留的密度比例（0.38–1.0），用于 smoke 校验“软暗槽不是黑洞”。
+## 固体排除封顶：与 fog_sim.gdshader 的 keep = 1-0.72*(1-exp(-clear*0.9)) 同口径。
+## 返回车身内允许保留的密度比例（0.38–1.0），用于 smoke 校验“软暗槽不是黑洞”。
 static func mover_keep_fraction(clear_sum: float) -> float:
 	return 1.0 - 0.72 * (1.0 - exp(-clear_sum * 0.9))
 
 
+## Strouhal 涡街频率：f = St·U/D（Hz），夹在 0.05–2.0。
+static func strouhal_frequency(speed: float, diameter: float, st: float) -> float:
+	return clampf(st * absf(speed) / maxf(diameter, 0.05), 0.05, 2.0)
+
+
+## 涡街强度：Γ ∝ U·D，再乘强度档位；与速度单调。
+static func street_strength(speed: float, diameter: float, gain: float) -> float:
+	return clampf(absf(speed) * maxf(diameter, 0.1) * 0.16, 0.4, 6.0) * maxf(gain, 0.0)
+
+
+## 尾流卷吸亏损下限：wake=1 时最多保留 70% 密度（不是黑洞）。
+static func wake_deficit_floor(wake: float) -> float:
+	return 1.0 - 0.30 * clampf(wake, 0.0, 1.0)
+
+
 func debug_update(dt: float) -> void:
-	# 仅推进 CPU 侧状态（旋涡年龄、鼠标衰减），供 smoke 验证生命周期。
+	# 仅推进 CPU 侧状态（旋涡年龄/漂移、鼠标衰减），供 smoke 验证生命周期。
 	_update_vortices(dt)
 
 
 func step(dt: float, mover_list: Array) -> void:
 	if paused:
 		return
-	_pack_movers(mover_list)
+	_pack_movers(mover_list, dt)
 	_update_vortices(dt)
+	_update_street(dt)
 	time += dt
 	_accum += dt
 	var interval := 1.0 / maxf(update_hz, 1.0)
@@ -193,7 +257,7 @@ func step(dt: float, mover_list: Array) -> void:
 	_render_step(step_dt)
 
 
-func _pack_movers(mover_list: Array) -> void:
+func _pack_movers(mover_list: Array, dt: float) -> void:
 	var n := mini(mover_list.size(), MOVER_LIMIT)
 	_mover_count = n
 	for i in n:
@@ -203,11 +267,65 @@ func _pack_movers(mover_list: Array) -> void:
 		var uv := (Vector2(pos.x, pos.z) - WORLD_ORIGIN) / WORLD_SIZE
 		var radius: float = float(m.get("radius", 2.0))
 		var strength: float = float(m.get("strength", 1.0))
+		var prev := _mover_vel[i]
+		var prev2 := Vector2(prev.x, prev.y)
+		var vel2 := Vector2(vel.x, vel.z)
+		var spd := vel2.length()
+		if spd > 0.3 and prev2.length() > 0.3:
+			var cross := prev2.x * vel2.y - prev2.y * vel2.x
+			var sin_turn := cross / maxf(spd * spd, 0.001)
+			_mover_yaw[i] = clampf(sin_turn / maxf(dt, 0.005) * 0.60, -1.0, 1.0)
+		else:
+			_mover_yaw[i] = 0.0
 		_movers[i] = Vector4(uv.x, uv.y, radius / WORLD_SIZE, strength)
 		_mover_vel[i] = Vector4(vel.x, vel.z, 0.0, 0.0)
 	for i in range(n, MOVER_LIMIT):
 		_movers[i] = Vector4.ZERO
 		_mover_vel[i] = Vector4.ZERO
+		_mover_yaw[i] = 0.0
+
+
+## Strouhal 涡街：每台 mover 独立相位，按 f=St·U/D 在两侧/后方注入交替符号涡量。
+func _update_street(dt: float) -> void:
+	if street_gain <= 0.0:
+		return
+	for i in _mover_count:
+		var vel2 := Vector2(_mover_vel[i].x, _mover_vel[i].y)
+		var speed := vel2.length()
+		var radius_m := _movers[i].z * WORLD_SIZE
+		if speed < 0.5 or radius_m < 0.2:
+			continue
+		var diameter := maxf(radius_m * 1.5, 0.9)
+		var f := strouhal_frequency(speed, diameter, strouhal)
+		_street_phase[i] += dt * f
+		var guard := 0
+		while _street_phase[i] >= 1.0 and guard < 4:
+			_street_phase[i] -= 1.0
+			guard += 1
+			_shed_pair(i, speed, diameter, vel2)
+
+
+func _shed_pair(index: int, speed: float, diameter: float, vel2: Vector2) -> void:
+	var dir := vel2 / maxf(speed, 0.001)
+	var side := Vector2(-dir.y, dir.x)
+	var radius_m := maxf(_movers[index].z * WORLD_SIZE, 0.3)
+	var w := clampf(_movers[index].w, 0.2, 1.4)
+	var base := street_strength(speed, diameter, street_gain) * w
+	var yaw := _mover_yaw[index]
+	var sign := float(_street_side[index])
+	_street_side[index] = -_street_side[index]
+	# 转向不对称：外侧强度高、内侧低（±40%），符号仍按周期交替。
+	var left := base * clampf(1.0 - 0.60 * yaw, 0.35, 1.65)
+	var right := base * clampf(1.0 + 0.60 * yaw, 0.35, 1.65)
+	var center := Vector2(_movers[index].x, _movers[index].y)
+	# 涡核放在固体排除半径之外（1.0R），密度卷动才不会被车身封顶抹平。
+	var offset_side := side * (radius_m * 1.00 / WORLD_SIZE)
+	var offset_rear := -dir * (radius_m * 0.55 / WORLD_SIZE)
+	var drift := vel2 * 0.35 + WIND_BASE * (wind_strength * 0.30)
+	_add_vortex(center + offset_side + offset_rear, radius_m * 0.62, sign * left,
+			drift, STREET_LIFE, "street_left")
+	_add_vortex(center - offset_side + offset_rear, radius_m * 0.62, -sign * right,
+			drift, STREET_LIFE, "street_right")
 
 
 func _update_vortices(dt: float) -> void:
@@ -218,6 +336,11 @@ func _update_vortices(dt: float) -> void:
 		if float(v["age"]) >= float(v["life"]):
 			_vortices.remove_at(i)
 			continue
+		var uv: Vector2 = v["uv"]
+		var drift: Vector2 = v.get("drift", Vector2.ZERO)
+		v["uv"] = (uv + drift * dt / WORLD_SIZE).clamp(
+				Vector2(0.005, 0.005), Vector2(0.995, 0.995))
+		v["drift"] = drift * exp(-0.6 * dt)
 		i += 1
 	_mouse_strength *= exp(-dt * 9.0)
 	if _mouse_strength < 0.002:
@@ -258,11 +381,19 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_noise_scale", noise_scale)
 	mat.set_shader_parameter("u_wind_strength", wind_strength)
 	mat.set_shader_parameter("u_relax", recovery)
+	mat.set_shader_parameter("u_momentum", momentum)
+	# 低质量档降湍流/涡街步数（核心动量与密度响应不砍）。
+	var turb := turbulence * (0.0 if quality == 0 else 1.0)
+	mat.set_shader_parameter("u_turbulence", turb)
+	mat.set_shader_parameter("u_diffuse", refill)
+	mat.set_shader_parameter("u_continuity", continuity)
+	mat.set_shader_parameter("u_pile", pile)
 	mat.set_shader_parameter("u_movers", _movers)
 	mat.set_shader_parameter("u_mover_vel", _mover_vel)
 	mat.set_shader_parameter("u_mover_count", _mover_count)
+	var vortex_cap := 10 if quality == 0 else VORTEX_LIMIT
 	mat.set_shader_parameter("u_vortices", _vortex_pack)
-	mat.set_shader_parameter("u_vortex_count", _pack_vortices())
+	mat.set_shader_parameter("u_vortex_count", mini(_pack_vortices(), vortex_cap))
 	mat.set_shader_parameter("u_mouse", Vector4(_mouse_uv.x, _mouse_uv.y, _mouse_strength,
 			_mouse_radius_uv))
 	mat.set_shader_parameter("u_mouse_vel", _mouse_vel)

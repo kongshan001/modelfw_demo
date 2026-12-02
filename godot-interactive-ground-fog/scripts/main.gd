@@ -7,17 +7,22 @@ extends Control
 const W := 1280
 const H := 720
 const BOUNDS := 25.0
-const WAKE_INTERVAL := 0.17
 
 var params := {
 	"height": 5.2,
 	"density": 1.15,
 	"noise_scale": 0.9,
 	"interact_radius": 2.8,
-	"recovery": 0.24,
+	"recovery": 0.30,
 	"wind": 0.35,
 	"extinction": 0.75,
 	"detail": 0.30,
+	# T-20261202-001：动量驱动交互（TECH §3.4）。
+	"momentum": 1.0,
+	"street_gain": 1.0,
+	"strouhal": 0.35,
+	"turbulence": 0.45,
+	"refill": 0.45,
 	# GL Compatibility 的 canvas pass 按 sRGB 直出：Color 分量即显示色（目标 #8A9A97 邻域）。
 	"fog_color": Color(0.518, 0.573, 0.573),
 	"quality": 1,
@@ -48,7 +53,6 @@ var _dragging := false
 var _mouse_world := Vector3.ZERO
 var _last_mouse_world := Vector3.ZERO
 var _mouse_strength := 0.0
-var _wake_timer := 0.0
 var _auto_demo := false
 var _fixed_dt := 0.0
 var _auto_time := 0.0
@@ -235,8 +239,8 @@ func _process(delta: float) -> void:
 	for bot in bots:
 		bot.step(dt)
 	_update_mouse_force(dt)
-	_spawn_wakes(dt)
 	var movers := _collect_movers()
+	# 涡街（Strouhal f=St·U/D）由 FogSim 统一调度，每台 mover 独立相位。
 	fog_sim.step(dt, movers)
 	camera_rig.update(dt)
 	_update_composite_uniforms()
@@ -309,24 +313,6 @@ func _collect_movers() -> Array:
 		m["strength"] = float(m["strength"]) * 0.8
 		movers.append(m)
 	return movers
-
-
-func _spawn_wakes(dt: float) -> void:
-	_wake_timer += dt
-	if _wake_timer < WAKE_INTERVAL:
-		return
-	_wake_timer = 0.0
-	var movers := [player] + bots
-	var radius := float(params["interact_radius"])
-	for m in movers:
-		var spd: float = (m.get("velocity") as Vector3).length()
-		if spd < 0.5:
-			continue
-		var pos: Vector3 = m.rear_point()
-		# T-015：旋涡强度 ×0.6，尾巴更接近参考的低对比软拖尾。
-		var strength := clampf(spd * 0.95, 0.8, 6.5) * 0.6
-		var r := clampf(radius * 0.55, 0.7, 3.4)
-		fog_sim.spawn_vortex(pos, r, strength)
 
 
 func _update_mouse_force(dt: float) -> void:
@@ -459,6 +445,21 @@ func set_param(key: String, value: Variant) -> void:
 			params["extinction"] = clampf(float(value), 0.40, 1.80)
 		"detail":
 			params["detail"] = clampf(float(value), 0.0, 0.60)
+		"momentum":
+			params["momentum"] = clampf(float(value), 0.0, 3.0)
+			fog_sim.set_param("momentum", params["momentum"])
+		"street_gain":
+			params["street_gain"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("street_gain", params["street_gain"])
+		"strouhal":
+			params["strouhal"] = clampf(float(value), 0.10, 0.80)
+			fog_sim.set_param("strouhal", params["strouhal"])
+		"turbulence":
+			params["turbulence"] = clampf(float(value), 0.0, 1.5)
+			fog_sim.set_param("turbulence", params["turbulence"])
+		"refill":
+			params["refill"] = clampf(float(value), 0.0, 1.5)
+			fog_sim.set_param("refill", params["refill"])
 		_:
 			params[key] = value
 	_sync_fog_uniforms()
@@ -496,6 +497,7 @@ func get_render_state() -> Dictionary:
 		"steps": steps,
 		"rt": "%d×%d" % [rt.x, rt.y],
 		"quality": qnames[int(params["quality"])],
+		"vortices": int(fog_sim.get_state().get("vortex_count", 0)),
 	}
 
 
@@ -510,16 +512,15 @@ func is_paused() -> bool:
 
 func reset_fog() -> void:
 	fog_sim.reset_fog()
-	_wake_timer = 0.0
 
 
 func cycle_view_mode() -> int:
-	view_mode = (view_mode + 1) % 4
+	view_mode = (view_mode + 1) % 7
 	return view_mode
 
 
 func set_view_mode(mode: int) -> void:
-	view_mode = clampi(mode, 0, 3)
+	view_mode = clampi(mode, 0, 6)
 
 
 func cycle_camera() -> int:

@@ -1,3 +1,5 @@
+> 注：本文件是 **T-015 的历史证据**。T-001 已按同机位重出 `docs/screenshots/`，交互指标与物理量测以 [`../physics/physics-evidence.md`](../physics/physics-evidence.md) 为准。
+
 # 雾气整改后量化证据（T-20261201-015）
 
 - 对象：`godot-interactive-ground-fog/`（Godot 4.6 GL Compatibility / 1280×720 / Intel HD 6000）

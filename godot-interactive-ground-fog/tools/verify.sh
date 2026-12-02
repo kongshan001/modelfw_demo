@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 全量验收：导入 / headless smoke / headless 600 / 真实 GPU 600 / 交互读回 /
-# 性能 / 截图矩阵 / 媒体存在性。性能硬门禁为默认中档 ≥30 FPS。
+# 物理探针（3 档速度）/ 性能 / 截图矩阵 / 物理 before-after / 媒体存在性。
+# 性能硬门禁为默认中档 ≥30 FPS 且 P95 ≤33.3ms。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,6 +36,9 @@ echo "GPU clean ($(wc -l <"$GPU_LOG" | tr -d ' ') log lines)"
 echo "== GPU interaction probe =="
 godot --path . --resolution 1280x720 -s tools/probe_interaction.gd
 
+echo "== GPU physics probe (wake / vortices / recovery, 2/5/8 m/s) =="
+godot --path . --resolution 1280x720 -s tools/probe_physics.gd
+
 echo "== performance probe =="
 godot --path . --resolution 1280x720 -s tools/probe_ground_fog.gd
 
@@ -47,10 +51,24 @@ if [ "$SHOTS" -lt 6 ]; then
 fi
 echo "screenshots: $SHOTS"
 
+echo "== physics before/after screenshots (same camera poses) =="
+FOG_SHOT_DIR=res://docs/screenshots_physics_after \
+  godot --path . --resolution 1280x720 -s tools/screenshot_physics.gd
+PSHOTS=$(find docs/screenshots_physics_after -name '*.png' | wc -l | tr -d ' ')
+if [ "$PSHOTS" -lt 8 ]; then
+  echo "expected >=8 physics screenshots, got $PSHOTS" >&2
+  exit 1
+fi
+echo "physics screenshots: $PSHOTS (before: $(find docs/screenshots_physics_before -name '*.png' | wc -l | tr -d ' '))"
+
 echo "== media =="
 test -s docs/ground_fog_10s.mp4
 test -s docs/ground_fog_10s.gif
+test -s docs/ground_fog_physics_10s.mp4
+test -s docs/ground_fog_physics_10s.gif
 MP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.mp4)
 GIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.gif)
-echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s shots=$SHOTS"
+PMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.mp4)
+PGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.gif)
+echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s shots=$SHOTS"
 echo "GROUND_FOG_VERIFY_OK"
