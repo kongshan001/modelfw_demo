@@ -13,6 +13,8 @@ const MOVER_LIMIT := 8
 const VORTEX_LIMIT := 18
 const VORTEX_LIFE := 4.5
 const STREET_LIFE := 4.5
+# T-20261202-003：环境随机涡团单独限 4 个，避免挤占街道涡池。
+const AMBIENT_LIMIT := 4
 const WIND_BASE := Vector2(0.62, 0.18)
 
 var time := 0.0
@@ -42,6 +44,17 @@ var layer_mid_density := 0.70
 var layer_top_density := 0.28
 var layer_interact := 1.0
 var layer_noise := 1.0
+# T-20261202-003 随机扰动参数（见 docs/TECH.md §3.6）。
+var perturb := 1.0
+var perturb_scale := 1.0
+var perturb_freq := 1.0
+var gust := 1.0
+var inject_rate := 0.55
+var inject_life := 3.5
+var layer_perturb := 1.0
+var perturb_seed := 20261202
+var perturb_paused := false
+var perturb_time := 0.0
 
 var _sim_a: SubViewport
 var _sim_b: SubViewport
@@ -73,6 +86,11 @@ var _mouse_vel := Vector2.ZERO
 var _mouse_strength := 0.0
 var _mouse_radius_uv := 0.04
 
+# T-20261202-003：确定性的环境涡团注入（两套同步仿真同 seed 时保持一致）。
+var _ambient_rng := RandomNumberGenerator.new()
+var _ambient_timer := 0.0
+var _ambient_spawned := 0
+
 
 func setup() -> void:
 	_headless = DisplayServer.get_name() == "headless"
@@ -86,6 +104,7 @@ func setup() -> void:
 	_street_side.resize(MOVER_LIMIT)
 	_street_side.fill(1)
 	_vortex_pack.resize(VORTEX_LIMIT)
+	_ambient_rng.seed = perturb_seed
 	_build_viewport(true)
 	_build_viewport(false)
 	_build_layer_viewport(true)
@@ -159,9 +178,13 @@ func get_layer_texture() -> ViewportTexture:
 
 func get_state() -> Dictionary:
 	var street := 0
+	var ambient := 0
 	for v in _vortices:
-		if String(v.get("source", "")).begins_with("street"):
+		var src := String(v.get("source", ""))
+		if src.begins_with("street"):
 			street += 1
+		elif src == "ambient":
+			ambient += 1
 	return {
 		"frame": frame,
 		"time": time,
@@ -186,6 +209,18 @@ func get_state() -> Dictionary:
 		"layer_interact": layer_interact,
 		"layer_noise": layer_noise,
 		"layer_count": 3,
+		"perturb": perturb,
+		"perturb_scale": perturb_scale,
+		"perturb_freq": perturb_freq,
+		"gust": gust,
+		"inject_rate": inject_rate,
+		"inject_life": inject_life,
+		"layer_perturb": layer_perturb,
+		"perturb_seed": perturb_seed,
+		"perturb_paused": perturb_paused,
+		"perturb_time": perturb_time,
+		"ambient_vortices": ambient,
+		"ambient_spawned": _ambient_spawned,
 		"vortex_count": _vortices.size(),
 		"street_vortices": street,
 		"vortex_limit": VORTEX_LIMIT,
@@ -236,6 +271,32 @@ func set_param(key: String, value: Variant) -> void:
 			layer_interact = clampf(float(value), 0.0, 1.2)
 		"layer_noise":
 			layer_noise = clampf(float(value), 0.4, 2.5)
+		"perturb":
+			perturb = clampf(float(value), 0.0, 2.0)
+		"perturb_scale":
+			perturb_scale = clampf(float(value), 0.4, 2.5)
+		"perturb_freq":
+			perturb_freq = clampf(float(value), 0.0, 2.0)
+		"gust":
+			gust = clampf(float(value), 0.0, 2.0)
+		"inject_rate":
+			inject_rate = clampf(float(value), 0.0, 1.5)
+		"inject_life":
+			inject_life = clampf(float(value), 1.0, 8.0)
+		"layer_perturb":
+			layer_perturb = clampf(float(value), 0.0, 1.5)
+		"perturb_seed":
+			perturb_seed = int(value)
+			_ambient_rng.seed = perturb_seed
+			_ambient_timer = 0.0
+			# 只清旧种子的环境涡团；街道涡（车/机器人）保持连续。
+			var keep: Array[Dictionary] = []
+			for v in _vortices:
+				if String(v.get("source", "")) != "ambient":
+					keep.append(v)
+			_vortices = keep
+		"perturb_paused":
+			perturb_paused = bool(value)
 
 
 func set_mouse_world(world_pos: Vector3, world_vel: Vector3, strength: float, radius_m: float) -> void:
@@ -259,7 +320,15 @@ func spawn_vortex(world_pos: Vector3, radius_m: float, strength: float) -> void:
 func _add_vortex(uv: Vector2, radius_m: float, strength: float, drift: Vector2,
 		life: float, source: String) -> void:
 	if _vortices.size() >= VORTEX_LIMIT:
-		_vortices.pop_front()
+		# 先淘汰最旧的环境涡团，避免随机扰动挤掉街道涡的 2/4/6 单调性。
+		var removed := false
+		for j in _vortices.size():
+			if String(_vortices[j].get("source", "")) == "ambient":
+				_vortices.remove_at(j)
+				removed = true
+				break
+		if not removed:
+			_vortices.pop_front()
 	_vortices.append({
 		"uv": uv.clamp(Vector2(0.005, 0.005), Vector2(0.995, 0.995)),
 		"radius": clampf(radius_m, 0.3, 8.0) / WORLD_SIZE,
@@ -276,6 +345,11 @@ func reset_fog() -> void:
 	_accum = 0.0
 	_vortices.clear()
 	clear_mouse()
+	# 随机扰动复位：同 seed 的同步参考场（探针）会得到完全相同的注入序列。
+	_ambient_rng.seed = perturb_seed
+	_ambient_timer = 0.0
+	_ambient_spawned = 0
+	perturb_time = 0.0
 
 
 ## 交互遮罩的参考衰减（与 fog_sim.gdshader 的 1 - smoothstep(0, radius, dist) 同口径），
@@ -324,6 +398,7 @@ func step(dt: float, mover_list: Array) -> void:
 	_pack_movers(mover_list, dt)
 	_update_vortices(dt)
 	_update_street(dt)
+	_update_perturb(dt)
 	time += dt
 	_accum += dt
 	var interval := 1.0 / maxf(update_hz, 1.0)
@@ -405,6 +480,41 @@ func _shed_pair(index: int, speed: float, diameter: float, vel2: Vector2) -> voi
 			drift, STREET_LIFE, "street_right")
 
 
+## 随机扰动时钟 + 环境涡团注入（T-20261202-003）。暂停或强度为 0 时冻结。
+func _update_perturb(dt: float) -> void:
+	if perturb_paused or perturb <= 0.001:
+		return
+	perturb_time += dt
+	_ambient_timer += dt * inject_rate * perturb
+	while _ambient_timer >= 1.0:
+		_ambient_timer -= 1.0
+		_spawn_ambient_vortex()
+
+
+## 环境涡团：随机位置/符号/半径/寿命，强度小于街道涡；限 4 个活跃。
+func _spawn_ambient_vortex() -> void:
+	var ambient_count := 0
+	var oldest := -1
+	for i in _vortices.size():
+		if String(_vortices[i].get("source", "")) == "ambient":
+			ambient_count += 1
+			if oldest < 0:
+				oldest = i
+	if ambient_count >= AMBIENT_LIMIT and oldest >= 0:
+		_vortices.remove_at(oldest)
+	var uv := Vector2(_ambient_rng.randf_range(0.06, 0.94),
+			_ambient_rng.randf_range(0.06, 0.94))
+	var sign := 1.0 if _ambient_rng.randf() > 0.5 else -1.0
+	var radius_m := _ambient_rng.randf_range(1.4, 3.6)
+	var strength := _ambient_rng.randf_range(0.9, 2.6) * perturb
+	var life := inject_life * _ambient_rng.randf_range(0.7, 1.3)
+	var drift := WIND_BASE * (wind_strength * 0.35) + Vector2(
+			_ambient_rng.randf_range(-0.06, 0.06),
+			_ambient_rng.randf_range(-0.06, 0.06))
+	_add_vortex(uv, radius_m, sign * strength, drift, life, "ambient")
+	_ambient_spawned += 1
+
+
 func _update_vortices(dt: float) -> void:
 	var i := 0
 	while i < _vortices.size():
@@ -431,8 +541,11 @@ func _pack_vortices() -> int:
 		var life_fade := 1.0 - clampf(float(v["age"]) / float(v["life"]), 0.0, 1.0)
 		life_fade = pow(life_fade, 1.5)
 		var uv: Vector2 = v["uv"]
+		# 环境涡团用负半径编码（shader 里 abs() 取半径）：其切向力保留，
+		# 直接密度核/外环/卷吸只留 15%，避免随机涡团改变 T-002 车下保留率。
+		var radius_sign := -1.0 if String(v.get("source", "")) == "ambient" else 1.0
 		_vortex_pack[i] = Vector4(uv.x, uv.y, float(v["strength"]) * life_fade,
-				float(v["radius"]) * (1.0 + 0.35 * (1.0 - life_fade)))
+				float(v["radius"]) * (1.0 + 0.35 * (1.0 - life_fade)) * radius_sign)
 	return n
 
 
@@ -466,6 +579,12 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_disperse", disperse)
 	mat.set_shader_parameter("u_compress", compress)
 	mat.set_shader_parameter("u_wake_floor", 0.55)
+	mat.set_shader_parameter("u_perturb", perturb)
+	mat.set_shader_parameter("u_perturb_scale", perturb_scale)
+	mat.set_shader_parameter("u_perturb_freq", perturb_freq)
+	mat.set_shader_parameter("u_gust", gust)
+	mat.set_shader_parameter("u_perturb_time", perturb_time)
+	mat.set_shader_parameter("u_perturb_seed", float(perturb_seed))
 	# 低质量档降湍流/涡街步数（核心动量与密度响应不砍）。
 	var turb := turbulence * (0.0 if quality == 0 else 1.0)
 	mat.set_shader_parameter("u_turbulence", turb)
@@ -503,6 +622,12 @@ func _render_step(dt: float) -> void:
 	layer_mat.set_shader_parameter("u_top_interact", layer_interact * 0.18)
 	layer_mat.set_shader_parameter("u_layer_noise", layer_noise)
 	layer_mat.set_shader_parameter("u_disperse", disperse)
+	layer_mat.set_shader_parameter("u_perturb", perturb)
+	layer_mat.set_shader_parameter("u_perturb_scale", perturb_scale)
+	layer_mat.set_shader_parameter("u_perturb_freq", perturb_freq)
+	layer_mat.set_shader_parameter("u_perturb_time", perturb_time)
+	layer_mat.set_shader_parameter("u_perturb_seed", float(perturb_seed))
+	layer_mat.set_shader_parameter("u_layer_perturb", layer_perturb)
 	layer_mat.set_shader_parameter("u_movers", _movers)
 	layer_mat.set_shader_parameter("u_mover_vel", _mover_vel)
 	layer_mat.set_shader_parameter("u_mover_count", _mover_count)

@@ -161,10 +161,18 @@ func _run_static() -> float:
 		_sim.step(DT, [mover])
 		_ref.step(DT, [])
 		await process_frame
-	var wake_img := await _read_image(_sim)
-	var ref_img := await _read_image(_ref)
-	return _sample(wake_img, STATIC_POS.x, STATIC_POS.z) \
-			/ maxf(_sample(ref_img, STATIC_POS.x, STATIC_POS.z), 0.001)
+	# T-20261202-003：环境场在演化，改为 0.5s 内 8 次采样的均值（目标范围不变）。
+	var ratio := 0.0
+	for k in 8:
+		for j in 4:
+			_sim.step(DT, [mover])
+			_ref.step(DT, [])
+			await process_frame
+		var wake_img := await _read_image(_sim)
+		var ref_img := await _read_image(_ref)
+		ratio += _sample(wake_img, STATIC_POS.x, STATIC_POS.z) \
+				/ maxf(_sample(ref_img, STATIC_POS.x, STATIC_POS.z), 0.001)
+	return ratio / 8.0
 
 
 func _run_speed(speed: float) -> Dictionary:
@@ -183,20 +191,44 @@ func _run_speed(speed: float) -> Dictionary:
 		await process_frame
 	var end_x := float(mover["position"].x)
 	var state: Dictionary = _sim.get_state()
-	var wake_img := await _read_image(_sim)
-	var ref_img := await _read_image(_ref)
-	var layer_wake := await _read_layer(_sim)
-	var layer_ref := await _read_layer(_ref)
-	var wake_len := _wake_length(wake_img, ref_img, end_x)
-	var keep := _sample(wake_img, end_x, LANE_Z) / maxf(_sample(ref_img, end_x, LANE_Z), 0.001)
+	# T-20261202-003：保持 mover 位置/速度，0.5s 内 8 次采样取均值（目标范围不变）。
+	var wake_sum := 0.0
+	var keep_sum := 0.0
+	var zone_sum := {"core": 0.0, "compress": 0.0, "wake": 0.0, "refill": 0.0,
+			"ambient": 0.0, "refill_age": 0.0}
+	for k in 8:
+		for j in 4:
+			_sim.step(DT, [mover])
+			_ref.step(DT, [])
+			await process_frame
+		var wake_img := await _read_image(_sim)
+		var ref_img := await _read_image(_ref)
+		var layer_wake := await _read_layer(_sim)
+		var layer_ref := await _read_layer(_ref)
+		var wake_len := _wake_length(wake_img, ref_img, end_x)
+		wake_sum += wake_len
+		keep_sum += _sample(wake_img, end_x, LANE_Z) \
+				/ maxf(_sample(ref_img, end_x, LANE_Z), 0.001)
+		if is_equal_approx(speed, 5.0):
+			var z := _zone_profile(wake_img, ref_img, layer_wake, layer_ref, end_x, wake_len)
+			for key in zone_sum:
+				zone_sum[key] += float(z.get(key, 0.0))
+	var wake_len_avg := wake_sum / 8.0
 	var out := {
 		"speed": speed,
-		"wake_len": wake_len,
+		"wake_len": wake_len_avg,
 		"vortex_count": int(state["street_vortices"]),
-		"keep": keep,
+		"keep": keep_sum / 8.0,
 	}
 	if is_equal_approx(speed, 5.0):
-		out["zone"] = _zone_profile(wake_img, ref_img, layer_wake, layer_ref, end_x, wake_len)
+		var zone := {}
+		for key in zone_sum:
+			zone[key] = zone_sum[key] / 8.0
+		zone["core"] = zone["core"]
+		out["zone"] = zone
+		print("LAYER_ZONE_DETAIL core=%.3f compress=%.3f wake=%.3f refill=%.3f ambient=%.3f refill_age=%.3f"
+				% [zone["core"], zone["compress"], zone["wake"], zone["refill"],
+				zone["ambient"], zone["refill_age"]])
 	return out
 
 
@@ -215,17 +247,25 @@ func _layer_attenuation() -> Dictionary:
 		_ref.step(DT, [])
 		await process_frame
 	var end_x := float(mover["position"].x)
-	var wake_img := await _read_image(_sim)
-	var ref_img := await _read_image(_ref)
-	var layer_wake := await _read_layer(_sim)
-	var layer_ref := await _read_layer(_ref)
-	return {
-		"near": _sample(wake_img, end_x, LANE_Z) / maxf(_sample(ref_img, end_x, LANE_Z), 0.001),
-		"mid": _sample_layer(layer_wake, 0, end_x, LANE_Z)
-				/ maxf(_sample_layer(layer_ref, 0, end_x, LANE_Z), 0.001),
-		"top": _sample_layer(layer_wake, 1, end_x, LANE_Z)
-				/ maxf(_sample_layer(layer_ref, 1, end_x, LANE_Z), 0.001),
-	}
+	# 0.5s 内 8 次采样取均值（T-20261202-003）。
+	var near := 0.0
+	var mid := 0.0
+	var top := 0.0
+	for k in 8:
+		for j in 4:
+			_sim.step(DT, [mover])
+			_ref.step(DT, [])
+			await process_frame
+		var wake_img := await _read_image(_sim)
+		var ref_img := await _read_image(_ref)
+		var layer_wake := await _read_layer(_sim)
+		var layer_ref := await _read_layer(_ref)
+		near += _sample(wake_img, end_x, LANE_Z) / maxf(_sample(ref_img, end_x, LANE_Z), 0.001)
+		mid += _sample_layer(layer_wake, 0, end_x, LANE_Z) \
+				/ maxf(_sample_layer(layer_ref, 0, end_x, LANE_Z), 0.001)
+		top += _sample_layer(layer_wake, 1, end_x, LANE_Z) \
+				/ maxf(_sample_layer(layer_ref, 1, end_x, LANE_Z), 0.001)
+	return {"near": near / 8.0, "mid": mid / 8.0, "top": top / 8.0}
 
 
 ## 三层环境密度比（12 个远离车辆路径的采样点均值）。
@@ -235,16 +275,22 @@ func _layer_ratio() -> Dictionary:
 		_sim.step(DT, [])
 		_ref.step(DT, [])
 		await process_frame
-	var near_img := await _read_image(_sim)
-	var layer_img := await _read_layer(_sim)
+	# 0.5s 内 8 次采样取均值（T-20261202-003）。
 	var near_sum := 0.0
 	var mid_sum := 0.0
 	var top_sum := 0.0
-	for p in AMBIENT_GRID:
-		near_sum += _sample(near_img, p.x, p.z)
-		mid_sum += _sample_layer(layer_img, 0, p.x, p.z)
-		top_sum += _sample_layer(layer_img, 1, p.x, p.z)
 	var n := float(AMBIENT_GRID.size())
+	for k in 8:
+		for j in 4:
+			_sim.step(DT, [])
+			_ref.step(DT, [])
+			await process_frame
+		var near_img := await _read_image(_sim)
+		var layer_img := await _read_layer(_sim)
+		for p in AMBIENT_GRID:
+			near_sum += _sample(near_img, p.x, p.z) / 8.0
+			mid_sum += _sample_layer(layer_img, 0, p.x, p.z) / 8.0
+			top_sum += _sample_layer(layer_img, 1, p.x, p.z) / 8.0
 	var near := near_sum / n
 	var mid := mid_sum / n
 	var top := top_sum / n
@@ -259,19 +305,28 @@ func _layer_ratio() -> Dictionary:
 
 ## 上层密度可调性：0.28 → 0.40 后重播种，环境上层均值应明显上升。
 func _layer_adjust() -> Dictionary:
-	var before_img := await _read_layer(_sim)
-	var before := _ambient_layer_mean(before_img, 1)
+	var before := await _avg_layer_top()
 	_sim.set_param("layer_top_density", 0.40)
 	_ref.set_param("layer_top_density", 0.40)
 	_sim.reset_fog()
 	for i in 30:
 		_sim.step(DT, [])
 		await process_frame
-	var after_img := await _read_layer(_sim)
-	var after := _ambient_layer_mean(after_img, 1)
+	var after := await _avg_layer_top()
 	_sim.set_param("layer_top_density", 0.28)
 	_ref.set_param("layer_top_density", 0.28)
 	return {"before": before, "after": after, "gain": after / maxf(before, 0.0001)}
+
+
+func _avg_layer_top() -> float:
+	var sum := 0.0
+	for k in 8:
+		for j in 4:
+			_sim.step(DT, [])
+			await process_frame
+		var img := await _read_layer(_sim)
+		sum += _ambient_layer_mean(img, 1)
+	return sum / 8.0
 
 
 func _ambient_layer_mean(img: Image, channel: int) -> float:
@@ -306,8 +361,6 @@ func _zone_profile(wake_img: Image, ref_img: Image, layer_wake: Image, layer_ref
 			/ maxf(_sample(ref_img, ambient_x, LANE_Z + 10.0), 0.001)
 	# 回填区仍保留尾流年龄（A 通道）但密度亏损 <8%，与“完全环境”区分。
 	var refill_age := _sample_a(wake_img, refill_x, LANE_Z)
-	print("LAYER_ZONE_DETAIL core=%.3f compress=%.3f wake=%.3f refill=%.3f ambient=%.3f "
-			% [core, compress, wake, refill, ambient] + "refill_age=%.3f" % refill_age)
 	return {
 		"core": core,
 		"compress": compress,

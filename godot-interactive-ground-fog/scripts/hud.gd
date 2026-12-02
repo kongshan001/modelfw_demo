@@ -1,6 +1,7 @@
 extends CanvasLayer
-## 参数台：21 个连续参数（含速度驱散/压缩带/三层雾）+ 雾色 + 质量档 + 视图切换 + 暂停/重置/相机；
-## 右上角实时 FPS / 帧时间 / draw calls / 仿真状态。全中文，只使用系统字体。
+## 参数台：28 个连续参数（含速度驱散/压缩带/三层雾/随机扰动）+ 雾色 + 质量档 +
+## 视图切换 + 扰动种子/暂停 + 暂停/重置/相机；右上角实时 FPS / 帧时间 / draw calls / 仿真状态。
+## 全中文，只使用系统字体。
 
 const W := 1280.0
 const H := 720.0
@@ -17,7 +18,8 @@ const FONT_UI := ["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
 const FONT_DISPLAY := ["Songti SC", "STSong", "Noto Serif CJK SC", "Serif"]
 const FONT_MONO := ["Menlo", "SF Mono", "Monaco", "Consolas", "Monospace"]
 
-const VIEW_NAMES := ["成片", "密度场", "场景", "雾体", "速度场", "涡量场", "物理叠加", "分层"]
+const VIEW_NAMES := ["成片", "密度场", "场景", "雾体", "速度场", "涡量场", "物理叠加",
+		"分层", "扰动场", "时差"]
 const QUALITY_NAMES := ["低", "中", "高"]
 
 var main: Node
@@ -40,6 +42,9 @@ var _pause_button: Button
 var _reset_button: Button
 var _camera_button: Button
 var _color_button: ColorPickerButton
+var _seed_label: Label
+var _seed_button: Button
+var _perturb_button: Button
 var _stat_time := 0.0
 var _frame_ms := 16.0
 var _ui_visible := true
@@ -175,10 +180,18 @@ func _build_ui() -> void:
 	_panel.add_theme_stylebox_override("panel", style)
 	_ui.add_child(_panel)
 
+	# 28 个滑杆 + 行控件超过 646px：放进纵向滚动容器（T-20261202-003）。
+	var scroll := ScrollContainer.new()
+	scroll.name = "ParamScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_panel.add_child(scroll)
 	_panel_body = VBoxContainer.new()
-	# 21 个滑杆 + 行控件要塞进 646px：行距 3、滑杆高 16（T-20261202-002）。
+	# 行距 3、滑杆高 16（T-20261202-002）；内容超出时滚动。
 	_panel_body.add_theme_constant_override("separation", 3)
-	_panel.add_child(_panel_body)
+	_panel_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_panel_body)
 
 	var head := HBoxContainer.new()
 	_panel_body.add_child(head)
@@ -213,6 +226,29 @@ func _build_ui() -> void:
 	_add_slider("layer_top_density", "上层密度", 0.06, 0.42, 0.01, 0.28, "")
 	_add_slider("layer_interact", "分层交互", 0.0, 1.2, 0.05, 1.0, "")
 	_add_slider("layer_noise", "分层噪声", 0.4, 2.5, 0.05, 1.0, "")
+	# T-20261202-003 随机扰动参数（TECH §3.6）。
+	_add_slider("perturb", "扰动强度", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("perturb_scale", "扰动尺度", 0.4, 2.5, 0.05, 1.0, "")
+	_add_slider("perturb_freq", "扰动频率", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("gust", "阵风强度", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("inject_rate", "涡团注入", 0.0, 1.5, 0.05, 0.55, "/s")
+	_add_slider("inject_life", "涡团寿命", 1.0, 8.0, 0.1, 3.5, "s")
+	_add_slider("layer_perturb", "分层扰动", 0.0, 1.5, 0.05, 1.0, "")
+
+	var perturb_row := HBoxContainer.new()
+	perturb_row.add_theme_constant_override("separation", 8)
+	_panel_body.add_child(perturb_row)
+	_seed_label = _label("种子 20261202", 11, C_MUTED, _font_mono)
+	_seed_label.custom_minimum_size.x = 110.0
+	perturb_row.add_child(_seed_label)
+	_seed_button = _button("换种子", 0.0)
+	_seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_seed_button.pressed.connect(_on_seed_pressed)
+	perturb_row.add_child(_seed_button)
+	_perturb_button = _button("扰动暂停", 0.0)
+	_perturb_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_perturb_button.pressed.connect(_on_perturb_pressed)
+	perturb_row.add_child(_perturb_button)
 
 	var color_row := HBoxContainer.new()
 	_panel_body.add_child(color_row)
@@ -239,7 +275,7 @@ func _build_ui() -> void:
 	_quality_option.add_theme_font_override("font", _font_ui)
 	_quality_option.add_theme_font_size_override("font_size", 12)
 	for q in QUALITY_NAMES:
-		_quality_option.add_item("低 / 12 步" if q == "低" else ("中 / 24 步" if q == "中" else "高 / 28 步"))
+		_quality_option.add_item("低 / 12 步" if q == "低" else ("中 / 24 步" if q == "中" else "高 / 24 步"))
 	_quality_option.item_selected.connect(_on_quality_selected)
 	quality_row.add_child(_quality_option)
 
@@ -375,6 +411,18 @@ func _on_camera_pressed() -> void:
 		main.cycle_camera()
 
 
+func _on_seed_pressed() -> void:
+	if main != null and main.has_method("reroll_perturb_seed"):
+		var next: int = main.reroll_perturb_seed()
+		_seed_label.text = "种子 %d" % next
+
+
+func _on_perturb_pressed() -> void:
+	if main != null and main.has_method("toggle_perturb_pause"):
+		var paused: bool = main.toggle_perturb_pause()
+		sync_perturb(paused)
+
+
 func sync_from_main() -> void:
 	if main == null:
 		return
@@ -386,8 +434,10 @@ func sync_from_main() -> void:
 			if key == "height" or key == "interact_radius" \
 					or key == "layer_mid_h" or key == "layer_top_h":
 				suffix = "m"
-			elif key == "recovery" or key == "refill":
+			elif key == "recovery" or key == "refill" or key == "inject_rate":
 				suffix = "/s"
+			elif key == "inject_life":
+				suffix = "s"
 			elif key == "strouhal":
 				suffix = "St"
 			(_value_labels[key] as Label).text = _format_value(float(params[key]), suffix)
@@ -397,11 +447,19 @@ func sync_from_main() -> void:
 		_quality_option.select(clampi(int(params["quality"]), 0, 2))
 	if params.has("view_mode"):
 		_view_button.text = VIEW_NAMES[clampi(int(params["view_mode"]), 0, VIEW_NAMES.size() - 1)]
+	if params.has("perturb_seed"):
+		_seed_label.text = "种子 %d" % int(params["perturb_seed"])
+	if main.has_method("is_perturb_paused"):
+		sync_perturb(main.is_perturb_paused())
 	sync_pause(main.is_paused())
 
 
 func sync_pause(paused: bool) -> void:
 	_pause_button.text = "继续雾场" if paused else "暂停雾场"
+
+
+func sync_perturb(paused: bool) -> void:
+	_perturb_button.text = "扰动继续" if paused else "扰动暂停"
 
 
 func set_panel_visible(v: bool) -> void:
@@ -444,10 +502,12 @@ func _process(delta: float) -> void:
 	_stats_label.text = "FPS %02d   %5.1f ms   DC %03d" % [fps, _frame_ms, dc]
 	if main != null and main.has_method("get_render_state"):
 		var st: Dictionary = main.get_render_state()
-		_state_label.text = "仿真 %s · %d Hz · %d 步 · %s · 涡 %d" % [
+		var pstate := "暂停" if bool(st.get("perturb_paused", false)) \
+				else str(int(st.get("perturb_vortices", 0)))
+		_state_label.text = "仿真 %s · %d Hz · %d 步 · %s · 涡 %d / 扰动 %s" % [
 			st.get("sim_res", "256²"), int(st.get("sim_hz", 60)),
 			int(st.get("steps", 16)), st.get("quality", "中"),
-			int(st.get("vortices", 0))]
+			int(st.get("vortices", 0)), pstate]
 
 
 func get_state() -> Dictionary:

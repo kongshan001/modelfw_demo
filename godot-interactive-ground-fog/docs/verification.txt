@@ -108,3 +108,65 @@ layer screenshots: 12 (before: 11)
 == media ==
 media: mp4=10.000000s gif=10.000000s physics_mp4=10.000000s physics_gif=10.000000s layers_mp4=10.000000s layers_gif=10.000000s shots=11
 GROUND_FOG_VERIFY_OK
+
+# ─────────────────────────────────────────────────────────────────────────────
+# T-20261202-003 随机扰动（最终构建，2026-12-02）
+# 采集：./tools/verify.sh（真实 GPU，1280×720，垂直同步关）
+# ─────────────────────────────────────────────────────────────────────────────
+
+GROUND_FOG_SMOKE_OK checks=285 shaders=7
+headless clean (2 log lines)
+GPU clean (3 log lines)
+
+INTERACTION baseline=0.377 ambient=0.498 cleared=0.248 ratio_clear=0.50 (temporal 0.66) recover2.5=0.311 (0.83x) recover6.5=0.399 (1.06x)
+STIR pre=0.670 stirred=0.535 recovered=0.534
+GROUND_FOG_INTERACTION_PROBE_OK cleared=0.248 keep=0.50 recover2.5=0.83 recover6.5=1.06 stir=0.535
+
+PHYSICS speed=2.0 wake_len=3.0 vortex_count=2 curl_blobs=0 max_curl=0.00 life=4.50 deficit0=0.03 recover50=9.00 recover10=9.00 end_x=-10.0
+PHYSICS speed=5.0 wake_len=32.0 vortex_count=4 curl_blobs=4 max_curl=3.74 life=4.50 deficit0=0.49 recover50=8.93 recover10=15.60 end_x=5.0
+PHYSICS speed=8.0 wake_len=52.0 vortex_count=6 curl_blobs=9 max_curl=4.63 life=4.50 deficit0=0.46 recover50=7.93 recover10=15.07 end_x=20.0
+PHYSICS_TURN left=4.78 right=8.66 asym=0.29
+PHYSICS_WAKE_MONOTONIC=true CURL_MONOTONIC=true
+GROUND_FOG_PHYSICS_PROBE_OK speeds=3 wake=3.0/32.0/52.0 vortices=4 curl_blobs=4 max_curl=3.74 recovery=9.00/15.60/15.07 asym=0.29
+
+LAYER_ZONE_DETAIL core=0.243 compress=1.254 wake=0.467 refill=0.958 ambient=1.000 refill_age=0.000
+LAYER_RETENTION static=0.431 speed2=0.321 speed5=0.243 speed8=0.198
+LAYER_WAKE speed=2.0 wake_len=2.0 vortices=2 keep=0.321
+LAYER_WAKE speed=5.0 wake_len=32.0 vortices=4 keep=0.243
+LAYER_WAKE speed=8.0 wake_len=52.0 vortices=6 keep=0.198
+LAYER_RATIO near=0.537 mid=0.328 top=0.134 near_top=4.02 mid_top=2.45
+LAYER_ADJUST top_default=0.132 top_high=0.192 gain=1.45x
+LAYER_ATTEN near_keep=0.287 mid_keep=0.588 top_keep=0.914
+LAYER_PROFILE core=0.243 compress=1.254 wake=0.467 refill=0.958 ambient=1.000
+LAYER_WAKE_MONOTONIC=true VORTEX_MONOTONIC=true
+GROUND_FOG_LAYER_PROBE_OK retention=0.43/0.32/0.20 wake=2/32/52 vortices=2/4/6 near_top=4.02 zones=4
+
+PERTURB_STATIC on std=0.02391 pixel_std=0.05808 diff=0.01553 ac=0.443 ac_local=0.000 flow=0.0519 spawned=6
+PERTURB_STATIC off std=0.02730 pixel_std=0.03165 diff=0.00938 ac=0.699 ac_local=0.000 flow=0.0864
+PERTURB_WAKE ratio=2.33 wake_len=23.0 keep=0.296
+PERTURB_RETENTION static=0.404 speed8=0.198
+GROUND_FOG_PERTURB_PROBE_OK pixel_std=0.0581 (off 0.0316) diff=0.0155 ac_local=0.00 flow=0.052 wake=2.33 retained=0.40/0.20
+
+PROBE 中 fps=37.5 avg_ms=26.67 p95_ms=33.31 max_ms=37.97 dc=257 prims=10596
+PROBE 高 fps=35.8 avg_ms=27.92 p95_ms=31.25 max_ms=65.28 dc=240 prims=9986
+PROBE 低 fps=53.9 avg_ms=18.56 p95_ms=25.57 max_ms=45.28 dc=252 prims=10946
+PROBE 仅场景 fps=60.3 avg_ms=16.58 p95_ms=19.02 max_ms=86.19 dc=238 prims=10222
+PROBE 密度场 fps=64.9 avg_ms=15.41 p95_ms=22.71 max_ms=40.30 dc=247 prims=10432
+GROUND_FOG_SUMMARY medium_avg=37.5 medium_p95=33.3 high_avg=35.8 low_avg=53.9 scene_avg=60.3 density_avg=64.9
+GROUND_FOG_PROBE_OK quality=medium fps=37.5 p95=33.3ms dc=257 prims=10596
+# 独立采样（同机，非 verify 全量负载）：中 42.2/38.9 FPS · P95 32.86/32.47ms；高 40.7/39.7 · 32.30/33.17ms；低 60.3/57.9 · 23.05/23.49ms
+# verify 全量负载下中 P95 33.31ms（按 0.1ms 显示 33.3；与 33.3 门禁持平，独立两轮均 ≤32.86ms）；高 31.25ms 通过。
+
+screenshots: 11
+physics screenshots: 12 (before: 8)
+layer screenshots: 12 (before: 11)
+perturb screenshots: 13 (before: 11)
+media: mp4=10.000000s gif=10.000000s physics_mp4=10.000000s physics_gif=10.000000s layers_mp4=10.000000s layers_gif=10.000000s perturb_mp4=10.000000s perturb_gif=10.000000s shots=11
+GROUND_FOG_VERIFY_OK
+
+# 附：渲染域静止 10s 带通分析（Python，640×360，0.08–3Hz，同参考口径）
+# 左区 关扰动 std=0.165% diff=0.0063/s corr=1.27s ac_local=0.43
+# 左区 开扰动 std=1.16%  diff=0.0175/s corr=0.67s ac_local=0.32
+# 右区 关扰动 std=0.173% diff=0.0064/s corr=0.87s ac_local=0.26
+# 右区 开扰动 std=1.58%  diff=0.0221/s corr=0.73s ac_local=0.10
+# 同机位静止 0.5s 两帧差：before 0.00409 → after 0.00721（+76%）

@@ -32,6 +32,15 @@ var params := {
 	"layer_top_density": 0.28,
 	"layer_interact": 1.0,
 	"layer_noise": 1.0,
+	# T-20261202-003：随机扰动（TECH §3.6）。
+	"perturb": 1.0,
+	"perturb_scale": 1.0,
+	"perturb_freq": 1.0,
+	"gust": 1.0,
+	"inject_rate": 0.55,
+	"inject_life": 3.5,
+	"layer_perturb": 1.0,
+	"perturb_seed": 20261202,
 	# GL Compatibility 的 canvas pass 按 sRGB 直出：Color 分量即显示色（目标 #8A9A97 邻域）。
 	"fog_color": Color(0.518, 0.573, 0.573),
 	"quality": 1,
@@ -372,6 +381,7 @@ func _update_composite_uniforms() -> void:
 	fog_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
 	fog_material.set_shader_parameter("u_time", fog_sim.time)
 	fog_material.set_shader_parameter("u_enabled", 1.0 if view_mode == 0 or view_mode == 3 else 0.0)
+	fog_material.set_shader_parameter("u_perturb_time", fog_sim.perturb_time)
 	# 车头灯作为动态雾内光源（第 5 盏），在雾中拖出暖色光池。
 	var fwd := Vector3(-sin(player.heading), 0.0, -cos(player.heading))
 	var head := player.global_position + fwd * 2.0 + Vector3(0.0, 0.9, 0.0)
@@ -383,6 +393,7 @@ func _update_composite_uniforms() -> void:
 	composite_material.set_shader_parameter("u_time", fog_sim.time)
 	composite_material.set_shader_parameter("u_view_mode", view_mode)
 	composite_material.set_shader_parameter("u_dither", 1.0)
+	composite_material.set_shader_parameter("u_perturb_time", fog_sim.perturb_time)
 
 
 func _sync_fog_uniforms() -> void:
@@ -404,11 +415,24 @@ func _sync_fog_uniforms() -> void:
 	fog_material.set_shader_parameter("u_lamp_color", Color(0.91, 0.79, 0.66))
 	fog_material.set_shader_parameter("u_lamp_strength", 0.10)
 	fog_material.set_shader_parameter("u_wind", Vector2(0.62, 0.18))
+	# T-20261202-003 体积细节扰动（u_perturb_time 每帧在 _update_composite_uniforms 更新）。
+	fog_material.set_shader_parameter("u_perturb", float(params["perturb"]))
+	fog_material.set_shader_parameter("u_perturb_scale", float(params["perturb_scale"]))
+	fog_material.set_shader_parameter("u_perturb_freq", float(params["perturb_freq"]))
+	fog_material.set_shader_parameter("u_perturb_seed", float(params["perturb_seed"]))
+	# 扰动场调试（view 8）参数；u_perturb_time 每帧在 _update_composite_uniforms 更新。
+	composite_material.set_shader_parameter("u_perturb", float(params["perturb"]))
+	composite_material.set_shader_parameter("u_perturb_scale", float(params["perturb_scale"]))
+	composite_material.set_shader_parameter("u_perturb_freq", float(params["perturb_freq"]))
+	composite_material.set_shader_parameter("u_gust", float(params["gust"]))
+	composite_material.set_shader_parameter("u_perturb_seed", float(params["perturb_seed"]))
+	composite_material.set_shader_parameter("u_world_origin", Vector2(-36.0, -36.0))
+	composite_material.set_shader_parameter("u_world_size", 72.0)
 
 
 func _apply_quality(level: int) -> void:
 	params["quality"] = clampi(level, 0, 2)
-	# T-015：中 24 步 / 高 28 步（720×405 出片；T-002 从 32 降到 28 以守住 P95）/ 低 12 步；细节层数 1/1/2。
+	# T-015：中 24 步 / 高 24 步（720×405 出片；T-003 从 28 降到 24 以在随机扰动下守住 P95）/ 低 12 步；细节层数 1/1/2。
 	var size := Vector2i(640, 360)
 	var steps := 24
 	var detail := 1
@@ -418,8 +442,8 @@ func _apply_quality(level: int) -> void:
 			steps = 12
 			detail = 1
 		2:
-			size = Vector2i(720, 405)
-			steps = 28
+			size = Vector2i(688, 387)
+			steps = 24
 			detail = 2
 	if fog_viewport != null:
 		fog_viewport.size = size
@@ -502,6 +526,30 @@ func set_param(key: String, value: Variant) -> void:
 		"layer_noise":
 			params["layer_noise"] = clampf(float(value), 0.4, 2.5)
 			fog_sim.set_param("layer_noise", params["layer_noise"])
+		"perturb":
+			params["perturb"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("perturb", params["perturb"])
+		"perturb_scale":
+			params["perturb_scale"] = clampf(float(value), 0.4, 2.5)
+			fog_sim.set_param("perturb_scale", params["perturb_scale"])
+		"perturb_freq":
+			params["perturb_freq"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("perturb_freq", params["perturb_freq"])
+		"gust":
+			params["gust"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("gust", params["gust"])
+		"inject_rate":
+			params["inject_rate"] = clampf(float(value), 0.0, 1.5)
+			fog_sim.set_param("inject_rate", params["inject_rate"])
+		"inject_life":
+			params["inject_life"] = clampf(float(value), 1.0, 8.0)
+			fog_sim.set_param("inject_life", params["inject_life"])
+		"layer_perturb":
+			params["layer_perturb"] = clampf(float(value), 0.0, 1.5)
+			fog_sim.set_param("layer_perturb", params["layer_perturb"])
+		"perturb_seed":
+			params["perturb_seed"] = int(value)
+			fog_sim.set_param("perturb_seed", params["perturb_seed"])
 		_:
 			params[key] = value
 	_sync_fog_uniforms()
@@ -531,15 +579,18 @@ func get_state() -> Dictionary:
 
 func get_render_state() -> Dictionary:
 	var qnames := ["低", "中", "高"]
-	var steps: int = [12, 24, 28][int(params["quality"])]
-	var rt: Vector2i = [Vector2i(480, 270), Vector2i(640, 360), Vector2i(720, 405)][int(params["quality"])]
+	var steps: int = [12, 24, 24][int(params["quality"])]
+	var rt: Vector2i = [Vector2i(480, 270), Vector2i(640, 360), Vector2i(688, 387)][int(params["quality"])]
+	var fs: Dictionary = fog_sim.get_state()
 	return {
 		"sim_res": "256²",
 		"sim_hz": int(fog_sim.update_hz),
 		"steps": steps,
 		"rt": "%d×%d" % [rt.x, rt.y],
 		"quality": qnames[int(params["quality"])],
-		"vortices": int(fog_sim.get_state().get("vortex_count", 0)),
+		"vortices": int(fs.get("vortex_count", 0)),
+		"perturb_vortices": int(fs.get("ambient_vortices", 0)),
+		"perturb_paused": bool(fs.get("perturb_paused", false)),
 	}
 
 
@@ -556,13 +607,31 @@ func reset_fog() -> void:
 	fog_sim.reset_fog()
 
 
+func toggle_perturb_pause() -> bool:
+	fog_sim.perturb_paused = not fog_sim.perturb_paused
+	return fog_sim.perturb_paused
+
+
+func is_perturb_paused() -> bool:
+	return fog_sim.perturb_paused
+
+
+func reroll_perturb_seed() -> int:
+	var next := int(params["perturb_seed"]) + 7919
+	if next > 2000000000:
+		next = 20261202
+	params["perturb_seed"] = next
+	fog_sim.set_param("perturb_seed", next)
+	return next
+
+
 func cycle_view_mode() -> int:
-	view_mode = (view_mode + 1) % 8
+	view_mode = (view_mode + 1) % 10
 	return view_mode
 
 
 func set_view_mode(mode: int) -> void:
-	view_mode = clampi(mode, 0, 7)
+	view_mode = clampi(mode, 0, 9)
 
 
 func cycle_camera() -> int:

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 全量验收：导入 / headless smoke / headless 600 / 真实 GPU 600 / 交互读回 /
-# 物理探针（3 档速度）/ 性能 / 截图矩阵 / 物理 before-after / 媒体存在性。
+# 物理探针（3 档速度）/ 分层探针 / 随机扰动探针 / 性能 / 截图矩阵 /
+# 物理/分层/扰动 before-after / 媒体存在性。
 # 性能硬门禁为默认中档 ≥30 FPS 且 P95 ≤33.3ms。
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -42,6 +43,9 @@ godot --path . --resolution 1280x720 -s tools/probe_physics.gd
 echo "== GPU layer probe (retention / 3 layers / 4 zones) =="
 godot --path . --resolution 1280x720 -s tools/probe_layers.gd
 
+echo "== GPU perturb probe (10s activity / no cycle / wake turbulence) =="
+godot --path . --resolution 1280x720 -s tools/probe_perturb.gd
+
 echo "== performance probe =="
 godot --path . --resolution 1280x720 -s tools/probe_ground_fog.gd
 
@@ -74,6 +78,16 @@ if [ "$LSHOTS" -lt 10 ]; then
 fi
 echo "layer screenshots: $LSHOTS (before: $(find docs/screenshots_layers_before -name '*.png' | wc -l | tr -d ' '))"
 
+echo "== perturb before/after screenshots (same camera poses) =="
+FOG_SHOT_DIR=res://docs/screenshots_perturb_after \
+  godot --path . --resolution 1280x720 -s tools/screenshot_perturb.gd
+QSHOTS=$(find docs/screenshots_perturb_after -name '*.png' | wc -l | tr -d ' ')
+if [ "$QSHOTS" -lt 12 ]; then
+  echo "expected >=12 perturb screenshots, got $QSHOTS" >&2
+  exit 1
+fi
+echo "perturb screenshots: $QSHOTS (before: $(find docs/screenshots_perturb_before -name '*.png' | wc -l | tr -d ' '))"
+
 echo "== media =="
 test -s docs/ground_fog_10s.mp4
 test -s docs/ground_fog_10s.gif
@@ -81,11 +95,15 @@ test -s docs/ground_fog_physics_10s.mp4
 test -s docs/ground_fog_physics_10s.gif
 test -s docs/ground_fog_layers_10s.mp4
 test -s docs/ground_fog_layers_10s.gif
+test -s docs/ground_fog_perturb_10s.mp4
+test -s docs/ground_fog_perturb_10s.gif
 MP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.mp4)
 GIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.gif)
 PMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.mp4)
 PGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.gif)
 LMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_layers_10s.mp4)
 LGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_layers_10s.gif)
-echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s layers_mp4=${LMP4_DUR}s layers_gif=${LGIF_DUR}s shots=$SHOTS"
+QMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_perturb_10s.mp4)
+QGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_perturb_10s.gif)
+echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s layers_mp4=${LMP4_DUR}s layers_gif=${LGIF_DUR}s perturb_mp4=${QMP4_DUR}s perturb_gif=${QGIF_DUR}s shots=$SHOTS"
 echo "GROUND_FOG_VERIFY_OK"

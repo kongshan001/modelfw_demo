@@ -7,7 +7,8 @@ render_mode unshaded, blend_disabled;
 //   中层 0.82×主流 + 0.22×风，上层 0.55×主流 + 0.12×风（层间有滞后/视差）。
 // 交互按层衰减：车身排除与尾流带只留软阴影（中层 0.55、上层 0.18 权重），
 // 底层驱散最多、上层最少；密度不足部分由各层自己的基准回弹/扩散填回。
-// RG 暂保留（0），后续可用于层间交互遮罩。
+// T-20261202-003：两层各自叠加独立相位/尺度的 curl 扰动与密度微闪；
+//   RG 改为调试通道：R = 近地密度 EMA（0.35s），G = 近地密度时间差分（×6 居中）。
 
 uniform sampler2D u_prev : filter_linear, repeat_disable;
 uniform sampler2D u_vel_tex : filter_linear, repeat_disable;
@@ -26,6 +27,13 @@ uniform float u_mid_interact = 0.55;  // 中层交互权重 → 底层交互的 
 uniform float u_top_interact = 0.18;  // 上层交互权重 → 底层交互的 18%
 uniform float u_layer_noise = 1.0;    // 分层噪声尺度倍率
 uniform float u_disperse = 1.0;       // 与底层一致的速度驱散档位
+// T-20261202-003 逐层随机扰动：独立相位/尺度/幅度（见 TECH §3.6）。
+uniform float u_perturb = 1.0;        // 扰动强度（0–2）
+uniform float u_perturb_scale = 1.0;  // 空间尺度倍率
+uniform float u_perturb_freq = 1.0;   // 时间频率倍率
+uniform float u_perturb_time = 0.0;   // 扰动时钟（暂停时冻结）
+uniform float u_perturb_seed = 20261202.0;
+uniform float u_layer_perturb = 1.0;  // 逐层扰动权重（0–1.5）
 uniform vec4 u_movers[8];
 uniform vec4 u_mover_vel[8];
 uniform int u_mover_count = 0;
@@ -48,6 +56,17 @@ float vnoise(vec2 p) {
 	float c = hash21(i + vec2(0.0, 1.0));
 	float d = hash21(i + vec2(1.0, 1.0));
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm2(vec2 p) {
+	float v = 0.0;
+	float amp = 0.6;
+	for (int i = 0; i < 2; i++) {
+		v += vnoise(p) * amp;
+		p = p * 2.03 + vec2(11.7, 7.3);
+		amp *= 0.5;
+	}
+	return v;
 }
 
 float fbm3(vec2 p) {
@@ -102,6 +121,19 @@ float base_top(vec2 uv) {
 	return clamp(0.34 + cover * 0.52, 0.0, 1.0) * u_top_density;
 }
 
+// 逐层独立相位的扰动速度（m/s）：curl 噪声；中层 0.75 尺度、上层 0.52 尺度。
+vec2 perturb_vel(vec2 uv, float seed_off, float scale_mul) {
+	vec2 world = uv * u_world_size + u_world_origin;
+	vec2 q = world * (0.10 * u_perturb_scale * scale_mul)
+			+ vec2(u_perturb_time * 0.20, -u_perturb_time * 0.16) * u_perturb_freq
+			+ vec2(seed_off * 9.1, seed_off * 5.7);
+	float e = 0.35;
+	float p0 = fbm2(q);
+	float px = fbm2(q + vec2(e, 0.0));
+	float py = fbm2(q + vec2(0.0, e));
+	return vec2(py - p0, -(px - p0)) / e * 0.8;
+}
+
 void fragment() {
 	vec2 uv = UV;
 	vec4 prev = texture(u_prev, uv);
@@ -113,10 +145,19 @@ void fragment() {
 	vec2 tuv = vec2(texel_uv, 0.0);
 
 	// 中层：0.82×主流 + 0.22×风；上层：0.55×主流 + 0.12×风。
-	vec2 back_mid = clamp(uv - (vel * 0.82 + u_wind * u_wind_strength * 0.22)
-			* u_dt / u_world_size, vec2(EDGE), vec2(1.0 - EDGE));
-	vec2 back_top = clamp(uv - (vel * 0.55 + u_wind * u_wind_strength * 0.12)
-			* u_dt / u_world_size, vec2(EDGE), vec2(1.0 - EDGE));
+	// T-20261202-003：各层叠加独立相位/尺度的 curl 扰动速度（冰层滞后与自身翻涌）。
+	float seed_m = u_perturb_seed * 0.37 + 11.0;
+	float seed_t = u_perturb_seed * 0.71 + 37.0;
+	vec2 pv_mid = perturb_vel(uv, seed_m, 0.75)
+			* (u_perturb * u_layer_perturb * 1.10);
+	vec2 pv_top = perturb_vel(uv, seed_t, 0.52)
+			* (u_perturb * u_layer_perturb * 0.80);
+	vec2 flow_mid = vel * 0.82 + u_wind * u_wind_strength * 0.22 + pv_mid;
+	vec2 flow_top = vel * 0.55 + u_wind * u_wind_strength * 0.12 + pv_top;
+	vec2 back_mid = clamp(uv - flow_mid * u_dt / u_world_size,
+			vec2(EDGE), vec2(1.0 - EDGE));
+	vec2 back_top = clamp(uv - flow_top * u_dt / u_world_size,
+			vec2(EDGE), vec2(1.0 - EDGE));
 	float mid = texture(u_prev, back_mid).b;
 	float top = texture(u_prev, back_top).a;
 	vec4 ml = texture(u_prev, clamp(back_mid - tuv.xy, vec2(EDGE), vec2(1.0 - EDGE)));
@@ -135,6 +176,24 @@ void fragment() {
 	top = mix(top, top_avg, clamp(0.24 * u_dt, 0.0, 0.20));
 	float bm = base_mid(uv);
 	float bt = base_top(uv);
+	// 逐层密度微闪（独立相位/幅度，≤±2%/1.5%）。
+	if (u_perturb > 0.001) {
+		vec2 world = uv * u_world_size + u_world_origin;
+		float fm = vnoise(world * (0.70 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.45, -u_perturb_time * 0.35)
+				+ vec2(seed_m * 0.23, 3.1));
+		float ft = vnoise(world * (0.55 * u_perturb_scale)
+				+ vec2(-u_perturb_time * 0.30, u_perturb_time * 0.38)
+				+ vec2(seed_t * 0.19, 7.7));
+		vec2 dq = world * (0.09 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.30, -u_perturb_time * 0.23) * u_perturb_freq;
+		float dm = (fbm2(dq + vec2(seed_m * 0.17, 2.3)) - 0.45) * 2.0;
+		float dt2 = (fbm2(dq * 2.1 + vec2(-seed_t * 0.13, 6.7)) - 0.45) * 2.0;
+		bm = clamp(bm * (1.0 + u_perturb * u_layer_perturb * (0.16 * dm
+				+ 0.070 * (fm - 0.5))), 0.0, 1.0);
+		bt = clamp(bt * (1.0 + u_perturb * u_layer_perturb * (0.13 * dt2
+				+ 0.050 * (ft - 0.5))), 0.0, 1.0);
+	}
 	mid = mix(mid, bm, clamp(u_relax * 0.75 * u_dt, 0.0, 1.0));
 	top = mix(top, bt, clamp(u_relax * 0.55 * u_dt, 0.0, 1.0));
 
@@ -179,9 +238,19 @@ void fragment() {
 	mid = min(mid, bm * (1.0 - 0.42 * u_mid_interact * wake));
 	top = min(top, bt * (1.0 - 0.42 * u_top_interact * wake));
 
+	// 调试通道（T-20261202-003）：R = 近地密度 EMA（0.35s），
+	// G = 近地密度时间差分（×6 居中 0.5），供合成视图 9「时差」使用。
+	float near_now = texture(u_vel_tex, uv).b;
+	float ema_prev = prev.r;
+	float near_diff = near_now - ema_prev;
+	float ema_now = mix(ema_prev, near_now, clamp(u_dt / 0.35, 0.0, 1.0));
 	if (u_seed) {
 		mid = bm;
 		top = bt;
+		ema_now = near_now;
+		near_diff = 0.0;
 	}
-	COLOR = vec4(0.0, 0.0, clamp(mid, 0.0, 1.0), clamp(top, 0.0, 1.0));
+	COLOR = vec4(clamp(ema_now, 0.0, 1.0),
+			clamp(0.5 + near_diff * 6.0, 0.0, 1.0),
+			clamp(mid, 0.0, 1.0), clamp(top, 0.0, 1.0));
 }

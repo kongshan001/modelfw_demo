@@ -5,7 +5,8 @@ render_mode unshaded;
 // 半分辨率雾体在 fog_volume.gdshader 中 raymarch 到 640×360（质量档可调）。
 // 视图模式：0 最终；1 密度+速度；2 仅场景；3 仅雾体；
 //           4 速度场；5 涡量场（curl）；6 物理叠加（密度/速度/涡量）；
-//           7 分层（R=近地、G=中层、B=上层）。
+//           7 分层（R=近地、G=中层、B=上层）；
+//           8 扰动场（随机强迫方向/强度）；9 时差（近地密度时间差分）。
 
 uniform sampler2D u_scene_tex : filter_linear, repeat_disable;
 uniform sampler2D u_fog_rt : filter_linear, repeat_disable;
@@ -16,7 +17,15 @@ uniform float u_time = 0.0;
 uniform int u_view_mode = 0;
 uniform float u_dither = 1.0;
 uniform float u_vmax = 4.0;
+uniform vec2 u_world_origin = vec2(-36.0, -36.0);
 uniform float u_world_size = 72.0;
+// T-20261202-003：扰动场调试视图参数（与 fog_sim.gdshader 同式）。
+uniform float u_perturb = 1.0;
+uniform float u_perturb_scale = 1.0;
+uniform float u_perturb_freq = 1.0;
+uniform float u_gust = 1.0;
+uniform float u_perturb_time = 0.0;
+uniform float u_perturb_seed = 20261202.0;
 
 const float SIM_RES = 256.0;
 
@@ -39,6 +48,69 @@ vec3 final_color(vec3 col, float dither_amt, vec2 frag) {
 
 vec2 decode_vel(vec2 rg) {
 	return (rg - 0.5) * (2.0 * u_vmax);
+}
+
+// 扰动场调试：与 fog_sim.gdshader 的 perturb_force 同式（只用于视图 8）。
+float hash21c(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21c(i);
+	float b = hash21c(i + vec2(1.0, 0.0));
+	float c = hash21c(i + vec2(0.0, 1.0));
+	float d = hash21c(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm2c(vec2 p) {
+	float v = 0.0;
+	float amp = 0.6;
+	for (int i = 0; i < 2; i++) {
+		v += vnoise2(p) * amp;
+		p = p * 2.03 + vec2(11.7, 7.3);
+		amp *= 0.5;
+	}
+	return v;
+}
+
+float hash11c(float p) {
+	return hash21c(vec2(p, 17.31));
+}
+
+vec2 perturb_force_dbg(vec2 world, float t, float seed_off) {
+	float sc = u_perturb_scale;
+	vec2 flow = vec2(t * 0.22, -t * 0.16) * u_perturb_freq;
+	vec2 q = world * (0.075 * sc) + vec2(seed_off * 13.7, seed_off * 7.3) + flow;
+	vec2 wq = q * 0.62 + vec2(1.7, 9.2);
+	vec2 warp = vec2(fbm2c(wq + vec2(t * 0.08, 0.0)),
+			fbm2c(wq + vec2(-t * 0.06, 3.1))) - 0.5;
+	float e = 0.30;
+	vec2 qq = q + warp * 1.35;
+	float p0 = fbm2c(qq);
+	float px = fbm2c(qq + vec2(e, 0.0));
+	float py = fbm2c(qq + vec2(0.0, e));
+	vec2 curl = vec2(py - p0, -(px - p0)) / e;
+	vec2 gq = world * (0.013 * (0.55 + 0.75 * sc))
+			+ vec2(seed_off * 5.3, seed_off * 3.9) * 0.37
+			+ vec2(t * 0.06, -t * 0.045);
+	vec2 gdir = vec2(fbm2c(gq + vec2(2.1, 4.7)), fbm2c(gq + vec2(-7.3, 1.9))) - 0.5;
+	float genv = smoothstep(0.32, 0.86, fbm2c(gq * 1.6 + vec2(t * 0.09, -t * 0.07)
+			+ vec2(9.1, -4.4)));
+	float rate = 0.35 * max(u_perturb_freq, 0.05);
+	float phase = t * rate + seed_off * 7.0;
+	float cellv = floor(phase);
+	float frac = fract(phase);
+	float hp = hash11c(cellv);
+	float hg = hash11c(cellv + 11.7);
+	float pulse = exp(-pow((frac - hp) * 10.0, 2.0)) * (0.35 + 0.65 * step(0.30, hg));
+	genv = max(genv, pulse);
+	return curl * (u_perturb * 1.30) + gdir * (u_gust * genv * 1.90);
 }
 
 // 俯视调试网格（2m 世界格）。
@@ -123,6 +195,30 @@ void fragment() {
 		col += vec3(0.95, 0.40, 0.14) * max(s, 0.0) * 0.55;
 		col += vec3(0.16, 0.34, 0.90) * max(-s, 0.0) * 0.45;
 		col *= 1.0 - debug_grid(UV) * 0.32;
+		out_col = final_color(grade(col), 1.0 / 255.0, frag);
+	} else if (u_view_mode == 8) {
+		// 扰动场：方向/强度来自与仿真同式的随机强迫；密度作为暗背景。
+		vec2 world = UV * u_world_size + u_world_origin;
+		vec2 pf = perturb_force_dbg(world, u_perturb_time, u_perturb_seed * 0.6180339)
+				* u_perturb;
+		float mag = clamp(length(pf) / 0.75, 0.0, 1.0);
+		float angle = atan(pf.y, pf.x);
+		float density = texture(u_fog_tex, UV).b;
+		vec3 col = mix(vec3(0.020, 0.035, 0.045), vec3(0.10, 0.62, 0.70), mag);
+		col += vec3(0.95, 0.62, 0.22) * 0.20 * (0.5 + 0.5 * sin(angle * 2.0
+				+ dot(frag, vec2(0.05, 0.07))));
+		col += vec3(0.10, 0.14, 0.13) * density;
+		col *= 1.0 - debug_grid(UV) * 0.30;
+		out_col = final_color(grade(col), 1.0 / 255.0, frag);
+	} else if (u_view_mode == 9) {
+		// 时差：R=近地密度 EMA（暗背景），G=时间差分（红=增厚、蓝=变薄）。
+		vec4 layer_s = texture(u_layer_tex, UV);
+		float diff = (layer_s.g - 0.5) / 6.0;
+		vec3 col = vec3(0.025, 0.040, 0.045);
+		col += vec3(0.90, 0.32, 0.10) * clamp(diff * 14.0, 0.0, 1.0);
+		col += vec3(0.10, 0.36, 0.92) * clamp(-diff * 14.0, 0.0, 1.0);
+		col += vec3(0.32, 0.42, 0.39) * layer_s.r * 0.12;
+		col *= 1.0 - debug_grid(UV) * 0.25;
 		out_col = final_color(grade(col), 1.0 / 255.0, frag);
 	} else {
 		vec4 fog = texture(u_fog_rt, UV);

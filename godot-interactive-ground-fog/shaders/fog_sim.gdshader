@@ -34,6 +34,13 @@ uniform float u_pile = 1.0;           // 车头/侧缘堆积增益
 uniform float u_wake_floor = 0.42;    // 尾流卷吸亏损上限
 uniform float u_disperse = 1.0;       // 速度驱散（0–2）：车下动态压力亏损 + 尾流强度
 uniform float u_compress = 1.0;       // 边缘压缩带强度（0–2）
+// T-20261202-003 随机扰动（见 TECH §3.6）：时变 curl 噪声 + 空间相干阵风 + 密度微闪。
+uniform float u_perturb = 1.0;         // 扰动强度（0–2）；0 时完全关闭新增强迫
+uniform float u_perturb_scale = 1.0;   // 空间尺度倍率（0.4–2.5）
+uniform float u_perturb_freq = 1.0;    // 时间频率倍率（0–2）
+uniform float u_gust = 1.0;            // 阵风强度（0–2）
+uniform float u_perturb_time = 0.0;    // 扰动时钟（暂停时冻结）
+uniform float u_perturb_seed = 20261202.0;  // 随机种子（相位偏移）
 uniform vec4 u_movers[8];      // xy = uv, z = radius(uv), w = strength
 uniform vec4 u_mover_vel[8];   // xy = world velocity m/s
 uniform int u_mover_count = 0;
@@ -93,6 +100,58 @@ float fbm4(vec2 p) {
 		amp *= 0.5;
 	}
 	return v;
+}
+
+float hash11(float p) {
+	return hash21(vec2(p, 17.31));
+}
+
+// 随机强迫（T-20261202-003）：域扭曲 curl 噪声（多不可约频率、无平铺）
+// + 空间相干阵风（大尺度方向场、慢包络与 hash 定时的偶发脉冲）。
+// 输出为加速度量级（m/s²），与风/旋涡项同一量纲；u_perturb=0 时外部不调用。
+vec2 perturb_force(vec2 world, float t, float seed_off) {
+	float sc = u_perturb_scale;
+	// 两个不可约频率的漂移：避免任何单一循环周期。
+	vec2 flow = vec2(t * 0.22, -t * 0.16) * u_perturb_freq;
+	vec2 q = world * (0.075 * sc) + vec2(seed_off * 13.7, seed_off * 7.3) + flow;
+	// 域扭曲让涡丝在演化中弯曲/分叉，而不是整体平移。
+	vec2 wq = q * 0.62 + vec2(1.7, 9.2);
+	vec2 warp = vec2(fbm2(wq + vec2(t * 0.08, 0.0)),
+			fbm2(wq + vec2(-t * 0.06, 3.1))) - 0.5;
+	float e = 0.30;
+	vec2 qq = q + warp * 1.35;
+	float p0 = fbm2(qq);
+	float px = fbm2(qq + vec2(e, 0.0));
+	float py = fbm2(qq + vec2(0.0, e));
+	vec2 curl = vec2(py - p0, -(px - p0)) / e;
+
+	// 空间相干阵风：方向/强度随时间变化，叠加偶发阵风脉冲（事件间隔由 hash 决定）。
+	vec2 gq = world * (0.013 * (0.55 + 0.75 * sc))
+			+ vec2(seed_off * 5.3, seed_off * 3.9) * 0.37
+			+ vec2(t * 0.06, -t * 0.045);
+	vec2 gdir = vec2(fbm2(gq + vec2(2.1, 4.7)), fbm2(gq + vec2(-7.3, 1.9))) - 0.5;
+	float genv = smoothstep(0.32, 0.86, fbm2(gq * 1.6 + vec2(t * 0.09, -t * 0.07)
+			+ vec2(9.1, -4.4)));
+	float rate = 0.35 * max(u_perturb_freq, 0.05);
+	float phase = t * rate + seed_off * 7.0;
+	float cell = floor(phase);
+	float frac = fract(phase);
+	float hp = hash11(cell);
+	float hg = hash11(cell + 11.7);
+	float pulse = exp(-pow((frac - hp) * 10.0, 2.0)) * (0.35 + 0.65 * step(0.30, hg));
+	genv = max(genv, pulse);
+	return curl * (u_perturb * 1.30) + gdir * (u_gust * genv * 1.90);
+}
+
+// 尾流小尺度湍流：更高频的 curl（只在尾流带内叠加，见 fragment 的 wake_turb）。
+vec2 wake_curl(vec2 world, float t, float seed_off) {
+	vec2 q = world * (0.42 * u_perturb_scale)
+			+ vec2(t * 1.20, -t * 0.95) * u_perturb_freq + seed_off * 0.41;
+	float e = 0.28;
+	float p0 = fbm2(q);
+	float px = fbm2(q + vec2(e, 0.0));
+	float py = fbm2(q + vec2(0.0, e));
+	return vec2(py - p0, -(px - p0)) / e;
 }
 
 vec2 decode_vel(vec2 rg) {
@@ -170,6 +229,11 @@ void fragment() {
 		force += curl * u_turbulence * 0.60;
 	}
 
+	// T-20261202-003 随机强迫：非周期 curl + 空间相干阵风；暂停时扰动时钟冻结。
+	if (u_perturb > 0.001) {
+		force += perturb_force(world, u_perturb_time, u_perturb_seed * 0.6180339);
+	}
+
 	// 车体/机器人：偶极势流动量源（前方滞止、两侧绕流）+ 静止局部排开。
 	// 清薄项只作为“固体排除”边界（见文件末密度封顶），不再直接擦除。
 	float clear = 0.0;
@@ -178,6 +242,8 @@ void fragment() {
 	float compression = 0.0;
 	float vortex_core = 0.0;
 	float vortex_shell = 0.0;
+	float wake_turb = 0.0;
+	float wake_flutter = 0.0;
 	for (int i = 0; i < 8; i++) {
 		if (i >= u_mover_count) {
 			break;
@@ -245,7 +311,19 @@ void fragment() {
 					* smoothstep(-radius * 0.30, radius * 0.30, along)
 					* (1.0 - smoothstep(wlen * 0.70, wlen, along));
 			wake_src = max(wake_src, band * trail_speed * w * (1.00 + 0.55 * u_disperse));
+			// 尾流小尺度湍流强度（在 mover 循环外只算一次 curl，不随 mover 数线性涨成本）。
+			wake_turb = max(wake_turb, band * trail_speed * clamp(mspd / 5.0, 0.0, 1.5));
 		}
+	}
+
+	// 尾流叠加更强小尺度湍流：车后沿 −v 的尾流带里加高频 curl + 密度细碎起伏。
+	if (wake_turb > 0.001 && u_perturb > 0.001) {
+		force += wake_curl(world, u_perturb_time, u_perturb_seed)
+				* (wake_turb * u_perturb * 1.50);
+		vec2 wf = world * (0.95 * u_perturb_scale)
+				+ vec2(u_perturb_time * 1.50, -u_perturb_time * 1.20) * u_perturb_freq
+				+ vec2(u_perturb_seed * 0.73);
+		wake_flutter = wake_turb * u_perturb * 0.28 * (fbm2(wf) - 0.5);
 	}
 
 	// 涡街：交替符号涡量；只注入切向力 + 轻微卷吸，不清薄密度。
@@ -255,7 +333,9 @@ void fragment() {
 		}
 		vec2 d = (uv - u_vortices[i].xy) * u_world_size;
 		float dist = length(d);
-		float radius = max(u_vortices[i].w * u_world_size, 0.05);
+		// 负半径 = 环境随机涡团：切向力保留，直接密度响应削减到 15%。
+		float ambient = step(u_vortices[i].w, 0.0);
+		float radius = max(abs(u_vortices[i].w) * u_world_size, 0.05);
 		float f = 1.0 - smoothstep(0.0, radius, dist);
 		float strength = u_vortices[i].z;
 		vec2 tangent = vec2(-d.y, d.x) / max(dist, 0.001);
@@ -264,12 +344,13 @@ void fragment() {
 		force += (d / max(dist, 0.001)) * abs(strength) * 0.10 * f;
 		// 低压涡核的亚网格密度响应：核心稀薄 + 外环轻微堆积（随 |Γ| 增大），
 		// 让打旋在成片里可读；只封顶/抬底，不逐帧乘性衰减。
+		float dens_scale = 1.0 - 0.85 * ambient;
 		float core = 1.0 - smoothstep(0.0, radius * 0.55, dist);
 		float shell = smoothstep(radius * 0.42, radius * 0.62, dist)
 				* (1.0 - smoothstep(radius * 0.62, radius * 0.95, dist));
-		vortex_core = max(vortex_core, core * clamp(abs(strength) * 0.28, 0.0, 1.0));
-		vortex_shell = max(vortex_shell, shell * clamp(abs(strength) * 0.20, 0.0, 1.0));
-		wake_src = max(wake_src, f * clamp(abs(strength) * 0.35, 0.0, 1.0));
+		vortex_core = max(vortex_core, core * clamp(abs(strength) * 0.28, 0.0, 1.0) * dens_scale);
+		vortex_shell = max(vortex_shell, shell * clamp(abs(strength) * 0.20, 0.0, 1.0) * dens_scale);
+		wake_src = max(wake_src, f * clamp(abs(strength) * 0.35, 0.0, 1.0) * dens_scale);
 	}
 
 	// 鼠标搅动：动量注入 + 轻微混合稀释（保持拖拽可读）。
@@ -287,6 +368,25 @@ void fragment() {
 	vel = clamp(vel, vec2(-VMAX), vec2(VMAX));
 
 	float base = baseline_density(uv);
+	// 密度微闪：两个低频、缓慢演化的噪声（≤±2.3%），是“呼吸”而非高频闪烁。
+	if (u_perturb > 0.001) {
+		float micro = vnoise(world * (0.85 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.55, -u_perturb_time * 0.41)
+				+ vec2(u_perturb_seed * 0.17));
+		float micro2 = vnoise(world * (1.55 * u_perturb_scale)
+				+ vec2(-u_perturb_time * 0.35, u_perturb_time * 0.47)
+				+ vec2(u_perturb_seed * 0.31 + 4.3, 8.1));
+		// 时变随机密度调制（零均值、±~16%）：直接调制基准场；
+		// 固体排除/尾流下限都以调制后的 base 为基准，T-002 保留率不被随机源改变。
+		vec2 dq = world * (0.11 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.30, -u_perturb_time * 0.23) * u_perturb_freq
+				+ u_perturb_seed * 0.53;
+		// fbm2 的均值约 0.45：先去均值再放大，得到近似零均值、±0.8 的调制。
+		float dsrc = (fbm2(dq + vec2(3.7, -6.1)) - 0.45) * 2.0
+				+ (fbm2(dq * 2.3 + vec2(-8.3, 4.9)) - 0.45) * 1.0;
+		base = clamp(base * (1.0 + u_perturb * (0.22 * dsrc
+				+ 0.060 * (micro - 0.5) + 0.030 * (micro2 - 0.5))), 0.0, 1.0);
+	}
 	// 连续性修正：辐散变薄、辐合增厚（用上一帧邻域速度的中心差分）。
 	vec2 v_l = decode_vel(s_l.rg);
 	vec2 v_r = decode_vel(s_r.rg);
@@ -304,6 +404,8 @@ void fragment() {
 	// 基准噪声回弹：平滑填回，不突变；尾流内抑制更强（湍流卷吸让亏损保持更久）。
 	float relax_local = u_relax * (1.0 - 0.42 * clamp(wake, 0.0, 1.0));
 	density = mix(density, base, clamp(relax_local * u_dt, 0.0, 1.0));
+	// 尾流密度细碎起伏（亚网格湍流；在封顶之前，避免突破固体排除/尾流下限）。
+	density *= 1.0 + wake_flutter;
 
 	// 固体排除边界 + 速度相关动态压力：静止车下保留 ~38–40%，
 	// 2/5/8 m/s 依次降到 ~35/19/14%（目标 35–45 / 25–35 / 10–20%）。

@@ -1,6 +1,6 @@
 extends SceneTree
 
-# 无头验收：项目/视口/着色器编译、21 个参数范围与接线、三层 RT、质量档、
+# 无头验收：项目/视口/着色器编译、28 个参数范围与接线、三层 RT、随机扰动、质量档、
 # 交互遮罩衰减、旋涡生命周期、回弹参考模型、车辆打包、暂停/重置、相机/视图、HUD。
 # 末行必须为 GROUND_FOG_SMOKE_OK。
 # 用法：godot --headless --path godot-interactive-ground-fog -s tools/smoke_ground_fog.gd
@@ -94,11 +94,19 @@ func _run() -> void:
 	# T-20261202-002 速度驱散 / 压缩带 / 分层。
 	for token in ["u_disperse", "u_compress", "pressure", "compression"]:
 		_check(sim_shader.code.contains(token), "sim shader missing dispersion token " + token)
+	# T-20261202-003 随机扰动。
+	for token in ["u_perturb", "u_perturb_scale", "u_perturb_freq", "u_gust",
+			"u_perturb_time", "u_perturb_seed", "perturb_force", "wake_flutter",
+			"wake_curl", "hash11"]:
+		_check(sim_shader.code.contains(token), "sim shader missing perturb token " + token)
 	var layer_shader := load("res://shaders/fog_layer_sim.gdshader") as Shader
 	_check(layer_shader != null, "cannot load layer sim shader")
 	for token in ["u_prev", "u_vel_tex", "u_mid_density", "u_top_density",
 			"u_mid_interact", "u_top_interact", "u_layer_noise"]:
 		_check(layer_shader.code.contains(token), "layer shader missing " + token)
+	for token in ["u_perturb", "u_perturb_time", "u_perturb_seed", "u_layer_perturb",
+			"perturb_vel", "near_diff"]:
+		_check(layer_shader.code.contains(token), "layer shader missing perturb token " + token)
 	var vol_shader := load("res://shaders/fog_volume.gdshader") as Shader
 	_check(vol_shader.code.contains("u_steps"), "volume shader missing step count")
 	_check(vol_shader.code.contains("smoothstep"), "volume shader missing height profile")
@@ -107,8 +115,13 @@ func _run() -> void:
 	_check(vol_shader.code.contains("bayer4"), "volume shader missing stable Bayer dither")
 	for token in ["u_layer_tex", "u_layer_mid_h", "u_layer_top_h", "w_mid", "w_top"]:
 		_check(vol_shader.code.contains(token), "volume shader missing layer token " + token)
+	for token in ["u_perturb", "u_perturb_time", "u_perturb_seed", "u_perturb_scale"]:
+		_check(vol_shader.code.contains(token), "volume shader missing perturb token " + token)
 	var composite_shader := load("res://shaders/ground_fog_composite.gdshader") as Shader
 	_check(composite_shader.code.contains("u_layer_tex"), "composite missing layer debug tex")
+	for token in ["u_view_mode == 8", "u_view_mode == 9", "perturb_force_dbg",
+			"u_perturb_time", "u_perturb_seed"]:
+		_check(composite_shader.code.contains(token), "composite missing perturb token " + token)
 
 	# 参数默认值与范围夹取。
 	var params: Dictionary = _scene.get_params()
@@ -116,7 +129,9 @@ func _run() -> void:
 			"extinction", "detail", "fog_color",
 			"momentum", "street_gain", "strouhal", "turbulence", "refill",
 			"disperse", "compress", "layer_mid_h", "layer_top_h",
-			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise"]:
+			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise",
+			"perturb", "perturb_scale", "perturb_freq", "gust",
+			"inject_rate", "inject_life", "layer_perturb", "perturb_seed"]:
 		_check(params.has(key), "missing param " + key)
 	_scene.set_param("height", 99.0)
 	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
@@ -204,6 +219,49 @@ func _run() -> void:
 			"layer_top_density should reach FogSim")
 	_check(_near(float(fog_sim.layer_interact), 1.0), "layer_interact should reach FogSim")
 	_check(_near(float(fog_sim.layer_noise), 1.0), "layer_noise should reach FogSim")
+	# T-20261202-003 随机扰动参数范围与接线。
+	_scene.set_param("perturb", 99.0)
+	_check(_near(float(_scene.get_params()["perturb"]), 2.0), "perturb should clamp to 2.0")
+	_scene.set_param("perturb_scale", 0.0)
+	_check(_near(float(_scene.get_params()["perturb_scale"]), 0.4),
+			"perturb_scale should clamp to 0.4")
+	_scene.set_param("perturb_freq", -1.0)
+	_check(_near(float(_scene.get_params()["perturb_freq"]), 0.0),
+			"perturb_freq should clamp to 0.0")
+	_scene.set_param("gust", 9.0)
+	_check(_near(float(_scene.get_params()["gust"]), 2.0), "gust should clamp to 2.0")
+	_scene.set_param("inject_rate", 9.0)
+	_check(_near(float(_scene.get_params()["inject_rate"]), 1.5),
+			"inject_rate should clamp to 1.5")
+	_scene.set_param("inject_life", 0.0)
+	_check(_near(float(_scene.get_params()["inject_life"]), 1.0),
+			"inject_life should clamp to 1.0")
+	_scene.set_param("layer_perturb", 9.0)
+	_check(_near(float(_scene.get_params()["layer_perturb"]), 1.5),
+			"layer_perturb should clamp to 1.5")
+	_scene.set_param("perturb_seed", 12345)
+	_check(int(_scene.get_params()["perturb_seed"]) == 12345,
+			"perturb_seed should reach params")
+	_scene.set_param("perturb", 1.0)
+	_scene.set_param("perturb_scale", 1.0)
+	_scene.set_param("perturb_freq", 1.0)
+	_scene.set_param("gust", 1.0)
+	_scene.set_param("inject_rate", 0.55)
+	_scene.set_param("inject_life", 3.5)
+	_scene.set_param("layer_perturb", 1.0)
+	_scene.set_param("perturb_seed", 20261202)
+	_check(_near(float(fog_sim.perturb), 1.0), "perturb should reach FogSim")
+	_check(_near(float(fog_sim.perturb_scale), 1.0), "perturb_scale should reach FogSim")
+	_check(_near(float(fog_sim.perturb_freq), 1.0), "perturb_freq should reach FogSim")
+	_check(_near(float(fog_sim.gust), 1.0), "gust should reach FogSim")
+	_check(_near(float(fog_sim.inject_rate), 0.55), "inject_rate should reach FogSim")
+	_check(_near(float(fog_sim.inject_life), 3.5), "inject_life should reach FogSim")
+	_check(_near(float(fog_sim.layer_perturb), 1.0), "layer_perturb should reach FogSim")
+	_check(int(fog_sim.perturb_seed) == 20261202, "perturb_seed should reach FogSim")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_perturb")), 1.0),
+			"perturb should reach volume uniform")
+	_check(_near(float(_scene.composite_material.get_shader_parameter("u_perturb")), 1.0),
+			"perturb should reach composite debug uniform")
 	_check(_near(float(_scene.fog_material.get_shader_parameter("u_layer_mid_h")), 1.9),
 			"layer_mid_h should reach volume uniform")
 	_check(_near(float(_scene.fog_material.get_shader_parameter("u_layer_top_h")), 3.5),
@@ -310,14 +368,45 @@ func _run() -> void:
 	_check(int(fs["mover_count"]) == 5, "expected 5 movers, got %d" % int(fs["mover_count"]))
 	_check(_scene.get_bots().size() == 4, "expected 4 bots")
 
+	# 随机扰动时钟 / 暂停 / 种子 / 环境涡团（T-20261202-003）。
+	fog_sim.perturb_paused = false
+	fog_sim.set_param("perturb", 1.0)
+	var pt0 := float(fog_sim.perturb_time)
+	for i in 12:
+		await process_frame
+	_check(float(fog_sim.perturb_time) > pt0 + 0.05, "perturb clock should advance")
+	fog_sim.perturb_paused = true
+	var pt1 := float(fog_sim.perturb_time)
+	for i in 12:
+		await process_frame
+	_check(absf(float(fog_sim.perturb_time) - pt1) < 0.01, "paused perturb clock should freeze")
+	fog_sim.perturb_paused = false
+	_scene.reroll_perturb_seed()
+	_check(int(_scene.get_params()["perturb_seed"]) != 20261202,
+			"reroll should change the perturb seed")
+	_scene.set_param("perturb_seed", 20261202)
+	fog_sim.set_param("inject_rate", 1.5)
+	fog_sim.reset_fog()
+	for i in 70:
+		fog_sim.step(1.0 / 60.0, [])
+		await process_frame
+	_check(int(fog_sim.get_state()["ambient_spawned"]) >= 1,
+			"ambient vortex should be injected at high rate")
+	_check(int(fog_sim.get_state()["ambient_vortices"]) >= 1,
+			"ambient vortex should be alive")
+	fog_sim.set_param("inject_rate", 0.55)
+	fog_sim.reset_fog()
+	_check(int(fog_sim.get_state()["ambient_spawned"]) == 0,
+			"reset should clear the ambient injection counter")
+
 	# 质量档：RT 分辨率 / 步数 / 仿真频率。
 	_scene.set_quality(0)
 	_check(_scene.fog_viewport.size == Vector2i(480, 270), "low quality fog RT should be 480x270")
 	_check(int(_scene.get_render_state()["steps"]) == 12, "low quality steps should be 12")
 	_check(_near(float(fog_sim.update_hz), 30.0), "low quality sim should run at 30 Hz")
 	_scene.set_quality(2)
-	_check(_scene.fog_viewport.size == Vector2i(720, 405), "high quality fog RT should be 720x405")
-	_check(int(_scene.get_render_state()["steps"]) == 28, "high quality steps should be 28")
+	_check(_scene.fog_viewport.size == Vector2i(688, 387), "high quality fog RT should be 688x387")
+	_check(int(_scene.get_render_state()["steps"]) == 24, "high quality steps should be 24")
 	_check(_near(float(fog_sim.update_hz), 60.0), "high quality sim should run at 60 Hz")
 	_scene.set_quality(1)
 	_check(_scene.fog_viewport.size == Vector2i(640, 360), "medium quality fog RT should be 640x360")
@@ -354,14 +443,18 @@ func _run() -> void:
 	# 视图模式与 HUD 接线。
 	_check(int(_scene.cycle_view_mode()) == 1, "view mode should cycle to density field")
 	_scene.set_view_mode(99)
-	_check(int(_scene.view_mode) == 7, "view mode should clamp to layer debug (7)")
+	_check(int(_scene.view_mode) == 9, "view mode should clamp to time-diff debug (9)")
 	_scene.set_view_mode(0)
 	for key in ["height", "density", "extinction", "noise_scale", "detail",
 			"interact_radius", "recovery", "wind",
 			"momentum", "street_gain", "strouhal", "turbulence", "refill",
 			"disperse", "compress", "layer_mid_h", "layer_top_h",
-			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise"]:
+			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise",
+			"perturb", "perturb_scale", "perturb_freq", "gust",
+			"inject_rate", "inject_life", "layer_perturb"]:
 		_check(hud._sliders.has(key), "hud missing slider " + key)
+	_check(hud._seed_button != null and hud._perturb_button != null,
+			"hud missing perturb seed/pause buttons")
 	_check(hud._quality_option.get_item_count() == 3, "quality option should have 3 items")
 	_check(hud._view_button != null and hud._pause_button != null and hud._reset_button != null,
 			"hud buttons missing")

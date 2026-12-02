@@ -46,6 +46,12 @@ uniform float u_detail_amount = 0.30;
 uniform float u_noise_scale = 0.9;
 uniform vec2 u_wind = vec2(0.62, 0.18);
 uniform float u_time = 0.0;
+// T-20261202-003：体积细节随机扰动（时变域漂移 + 密度微闪，见 TECH §3.6）。
+uniform float u_perturb = 1.0;
+uniform float u_perturb_scale = 1.0;
+uniform float u_perturb_freq = 1.0;
+uniform float u_perturb_time = 0.0;
+uniform float u_perturb_seed = 20261202.0;
 uniform vec2 u_resolution = vec2(640.0, 360.0);
 uniform float u_enabled = 1.0;
 
@@ -68,9 +74,10 @@ float vnoise(vec2 p) {
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
-float detail_noise(vec3 p) {
+// 时变细节：twist/drift 每像素在 raymarch 前算一次（避免每步 2 次 sin/cos）。
+float detail_noise(vec3 p, vec2 twist, vec2 drift) {
 	vec2 q = p.xz * u_noise_scale * 0.45 + vec2(p.y * 1.15);
-	q += u_wind * u_time * 0.045;
+	q += u_wind * u_time * 0.045 + twist + drift;
 	float n = 0.0;
 	float amp = 0.55;
 	if (u_detail >= 1) {
@@ -148,6 +155,24 @@ void fragment() {
 				lamp_add += u_lamp_color * glow * u_lamp_strength;
 			}
 
+			// 体积级大尺度密度扰动（T-20261202-003）：~13m 团块，每像素一次；
+			// 与近地密度场同世界坐标，慢速演化，中/上层幅度 ×0.6。
+			float vol_mod = 1.0;
+			vec2 detail_twist = vec2(0.0);
+			vec2 detail_drift = vec2(0.0);
+			if (u_perturb > 0.001) {
+				float pt = u_perturb_time;
+				vec2 vq = lamp_mid.xz * (0.075 * u_perturb_scale)
+						+ vec2(pt * 0.55, -pt * 0.42) * u_perturb_freq
+						+ vec2(u_perturb_seed * 0.37);
+				vol_mod = 1.0 + u_perturb * 0.30 * (vnoise(vq) - 0.5) * 2.0;
+				detail_twist = vec2(sin(pt * 1.20 + lamp_mid.z * 0.15
+						+ u_perturb_seed * 0.11),
+						cos(pt * 0.95 + lamp_mid.x * 0.13
+						+ u_perturb_seed * 0.17)) * (0.90 * u_perturb_scale);
+				detail_drift = vec2(pt * 0.55, -pt * 0.42) * u_perturb_freq;
+			}
+
 			for (int i = 0; i < 48; i++) {
 				if (i >= steps || transmittance < 0.012) {
 					break;
@@ -162,11 +187,13 @@ void fragment() {
 				vec2 suv = (p.xz - u_world_origin) / u_world_size;
 				vec2 warp = vec2(0.0);
 				float dn = 0.0;
-				if (u_detail > 0) {
-					dn = detail_noise(p);
-					float dn2 = vnoise(p.xz * u_noise_scale * 0.72
-							+ vec2(p.y * 1.35) + vec2(-3.7, 5.1));
-					warp = (vec2(dn, dn2) - 0.5) * 0.012;
+				if (u_detail > 0 || u_perturb > 0.001) {
+					dn = detail_noise(p, detail_twist, detail_drift);
+					if (u_detail > 0) {
+						float dn2 = vnoise(p.xz * u_noise_scale * 0.72
+								+ vec2(p.y * 1.35) + vec2(-3.7, 5.1));
+						warp = (vec2(dn, dn2) - 0.5) * 0.012;
+					}
 				}
 				float near_d = texture(u_fog_tex,
 						clamp(suv + warp, vec2(0.0015), vec2(0.9985))).b;
@@ -190,7 +217,12 @@ void fragment() {
 					float detail_amt = u_detail_amount * (1.0 - 0.35 * w_top);
 					density *= mix(1.0, clamp(0.35 + 1.30 * dn, 0.0, 1.7), detail_amt);
 				}
+				// 随机密度微闪：近地强、上层弱（≤±5%/3%），随扰动时间缓慢起伏。
+				if (u_perturb > 0.001) {
+					density *= 1.0 + u_perturb * mix(0.32, 0.20, w_mid) * (dn - 0.5);
+				}
 				density = clamp(density * profile, 0.0, 1.6);
+				density *= mix(vol_mod, 1.0 + (vol_mod - 1.0) * 0.6, w_mid);
 
 				vec3 fog_col = mix(u_color_low, u_color_high, h) + vec3(u_color_lift);
 				// 层间微 tonal 分离：中层略沉、上层略亮（±4%/2.5%，软过渡，不改变整体雾色）。
