@@ -9,11 +9,13 @@ Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻（T-012 首版�
 
 ## 效果展示
 
+> **T-20261202-006 终审（2026-12-02）**：当前扰动版成片 **3.1/10，P0 未过**（雾/地明度未分离、25% 缩略图不可读、成片含调试视图）。以下媒体保留为**技术演示**；视觉重构 brief：[`docs/art-review/扰动版终审与重构brief.md`](docs/art-review/扰动版终审与重构brief.md)。
+
 ![3/4 高角度：随机扰动下的高调雾幕与缓慢呼吸](docs/screenshots_perturb_after/01_open_34.png)
 ![俯视 5 m/s：长尾流 + 交替涡街 + 随机密度团块](docs/screenshots_perturb_after/05_wake5_topdown.png)
 ![扰动场调试：随机强迫方向/强度 + 密度暗背景](docs/screenshots_perturb_after/10_perturb_field.png)
 
-10 秒随机扰动演示（3/4 静止呼吸 → 俯视 5 m/s 尾流湍流 → 低机位 5 m/s → 俯视 7 m/s + 扰动场）：
+10 秒随机扰动演示（3/4 静止呼吸 → 俯视 5 m/s 尾流湍流 → 低机位 5 m/s → 俯视 7 m/s + 扰动场调试；最后一段为调试视图，不是成片）：
 
 ![10s 随机扰动演示](docs/ground_fog_perturb_10s.gif)
 
