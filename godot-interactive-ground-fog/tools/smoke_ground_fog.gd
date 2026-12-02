@@ -1,7 +1,7 @@
 extends SceneTree
 
-# 无头验收：项目/视口/着色器编译、6 个参数范围、质量档、交互遮罩衰减、
-# 旋涡生命周期、回弹参考模型、车辆打包、暂停/重置、相机/视图、HUD 接线。
+# 无头验收：项目/视口/着色器编译、21 个参数范围与接线、三层 RT、质量档、
+# 交互遮罩衰减、旋涡生命周期、回弹参考模型、车辆打包、暂停/重置、相机/视图、HUD。
 # 末行必须为 GROUND_FOG_SMOKE_OK。
 # 用法：godot --headless --path godot-interactive-ground-fog -s tools/smoke_ground_fog.gd
 
@@ -56,6 +56,9 @@ func _run() -> void:
 	_check(_scene.fog_viewport.use_hdr_2d, "fog RT must use HDR 2D for precise alpha (T)")
 	_check(fog_sim._sim_a.use_hdr_2d and fog_sim._sim_b.use_hdr_2d,
 			"sim ping-pong RTs must use HDR 2D for the wake-memory alpha")
+	_check(fog_sim._layer_a.use_hdr_2d and fog_sim._layer_b.use_hdr_2d,
+			"layer ping-pong RTs must use HDR 2D for mid/top densities")
+	_check(fog_sim.get_layer_texture() != null, "layer texture missing")
 	_check(_scene.composite_material != null, "composite material missing")
 	_check(_scene.fog_material != null, "fog volume material missing")
 	_check(_scene.composite_material.get_shader_parameter("u_fog_rt") != null,
@@ -88,18 +91,32 @@ func _run() -> void:
 	_check(not sim_shader.code.contains("keep = 1.0 - 0.72 * clear_n")
 			or sim_shader.code.contains("min(density, base * keep)"),
 			"solid exclusion should cap density, not write a clearing target")
+	# T-20261202-002 速度驱散 / 压缩带 / 分层。
+	for token in ["u_disperse", "u_compress", "pressure", "compression"]:
+		_check(sim_shader.code.contains(token), "sim shader missing dispersion token " + token)
+	var layer_shader := load("res://shaders/fog_layer_sim.gdshader") as Shader
+	_check(layer_shader != null, "cannot load layer sim shader")
+	for token in ["u_prev", "u_vel_tex", "u_mid_density", "u_top_density",
+			"u_mid_interact", "u_top_interact", "u_layer_noise"]:
+		_check(layer_shader.code.contains(token), "layer shader missing " + token)
 	var vol_shader := load("res://shaders/fog_volume.gdshader") as Shader
 	_check(vol_shader.code.contains("u_steps"), "volume shader missing step count")
 	_check(vol_shader.code.contains("smoothstep"), "volume shader missing height profile")
 	_check(vol_shader.code.contains("exp(-sigma"), "volume shader missing Beer-Lambert")
 	_check(vol_shader.code.contains("u_extinction"), "volume shader missing u_extinction")
 	_check(vol_shader.code.contains("bayer4"), "volume shader missing stable Bayer dither")
+	for token in ["u_layer_tex", "u_layer_mid_h", "u_layer_top_h", "w_mid", "w_top"]:
+		_check(vol_shader.code.contains(token), "volume shader missing layer token " + token)
+	var composite_shader := load("res://shaders/ground_fog_composite.gdshader") as Shader
+	_check(composite_shader.code.contains("u_layer_tex"), "composite missing layer debug tex")
 
 	# 参数默认值与范围夹取。
 	var params: Dictionary = _scene.get_params()
 	for key in ["height", "density", "noise_scale", "interact_radius", "recovery", "wind",
 			"extinction", "detail", "fog_color",
-			"momentum", "street_gain", "strouhal", "turbulence", "refill"]:
+			"momentum", "street_gain", "strouhal", "turbulence", "refill",
+			"disperse", "compress", "layer_mid_h", "layer_top_h",
+			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise"]:
 		_check(params.has(key), "missing param " + key)
 	_scene.set_param("height", 99.0)
 	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
@@ -146,6 +163,51 @@ func _run() -> void:
 	_check(_near(float(fog_sim.strouhal), 0.35), "strouhal should reach FogSim")
 	_check(_near(float(fog_sim.turbulence), 0.45), "turbulence should reach FogSim")
 	_check(_near(float(fog_sim.refill), 0.45), "refill should reach FogSim")
+	# T-20261202-002 分层 / 驱散参数范围与接线。
+	_scene.set_param("disperse", 9.0)
+	_check(_near(float(_scene.get_params()["disperse"]), 2.0), "disperse should clamp to 2.0")
+	_scene.set_param("compress", -1.0)
+	_check(_near(float(_scene.get_params()["compress"]), 0.0), "compress should clamp to 0.0")
+	_scene.set_param("layer_mid_h", 4.0)
+	_check(_near(float(_scene.get_params()["layer_mid_h"]), 3.2),
+			"layer_mid_h should clamp to 3.2")
+	_scene.set_param("layer_top_h", 0.1)
+	_check(float(_scene.get_params()["layer_top_h"]) >= 2.0,
+			"layer_top_h should stay above layer_mid_h + 0.4")
+	_scene.set_param("layer_mid_density", 9.0)
+	_check(_near(float(_scene.get_params()["layer_mid_density"]), 1.0),
+			"layer_mid_density should clamp to 1.0")
+	_scene.set_param("layer_top_density", 9.0)
+	_check(_near(float(_scene.get_params()["layer_top_density"]), 0.42),
+			"layer_top_density should clamp to 0.42")
+	_scene.set_param("layer_interact", 9.0)
+	_check(_near(float(_scene.get_params()["layer_interact"]), 1.2),
+			"layer_interact should clamp to 1.2")
+	_scene.set_param("layer_noise", 0.0)
+	_check(_near(float(_scene.get_params()["layer_noise"]), 0.4),
+			"layer_noise should clamp to 0.4")
+	_scene.set_param("disperse", 1.0)
+	_scene.set_param("compress", 1.0)
+	_scene.set_param("layer_mid_h", 1.9)
+	_scene.set_param("layer_top_h", 3.5)
+	_scene.set_param("layer_mid_density", 0.70)
+	_scene.set_param("layer_top_density", 0.28)
+	_scene.set_param("layer_interact", 1.0)
+	_scene.set_param("layer_noise", 1.0)
+	_check(_near(float(fog_sim.disperse), 1.0), "disperse should reach FogSim")
+	_check(_near(float(fog_sim.compress), 1.0), "compress should reach FogSim")
+	_check(_near(float(fog_sim.layer_mid_h), 1.9), "layer_mid_h should reach FogSim")
+	_check(_near(float(fog_sim.layer_top_h), 3.5), "layer_top_h should reach FogSim")
+	_check(_near(float(fog_sim.layer_mid_density), 0.70),
+			"layer_mid_density should reach FogSim")
+	_check(_near(float(fog_sim.layer_top_density), 0.28),
+			"layer_top_density should reach FogSim")
+	_check(_near(float(fog_sim.layer_interact), 1.0), "layer_interact should reach FogSim")
+	_check(_near(float(fog_sim.layer_noise), 1.0), "layer_noise should reach FogSim")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_layer_mid_h")), 1.9),
+			"layer_mid_h should reach volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_layer_top_h")), 3.5),
+			"layer_top_h should reach volume uniform")
 
 	_scene.set_param("height", 3.1)
 	_scene.set_param("density", 1.05)
@@ -255,7 +317,7 @@ func _run() -> void:
 	_check(_near(float(fog_sim.update_hz), 30.0), "low quality sim should run at 30 Hz")
 	_scene.set_quality(2)
 	_check(_scene.fog_viewport.size == Vector2i(720, 405), "high quality fog RT should be 720x405")
-	_check(int(_scene.get_render_state()["steps"]) == 32, "high quality steps should be 32")
+	_check(int(_scene.get_render_state()["steps"]) == 28, "high quality steps should be 28")
 	_check(_near(float(fog_sim.update_hz), 60.0), "high quality sim should run at 60 Hz")
 	_scene.set_quality(1)
 	_check(_scene.fog_viewport.size == Vector2i(640, 360), "medium quality fog RT should be 640x360")
@@ -292,11 +354,13 @@ func _run() -> void:
 	# 视图模式与 HUD 接线。
 	_check(int(_scene.cycle_view_mode()) == 1, "view mode should cycle to density field")
 	_scene.set_view_mode(99)
-	_check(int(_scene.view_mode) == 6, "view mode should clamp to physics overlay (6)")
+	_check(int(_scene.view_mode) == 7, "view mode should clamp to layer debug (7)")
 	_scene.set_view_mode(0)
 	for key in ["height", "density", "extinction", "noise_scale", "detail",
 			"interact_radius", "recovery", "wind",
-			"momentum", "street_gain", "strouhal", "turbulence", "refill"]:
+			"momentum", "street_gain", "strouhal", "turbulence", "refill",
+			"disperse", "compress", "layer_mid_h", "layer_top_h",
+			"layer_mid_density", "layer_top_density", "layer_interact", "layer_noise"]:
 		_check(hud._sliders.has(key), "hud missing slider " + key)
 	_check(hud._quality_option.get_item_count() == 3, "quality option should have 3 items")
 	_check(hud._view_button != null and hud._pause_button != null and hud._reset_button != null,

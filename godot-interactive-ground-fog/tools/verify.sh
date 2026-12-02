@@ -39,6 +39,9 @@ godot --path . --resolution 1280x720 -s tools/probe_interaction.gd
 echo "== GPU physics probe (wake / vortices / recovery, 2/5/8 m/s) =="
 godot --path . --resolution 1280x720 -s tools/probe_physics.gd
 
+echo "== GPU layer probe (retention / 3 layers / 4 zones) =="
+godot --path . --resolution 1280x720 -s tools/probe_layers.gd
+
 echo "== performance probe =="
 godot --path . --resolution 1280x720 -s tools/probe_ground_fog.gd
 
@@ -61,14 +64,28 @@ if [ "$PSHOTS" -lt 8 ]; then
 fi
 echo "physics screenshots: $PSHOTS (before: $(find docs/screenshots_physics_before -name '*.png' | wc -l | tr -d ' '))"
 
+echo "== layer before/after screenshots (same camera poses) =="
+FOG_SHOT_DIR=res://docs/screenshots_layers_after \
+  godot --path . --resolution 1280x720 -s tools/screenshot_layers.gd
+LSHOTS=$(find docs/screenshots_layers_after -name '*.png' | wc -l | tr -d ' ')
+if [ "$LSHOTS" -lt 10 ]; then
+  echo "expected >=10 layer screenshots, got $LSHOTS" >&2
+  exit 1
+fi
+echo "layer screenshots: $LSHOTS (before: $(find docs/screenshots_layers_before -name '*.png' | wc -l | tr -d ' '))"
+
 echo "== media =="
 test -s docs/ground_fog_10s.mp4
 test -s docs/ground_fog_10s.gif
 test -s docs/ground_fog_physics_10s.mp4
 test -s docs/ground_fog_physics_10s.gif
+test -s docs/ground_fog_layers_10s.mp4
+test -s docs/ground_fog_layers_10s.gif
 MP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.mp4)
 GIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_10s.gif)
 PMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.mp4)
 PGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_physics_10s.gif)
-echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s shots=$SHOTS"
+LMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_layers_10s.mp4)
+LGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_layers_10s.gif)
+echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s layers_mp4=${LMP4_DUR}s layers_gif=${LGIF_DUR}s shots=$SHOTS"
 echo "GROUND_FOG_VERIFY_OK"

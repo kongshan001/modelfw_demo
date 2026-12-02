@@ -32,10 +32,12 @@ uniform float u_diffuse = 0.45;       // 扩散回填（0–1.5 /s）
 uniform float u_continuity = 0.60;    // 连续性修正增益
 uniform float u_pile = 1.0;           // 车头/侧缘堆积增益
 uniform float u_wake_floor = 0.42;    // 尾流卷吸亏损上限
+uniform float u_disperse = 1.0;       // 速度驱散（0–2）：车下动态压力亏损 + 尾流强度
+uniform float u_compress = 1.0;       // 边缘压缩带强度（0–2）
 uniform vec4 u_movers[8];      // xy = uv, z = radius(uv), w = strength
 uniform vec4 u_mover_vel[8];   // xy = world velocity m/s
 uniform int u_mover_count = 0;
-uniform vec4 u_vortices[16];   // xy = uv, z = signed strength, w = radius(uv)
+uniform vec4 u_vortices[18];   // xy = uv, z = signed strength, w = radius(uv)
 uniform int u_vortex_count = 0;
 uniform vec4 u_mouse = vec4(0.5, 0.5, 0.0, 0.0);  // xy = uv, z = strength, w = radius(uv)
 uniform vec2 u_mouse_vel = vec2(0.0);
@@ -172,6 +174,8 @@ void fragment() {
 	// 清薄项只作为“固体排除”边界（见文件末密度封顶），不再直接擦除。
 	float clear = 0.0;
 	float rim = 0.0;
+	float pressure = 0.0;
+	float compression = 0.0;
 	float vortex_core = 0.0;
 	float vortex_shell = 0.0;
 	for (int i = 0; i < 8; i++) {
@@ -196,11 +200,18 @@ void fragment() {
 			vec2 dip = flow * (radius * radius)
 					* (un * r2s - 2.0 * dot(d, un) * d) / (r2s * r2s);
 			vec2 target = clamp(flow + dip, vec2(-VMAX * 0.85), vec2(VMAX * 0.85));
-			float mask = 1.0 - smoothstep(radius * 0.85, radius * 1.5, dist);
-			float kappa = u_momentum * w * mix(1.1, 3.2, moving);
+			// T-20261202-002：近场作用半径 1.5R→1.9R、移动松弛 3.2→4.2/s，
+			// 让高速车辆前方的排开/绕流更强、更宽。
+			float mask = 1.0 - smoothstep(radius * 0.85, radius * 1.9, dist);
+			float kappa = u_momentum * w * mix(1.1, 4.2, moving);
 			force += (target - vel) * mask * kappa;
 			// 车体拖曳：沿速度的弱动量射流（与偶极子分工，不重复计算）。
 			force += mv * u_drag * 0.02 * f_body * w;
+			// 动态压力：速度越快，车下/紧邻车体的驻点区越稀薄（10–20% 保留）。
+			// 线性速度系数 U/8 是探针调参结果：2/5/8 m/s → 保留 ~33/24/15%。
+			float speed01 = clamp(mspd / 8.0, 0.0, 1.0);
+			float press_mask = 1.0 - smoothstep(radius * 0.98, radius * 1.32, dist);
+			pressure = max(pressure, press_mask * w * speed01);
 		}
 		// 静止物体：弱径向排开，只影响局部。
 		force += dir * u_push * 0.20 * f_body * w * (1.0 - moving);
@@ -209,29 +220,36 @@ void fragment() {
 		vec2 trail_uv = u_movers[i].xy - mv * (0.12 / u_world_size);
 		vec2 dt2 = (uv - trail_uv) * u_world_size;
 		float ft = 1.0 - smoothstep(0.0, radius * 0.82, length(dt2));
-		float trail_speed = clamp(mspd / 7.0, 0.0, 1.0);
+		float trail_speed = clamp(mspd / 5.0, 0.0, 1.0);
 		float front = clamp(dot(-dir, mv / max(mspd, 0.001)) * 0.5 + 0.5, 0.0, 1.0);
 		float ring = smoothstep(0.16, 0.42, f_body) * (1.0 - smoothstep(0.42, 0.80, f_body));
 		rim += ring * w * (0.4 + 0.6 * front) * (0.35 + 0.65 * moving);
+		// 边缘压缩带：车体排开的雾在 0.96–1.85R 外缘形成高于环境的压缩环
+		// （近似把核心亏损的一部分重新分配到边缘，见 TECH §3.5.4）。
+		float q = dist / max(radius, 0.001);
+		float comp_ring = smoothstep(0.96, 1.14, q) * (1.0 - smoothstep(1.30, 1.85, q));
+		compression = max(compression, comp_ring * w * (0.45 + 0.55 * moving)
+				* (0.55 + 0.45 * front));
 		// 卷吸年龄只由移动尾流写入；静止车辆不写。
 		wake_src = max(wake_src, ft * trail_speed * w * 1.00);
 		// 尾流带：沿 −速度方向写入一条速度相关长度的卷吸亏损带
-		// （τ_wake ≈ 1.6·U，2/5/8 m/s → 3.2/8.0/12.8m），让快速车辆留下更长的稀薄尾流。
+		// （τ_wake ≈ 1.8·U，2/5/8 m/s → 3.6/9.0/14.4m），让快速车辆留下更长的稀薄尾流。
+		// 强度随速度驱散档位略增，配合更深的速度相关尾流下限。
 		if (mspd > 0.4) {
 			vec2 side_dir = vec2(-un.y, un.x);
 			vec2 rel = (uv - u_movers[i].xy) * u_world_size;
 			float along = -dot(rel, un);
 			float lateral = abs(dot(rel, side_dir));
-			float wlen = clamp(mspd * 1.6, 2.5, 16.0);
+			float wlen = clamp(mspd * 1.8, 2.5, 16.0);
 			float band = (1.0 - smoothstep(radius * 0.65, radius * 1.25, lateral))
 					* smoothstep(-radius * 0.30, radius * 0.30, along)
 					* (1.0 - smoothstep(wlen * 0.70, wlen, along));
-			wake_src = max(wake_src, band * trail_speed * w);
+			wake_src = max(wake_src, band * trail_speed * w * (1.00 + 0.55 * u_disperse));
 		}
 	}
 
 	// 涡街：交替符号涡量；只注入切向力 + 轻微卷吸，不清薄密度。
-	for (int i = 0; i < 16; i++) {
+	for (int i = 0; i < 18; i++) {
 		if (i >= u_vortex_count) {
 			break;
 		}
@@ -283,15 +301,16 @@ void fragment() {
 	float avg_neighbor = (s_l.b + s_r.b + s_d.b + s_u.b) * 0.25;
 	density = mix(density, avg_neighbor, diff_alpha);
 
-	// 基准噪声回弹：平滑填回，不突变；尾流内略微抑制（湍流卷吸让亏损保持更久）。
-	float relax_local = u_relax * (1.0 - 0.30 * clamp(wake, 0.0, 1.0));
+	// 基准噪声回弹：平滑填回，不突变；尾流内抑制更强（湍流卷吸让亏损保持更久）。
+	float relax_local = u_relax * (1.0 - 0.42 * clamp(wake, 0.0, 1.0));
 	density = mix(density, base, clamp(relax_local * u_dt, 0.0, 1.0));
 
-	// 固体排除边界：车身占据体积，密度只封顶不下挖（keep 默认 ~0.43）。
+	// 固体排除边界 + 速度相关动态压力：静止车下保留 ~38–40%，
+	// 2/5/8 m/s 依次降到 ~35/19/14%（目标 35–45 / 25–35 / 10–20%）。
 	float clear_n = 1.0 - exp(-clear * u_clear * 0.9);
-	float keep = 1.0 - 0.72 * clear_n;
+	float keep = clamp(1.0 - 0.72 * clear_n - 0.24 * u_disperse * pressure, 0.08, 1.0);
 	density = min(density, base * keep);
-	// 尾流卷吸亏损（轻微，A 通道只是年龄，不再写 70% 下限）。
+	// 尾流卷吸亏损：速度越快尾流带越深（下限 55% → 保留 ≥45%），A 通道提供拖尾记忆。
 	wake = max(wake * exp(-0.18 * u_dt), wake_src);
 	float wake_floor = 1.0 - u_wake_floor * clamp(wake, 0.0, 1.0);
 	density = min(density, base * wake_floor);
@@ -300,6 +319,10 @@ void fragment() {
 	density = clamp(density + vortex_shell * 0.0015, 0.0, 1.0);
 	// 车头/侧缘堆积：与基准回弹平衡，避免亮环。
 	density = clamp(density + rim * 0.0008 * u_pile, 0.0, 1.0);
+	// 边缘压缩带：在车身外缘把密度抬到环境之上（≤1.30×），尾流内衰减；
+	// 与动态压力亏损配对，近似“核心亏损 → 边缘压缩”的再分配。
+	density = min(density + base * 0.17 * u_compress * compression
+			* (1.0 - 0.55 * clamp(wake, 0.0, 1.0)), base * 1.30);
 	density = clamp(density, 0.0, 1.0);
 	if (u_seed) {
 		density = base;

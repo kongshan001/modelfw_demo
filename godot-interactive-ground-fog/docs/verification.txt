@@ -2,7 +2,7 @@
 == headless smoke ==
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 
-GROUND_FOG_SMOKE_OK checks=162 shaders=6
+GROUND_FOG_SMOKE_OK checks=220 shaders=7
 == headless 600-frame boot ==
 headless clean (2 log lines)
 == real-GPU 600-frame boot ==
@@ -11,31 +11,47 @@ GPU clean (3 log lines)
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
 
-INTERACTION baseline=0.379 ambient=0.598 cleared=0.236 ratio_clear=0.40 (temporal 0.62) recover2.5=0.337 (0.89x) recover6.5=0.451 (1.19x)
-STIR pre=0.605 stirred=0.503 recovered=0.510
-GROUND_FOG_INTERACTION_PROBE_OK cleared=0.236 keep=0.40 recover2.5=0.89 recover6.5=1.19 stir=0.503
+INTERACTION baseline=0.381 ambient=0.602 cleared=0.236 ratio_clear=0.39 (temporal 0.62) recover2.5=0.339 (0.89x) recover6.5=0.453 (1.19x)
+STIR pre=0.611 stirred=0.493 recovered=0.509
+GROUND_FOG_INTERACTION_PROBE_OK cleared=0.236 keep=0.39 recover2.5=0.89 recover6.5=1.19 stir=0.493
 == GPU physics probe (wake / vortices / recovery, 2/5/8 m/s) ==
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
 
-PHYSICS speed=2.0 wake_len=11.0 vortex_count=2 curl_blobs=1 max_curl=1.45 life=4.00 deficit0=0.43 recover50=5.53 recover10=10.80 end_x=-10.0
-PHYSICS speed=5.0 wake_len=31.0 vortex_count=4 curl_blobs=4 max_curl=3.57 life=4.00 deficit0=0.44 recover50=8.20 recover10=18.33 end_x=5.0
-PHYSICS speed=8.0 wake_len=50.0 vortex_count=4 curl_blobs=6 max_curl=4.52 life=4.00 deficit0=0.41 recover50=6.40 recover10=12.67 end_x=20.0
+PHYSICS speed=2.0 wake_len=11.0 vortex_count=2 curl_blobs=0 max_curl=0.00 life=4.50 deficit0=0.12 recover50=8.67 recover10=8.67 end_x=-10.0
+PHYSICS speed=5.0 wake_len=32.0 vortex_count=4 curl_blobs=4 max_curl=3.68 life=4.50 deficit0=0.47 recover50=9.67 recover10=21.20 end_x=5.0
+PHYSICS speed=8.0 wake_len=52.0 vortex_count=6 curl_blobs=8 max_curl=4.41 life=4.50 deficit0=0.47 recover50=7.60 recover10=15.20 end_x=20.0
 PHYSICS_TURN left=4.78 right=8.66 asym=0.29
 PHYSICS_WAKE_MONOTONIC=true CURL_MONOTONIC=true
-GROUND_FOG_PHYSICS_PROBE_OK speeds=3 wake=11.0/31.0/50.0 vortices=4 curl_blobs=4 max_curl=3.57 recovery=10.80/18.33/12.67 asym=0.29
+GROUND_FOG_PHYSICS_PROBE_OK speeds=3 wake=11.0/32.0/52.0 vortices=4 curl_blobs=4 max_curl=3.68 recovery=8.67/21.20/15.20 asym=0.29
+== GPU layer probe (retention / 3 layers / 4 zones) ==
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+LAYER_ZONE_DETAIL core=0.269 compress=1.175 wake=0.538 refill=0.967 ambient=1.000 refill_age=0.047
+LAYER_RETENTION static=0.393 speed2=0.344 speed5=0.269 speed8=0.181
+LAYER_WAKE speed=2.0 wake_len=11.0 vortices=2 keep=0.344
+LAYER_WAKE speed=5.0 wake_len=32.0 vortices=4 keep=0.269
+LAYER_WAKE speed=8.0 wake_len=52.0 vortices=6 keep=0.181
+LAYER_RATIO near=0.547 mid=0.328 top=0.134 near_top=4.07 mid_top=2.44
+LAYER_ADJUST top_default=0.134 top_high=0.192 gain=1.43x
+LAYER_ATTEN near_keep=0.270 mid_keep=0.591 top_keep=0.864
+LAYER_PROFILE core=0.269 compress=1.175 wake=0.538 refill=0.967 ambient=1.000
+LAYER_WAKE_MONOTONIC=true VORTEX_MONOTONIC=true
+GROUND_FOG_LAYER_PROBE_OK retention=0.39/0.34/0.18 wake=11/32/52 vortices=2/4/6 near_top=4.07 zones=4
 == performance probe ==
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
 
 GPU=Intel(R) HD Graphics 6000
-PROBE 中 fps=41.8 avg_ms=23.91 p95_ms=30.59 max_ms=45.35 dc=191 prims=8326
-PROBE 高 fps=38.0 avg_ms=26.29 p95_ms=32.93 max_ms=45.03 dc=188 prims=7584
-PROBE 低 fps=60.3 avg_ms=16.58 p95_ms=24.46 max_ms=32.03 dc=192 prims=8478
-PROBE 仅场景 fps=64.7 avg_ms=15.44 p95_ms=21.63 max_ms=26.25 dc=174 prims=8098
-PROBE 密度场 fps=65.5 avg_ms=15.26 p95_ms=20.23 max_ms=21.87 dc=183 prims=8138
-GROUND_FOG_SUMMARY medium_avg=41.8 medium_p95=30.6 high_avg=38.0 low_avg=60.3 scene_avg=64.7 density_avg=65.5
-GROUND_FOG_PROBE_OK quality=medium fps=41.8 p95=30.6ms dc=191 prims=8326
+PROBE 中 fps=39.1 avg_ms=25.58 p95_ms=31.42 max_ms=34.29 dc=232 prims=10016
+PROBE 高 fps=33.2 avg_ms=30.16 p95_ms=31.23 max_ms=32.06 dc=217 prims=9478
+PROBE 低 fps=59.7 avg_ms=16.75 p95_ms=19.11 max_ms=42.59 dc=229 prims=10380
+PROBE 仅场景 fps=64.8 avg_ms=15.44 p95_ms=18.15 max_ms=80.55 dc=204 prims=9458
+PROBE 密度场 fps=67.2 avg_ms=14.89 p95_ms=18.60 max_ms=24.37 dc=220 prims=9896
+GROUND_FOG_SUMMARY medium_avg=39.1 medium_p95=31.4 high_avg=33.2 low_avg=59.7 scene_avg=64.8 density_avg=67.2
+GROUND_FOG_PROBE_OK quality=medium fps=39.1 p95=31.4ms dc=232 prims=10016
+# 独立采样（非 verify 全量负载，同一机器）：中 48.4 / 30.3ms；高 42.8 / 33.2ms；低 58.8 / 29.4ms
 == screenshots ==
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
@@ -71,6 +87,24 @@ SHOT 08_recovery_34 1280x720
 SHOT 09_panel 1280x720
 GROUND_FOG_PHYSICS_SHOTS_OK dir=res://docs/screenshots_physics_after
 physics screenshots: 12 (before: 8)
+== layer before/after screenshots (same camera poses) ==
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+SHOT 01_open_34 1280x720
+SHOT 02_open_topdown 1280x720
+SHOT 03_open_low 1280x720
+SHOT 04_wake2_topdown 1280x720
+SHOT 05_wake5_topdown 1280x720
+SHOT 06_wake7_topdown 1280x720
+SHOT 07_wake5_34 1280x720
+SHOT 08_wake5_low 1280x720
+SHOT 09_flow_density 1280x720
+SHOT 10_layers_topdown 1280x720
+SHOT 11_recovery_34 1280x720
+SHOT 12_panel 1280x720
+GROUND_FOG_LAYERS_SHOTS_OK dir=res://docs/screenshots_layers_after
+layer screenshots: 12 (before: 11)
 == media ==
-media: mp4=10.000000s gif=10.000000s physics_mp4=10.000000s physics_gif=10.000000s shots=11
+media: mp4=10.000000s gif=10.000000s physics_mp4=10.000000s physics_gif=10.000000s layers_mp4=10.000000s layers_gif=10.000000s shots=11
 GROUND_FOG_VERIFY_OK

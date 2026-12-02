@@ -1,6 +1,7 @@
 class_name FogSim
 extends Node
-## 2.5D 平流雾仿真控制：两张 256×256 SubViewport 乒乓渲染 fog_sim.gdshader。
+## 2.5D 平流雾仿真控制：两张 256×256 SubViewport 乒乓渲染 fog_sim.gdshader；
+## 另有一对中/上层 256×256 乒乓渲染 fog_layer_sim.gdshader（B=中层 A=上层）。
 ## 每帧只渲染目标视口（读取上一张），主合成的雾纹理始终取“上一帧已完成”的那张，
 ## 避免同帧读写反馈。CPU 侧维护 mover 动量参数、Strouhal 涡街调度、旋涡生命周期与鼠标搅动。
 
@@ -8,9 +9,10 @@ const RES := 256
 const WORLD_SIZE := 72.0
 const WORLD_ORIGIN := Vector2(-36.0, -36.0)
 const MOVER_LIMIT := 8
-const VORTEX_LIMIT := 16
-const VORTEX_LIFE := 4.0
-const STREET_LIFE := 4.0
+# T-20261202-002：18 涡池 / 4.5s 寿命，让 2/5/8 m/s 的活跃涡数形成 2/4/6 的严格递增。
+const VORTEX_LIMIT := 18
+const VORTEX_LIFE := 4.5
+const STREET_LIFE := 4.5
 const WIND_BASE := Vector2(0.62, 0.18)
 
 var time := 0.0
@@ -31,6 +33,15 @@ var turbulence := 0.45
 var refill := 0.45
 var continuity := 0.60
 var pile := 1.0
+# T-20261202-002 速度驱散 / 分层参数（见 docs/TECH.md §3.5）。
+var disperse := 1.0
+var compress := 1.0
+var layer_mid_h := 1.9
+var layer_top_h := 3.5
+var layer_mid_density := 0.70
+var layer_top_density := 0.28
+var layer_interact := 1.0
+var layer_noise := 1.0
 
 var _sim_a: SubViewport
 var _sim_b: SubViewport
@@ -38,6 +49,12 @@ var _rect_a: ColorRect
 var _rect_b: ColorRect
 var _current := 0
 var _pending := -1
+var _layer_a: SubViewport
+var _layer_b: SubViewport
+var _rect_la: ColorRect
+var _rect_lb: ColorRect
+var _layer_current := 0
+var _layer_pending := -1
 var _seed_steps := 3
 var _accum := 0.0
 var _headless := false
@@ -71,6 +88,8 @@ func setup() -> void:
 	_vortex_pack.resize(VORTEX_LIMIT)
 	_build_viewport(true)
 	_build_viewport(false)
+	_build_layer_viewport(true)
+	_build_layer_viewport(false)
 
 
 func _build_viewport(first: bool) -> void:
@@ -102,8 +121,40 @@ func _build_viewport(first: bool) -> void:
 		_rect_b = rect
 
 
+func _build_layer_viewport(first: bool) -> void:
+	# 中层/上层密度共用一张 RGBA16F：B = 中层，A = 上层（TECH §3.5.2）。
+	var vp := SubViewport.new()
+	vp.name = "FogLayerA" if first else "FogLayerB"
+	vp.size = Vector2i(RES, RES)
+	vp.disable_3d = true
+	vp.transparent_bg = false
+	vp.msaa_2d = Viewport.MSAA_DISABLED
+	vp.use_hdr_2d = true
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(vp)
+	var rect := ColorRect.new()
+	rect.name = "LayerPass"
+	rect.position = Vector2.ZERO
+	rect.size = Vector2(RES, RES)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/fog_layer_sim.gdshader")
+	rect.material = mat
+	vp.add_child(rect)
+	if first:
+		_layer_a = vp
+		_rect_la = rect
+	else:
+		_layer_b = vp
+		_rect_lb = rect
+
+
 func get_texture() -> ViewportTexture:
 	return (_sim_a if _current == 0 else _sim_b).get_texture()
+
+
+func get_layer_texture() -> ViewportTexture:
+	return (_layer_a if _layer_current == 0 else _layer_b).get_texture()
 
 
 func get_state() -> Dictionary:
@@ -126,6 +177,15 @@ func get_state() -> Dictionary:
 		"strouhal": strouhal,
 		"turbulence": turbulence,
 		"refill": refill,
+		"disperse": disperse,
+		"compress": compress,
+		"layer_mid_h": layer_mid_h,
+		"layer_top_h": layer_top_h,
+		"layer_mid_density": layer_mid_density,
+		"layer_top_density": layer_top_density,
+		"layer_interact": layer_interact,
+		"layer_noise": layer_noise,
+		"layer_count": 3,
 		"vortex_count": _vortices.size(),
 		"street_vortices": street,
 		"vortex_limit": VORTEX_LIMIT,
@@ -159,6 +219,23 @@ func set_param(key: String, value: Variant) -> void:
 			turbulence = clampf(float(value), 0.0, 1.5)
 		"refill":
 			refill = clampf(float(value), 0.0, 1.5)
+		"disperse":
+			disperse = clampf(float(value), 0.0, 2.0)
+		"compress":
+			compress = clampf(float(value), 0.0, 2.0)
+		"layer_mid_h":
+			layer_mid_h = clampf(float(value), 0.8, 3.2)
+			layer_top_h = maxf(layer_top_h, layer_mid_h + 0.4)
+		"layer_top_h":
+			layer_top_h = clampf(float(value), layer_mid_h + 0.4, 5.0)
+		"layer_mid_density":
+			layer_mid_density = clampf(float(value), 0.20, 1.0)
+		"layer_top_density":
+			layer_top_density = clampf(float(value), 0.06, 0.42)
+		"layer_interact":
+			layer_interact = clampf(float(value), 0.0, 1.2)
+		"layer_noise":
+			layer_noise = clampf(float(value), 0.4, 2.5)
 
 
 func set_mouse_world(world_pos: Vector3, world_vel: Vector3, strength: float, radius_m: float) -> void:
@@ -363,9 +440,13 @@ func _render_step(dt: float) -> void:
 	if _pending >= 0:
 		_current = _pending
 		_pending = -1
+	if _layer_pending >= 0:
+		_layer_current = _layer_pending
+		_layer_pending = -1
 	if _headless:
 		# dummy renderer 无像素输出；仍交替乒乓索引以保持状态一致。
 		_current = 1 - _current
+		_layer_current = 1 - _layer_current
 		frame += 1
 		if _seed_steps > 0:
 			_seed_steps -= 1
@@ -382,6 +463,9 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_wind_strength", wind_strength)
 	mat.set_shader_parameter("u_relax", recovery)
 	mat.set_shader_parameter("u_momentum", momentum)
+	mat.set_shader_parameter("u_disperse", disperse)
+	mat.set_shader_parameter("u_compress", compress)
+	mat.set_shader_parameter("u_wake_floor", 0.55)
 	# 低质量档降湍流/涡街步数（核心动量与密度响应不砍）。
 	var turb := turbulence * (0.0 if quality == 0 else 1.0)
 	mat.set_shader_parameter("u_turbulence", turb)
@@ -399,6 +483,32 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_mouse_vel", _mouse_vel)
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_pending = target
+
+	# 中层/上层：读取主仿真的上一帧速度场（当前纹理，不是本步写入目标）。
+	var layer_target := 1 - _layer_current
+	var layer_vp := _layer_b if layer_target == 1 else _layer_a
+	var layer_rect := _rect_lb if layer_target == 1 else _rect_la
+	var layer_mat: ShaderMaterial = layer_rect.material
+	layer_mat.set_shader_parameter("u_prev", get_layer_texture())
+	layer_mat.set_shader_parameter("u_vel_tex", get_texture())
+	layer_mat.set_shader_parameter("u_seed", _seed_steps > 0)
+	layer_mat.set_shader_parameter("u_dt", dt)
+	layer_mat.set_shader_parameter("u_time", time)
+	layer_mat.set_shader_parameter("u_noise_scale", noise_scale)
+	layer_mat.set_shader_parameter("u_wind_strength", wind_strength)
+	layer_mat.set_shader_parameter("u_relax", recovery)
+	layer_mat.set_shader_parameter("u_mid_density", layer_mid_density)
+	layer_mat.set_shader_parameter("u_top_density", layer_top_density)
+	layer_mat.set_shader_parameter("u_mid_interact", layer_interact * 0.55)
+	layer_mat.set_shader_parameter("u_top_interact", layer_interact * 0.18)
+	layer_mat.set_shader_parameter("u_layer_noise", layer_noise)
+	layer_mat.set_shader_parameter("u_disperse", disperse)
+	layer_mat.set_shader_parameter("u_movers", _movers)
+	layer_mat.set_shader_parameter("u_mover_vel", _mover_vel)
+	layer_mat.set_shader_parameter("u_mover_count", _mover_count)
+	layer_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_layer_pending = layer_target
+
 	frame += 1
 	if _seed_steps > 0:
 		_seed_steps -= 1

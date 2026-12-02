@@ -1,5 +1,5 @@
 extends CanvasLayer
-## 参数台：13 个连续参数 + 雾色 + 质量档 + 视图切换 + 暂停/重置/相机；
+## 参数台：21 个连续参数（含速度驱散/压缩带/三层雾）+ 雾色 + 质量档 + 视图切换 + 暂停/重置/相机；
 ## 右上角实时 FPS / 帧时间 / draw calls / 仿真状态。全中文，只使用系统字体。
 
 const W := 1280.0
@@ -17,7 +17,7 @@ const FONT_UI := ["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
 const FONT_DISPLAY := ["Songti SC", "STSong", "Noto Serif CJK SC", "Serif"]
 const FONT_MONO := ["Menlo", "SF Mono", "Monaco", "Consolas", "Monospace"]
 
-const VIEW_NAMES := ["成片", "密度场", "场景", "雾体", "速度场", "涡量场", "物理叠加"]
+const VIEW_NAMES := ["成片", "密度场", "场景", "雾体", "速度场", "涡量场", "物理叠加", "分层"]
 const QUALITY_NAMES := ["低", "中", "高"]
 
 var main: Node
@@ -176,7 +176,8 @@ func _build_ui() -> void:
 	_ui.add_child(_panel)
 
 	_panel_body = VBoxContainer.new()
-	_panel_body.add_theme_constant_override("separation", 6)
+	# 21 个滑杆 + 行控件要塞进 646px：行距 3、滑杆高 16（T-20261202-002）。
+	_panel_body.add_theme_constant_override("separation", 3)
 	_panel.add_child(_panel_body)
 
 	var head := HBoxContainer.new()
@@ -203,6 +204,15 @@ func _build_ui() -> void:
 	_add_slider("strouhal", "涡街频率", 0.10, 0.80, 0.01, 0.35, "St")
 	_add_slider("turbulence", "湍流", 0.0, 1.5, 0.05, 0.45, "")
 	_add_slider("refill", "回填速度", 0.0, 1.5, 0.01, 0.45, "/s")
+	# T-20261202-002 分层 / 驱散参数。
+	_add_slider("disperse", "速度驱散", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("compress", "压缩带", 0.0, 2.0, 0.05, 1.0, "")
+	_add_slider("layer_mid_h", "中层高度", 0.8, 3.2, 0.1, 1.9, "m")
+	_add_slider("layer_top_h", "顶层高度", 2.0, 5.0, 0.1, 3.5, "m")
+	_add_slider("layer_mid_density", "中层密度", 0.20, 1.0, 0.01, 0.70, "")
+	_add_slider("layer_top_density", "上层密度", 0.06, 0.42, 0.01, 0.28, "")
+	_add_slider("layer_interact", "分层交互", 0.0, 1.2, 0.05, 1.0, "")
+	_add_slider("layer_noise", "分层噪声", 0.4, 2.5, 0.05, 1.0, "")
 
 	var color_row := HBoxContainer.new()
 	_panel_body.add_child(color_row)
@@ -229,7 +239,7 @@ func _build_ui() -> void:
 	_quality_option.add_theme_font_override("font", _font_ui)
 	_quality_option.add_theme_font_size_override("font_size", 12)
 	for q in QUALITY_NAMES:
-		_quality_option.add_item("低 / 12 步" if q == "低" else ("中 / 24 步" if q == "中" else "高 / 32 步"))
+		_quality_option.add_item("低 / 12 步" if q == "低" else ("中 / 24 步" if q == "中" else "高 / 28 步"))
 	_quality_option.item_selected.connect(_on_quality_selected)
 	quality_row.add_child(_quality_option)
 
@@ -267,10 +277,8 @@ func _build_ui() -> void:
 	hide_btn.pressed.connect(func() -> void: set_panel_visible(false))
 	row2.add_child(hide_btn)
 
-	var footer := _label("动量注入 → 绕流 / 交替涡街 → 扩散回填基准噪声场（不再直接清薄）",
-			11, C_MUTED)
-	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_panel_body.add_child(footer)
+	# 参数已扩到 21 个：去掉面板底部说明行，避免 646px 高度下被裁切；
+	# 分层/驱散说明放在 README 与 TECH §3.5。
 
 	# 底部操作提示。
 	_caption_label = _label("WASD 驾驶  ·  左键拖拽推雾  ·  C 切换视角  ·  空格 暂停雾场  ·  R 重置  ·  H 隐藏面板",
@@ -297,7 +305,7 @@ func _add_slider(key: String, title: String, min_v: float, max_v: float, step_v:
 	slider.value = value
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	slider.custom_minimum_size.y = 20.0
+	slider.custom_minimum_size.y = 16.0
 	slider.focus_mode = Control.FOCUS_NONE
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color(0.08, 0.15, 0.15, 0.95)
@@ -375,7 +383,8 @@ func sync_from_main() -> void:
 		if params.has(key):
 			(_sliders[key] as HSlider).set_value_no_signal(float(params[key]))
 			var suffix := ""
-			if key == "height" or key == "interact_radius":
+			if key == "height" or key == "interact_radius" \
+					or key == "layer_mid_h" or key == "layer_top_h":
 				suffix = "m"
 			elif key == "recovery" or key == "refill":
 				suffix = "/s"

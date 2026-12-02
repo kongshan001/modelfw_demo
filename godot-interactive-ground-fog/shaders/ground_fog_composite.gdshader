@@ -4,11 +4,13 @@ render_mode unshaded;
 // 全分辨率合成（1280×720）：场景纹理 × 雾透射率 + 半分辨率雾体散射。
 // 半分辨率雾体在 fog_volume.gdshader 中 raymarch 到 640×360（质量档可调）。
 // 视图模式：0 最终；1 密度+速度；2 仅场景；3 仅雾体；
-//           4 速度场；5 涡量场（curl）；6 物理叠加（密度/速度/涡量）。
+//           4 速度场；5 涡量场（curl）；6 物理叠加（密度/速度/涡量）；
+//           7 分层（R=近地、G=中层、B=上层）。
 
 uniform sampler2D u_scene_tex : filter_linear, repeat_disable;
 uniform sampler2D u_fog_rt : filter_linear, repeat_disable;
 uniform sampler2D u_fog_tex : filter_linear, repeat_disable;
+uniform sampler2D u_layer_tex : filter_linear, repeat_disable;
 uniform vec2 u_resolution = vec2(1280.0, 720.0);
 uniform float u_time = 0.0;
 uniform int u_view_mode = 0;
@@ -93,6 +95,14 @@ void fragment() {
 		col += vec3(0.95, 0.30, 0.12) * max(s, 0.0);
 		col += vec3(0.12, 0.38, 0.95) * max(-s, 0.0);
 		col *= 1.0 - debug_grid(UV) * 0.30;
+		out_col = final_color(grade(col), 1.0 / 255.0, frag);
+	} else if (u_view_mode == 7) {
+		// 分层视图：R=近地层、G=中层、B=上层（×2.1 提亮便于读数）；2m 网格。
+		vec4 near_s = texture(u_fog_tex, UV);
+		vec4 layer_s = texture(u_layer_tex, UV);
+		vec3 col = vec3(near_s.b * 0.92, layer_s.b * 1.15, layer_s.a * 2.10);
+		col *= 1.0 - debug_grid(UV) * 0.25;
+		col *= 1.0 - dot(UV - 0.5, UV - 0.5) * 0.35;
 		out_col = final_color(grade(col), 1.0 / 255.0, frag);
 	} else if (u_view_mode == 6) {
 		// 物理叠加：密度灰度 + 速度青色 + 涡量橙/蓝，便于一眼看耦合。

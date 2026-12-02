@@ -8,6 +8,11 @@ render_mode unshaded, blend_disabled;
 // 该 pass 不使用屏幕深度，GL Compatibility 可用。
 
 uniform sampler2D u_fog_tex : filter_linear, repeat_disable;
+// 中层/上层密度（B=中层，A=上层；T-20261202-002 §3.5）。
+uniform sampler2D u_layer_tex : filter_linear, repeat_disable;
+uniform float u_layer_mid_h = 1.9;
+uniform float u_layer_top_h = 3.5;
+uniform float u_layer_soft = 0.45;
 uniform vec3 u_cam_pos;
 uniform vec3 u_cam_forward = vec3(0.0, -0.4, -1.0);
 uniform vec3 u_cam_right = vec3(1.0, 0.0, 0.0);
@@ -128,6 +133,8 @@ void fragment() {
 			float transmittance = 1.0;
 			vec3 scatter = vec3(0.0);
 			float phase = pow(max(dot(rd, u_sun_dir), 0.0), 7.0);
+			// 分层纹理每 3 步采样一次（层场平滑，隔步复用不产生可见跳变；省 ~2/3 额外 fetch）。
+			vec4 layer_s = vec4(0.0);
 
 			// 灯池在薄板内变化很小：整条射线只算一次（原为每步 × 每灯 exp）。
 			vec3 lamp_mid = ro + rd * (t_enter + slab_len * 0.5);
@@ -161,13 +168,34 @@ void fragment() {
 							+ vec2(p.y * 1.35) + vec2(-3.7, 5.1));
 					warp = (vec2(dn, dn2) - 0.5) * 0.012;
 				}
-				float density = texture(u_fog_tex, clamp(suv + warp, vec2(0.0015), vec2(0.9985))).b;
+				float near_d = texture(u_fog_tex,
+						clamp(suv + warp, vec2(0.0015), vec2(0.9985))).b;
+				if (i % 3 == 0) {
+					// 中/上层由独立仿真驱动（更慢的漂移/输运），这里只做轻度 UV 扰动。
+					layer_s = texture(u_layer_tex,
+							clamp(suv + warp * 1.25, vec2(0.0015), vec2(0.9985)));
+				}
+				// 层间权重：以世界高度 + 细节噪声扰动分界（避免平直层缝），
+				// 三层权重和为 1；层密度已在中/上层仿真里按参数缩放。
+				float y_wave = p.y + (dn - 0.5) * 0.55;
+				float w_mid = smoothstep(u_layer_mid_h - u_layer_soft,
+						u_layer_mid_h + u_layer_soft, y_wave);
+				float w_top = smoothstep(u_layer_top_h - u_layer_soft,
+						u_layer_top_h + u_layer_soft, y_wave);
+				float layer_d = near_d * (1.0 - w_mid)
+						+ w_mid * mix(layer_s.b, layer_s.a, w_top);
+				float density = layer_d;
 				if (u_detail > 0) {
-					density *= mix(1.0, clamp(0.35 + 1.30 * dn, 0.0, 1.7), u_detail_amount);
+					// 上层细节略弱，形成“近地细密、上层薄而缓”的层感。
+					float detail_amt = u_detail_amount * (1.0 - 0.35 * w_top);
+					density *= mix(1.0, clamp(0.35 + 1.30 * dn, 0.0, 1.7), detail_amt);
 				}
 				density = clamp(density * profile, 0.0, 1.6);
 
 				vec3 fog_col = mix(u_color_low, u_color_high, h) + vec3(u_color_lift);
+				// 层间微 tonal 分离：中层略沉、上层略亮（±4%/2.5%，软过渡，不改变整体雾色）。
+				fog_col *= mix(1.0, 0.96, w_mid * (1.0 - w_top));
+				fog_col *= mix(1.0, 1.025, w_top);
 				fog_col += u_sun_color * phase * u_sun_strength;
 				fog_col += lamp_add;
 

@@ -23,6 +23,15 @@ var params := {
 	"strouhal": 0.35,
 	"turbulence": 0.45,
 	"refill": 0.45,
+	# T-20261202-002：速度驱散/压缩带/三层雾（TECH §3.5）。
+	"disperse": 1.0,
+	"compress": 1.0,
+	"layer_mid_h": 1.9,
+	"layer_top_h": 3.5,
+	"layer_mid_density": 0.70,
+	"layer_top_density": 0.28,
+	"layer_interact": 1.0,
+	"layer_noise": 1.0,
 	# GL Compatibility 的 canvas pass 按 sRGB 直出：Color 分量即显示色（目标 #8A9A97 邻域）。
 	"fog_color": Color(0.518, 0.573, 0.573),
 	"quality": 1,
@@ -155,8 +164,10 @@ func _build_pipeline() -> void:
 	composite_material.shader = load("res://shaders/ground_fog_composite.gdshader")
 	composite_material.set_shader_parameter("u_scene_tex", world_viewport.get_texture())
 	composite_material.set_shader_parameter("u_fog_rt", fog_viewport.get_texture())
+	composite_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
 	composite_material.set_shader_parameter("u_resolution", Vector2(W, H))
 	fog_material.set_shader_parameter("u_resolution", Vector2(640, 360))
+	fog_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
 	composite_rect.material = composite_material
 	layer.add_child(composite_rect)
 
@@ -358,6 +369,7 @@ func _update_composite_uniforms() -> void:
 	fog_material.set_shader_parameter("u_tan_half_fov", tan(deg_to_rad(cam.fov) * 0.5))
 	fog_material.set_shader_parameter("u_aspect", float(W) / float(H))
 	fog_material.set_shader_parameter("u_fog_tex", fog_sim.get_texture())
+	fog_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
 	fog_material.set_shader_parameter("u_time", fog_sim.time)
 	fog_material.set_shader_parameter("u_enabled", 1.0 if view_mode == 0 or view_mode == 3 else 0.0)
 	# 车头灯作为动态雾内光源（第 5 盏），在雾中拖出暖色光池。
@@ -367,6 +379,7 @@ func _update_composite_uniforms() -> void:
 	_fog_lamps[_static_lamps.size() + 1] = Vector4(0.0, 0.0, 0.0, 0.0)
 	fog_material.set_shader_parameter("u_lamps", _fog_lamps)
 	composite_material.set_shader_parameter("u_fog_tex", fog_sim.get_texture())
+	composite_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
 	composite_material.set_shader_parameter("u_time", fog_sim.time)
 	composite_material.set_shader_parameter("u_view_mode", view_mode)
 	composite_material.set_shader_parameter("u_dither", 1.0)
@@ -379,6 +392,8 @@ func _sync_fog_uniforms() -> void:
 	fog_material.set_shader_parameter("u_extinction", float(params["extinction"]))
 	fog_material.set_shader_parameter("u_detail_amount", float(params["detail"]))
 	fog_material.set_shader_parameter("u_noise_scale", float(params["noise_scale"]))
+	fog_material.set_shader_parameter("u_layer_mid_h", float(params["layer_mid_h"]))
+	fog_material.set_shader_parameter("u_layer_top_h", float(params["layer_top_h"]))
 	# 选中的颜色即雾色（目标 #8A9A97）；高层只提亮 12%（过亮会把整场推过 L*70）。
 	fog_material.set_shader_parameter("u_color_low", color)
 	fog_material.set_shader_parameter("u_color_high", color)
@@ -393,7 +408,7 @@ func _sync_fog_uniforms() -> void:
 
 func _apply_quality(level: int) -> void:
 	params["quality"] = clampi(level, 0, 2)
-	# T-015：中 24 步 / 高 32 步（720×405 出片）/ 低 12 步；细节层数 1/1/2。
+	# T-015：中 24 步 / 高 28 步（720×405 出片；T-002 从 32 降到 28 以守住 P95）/ 低 12 步；细节层数 1/1/2。
 	var size := Vector2i(640, 360)
 	var steps := 24
 	var detail := 1
@@ -404,7 +419,7 @@ func _apply_quality(level: int) -> void:
 			detail = 1
 		2:
 			size = Vector2i(720, 405)
-			steps = 32
+			steps = 28
 			detail = 2
 	if fog_viewport != null:
 		fog_viewport.size = size
@@ -460,6 +475,33 @@ func set_param(key: String, value: Variant) -> void:
 		"refill":
 			params["refill"] = clampf(float(value), 0.0, 1.5)
 			fog_sim.set_param("refill", params["refill"])
+		"disperse":
+			params["disperse"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("disperse", params["disperse"])
+		"compress":
+			params["compress"] = clampf(float(value), 0.0, 2.0)
+			fog_sim.set_param("compress", params["compress"])
+		"layer_mid_h":
+			params["layer_mid_h"] = clampf(float(value), 0.8, 3.2)
+			fog_sim.set_param("layer_mid_h", params["layer_mid_h"])
+			if float(params["layer_top_h"]) < float(params["layer_mid_h"]) + 0.4:
+				params["layer_top_h"] = float(params["layer_mid_h"]) + 0.4
+				fog_sim.set_param("layer_top_h", params["layer_top_h"])
+		"layer_top_h":
+			params["layer_top_h"] = clampf(float(value), float(params["layer_mid_h"]) + 0.4, 5.0)
+			fog_sim.set_param("layer_top_h", params["layer_top_h"])
+		"layer_mid_density":
+			params["layer_mid_density"] = clampf(float(value), 0.20, 1.0)
+			fog_sim.set_param("layer_mid_density", params["layer_mid_density"])
+		"layer_top_density":
+			params["layer_top_density"] = clampf(float(value), 0.06, 0.42)
+			fog_sim.set_param("layer_top_density", params["layer_top_density"])
+		"layer_interact":
+			params["layer_interact"] = clampf(float(value), 0.0, 1.2)
+			fog_sim.set_param("layer_interact", params["layer_interact"])
+		"layer_noise":
+			params["layer_noise"] = clampf(float(value), 0.4, 2.5)
+			fog_sim.set_param("layer_noise", params["layer_noise"])
 		_:
 			params[key] = value
 	_sync_fog_uniforms()
@@ -489,7 +531,7 @@ func get_state() -> Dictionary:
 
 func get_render_state() -> Dictionary:
 	var qnames := ["低", "中", "高"]
-	var steps: int = [12, 24, 32][int(params["quality"])]
+	var steps: int = [12, 24, 28][int(params["quality"])]
 	var rt: Vector2i = [Vector2i(480, 270), Vector2i(640, 360), Vector2i(720, 405)][int(params["quality"])]
 	return {
 		"sim_res": "256²",
@@ -515,12 +557,12 @@ func reset_fog() -> void:
 
 
 func cycle_view_mode() -> int:
-	view_mode = (view_mode + 1) % 7
+	view_mode = (view_mode + 1) % 8
 	return view_mode
 
 
 func set_view_mode(mode: int) -> void:
-	view_mode = clampi(mode, 0, 6)
+	view_mode = clampi(mode, 0, 7)
 
 
 func cycle_camera() -> int:
