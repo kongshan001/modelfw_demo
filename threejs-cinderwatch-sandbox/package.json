@@ -1,0 +1,10 @@
+{
+  "name": "glimmer-diorama",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "程序化像素沙盘塔防：单页 Three.js / 本地 vendor / 无 CDN",
+  "scripts": {
+    "smoke": "node tools/smoke_sim.mjs"
+  }
+}

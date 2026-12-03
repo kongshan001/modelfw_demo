@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>微光沙盘 · Glimmer Diorama</title>
+<style>
+  :root {
+    --bg: #06080d;
+    --panel: rgba(9, 12, 19, 0.9);
+    --panel-2: rgba(13, 17, 26, 0.94);
+    --line: rgba(240, 193, 107, 0.34);
+    --line-soft: rgba(240, 193, 107, 0.16);
+    --amber: #f0c16b;
+    --amber-2: #ffcf85;
+    --green: #8fe3a8;
+    --cyan: #9fe0ff;
+    --red: #f07a6a;
+    --ink: #e9e2d2;
+    --muted: #9a9486;
+    --mono: "SFMono-Regular", "Cascadia Mono", "Menlo", "Consolas", "PingFang SC", "Microsoft YaHei", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #030407; color: var(--ink); font-family: var(--mono);
+    -webkit-font-smoothing: antialiased; user-select: none;
+  }
+  #stage {
+    position: absolute; left: 0; top: 0;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform-origin: 0 0; background: #05070b;
+  }
+  #gl {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    display: block; cursor: crosshair; touch-action: none;
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(0,0,0,0.62) 100%);
+    mix-blend-mode: multiply;
+  }
+  #hud { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.16s steps(3, end); }
+  #stage.menu-open #hud { opacity: 0; }
+  #hud button, #hud .card, #hud .clickable { pointer-events: auto; }
+
+  .topbar {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 64px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 12px 16px 0 16px; gap: 10px;
+  }
+  .res { display: flex; gap: 8px; }
+  .chip {
+    display: flex; align-items: center; gap: 7px;
+    height: 34px; padding: 0 12px;
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.75), inset 0 0 0 1px rgba(0,0,0,0.5);
+    font-size: 15px; letter-spacing: 0.5px;
+  }
+  .chip .ic { font-size: 13px; line-height: 1; }
+  .chip.gold .ic { color: var(--amber); }
+  .chip.life .ic { color: var(--red); }
+  .chip b { font-weight: 700; min-width: 34px; text-align: left; }
+  .chip.gold b { color: var(--amber-2); }
+  .chip.life b { color: #ffb0a4; }
+
+  .waveplate {
+    margin-top: 1px; min-width: 286px; text-align: center;
+    background: var(--panel-2); border: 1px solid var(--line);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.55);
+    padding: 7px 12px 8px;
+  }
+  .wv { display: flex; align-items: baseline; gap: 9px; justify-content: center; font-size: 15px; }
+  .wv .diamond { width: 10px; height: 10px; background: var(--amber); transform: rotate(45deg); box-shadow: 0 0 10px rgba(240,193,107,0.7); align-self: center; }
+  .wv b { font-size: 17px; color: var(--amber-2); letter-spacing: 1px; }
+  #wave-sub { color: var(--muted); font-size: 12px; }
+  .mini-btn {
+    margin-top: 6px; height: 24px; padding: 0 10px;
+    background: rgba(240,193,107,0.12); color: var(--amber-2);
+    border: 1px solid rgba(240,193,107,0.45); font: inherit; font-size: 12px;
+    cursor: pointer; letter-spacing: 0.5px;
+  }
+  .mini-btn:hover { background: rgba(240,193,107,0.24); }
+  .mini-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .top-right { display: flex; gap: 8px; align-items: center; }
+  .pill, .icon-btn, .spd {
+    font: inherit; height: 34px; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--line); cursor: pointer; letter-spacing: 0.5px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.75), inset 0 0 0 1px rgba(0,0,0,0.5);
+  }
+  .pill { padding: 0 12px; font-size: 13px; color: var(--green); }
+  .pill.on { color: var(--green); }
+  .pill:not(.on) { color: var(--muted); }
+  .icon-btn { padding: 0 10px; font-size: 12px; color: var(--muted); }
+  .icon-btn:hover, .pill:hover { border-color: var(--amber); color: var(--amber-2); }
+  .speed-group { display: flex; border: 1px solid var(--line); box-shadow: 0 2px 0 rgba(0,0,0,0.75); }
+  .speed-group .spd { border: 0; border-right: 1px solid var(--line-soft); width: 34px; height: 32px; font-size: 12px; color: var(--muted); box-shadow: none; }
+  .speed-group .spd:last-child { border-right: 0; }
+  .speed-group .spd.active { background: rgba(240,193,107,0.18); color: var(--amber-2); }
+
+  #bossbar {
+    position: absolute; left: 50%; top: 78px; transform: translateX(-50%);
+    width: 430px; height: 22px; background: rgba(6,8,13,0.88);
+    border: 1px solid rgba(159,224,255,0.5);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.8); padding: 2px;
+  }
+  #bossbar .fill {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, #5f8fb8, #9fe0ff 60%, #e6f7ff);
+    box-shadow: 0 0 12px rgba(159,224,255,0.55);
+    transition: width 0.12s linear;
+  }
+  #bossbar .tag {
+    position: absolute; left: 8px; top: 3px; font-size: 11px; color: #071018;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.25); letter-spacing: 1px;
+  }
+
+  #dock {
+    position: absolute; left: 16px; bottom: 34px; display: flex; gap: 8px;
+  }
+  .card {
+    width: 132px; height: 68px; padding: 7px 8px;
+    background: var(--panel); border: 1px solid var(--line-soft);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.5);
+    display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto;
+    column-gap: 7px; cursor: pointer; position: relative;
+  }
+  .card:hover { border-color: var(--line); }
+  .card.selected { border-color: var(--amber); background: rgba(46,36,20,0.92); box-shadow: 0 0 0 1px var(--amber), 0 3px 0 #000; }
+  .card.off { opacity: 0.52; }
+  .card canvas { grid-row: 1 / 3; width: 36px; height: 36px; align-self: center; image-rendering: pixelated; }
+  .card .name { font-size: 13px; color: var(--ink); letter-spacing: 0.5px; white-space: nowrap; }
+  .card .meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+  .card .cost { color: var(--amber-2); font-size: 11px; }
+  .card .key {
+    position: absolute; right: 4px; top: 3px; font-size: 9px; color: rgba(233,226,210,0.45);
+  }
+  .card.selected .key { color: var(--amber); }
+  .card .roleline { grid-column: 2; font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #panel {
+    position: absolute; right: 16px; bottom: 34px; width: 300px; min-height: 68px;
+    background: var(--panel-2); border: 1px solid var(--line-soft);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.8); padding: 9px 11px;
+    font-size: 12px; color: var(--muted); max-height: 246px; overflow: hidden;
+  }
+  #panel h3 { margin: 0 0 6px; font-size: 13px; color: var(--amber-2); letter-spacing: 1px; font-weight: 600; }
+  #panel .row { display: flex; justify-content: space-between; margin: 3px 0; }
+  #panel .row b { color: var(--ink); font-weight: 600; }
+  #panel .btns { display: flex; gap: 6px; margin-top: 8px; }
+  #panel .btns button {
+    flex: 1; height: 28px; font: inherit; font-size: 12px; cursor: pointer;
+    background: rgba(240,193,107,0.12); color: var(--amber-2);
+    border: 1px solid rgba(240,193,107,0.45);
+  }
+  #panel .btns button:hover { background: rgba(240,193,107,0.24); }
+  #panel .btns button.danger { background: rgba(240,122,106,0.1); color: #ffb0a4; border-color: rgba(240,122,106,0.45); }
+  #panel .btns button:disabled { opacity: 0.35; cursor: default; }
+  .ailog { margin-top: 7px; border-top: 1px dashed var(--line-soft); padding-top: 6px; }
+  .ailog .lab { font-size: 10px; color: rgba(240,193,107,0.7); letter-spacing: 1px; margin-bottom: 4px; }
+  .ailog .line { display: flex; gap: 6px; margin: 3px 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
+  .ailog .kind { flex: 0 0 auto; width: 16px; height: 16px; text-align: center; line-height: 15px; font-size: 10px; border: 1px solid var(--line-soft); color: var(--amber); }
+  .ailog .kind.k升 { color: var(--cyan); }
+  .ailog .kind.k存 { color: var(--muted); }
+  .tip { line-height: 1.5; }
+  .tip kbd { display: inline-block; padding: 0 4px; border: 1px solid var(--line-soft); color: var(--ink); font: inherit; font-size: 10px; }
+
+  #hintbar {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    font-size: 10px; letter-spacing: 0.6px; color: rgba(233,226,210,0.42);
+    background: rgba(5,7,11,0.55); padding: 4px 10px; border: 1px solid rgba(240,193,107,0.12);
+    white-space: nowrap;
+  }
+  #fps {
+    position: absolute; right: 16px; top: 66px; font-size: 10px; color: rgba(233,226,210,0.35);
+    letter-spacing: 1px;
+  }
+  #toasts { position: absolute; left: 50%; top: 122px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .toast {
+    padding: 6px 14px; background: rgba(9,12,19,0.94); border: 1px solid var(--line);
+    font-size: 12px; color: var(--ink); box-shadow: 0 2px 0 rgba(0,0,0,0.7);
+    animation: toastIn 0.18s steps(3, end);
+  }
+  .toast.warn { border-color: rgba(240,122,106,0.6); color: #ffc2b8; }
+  .toast.good { border-color: rgba(143,227,168,0.6); color: #bcf4cc; }
+  @keyframes toastIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, rgba(6,8,13,0.3), rgba(3,4,7,0.82) 78%);
+    backdrop-filter: none; pointer-events: auto;
+  }
+  .hidden { display: none !important; }
+  .overlay.hidden { display: none; }
+  .sheet {
+    background: rgba(8,11,17,0.96); border: 1px solid var(--line);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 24px 60px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(240,193,107,0.06);
+    padding: 26px 30px 22px; position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border: 1px solid var(--amber); opacity: 0.7;
+  }
+  .sheet::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+  .sheet::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+  #menu .sheet { width: 860px; }
+  .title-row { display: flex; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--line-soft); padding-bottom: 12px; }
+  .title-cn { font-size: 38px; letter-spacing: 6px; color: var(--amber-2); line-height: 1; text-shadow: 0 0 24px rgba(240,193,107,0.18); }
+  .title-en { font-size: 11px; letter-spacing: 4px; color: var(--muted); padding-bottom: 3px; }
+  .tagline { margin-top: 10px; font-size: 12px; color: var(--muted); letter-spacing: 0.8px; }
+  .maps { display: flex; gap: 10px; margin: 18px 0 14px; }
+  .mapcard {
+    flex: 1; background: rgba(12,16,24,0.9); border: 1px solid var(--line-soft);
+    padding: 7px; cursor: pointer; position: relative;
+  }
+  .mapcard:hover { border-color: var(--line); }
+  .mapcard.active { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+  .mapcard canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+  .mapcard .mname { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); margin-top: 6px; }
+  .mapcard .mname span:last-child { color: var(--muted); font-size: 10px; }
+  .mapcard .mdesc { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .menu-controls { font-size: 10px; color: var(--muted); line-height: 1.6; }
+  .menu-controls kbd { display: inline-block; padding: 0 4px; border: 1px solid var(--line-soft); color: var(--ink); font: inherit; font-size: 10px; }
+  .menu-actions { display: flex; gap: 8px; }
+  .big-btn {
+    height: 40px; padding: 0 20px; font: inherit; font-size: 14px; letter-spacing: 1px; cursor: pointer;
+    background: var(--amber); color: #14100a; border: 1px solid #ffe0a8;
+    box-shadow: 0 3px 0 #6a4b1e, inset 0 -2px 0 rgba(0,0,0,0.18);
+  }
+  .big-btn:hover { background: #ffd489; }
+  .big-btn.ghost { background: transparent; color: var(--amber-2); border: 1px solid var(--line); box-shadow: 0 3px 0 rgba(0,0,0,0.6); }
+  .big-btn.ghost:hover { border-color: var(--amber); background: rgba(240,193,107,0.1); }
+  .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
+  .switch { width: 34px; height: 18px; border: 1px solid var(--line); background: rgba(0,0,0,0.4); position: relative; cursor: pointer; }
+  .switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; background: var(--muted); transition: all 0.12s steps(2, end); }
+  .switch.on { border-color: var(--green); }
+  .switch.on::after { left: 18px; background: var(--green); box-shadow: 0 0 8px rgba(143,227,168,0.6); }
+
+  #pause .sheet, #result .sheet { width: 520px; text-align: center; }
+  .sheet h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: 3px; color: var(--amber-2); font-weight: 600; }
+  .sheet .sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 16px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 16px 0 18px; text-align: left; font-size: 12px; }
+  .stats div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line-soft); padding-bottom: 4px; }
+  .stats b { color: var(--amber-2); }
+  .sheet-actions { display: flex; gap: 8px; justify-content: center; }
+  .result-lose h2 { color: var(--red); }
+  .result-lose .sheet::before, .result-lose .sheet::after { border-color: var(--red); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="vignette"></div>
+  <div id="hud">
+    <div class="topbar">
+      <div class="res">
+        <div class="chip gold"><span class="ic">◆</span><b id="gold">150</b><span class="cap">金币</span></div>
+        <div class="chip life"><span class="ic">♥</span><b id="lives">20</b><span class="cap">生命</span></div>
+      </div>
+      <div class="waveplate">
+        <div class="wv"><span class="diamond"></span><b id="wave-num">第 1 波</b><span id="wave-sub">准备 14s</span></div>
+        <button id="early-btn" class="mini-btn">提前召唤 <span id="early-bonus">+7</span></button>
+      </div>
+      <div class="top-right">
+        <button id="ai-btn" class="pill on" title="A">指挥官 · 托管</button>
+        <div class="speed-group">
+          <button class="spd active" data-speed="1">1×</button>
+          <button class="spd" data-speed="2">2×</button>
+          <button class="spd" data-speed="3">3×</button>
+        </div>
+        <button id="pause-btn" class="icon-btn" title="Space">暂停</button>
+        <button id="view-btn" class="icon-btn" title="V">视角</button>
+        <button id="quality-btn" class="icon-btn" title="画质">标准</button>
+        <button id="menu-btn" class="icon-btn" title="M">菜单</button>
+      </div>
+    </div>
+
+    <div id="bossbar" class="hidden">
+      <div class="fill" id="boss-fill"></div>
+      <div class="tag" id="boss-tag">霜核巨像</div>
+    </div>
+
+    <div id="dock"></div>
+    <aside id="panel"></aside>
+    <div id="hintbar">1–4 选塔 · 点击地面建造 · U 升级 · X 出售 · Space 暂停 · F/Tab 倍速 · A 托管 · V 视角 · 滚轮缩放 · 右键拖动旋转</div>
+    <div id="fps">-- FPS</div>
+    <div id="toasts"></div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="sheet">
+      <div class="title-row">
+        <div class="title-cn">微光沙盘</div>
+        <div class="title-en">GLIMMER DIORAMA</div>
+      </div>
+      <div class="tagline">Three.js 程序化像素沙盘塔防 · 三座浮岛 · 十波守望 · 可交给 AI 指挥官</div>
+      <div class="maps" id="map-cards"></div>
+      <div class="toggle-row">
+        <div class="switch on" id="ai-switch"></div>
+        <span>开局由 AI 指挥官托管（可随时接管，AI 与玩家共用金币）</span>
+      </div>
+      <div class="menu-bottom">
+        <div class="menu-controls">
+          <kbd>1–4</kbd> 选塔　<kbd>点击</kbd> 建造 / 选塔　<kbd>U</kbd> 升级　<kbd>X</kbd> 出售<br>
+          <kbd>Space</kbd> 暂停　<kbd>F</kbd> 倍速　<kbd>A</kbd> 托管　<kbd>V</kbd> 俯视/斜视　<kbd>滚轮</kbd> 缩放
+        </div>
+        <div class="menu-actions">
+          <button class="big-btn ghost" id="watch-btn">看 AI 打一局</button>
+          <button class="big-btn" id="start-btn">开始守望</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="sheet">
+      <h2>暂停</h2>
+      <div class="sub">PAUSED · 战场已冻结，仍可建造与升级</div>
+      <div class="sheet-actions">
+        <button class="big-btn" id="resume-btn">继续守望</button>
+        <button class="big-btn ghost" id="pause-restart-btn">重开</button>
+        <button class="big-btn ghost" id="pause-menu-btn">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="sheet">
+      <h2 id="result-title">守望成功</h2>
+      <div class="sub" id="result-sub">最后一波已清空</div>
+      <div class="stats" id="result-stats"></div>
+      <div class="sheet-actions">
+        <button class="big-btn" id="result-restart-btn">再守一局</button>
+        <button class="big-btn ghost" id="result-menu-btn">返回菜单</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "页面 1280×720 视口",
+      "ok": true,
+      "detail": "[1280, 720, 0, 0]"
+    },
+    {
+      "name": "canvas CSS 1280×720",
+      "ok": true,
+      "detail": "[1280, 720]"
+    },
+    {
+      "name": "内部 RT 640×360",
+      "ok": true,
+      "detail": "[640, 360]"
+    },
+    {
+      "name": "3 张地图卡",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "4 张塔卡",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "无页面滚动溢出",
+      "ok": true,
+      "detail": "[1280, 720]"
+    },
+    {
+      "name": "菜单态",
+      "ok": true,
+      "detail": "moss"
+    },
+    {
+      "name": "渲染有 draw call",
+      "ok": true,
+      "detail": "{'quality': 'standard', 'rt': '640×360', 'calls': 39, 'triangles': 35960, 'geometries': 31, 'textures': 3}"
+    },
+    {
+      "name": "截图 01-menu-moss.png",
+      "ok": true,
+      "detail": "313812 bytes"
+    },
+    {
+      "name": "截图 02-menu-frost.png",
+      "ok": true,
+      "detail": "340922 bytes"
+    },
+    {
+      "name": "菜单切图到霜粟岛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手动开局霜粟岛",
+      "ok": true,
+      "detail": "frost"
+    },
+    {
+      "name": "提前召唤开波并加金",
+      "ok": true,
+      "detail": "gold 150->157"
+    },
+    {
+      "name": "找到可建格",
+      "ok": true,
+      "detail": "{'col': 11, 'row': 12, 'x': 618.608534350659, 'y': 347.5507342557119}"
+    },
+    {
+      "name": "点击建造石弩",
+      "ok": true,
+      "detail": "towers=1 gold=112"
+    },
+    {
+      "name": "点击选中塔",
+      "ok": true,
+      "detail": "石弩哨塔 · L1"
+    },
+    {
+      "name": "UI 升级到 L2",
+      "ok": true,
+      "detail": "gold=62"
+    },
+    {
+      "name": "UI 出售返还 65%",
+      "ok": true,
+      "detail": "gold=123"
+    },
+    {
+      "name": "建塔预览鬼影",
+      "ok": true,
+      "detail": "{'buildType': 'ember', 'ghostVisible': True, 'rangeVisible': True}"
+    },
+    {
+      "name": "截图 03-build-preview-frost.png",
+      "ok": true,
+      "detail": "417721 bytes"
+    },
+    {
+      "name": "暂停遮罩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "倍速 2×",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AI 托管开关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "战斗取景（第 6 波，≥12 敌）",
+      "ok": true,
+      "detail": "wave=6 enemies=12"
+    },
+    {
+      "name": "截图 04-combat-moss.png",
+      "ok": true,
+      "detail": "448153 bytes"
+    },
+    {
+      "name": "截图 05-pause.png",
+      "ok": true,
+      "detail": "504512 bytes"
+    },
+    {
+      "name": "Boss 取景（第 10 波，巨像在场）",
+      "ok": true,
+      "detail": "wave=10 enemies=15"
+    },
+    {
+      "name": "截图 06-boss-moss.png",
+      "ok": true,
+      "detail": "494805 bytes"
+    },
+    {
+      "name": "截图 07-combat-frost.png",
+      "ok": true,
+      "detail": "448978 bytes"
+    },
+    {
+      "name": "截图 08-combat-cinder.png",
+      "ok": true,
+      "detail": "436457 bytes"
+    },
+    {
+      "name": "AI 无人值守胜利 · moss",
+      "ok": true,
+      "detail": "lives=8 kills=158 leaks=3 towers=12 time=381.8"
+    },
+    {
+      "name": "AI 无人值守胜利 · frost",
+      "ok": true,
+      "detail": "lives=20 kills=161 leaks=0 towers=12 time=446.7"
+    },
+    {
+      "name": "AI 无人值守胜利 · cinder",
+      "ok": true,
+      "detail": "lives=20 kills=161 leaks=0 towers=12 time=593.5"
+    },
+    {
+      "name": "AI 同图结果确定",
+      "ok": true,
+      "detail": "158/8/12 vs 158/8/12"
+    },
+    {
+      "name": "胜利结算",
+      "ok": true,
+      "detail": "lives=8 kills=158"
+    },
+    {
+      "name": "截图 09-victory.png",
+      "ok": true,
+      "detail": "464418 bytes"
+    },
+    {
+      "name": "标准档 rAF FPS ≥30（best of 5）",
+      "ok": true,
+      "detail": "{'fps': 83.4, 'frames': 167, 'avgFrameMs': 11.99, 'p95FrameMs': 40.7, 'p99FrameMs': 99.4, 'wallMs': 2003}"
+    },
+    {
+      "name": "标准档渲染提交平均 <16.7ms（best of 5）",
+      "ok": true,
+      "detail": "{'quality': 'standard', 'rt': '640×360', 'frames': 120, 'avgMs': 5.75, 'p95Ms': 20.2, 'p99Ms': 43.8, 'maxMs': 57.1, 'submitFps': 174, 'flushMs': 0, 'calls': 88, 'triangles': 39108}"
+    },
+    {
+      "name": "三档性能已记录 FPS/P95/dc/tris/RT",
+      "ok": true,
+      "detail": "{'low': (8.44, 36.7), 'standard': (5.75, 20.2), 'high': (2.98, 8)}"
+    },
+    {
+      "name": "标准档 draw calls < 200",
+      "ok": true,
+      "detail": "88"
+    },
+    {
+      "name": "标准档 RT 640×360",
+      "ok": true,
+      "detail": "640×360"
+    },
+    {
+      "name": "MP4 10s",
+      "ok": true,
+      "detail": "10.000000"
+    },
+    {
+      "name": "GIF ≤8MB",
+      "ok": true,
+      "detail": "5149040"
+    },
+    {
+      "name": "MP4 存在",
+      "ok": true,
+      "detail": "9763464"
+    },
+    {
+      "name": "0 外部网络请求",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "请求本地 three.module.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "0 console error / pageerror",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "warnings": [],
+  "requests": [
+    "http://127.0.0.1:52235/index.html",
+    "http://127.0.0.1:52235/src/main.js",
+    "http://127.0.0.1:52235/src/sim.js",
+    "http://127.0.0.1:52235/src/scene.js",
+    "http://127.0.0.1:52235/src/ui.js",
+    "http://127.0.0.1:52235/src/data.js",
+    "http://127.0.0.1:52235/src/mapgen.js",
+    "http://127.0.0.1:52235/vendor/three.module.js",
+    "http://127.0.0.1:52235/src/models.js",
+    "http://127.0.0.1:52235/vendor/three.core.js"
+  ],
+  "external_requests": [],
+  "layout": {
+    "canvasCss": [
+      1280,
+      720
+    ],
+    "canvasBacking": [
+      640,
+      360
+    ],
+    "stage": [
+      1280,
+      720,
+      0,
+      0
+    ],
+    "mapCards": 3,
+    "dockCards": 4,
+    "bodyScroll": [
+      1280,
+      720
+    ]
+  },
+  "autotests": {
+    "moss": {
+      "mapId": "moss",
+      "won": true,
+      "lost": false,
+      "wave": 10,
+      "kills": 158,
+      "leaked": 3,
+      "lives": 8,
+      "gold": 168,
+      "towers": 12,
+      "towersBuilt": 12,
+      "simTime": 381.7999999999814,
+      "aiDecisions": 694,
+      "steps": 22908,
+      "towersList": [
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 14,
+          "row": 17
+        },
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 8,
+          "row": 18
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 14,
+          "row": 11
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 15,
+          "row": 6
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 4,
+          "row": 18
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 15,
+          "row": 17
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 9,
+          "row": 19
+        },
+        {
+          "type": "mint",
+          "level": 1,
+          "col": 9,
+          "row": 11
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 19,
+          "row": 6
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 10,
+          "row": 14
+        },
+        {
+          "type": "ember",
+          "level": 2,
+          "col": 10,
+          "row": 10
+        },
+        {
+          "type": "ember",
+          "level": 2,
+          "col": 19,
+          "row": 16
+        }
+      ]
+    },
+    "frost": {
+      "mapId": "frost",
+      "won": true,
+      "lost": false,
+      "wave": 10,
+      "kills": 161,
+      "leaked": 0,
+      "lives": 20,
+      "gold": 248,
+      "towers": 12,
+      "towersBuilt": 12,
+      "simTime": 446.71666666658905,
+      "aiDecisions": 812,
+      "steps": 26803,
+      "towersList": [
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 5,
+          "row": 17
+        },
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 19,
+          "row": 19
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 5,
+          "row": 9
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 14,
+          "row": 19
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 6,
+          "row": 4
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 9,
+          "row": 18
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 6,
+          "row": 14
+        },
+        {
+          "type": "mint",
+          "level": 1,
+          "col": 12,
+          "row": 11
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 20,
+          "row": 20
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 6,
+          "row": 9
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 5,
+          "row": 18
+        },
+        {
+          "type": "ember",
+          "level": 2,
+          "col": 5,
+          "row": 3
+        }
+      ]
+    },
+    "cinder": {
+      "mapId": "cinder",
+      "won": true,
+      "lost": false,
+      "wave": 10,
+      "kills": 161,
+      "leaked": 0,
+      "lives": 20,
+      "gold": 248,
+      "towers": 12,
+      "towersBuilt": 12,
+      "simTime": 593.5333333331222,
+      "aiDecisions": 1079,
+      "steps": 35612,
+      "towersList": [
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 13,
+          "row": 12
+        },
+        {
+          "type": "bolt",
+          "level": 3,
+          "col": 7,
+          "row": 19
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 6,
+          "row": 11
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 14,
+          "row": 20
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 7,
+          "row": 6
+        },
+        {
+          "type": "bolt",
+          "level": 2,
+          "col": 20,
+          "row": 20
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 17,
+          "row": 7
+        },
+        {
+          "type": "mint",
+          "level": 1,
+          "col": 17,
+          "row": 15
+        },
+        {
+          "type": "frost",
+          "level": 3,
+          "col": 10,
+          "row": 15
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 11,
+          "row": 6
+        },
+        {
+          "type": "ember",
+          "level": 3,
+          "col": 18,
+          "row": 14
+        },
+        {
+          "type": "ember",
+          "level": 2,
+          "col": 6,
+          "row": 14
+        }
+      ]
+    }
+  },
+  "perf": {
+    "mode": "headful",
+    "samples": [
+      {
+        "raf": {
+          "fps": 76.9,
+          "frames": 154,
+          "avgFrameMs": 13.01,
+          "p95FrameMs": 46.3,
+          "p99FrameMs": 114.1,
+          "wallMs": 2004
+        },
+        "qualities": {
+          "low": {
+            "quality": "low",
+            "rt": "480×270",
+            "frames": 120,
+            "avgMs": 11.27,
+            "p95Ms": 56.7,
+            "p99Ms": 110.2,
+            "maxMs": 119,
+            "submitFps": 88.7,
+            "flushMs": 0.1,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "standard": {
+            "quality": "standard",
+            "rt": "640×360",
+            "frames": 120,
+            "avgMs": 9.98,
+            "p95Ms": 37.4,
+            "p99Ms": 48.3,
+            "maxMs": 64.9,
+            "submitFps": 100.2,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "high": {
+            "quality": "high",
+            "rt": "960×540",
+            "frames": 120,
+            "avgMs": 3.5,
+            "p95Ms": 7.9,
+            "p99Ms": 10.9,
+            "maxMs": 16.9,
+            "submitFps": 285.6,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          }
+        },
+        "loadavg": [
+          23.84521484375,
+          20.45556640625,
+          15.7978515625
+        ]
+      },
+      {
+        "raf": {
+          "fps": 83.4,
+          "frames": 167,
+          "avgFrameMs": 11.99,
+          "p95FrameMs": 40.7,
+          "p99FrameMs": 99.4,
+          "wallMs": 2003
+        },
+        "qualities": {
+          "low": {
+            "quality": "low",
+            "rt": "480×270",
+            "frames": 120,
+            "avgMs": 8.44,
+            "p95Ms": 36.7,
+            "p99Ms": 72.4,
+            "maxMs": 75.8,
+            "submitFps": 118.5,
+            "flushMs": 0.1,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "standard": {
+            "quality": "standard",
+            "rt": "640×360",
+            "frames": 120,
+            "avgMs": 5.75,
+            "p95Ms": 20.2,
+            "p99Ms": 43.8,
+            "maxMs": 57.1,
+            "submitFps": 174,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "high": {
+            "quality": "high",
+            "rt": "960×540",
+            "frames": 120,
+            "avgMs": 2.98,
+            "p95Ms": 8,
+            "p99Ms": 12.3,
+            "maxMs": 45.7,
+            "submitFps": 336.1,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          }
+        },
+        "loadavg": [
+          23.056640625,
+          20.34814453125,
+          15.787109375
+        ]
+      },
+      {
+        "raf": {
+          "fps": 72.6,
+          "frames": 150,
+          "avgFrameMs": 13.77,
+          "p95FrameMs": 48.7,
+          "p99FrameMs": 95.3,
+          "wallMs": 2065
+        },
+        "qualities": {
+          "low": {
+            "quality": "low",
+            "rt": "480×270",
+            "frames": 120,
+            "avgMs": 9.65,
+            "p95Ms": 33.4,
+            "p99Ms": 47.9,
+            "maxMs": 184.4,
+            "submitFps": 103.6,
+            "flushMs": 0.1,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "standard": {
+            "quality": "standard",
+            "rt": "640×360",
+            "frames": 120,
+            "avgMs": 8.24,
+            "p95Ms": 33.7,
+            "p99Ms": 50.9,
+            "maxMs": 95.5,
+            "submitFps": 121.3,
+            "flushMs": 0.1,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "high": {
+            "quality": "high",
+            "rt": "960×540",
+            "frames": 120,
+            "avgMs": 4.78,
+            "p95Ms": 8.8,
+            "p99Ms": 33.2,
+            "maxMs": 131.1,
+            "submitFps": 209.4,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          }
+        },
+        "loadavg": [
+          20.89501953125,
+          19.97412109375,
+          15.70751953125
+        ]
+      },
+      {
+        "raf": {
+          "fps": 67,
+          "frames": 142,
+          "avgFrameMs": 14.93,
+          "p95FrameMs": 52.9,
+          "p99FrameMs": 144.1,
+          "wallMs": 2120
+        },
+        "qualities": {
+          "low": {
+            "quality": "low",
+            "rt": "480×270",
+            "frames": 120,
+            "avgMs": 10.43,
+            "p95Ms": 50.4,
+            "p99Ms": 73.3,
+            "maxMs": 126.9,
+            "submitFps": 95.9,
+            "flushMs": 0.1,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "standard": {
+            "quality": "standard",
+            "rt": "640×360",
+            "frames": 120,
+            "avgMs": 6.43,
+            "p95Ms": 21.7,
+            "p99Ms": 39,
+            "maxMs": 86.2,
+            "submitFps": 155.5,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "high": {
+            "quality": "high",
+            "rt": "960×540",
+            "frames": 120,
+            "avgMs": 4.88,
+            "p95Ms": 15.7,
+            "p99Ms": 23.3,
+            "maxMs": 74.9,
+            "submitFps": 204.8,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          }
+        },
+        "loadavg": [
+          20.1025390625,
+          19.82470703125,
+          15.6796875
+        ]
+      },
+      {
+        "raf": {
+          "fps": 75,
+          "frames": 151,
+          "avgFrameMs": 13.32,
+          "p95FrameMs": 65.6,
+          "p99FrameMs": 142.9,
+          "wallMs": 2012
+        },
+        "qualities": {
+          "low": {
+            "quality": "low",
+            "rt": "480×270",
+            "frames": 120,
+            "avgMs": 7.77,
+            "p95Ms": 32.7,
+            "p99Ms": 75.4,
+            "maxMs": 76.1,
+            "submitFps": 128.8,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "standard": {
+            "quality": "standard",
+            "rt": "640×360",
+            "frames": 120,
+            "avgMs": 6.63,
+            "p95Ms": 25.7,
+            "p99Ms": 40.4,
+            "maxMs": 56.6,
+            "submitFps": 150.8,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          },
+          "high": {
+            "quality": "high",
+            "rt": "960×540",
+            "frames": 120,
+            "avgMs": 3.24,
+            "p95Ms": 9.2,
+            "p99Ms": 17.3,
+            "maxMs": 19.4,
+            "submitFps": 309.1,
+            "flushMs": 0,
+            "calls": 88,
+            "triangles": 39108
+          }
+        },
+        "loadavg": [
+          19.45361328125,
+          19.6943359375,
+          15.65771484375
+        ]
+      }
+    ],
+    "qualities": {
+      "low": {
+        "quality": "low",
+        "rt": "480×270",
+        "frames": 120,
+        "avgMs": 8.44,
+        "p95Ms": 36.7,
+        "p99Ms": 72.4,
+        "maxMs": 75.8,
+        "submitFps": 118.5,
+        "flushMs": 0.1,
+        "calls": 88,
+        "triangles": 39108
+      },
+      "standard": {
+        "quality": "standard",
+        "rt": "640×360",
+        "frames": 120,
+        "avgMs": 5.75,
+        "p95Ms": 20.2,
+        "p99Ms": 43.8,
+        "maxMs": 57.1,
+        "submitFps": 174,
+        "flushMs": 0,
+        "calls": 88,
+        "triangles": 39108
+      },
+      "high": {
+        "quality": "high",
+        "rt": "960×540",
+        "frames": 120,
+        "avgMs": 2.98,
+        "p95Ms": 8,
+        "p99Ms": 12.3,
+        "maxMs": 45.7,
+        "submitFps": 336.1,
+        "flushMs": 0,
+        "calls": 88,
+        "triangles": 39108
+      }
+    },
+    "best_index": 1,
+    "raf_standard": {
+      "fps": 83.4,
+      "frames": 167,
+      "avgFrameMs": 11.99,
+      "p95FrameMs": 40.7,
+      "p99FrameMs": 99.4,
+      "wallMs": 2003
+    },
+    "loadavg": [
+      19.45361328125,
+      19.6943359375,
+      15.65771484375
+    ],
+    "gpu": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)"
+  },
+  "video": {
+    "done": true,
+    "mp4": "captures/glimmer-demo.mp4",
+    "mp4_bytes": 9763464,
+    "mp4_duration": 10.0,
+    "gif": "captures/glimmer-demo.gif",
+    "gif_bytes": 5149040,
+    "frames": 300
+  },
+  "gpu": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+  "browser_mode": "headful",
+  "loadavg": [
+    16.65185546875,
+    15.365234375,
+    15.0537109375
+  ],
+  "date": "2026-12-04T00:19:24",
+  "files": [
+    "01-menu-moss.png",
+    "02-menu-frost.png",
+    "03-build-preview-frost.png",
+    "04-combat-moss.png",
+    "05-pause.png",
+    "06-boss-moss.png",
+    "07-combat-frost.png",
+    "08-combat-cinder.png",
+    "09-victory.png"
+  ]
+}

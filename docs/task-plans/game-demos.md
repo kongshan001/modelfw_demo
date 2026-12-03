@@ -2,6 +2,61 @@
 
 ## 进行中
 
+## T-20261204-003 · 复刻「独立游戏 | 水和倒影」（B 站 BV13z1izHEAb，UP 零号su）
+- 来源: 飞书消息（2026-12-04，https://b23.tv/X9aXlTI → https://www.bilibili.com/video/BV13z1izHEAb，85s，UP 零号su；简介：一块平涂的蓝色怎么变成水；水面三层，倒影四步）
+- 类型: game-demo（2D 像素水 / 倒影 / 渲染）
+- 目标: 拆解视频的「水面三层 + 倒影四步」，在 Godot 4.6 复刻可交互 2D 像素水面 demo：基础水色/渐变、法线/波纹、高光/泡沫三层；倒影四步（镜像/扰动/遮罩/淡出）可逐步开关对比；鱼/落叶/雨滴/角色扰动、相机移动、可选昼夜
+- 交付: `godot-water-reflection-lab/` 可玩 demo；`docs/参考拆解.md`（三层/四步拆解+时间码）；README/TECH/迭代/CREDITS；截图 ≥6（正常+逐层/逐步调试）+ GIF/MP4；smoke + 30fps+
+- 复用: GT-R01/R04/R06/R07 与 `godot-pixel-ocean`/`godot-pixel-normal-water`/`godot-rain-puddles`/`godot-water-shader` 代码；result/TECH 记录复用/新做
+- 约束: 原创像素素材；不复制作者游戏/场景/UI/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261204-002 · 复刻像素鱼 retry（T-20261203-008 续跑）
+- 线程: T-20261203-008（像素鱼 Unity2D 流体 + 脊柱波）
+- 父任务: T-20261203-008（failed：连接中断）
+- 类型: game-demo（2D 流体 / 脊柱波 / 像素鱼）
+- 目标: 复用 residual（`godot-pixel-fish-fluid/` 的 project.godot/main.tscn/fluid_sim.gd）续跑；完成流体/脊柱波/鱼群/交互/参数/验收/媒体
+- 交付/验收: 同 T-20261203-008（可玩 demo + 原理拆解 + README/TECH/迭代/CREDITS + 截图/GIF/MP4 + smoke + 30fps）
+- 约束: 先盘点 residual、不重写可用部分；原创像素素材；不复制源码/素材；Godot 4.6 GL Compatibility；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261203-007 · 雾气重构 M 档 · 工程 retry（T-20261203-005 续跑）
+- 线程: T-20261201-012（Unity 贴地交互雾）
+- 父任务: T-20261203-005（failed：402 余额不足）
+- 类型: game-demo（Shader/整合/出片重试）
+- 目标: 复用 T-005 已落盘改动（scripts/shaders、`docs/rework-M/engineer/` 证据、capture 工具），先盘点残留再续跑 M：tone 回调、雾形软雾团、光照/光柱、尾流可读性、3/4/近景相机、10s 成片、全量测量
+- 交付/验收: 同 T-20261203-005（`docs/rework-M/` + 10s MP4/GIF + 对比 + 媒体；brief M 目标；30fps+；0 ERROR）
+- 约束: 不重做 artist 场景；不改玩法；参考帧不入库；Godot 4.6 GL Compatibility；若再次 402 立即写明余额阻塞
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261203-008 · 复刻「像素鱼 Unity2D 流体 + 脊柱波」（B 站 BV1gTkkzoEE7）
+- 来源: 飞书消息（2026-12-03，https://b23.tv/zpInC2z → https://www.bilibili.com/video/BV1gTkkzoEE7）
+- 类型: game-demo（2D 流体 / 脊柱波 / 像素鱼）
+- 目标: 拆解 Unity2D 流体与脊柱波源码，在 Godot 4.6 2D 复刻可交互像素鱼群：身体脊柱波动、流体速度场/涡旋/阻力、鼠标扰动、鱼群转向/避障、参数台；只复刻抽象技术，不复制源码/素材
+- 交付: `godot-pixel-fish-fluid/` 可玩 demo；`docs/原理拆解.md`（Unity→Godot 映射）；README/TECH/迭代/CREDITS；截图 ≥6 + GIF/MP4；smoke + GPU 30fps+
+- 约束: 原创像素素材；不复制源码/素材；Godot 4.6 GL Compatibility；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: failed
+- 失败原因: API Error: Connection closed mid-response（2026-12-03 23:06；已有 residual：project.godot/main.tscn/fluid_sim.gd）
+- 重试: T-20261204-002（复用 residual 续跑）
+
+## T-20261203-009 · 复刻「单 HTML Three.js 像素沙盘塔防」（B 站 BV1h3yBzsEH6，Cinderwatch）
+- 来源: 飞书消息（2026-12-03，https://b23.tv/n775q0O → https://www.bilibili.com/video/BV1h3yBzsEH6）
+- 线程: T-20261126-022（Cinderwatch 单文件塔防）
+- 父任务: T-20261126-022（done）
+- 类型: game-demo（Three.js / 程序化像素沙盘 / 3D 塔防）
+- 目标: 按新拆解复刻 Three.js 程序化像素沙盘 + 塔防：单页 Web、程序化沙盘几何与像素化、塔防核心/AI 指挥官、鼠标交互/相机；复用 `web-html-tower-defense` 玩法/AI 概念与 `godot-emberhold-3d` 经验，不覆盖旧版
+- 交付: `threejs-cinderwatch-sandbox/` 单页 Web（本地 three.module.js）；README/TECH/迭代/CREDITS；Playwright 0 error；截图 ≥6 + GIF/MP4；30fps+
+- 约束: Three.js 例外（参考/交付为单页 Web，TECH 写理由）；原创代码/素材；Cinderwatch MIT 仅参考，复用须署名；不复制其素材/品牌；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-009/result.md
+- 验证: `SMOKE OK checks=37`；Playwright 47 项全通过、0 console/pageerror、0 外部请求；AI 无人值守三图胜利（8/20/20 生命）；Intel HD 6000 headful 干净样本 rAF 153.2 FPS/P95 14.2ms（loadavg≈12.5），最终高负载 best-of-5 rAF 83.4 FPS、提交 5.75/20.2ms（loadavg 19–24，均 ≥30）；88 dc / 39,108 tris @640×360；截图 9 张 + 10s MP4/GIF（MP4 9.76MB / GIF 5.15MB）
+- 结论: 完成 Three.js 程序化像素沙盘版；复用父任务塔防/AI 概念与 `godot-emberhold-3d` 经验；未复用 Cinderwatch 代码/素材/名称；未改旧 HTML/Godot 项目；参考拆解/TECH/迭代/对照/CREDITS 已落盘
+- 状态: done
+
 ## T-20261203-004 · 雾气重构 M 档 · 美术场景/遮挡/接触影（T-20261203-002 follow-up）
 - 线程: T-20261201-012（Unity 贴地交互雾）
 - 父任务: T-20261203-002（done）；依据: T-20261202-006 brief M 档 P1-1/P1-2
@@ -24,7 +79,9 @@
 - 验收: brief M P0/P1 目标（p5–p95 ≥22、带通 4–6%、主波长 150–220px@640、尾流 −5…−8、25% 对比 ≥10）；30fps+；smoke/verify/probes；0 ERROR
 - 约束: 在 artist 场景上整合；不改玩法；原创；参考帧不入库；Godot 4.6 GL Compatibility
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued（depends_on T-20261203-004）
+- 状态: failed
+- 失败原因: API Error 402 Insufficient Balance（2026-12-03 16:32；改动/证据已落盘）
+- 重试: T-20261203-007（复用残留，续跑 M）
 
 ## T-20261203-006 · M 档独立美术复评（T-20261203-005 依赖）
 - 线程: T-20261201-012（Unity 贴地交互雾）
