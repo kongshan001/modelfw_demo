@@ -2,6 +2,31 @@
 
 ## 进行中
 
+## T-20261203-001 · 雾气重构 S 档 · 美术底座（调色/材质/接触影）（T-007 retry）
+- 线程: T-20261201-012（Unity 贴地交互雾）
+- 父任务: T-20261202-007（failed：API 断连；无残留）
+- 类型: game-demo（美术底座 / 明度结构）
+- 目标: 按 T-20261202-006 brief 的 S 档实现 P0-1/P1-1/P1-2 美术部分：地面沥青/草地/混凝土/线、货箱/围栏/树、接触影、假光/ambient；建立「暗地 + 亮雾 + 中间调物体」的明度结构；不改雾 shader/相机/雾参数
+- 交付: 材质/颜色更新；before/after 俯视/3/4 截图 + 25% 缩略图；`docs/rework-S/art/` 证据；媒体
+- 验收: brief 色板/接触影/假光参数落地；地面 p5–p95/对比提升；25% 缩略图雾/地可辨；不改玩法
+- 约束: 只动美术材质/颜色/接触影/道具颜色；文件所有权（世界/地面/物体材质）；不改 fog_sim/fog shader/camera/main 雾参数；原创
+- 指派: game-artist worker（dispatcher）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-001/result.md
+- 结论: 美术底座落地——场景地面 **p50 48.7→37.9 L\***、3/4 地面 **p5–p95 19.5→22.3**、σ8 **3.45→4.67**、25% 缩略图 **1.41→1.93**（S 雾预览 3.46）；雾-地调色板 Δ **36.4–41.2 L\***（≥25）；接触影烘焙 AO α0.40 实测 **−4.85 L\***（与 brief −8…−15 的 α 冲突已记录，待美术总监裁决）；中 **47.3 FPS/P95 28.8ms**、高 **46.8/31.0**；smoke 289 checks/8 shaders、600 帧 0 ERROR。成片 S 门槛（p5–p95/σ8/25%/尾流/带通）仍需 T-20261203-002 的雾参数+覆盖 mask。
+- 交接: T-20261203-002（engineer：density/extinction 0.60、雾色、sun、覆盖 mask、相机、出片）；车底接触影 pre-existing bug（`player_vehicle.gd`/`fog_bot.gd` 对 PlaneMesh 多转 −90°）交 engineer 修；README/TECH 本轮故意不改，避免与 engineer 冲突。
+- 状态: done
+
+## T-20261203-002 · 雾气重构 S 档 · 工程/明度证明（T-007 retry）
+- 线程: T-20261201-012（Unity 贴地交互雾）
+- 父任务: T-20261202-007（failed）；依据: T-20261202-006 brief；依赖: T-20261203-001
+- 类型: game-demo（Shader/参数/相机/验证）
+- 目标: 在美术底座上实现 S 档工程部分：density/extinction 0.60、雾色、sun_strength/phase、覆盖 mask、vol_mod 尺度/速度、俯视相机、展示剪辑；出俯视静止 / 5 m/s 尾流 / 5s 片段；验证明度/对比/扰动/尾流指标
+- 交付: 项目更新；`docs/rework-S/` 量化 + 5s MP4/GIF + 截图；smoke/verify/性能
+- 验收: p5–p95 ≥18、局部对比 ≥5、带通 std ≥3%、25% 对比 ≥8、尾流 ΔL* ≤−4；720p Intel 30fps+ / P95 ≤33.3ms；0 ERROR
+- 约束: 在 artist 底座上做；不改玩法；原创；参考帧不入库；Godot 4.6 GL Compatibility
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued（depends_on T-20261203-001）
+
 ## T-20261202-006 · 扰动版视觉终审 + 重构 brief（T-20261202-003 follow-up）
 - 线程: T-20261201-012（Unity 贴地交互雾）
 - 父任务: T-20261202-003（done）
@@ -24,7 +49,9 @@
 - MVP: 先 S（2–3 天）证明明度结构（p5–p95 ≥18、25% 缩略图对比 ≥8、尾流 ΔL* ≤−4、带通 std ≥3%），再做 M（4–6 天，P0/P1 全绿；p5–p95 ≥22、带通 4–6%、主波长 150–220px@640、尾流 −5…−8、25% 对比 ≥10）
 - 约束: 原创；参考帧不入库；Godot 4.6 GL Compatibility；1280×720
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued（depends_on T-20261202-006）
+- 状态: failed
+- 失败原因: API Error: Connection closed mid-response（2026-12-02 22:56；已核对无残留改动）
+- 重试: T-20261203-001 美术底座 S 档（artist）+ T-20261203-002 工程/明度证明 S 档（engineer，依赖前者）；先做 brief 的 S 档，再决定是否进入 M
 
 ## T-20261202-003 · 随机扰动效果 + 参考多帧分析（T-20261202-002 follow-up）
 - 线程: T-20261201-012（Unity 贴地交互雾）
@@ -320,7 +347,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: done
 - 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261130-011/result.md
-- 验收: smoke 68/68 `MARBLE_RACE_SMOKE_OK`；headless 600 / GPU 900 autoplay 0 ERROR；720p 111.2 FPS / P95 11.64 ms / 119 dc；1080p 71.4 FPS / P95 23.48 ms；10 截图 + 10s MP4 3.9MB + GIF 7.3MB；真实结算 1:27.9 第 2
+- 验收: smoke 68/68 `MARBLE_RACE_SMOKE_OK`；headless 600 / GPU 900 autoplay 0 ERROR；720p 111.2 FPS / P95 11.64 ms / 119 dc；1080p 71.4 FPS / P95 23.46 ms；10 截图 + 10s MP4 3.9MB + GIF 7.3MB；真实结算 1:27.9 第 2
 - 备注: GL Compatibility 本机直射光失效 → unshaded 烘焙顶点光；赛道 1.864 km；8 加速带/8 滚石/侧风/AI 冲刺；tech_refs GT-T01（另参考 GT-G01 MultiMesh 思路）；asset_ids 空；只延续 T-008 抽象玩法与自有品牌，无 Three.js/原站素材
 
 ## T-20261130-010 · 修仙宗门 Hub 美术收尾/提交（T-009 retry）

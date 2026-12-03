@@ -1,15 +1,15 @@
 shader_type sky;
 
-// 原创清晨雾港天空：灰绿高调、低对比、柔和云带（T-015 方向 A）。
-// 与乳白贴地雾同一明度区间，避免“暗场 + 白雾”的冲突。
+// 原创清晨雾港天空：冷灰青顶 + 暖灰地平线，明度低于亮雾、高于暗地，
+// 维持“暗地 + 亮雾 + 中间调物体”的值结构（T-20261203-001，取代 T-015 高调天空）。
 
-uniform vec3 top_color : source_color = vec3(0.22, 0.30, 0.31);
-uniform vec3 horizon_color : source_color = vec3(0.46, 0.51, 0.48);
-uniform vec3 ground_color : source_color = vec3(0.36, 0.40, 0.38);
-uniform vec3 sun_color : source_color = vec3(1.0, 0.92, 0.78);
+uniform vec3 top_color : source_color = vec3(0.173, 0.235, 0.247);
+uniform vec3 horizon_color : source_color = vec3(0.498, 0.541, 0.522);
+uniform vec3 ground_color : source_color = vec3(0.275, 0.318, 0.310);
+uniform vec3 sun_color : source_color = vec3(0.949, 0.890, 0.788);
 uniform vec3 sun_dir = vec3(-0.45, 0.35, 0.82);
 uniform float sun_size = 0.0012;
-uniform float cloud_amount = 0.16;
+uniform float cloud_amount = 0.14;
 
 float hash21(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);

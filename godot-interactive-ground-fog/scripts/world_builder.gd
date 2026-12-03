@@ -7,17 +7,20 @@ const BOUNDS := 26.0
 var lamps := PackedVector4Array()   # xyz = 灯头世界坐标, w = 距离衰减
 var lamp_count := 0
 
-var _mat_concrete: StandardMaterial3D
-var _mat_concrete_dark: StandardMaterial3D
-var _mat_teal: StandardMaterial3D
-var _mat_cream: StandardMaterial3D
-var _mat_rust: StandardMaterial3D
-var _mat_dark: StandardMaterial3D
-var _mat_glass: StandardMaterial3D
+var _mat_concrete: ShaderMaterial
+var _mat_concrete_dark: ShaderMaterial
+var _mat_teal: ShaderMaterial
+var _mat_cream: ShaderMaterial
+var _mat_rust: ShaderMaterial
+var _mat_dark: ShaderMaterial
+var _mat_glass: ShaderMaterial
 var _mat_lamp: StandardMaterial3D
 var _mat_beacon: StandardMaterial3D
-var _mat_canopy: StandardMaterial3D
-var _mat_trunk: StandardMaterial3D
+var _mat_canopy: ShaderMaterial
+var _mat_trunk: ShaderMaterial
+var _props_shader: Shader
+var _ground_mat: ShaderMaterial
+var _shadow_shapes: Array = []
 
 
 func build() -> Dictionary:
@@ -30,30 +33,73 @@ func build() -> Dictionary:
 	_build_trees()
 	_build_barriers_and_crates()
 	_build_backdrop()
+	_bake_shadow_texture()
 	return {"lamps": lamps, "lamp_count": lamp_count, "bounds": BOUNDS}
 
 
 func _make_materials() -> void:
-	# T-015 方向 A：清晨高调雾港；反照率整体 ×1.35–1.6，去暗场高对比。
-	_mat_concrete = _mat(Color(0.62, 0.65, 0.61), 0.9)
-	_mat_concrete_dark = _mat(Color(0.44, 0.47, 0.45), 0.92)
-	_mat_teal = _mat(Color(0.28, 0.54, 0.50), 0.7)
-	_mat_cream = _mat(Color(0.84, 0.83, 0.74), 0.8)
-	_mat_rust = _mat(Color(0.54, 0.36, 0.24), 0.85)
-	_mat_dark = _mat(Color(0.16, 0.19, 0.19), 0.75)
-	_mat_glass = _mat(Color(0.10, 0.17, 0.19), 0.25, 0.4)
-	_mat_canopy = _mat(Color(0.24, 0.42, 0.33), 0.9)
-	_mat_trunk = _mat(Color(0.30, 0.25, 0.19), 0.95)
-	_mat_lamp = _emissive(Color(0.79, 0.58, 0.40), 1.8)
-	_mat_beacon = _emissive(Color(1.0, 0.50, 0.22), 2.2)
+	# T-20261203-001（brief P0-1/P1-1）：暗调色板——中间调物体 + 少量亮件。
+	# 混凝土 #5A6462 / 深混凝土 #4A5553 / 青 #2F7F78 / 米白 #DCE6E2 /
+	# 橙 #C98A3F / 深件 #1E2726 / 树冠 #2F4A3C；材质内假光 NdotL（见 props.gdshader）。
+	_props_shader = load("res://shaders/props.gdshader")
+	_mat_concrete = _mat(Color(0.353, 0.392, 0.384), 0.9)
+	_mat_concrete_dark = _mat(Color(0.290, 0.333, 0.325), 0.92)
+	_mat_teal = _mat(Color(0.184, 0.498, 0.471), 0.7)
+	_mat_cream = _mat(Color(0.863, 0.902, 0.886), 0.8)
+	_mat_rust = _mat(Color(0.788, 0.541, 0.247), 0.85)
+	_mat_dark = _mat(Color(0.118, 0.153, 0.149), 0.75)
+	_mat_glass = _mat(Color(0.086, 0.137, 0.149), 0.25)
+	_mat_canopy = _mat(Color(0.184, 0.290, 0.235), 0.9)
+	_mat_trunk = _mat(Color(0.231, 0.188, 0.149), 0.95)
+	_mat_lamp = _emissive(Color(0.91, 0.79, 0.66), 1.8)
+	_mat_beacon = _emissive(Color(1.0, 0.55, 0.22), 2.2)
 
 
-func _mat(color: Color, rough: float, metallic := 0.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = rough
-	m.metallic = metallic
+func _mat(color: Color, _rough: float, _metallic := 0.0) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = _props_shader
+	m.set_shader_parameter("base_color", color)
+	m.set_shader_parameter("ambient", 0.70)
+	m.set_shader_parameter("sun_gain", 0.30)
+	m.set_shader_parameter("sun_dir", Vector3(-0.42, 0.42, 0.80).normalized())
 	return m
+
+
+func _add_contact_shadow(_parent: Node3D, pos: Vector3, size: Vector2,
+		strength: float, _y_offset := 0.0) -> void:
+	# 仅记录接触影形状；build() 末尾统一烘焙进地面 AO 贴图（0 额外 draw call）。
+	_shadow_shapes.append([Vector2(pos.x, pos.z), size, strength])
+
+
+func _bake_shadow_texture() -> void:
+	# 90×90m 地面 → 512² R8 AO 贴图；乘算暗化，中心 1−u_strength（0.30–0.40）。
+	const N := 512
+	var img := Image.create(N, N, false, Image.FORMAT_R8)
+	img.fill(Color(1, 1, 1, 1))
+	for spec in _shadow_shapes:
+		var center: Vector2 = spec[0]
+		var size: Vector2 = spec[1]
+		var strength: float = spec[2]
+		var half := size * 0.5
+		var x0 := int(maxf(0.0, floorf((center.x - half.x + 45.0) / 90.0 * (N - 1))))
+		var x1 := int(minf(N - 1.0, ceilf((center.x + half.x + 45.0) / 90.0 * (N - 1))))
+		var y0 := int(maxf(0.0, floorf((center.y - half.y + 45.0) / 90.0 * (N - 1))))
+		var y1 := int(minf(N - 1.0, ceilf((center.y + half.y + 45.0) / 90.0 * (N - 1))))
+		for py in range(y0, y1 + 1):
+			var wz := float(py) / float(N - 1) * 90.0 - 45.0
+			for px in range(x0, x1 + 1):
+				var wx := float(px) / float(N - 1) * 90.0 - 45.0
+				var q := Vector2((wx - center.x) / maxf(half.x, 0.001),
+						(wz - center.y) / maxf(half.y, 0.001))
+				var fall := 1.0 - smoothstep(0.55, 1.0, q.length())
+				if fall <= 0.0:
+					continue
+				var factor := 1.0 - strength * fall
+				var cur := img.get_pixel(px, py).r
+				if factor < cur:
+					img.set_pixel(px, py, Color(factor, 0, 0, 1))
+	var tex := ImageTexture.create_from_image(img)
+	_ground_mat.set_shader_parameter("u_shadow_tex", tex)
 
 
 func _emissive(color: Color, energy: float) -> StandardMaterial3D:
@@ -119,6 +165,7 @@ func _build_ground() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
 	mi.material_override = mat
+	_ground_mat = mat
 	add_child(mi)
 
 
@@ -221,6 +268,12 @@ func _build_warehouses() -> void:
 	# 屋顶通风。
 	for x in [-2.0, 4.0, 10.0]:
 		_add_cyl(group, "Vent", 0.32, 0.9, Vector3(x, 5.0, -23.0), _mat_dark)
+	# 深色窗带：给大面积混凝土墙一个暗值锚点（brief P1-1）。
+	_add_box(group, "WestWindowBand", Vector3(0.10, 0.55, 12.0), Vector3(-19.43, 3.30, -1.0), _mat_glass)
+	_add_box(group, "NorthWindowBand", Vector3(12.0, 0.50, 0.10), Vector3(4.0, 3.05, -19.43), _mat_glass)
+	# 仓库落地接触影（长边软带，替代实时阴影）。
+	_add_contact_shadow(group, Vector3(-18.55, 0.0, -1.0), Vector2(1.8, 18.4), 0.40, 0.011)
+	_add_contact_shadow(group, Vector3(4.0, 0.0, -18.55), Vector2(18.4, 1.8), 0.40, 0.012)
 	# 仓库门灯。
 	_add_box(group, "WestLamp", Vector3(0.25, 0.25, 0.25), Vector3(-19.2, 3.6, 0.0), _mat_lamp)
 	_add_box(group, "NorthLamp", Vector3(0.25, 0.25, 0.25), Vector3(3.0, 3.4, -19.2), _mat_lamp)
@@ -262,6 +315,9 @@ func _build_trees() -> void:
 		Vector3(23.5, 0.0, -16.0), Vector3(23.5, 0.0, -8.0), Vector3(23.5, 0.0, 0.0),
 		Vector3(23.5, 0.0, 8.0), Vector3(23.5, 0.0, 16.0),
 		Vector3(-12.0, 0.0, 21.5), Vector3(-1.0, 0.0, 21.5), Vector3(10.0, 0.0, 21.5),
+		# 北侧草带树列（3/4 取景里与白护栏形成暗/亮/中间调三层）。
+		Vector3(-16.0, 0.0, -17.2), Vector3(-6.0, 0.0, -17.4),
+		Vector3(4.0, 0.0, -17.2), Vector3(14.0, 0.0, -17.4),
 	]
 	for i in spots.size():
 		var p := spots[i]
@@ -272,6 +328,7 @@ func _build_trees() -> void:
 				_mat_canopy, Vector3(1.0, 1.15, 1.0))
 		_add_sphere(group, "CanopyB%d" % i, 0.78 * scale, p + Vector3(0.42, 1.75 * scale + 0.3, 0.18),
 				_mat_canopy, Vector3(1.0, 0.9, 1.0))
+		_add_contact_shadow(group, p, Vector2(2.4, 2.4) * scale, 0.40, 0.013 + 0.001 * float(i % 4))
 
 
 func _build_backdrop() -> void:
@@ -279,8 +336,8 @@ func _build_backdrop() -> void:
 	var group := Node3D.new()
 	group.name = "Backdrop"
 	add_child(group)
-	var far_mat := _mat(Color(0.36, 0.41, 0.40), 0.95)
-	var far_mat2 := _mat(Color(0.43, 0.48, 0.46), 0.95)
+	var far_mat := _mat(Color(0.220, 0.260, 0.250), 0.95)
+	var far_mat2 := _mat(Color(0.270, 0.310, 0.300), 0.95)
 	var stacks := [
 		[Vector3(9.0, 5.0, 6.0), Vector3(-40.0, 2.5, -34.0), far_mat],
 		[Vector3(7.0, 7.2, 5.0), Vector3(-30.0, 3.6, -37.0), far_mat2],
@@ -303,12 +360,16 @@ func _build_barriers_and_crates() -> void:
 	var group := Node3D.new()
 	group.name = "Props"
 	add_child(group)
-	# 北侧白/青护栏（通用道路构件，非参考场景复刻）。
+	# 北侧白/青护栏：沿 x 递增方向轻斜 6.8°，形成斜线构图（通用道路构件，非参考场景复刻）。
+	var barrier_rot := -atan(0.12)
 	for i in 7:
 		var x := -15.0 + 5.0 * float(i)
-		_add_box(group, "Barrier%d" % i, Vector3(3.4, 0.52, 0.34), Vector3(x, 0.26, -9.6), _mat_cream)
-		_add_box(group, "BarrierTop%d" % i, Vector3(3.4, 0.12, 0.40), Vector3(x, 0.55, -9.6), _mat_teal)
-	# 货箱：不同尺寸与色块。
+		var z := -9.6 + 0.12 * (x + 15.0)
+		_add_box(group, "Barrier%d" % i, Vector3(3.4, 0.52, 0.34), Vector3(x, 0.26, z),
+				_mat_cream, barrier_rot)
+		_add_box(group, "BarrierTop%d" % i, Vector3(3.4, 0.12, 0.40), Vector3(x, 0.55, z),
+				_mat_teal, barrier_rot)
+	# 货箱：不同尺寸与色块；基底箱配接触影（堆叠箱不再重复加影）。
 	var crates := [
 		[Vector3(2.4, 1.6, 2.4), Vector3(-13.0, 0.8, 14.0), _mat_teal],
 		[Vector3(1.8, 1.2, 1.8), Vector3(-10.8, 0.6, 15.4), _mat_cream],
@@ -316,9 +377,18 @@ func _build_barriers_and_crates() -> void:
 		[Vector3(2.0, 1.3, 2.0), Vector3(17.5, 0.65, 17.5), _mat_cream],
 		[Vector3(1.5, 1.1, 1.5), Vector3(19.6, 0.55, 16.2), _mat_teal],
 		[Vector3(1.2, 0.9, 1.2), Vector3(-13.2, 2.0, 14.0), _mat_rust],
+		# 开阔区 hero 箱堆（3/4 与俯视都能看到青/橙/白三层）。
+		[Vector3(2.0, 1.3, 2.0), Vector3(10.5, 0.65, -3.0), _mat_teal],
+		[Vector3(1.4, 1.0, 1.4), Vector3(10.3, 0.5, -4.3), _mat_rust],
+		[Vector3(1.3, 0.9, 1.3), Vector3(10.6, 1.75, -3.1), _mat_cream],
 	]
 	for i in crates.size():
-		_add_box(group, "Crate%d" % i, crates[i][0], crates[i][1], crates[i][2], 0.2 * float(i))
+		var size: Vector3 = crates[i][0]
+		var cpos: Vector3 = crates[i][1]
+		_add_box(group, "Crate%d" % i, size, cpos, crates[i][2], 0.2 * float(i))
+		if cpos.y <= 1.0:
+			_add_contact_shadow(group, Vector3(cpos.x, 0.0, cpos.z),
+					Vector2(size.x * 1.20, size.z * 1.20), 0.40, 0.014 + 0.001 * float(i % 4))
 	# 场内小地标：橙色系缆桩。
 	for i in 4:
 		var p := Vector3(-8.0 + 5.3 * float(i), 0.3, 8.0)
