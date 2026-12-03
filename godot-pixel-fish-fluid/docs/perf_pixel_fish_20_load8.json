@@ -1,0 +1,28 @@
+{
+  "avg_fps": 17.9239576098402,
+  "avg_ms": 55.79125,
+  "best_1pct_ms": 28.983,
+  "draw_calls": 183,
+  "fish": 20,
+  "fluid_step_ms": 26.982,
+  "frames": 480,
+  "grid": [
+    64,
+    36
+  ],
+  "internal": [
+    640,
+    360
+  ],
+  "loadavg": "{ 7.79 8.05 9.08 }",
+  "p95_fps": 12.7237794714542,
+  "p95_ms": 78.593,
+  "p99_ms": 96.789,
+  "renderer": "GL Compatibility",
+  "resolution": [
+    1280,
+    720
+  ],
+  "vsync": "off (project) / Engine.max_fps=0",
+  "worst_ms": 130.006
+}

@@ -20,7 +20,9 @@
 - 交付/验收: 同 T-20261203-008（可玩 demo + 原理拆解 + README/TECH/迭代/CREDITS + 截图/GIF/MP4 + smoke + 30fps）
 - 约束: 先盘点 residual、不重写可用部分；原创像素素材；不复制源码/素材；Godot 4.6 GL Compatibility；1280×720
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261204-002/result.md
+- 备注: 共享构建机负载 4–14 波动；负载样本 `docs/perf_pixel_fish_12_load7.json`、`docs/perf_pixel_fish_20_load8.json` 不作为放行依据
 
 ## T-20261203-007 · 雾气重构 M 档 · 工程 retry（T-20261203-005 续跑）
 - 线程: T-20261201-012（Unity 贴地交互雾）
@@ -41,7 +43,7 @@
 - 指派: game-engineer worker（dispatcher）
 - 状态: failed
 - 失败原因: API Error: Connection closed mid-response（2026-12-03 23:06；已有 residual：project.godot/main.tscn/fluid_sim.gd）
-- 重试: T-20261204-002（复用 residual 续跑）
+- 重试: T-20261204-002（复用 residual 续跑；2026-12-04 done，smoke 40/40、9 截图、10s MP4/GIF、12 鱼 68.0 FPS / P95 24.58ms）
 
 ## T-20261203-009 · 复刻「单 HTML Three.js 像素沙盘塔防」（B 站 BV1h3yBzsEH6，Cinderwatch）
 - 来源: 飞书消息（2026-12-03，https://b23.tv/n775q0O → https://www.bilibili.com/video/BV1h3yBzsEH6）

@@ -1,0 +1,9 @@
+label patched
+     at: begin (servers/movie_writer/movie_writer.cpp:113)
+--------------------------------------------------------------------------------
+Done recording movie at path: /tmp/pixel_fish.avi
+300 frames at 30 FPS (movie length: 00:00:10:00), recorded in 00:00:40 (25% of real-time speed).
+CPU render time: 0.73 seconds (average: 2.43 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 18.87 seconds (average: 62.90 ms/frame)
+--------------------------------------------------------------------------------

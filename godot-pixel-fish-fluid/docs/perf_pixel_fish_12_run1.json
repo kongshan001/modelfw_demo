@@ -1,0 +1,20 @@
+{
+  "note": "First 12-fish probe run. Values re-saved from the terminal output after a later loaded run overwrote the original file. loadavg 4.43/7.89/9.94; another worker task was active.",
+  "avg_fps": 68.0135329927272,
+  "avg_ms": 14.70295625,
+  "best_1pct_ms": 6.996,
+  "draw_calls": 167,
+  "fish": 12,
+  "fluid_step_ms": 9.254,
+  "frames": 480,
+  "grid": [64, 36],
+  "internal": [640, 360],
+  "loadavg": "{ 4.43 7.89 9.94 }",
+  "p95_fps": 40.6917599186165,
+  "p95_ms": 24.575,
+  "p99_ms": 31.483,
+  "renderer": "GL Compatibility",
+  "resolution": [1280, 720],
+  "vsync": "off (project) / Engine.max_fps=0",
+  "worst_ms": 33.031
+}

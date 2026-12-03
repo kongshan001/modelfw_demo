@@ -1,0 +1,31 @@
+; Engine configuration file.
+; 像素鱼 · 流体与脊柱波 — clean-room pixel fish study.
+; Original code, shaders, fish/decor art. Reference video used for abstract
+; mechanism study only (see docs/原理拆解.md and CREDITS.md).
+
+config_version=5
+
+[application]
+
+config/name="像素鱼 · 流体与脊柱波"
+config/description="2D semi-Lagrangian fluid + spine traveling-wave pixel fish. Original clean-room implementation."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.012, 0.035, 0.045, 1)

@@ -1,0 +1,45 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PASS fluid_grid 64x36
+PASS fluid_cells 2304
+PASS fluid_steps 5
+PASS fluid_impulse 56.77
+PASS fluid_drag_decay 56.77 -> 11.07
+PASS fluid_vorticity curl=3.622
+PASS fluid_obstacle_cells 12
+PASS fluid_obstacle_no_flow 
+PASS fluid_boundaries 
+PASS fluid_texture_upload 
+PASS fluid_step_ms 8.386
+PASS spine_nodes 7
+PASS fish_moves 52.4px
+PASS spine_wave_oscillates range=3.08px
+PASS head_stable 
+PASS width_scale_range 1.00
+PASS head_faces_velocity 0.00rad
+PASS amplitude_scales_wave 5.83 vs 0.72
+PASS state_cruise glide
+PASS state_dart dart
+PASS state_flee flee
+PASS boids_separation 30.5px
+PASS food_eaten eaten=1
+PASS food_event eaten=1
+PASS food_seek_closer 70.0 -> 25.8
+PASS scare_flee 92.9px
+PASS obstacle_avoid 101.5px
+PASS bounds_hold (19.62699, 229.1787)
+PASS param_speed_clamp 60.0
+PASS param_wavelength_clamp 48.0
+PASS param_amplitude_clamp 0.0
+PASS param_count_high 20
+PASS param_speed_low 12.0
+PASS param_wavelength_low 18.0
+PASS param_amplitude_high 9.0
+PASS param_count_low 8
+PASS fluid_params_finite curl=2.721
+PASS fluid_zero_params_finite 
+PASS determinism_seed 0.0000
+PASS sim_stats 10
+SMOKE elapsed=1850ms checks=40 fails=0
+PIXEL_FISH_SMOKE_OK checks=40
+EXIT=0
