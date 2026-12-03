@@ -1,0 +1,31 @@
+{
+  "camera": "mode1 3/4 · player(0,7)",
+  "composited": {
+    "avg_fps": 34.3,
+    "avg_ms": 29.12,
+    "dc_avg": 133.0,
+    "dc_max": 133.0,
+    "label": "view0_composited",
+    "objects_avg": 133.0,
+    "p95_ms": 37.02,
+    "p99_ms": 39.49,
+    "prims_avg": 4084.0
+  },
+  "quality": 2,
+  "resolution": "1280x720",
+  "scene_only": {
+    "avg_fps": 48.4,
+    "avg_ms": 20.66,
+    "dc_avg": 133.0,
+    "dc_max": 133.0,
+    "label": "view2_scene_only",
+    "objects_avg": 133.0,
+    "p95_ms": 26.75,
+    "p99_ms": 30.25,
+    "prims_avg": 4084.0
+  },
+  "timestamp": "2026-12-03T15:32:41",
+  "world_stats": {
+
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "camera": "mode1 3/4 · player(0,7)",
+  "composited": {
+    "avg_fps": 35.9,
+    "avg_ms": 27.86,
+    "dc_avg": 97.0,
+    "dc_max": 97.0,
+    "label": "view0_composited",
+    "objects_avg": 97.0,
+    "p95_ms": 36.48,
+    "p99_ms": 38.12,
+    "prims_avg": 12670.0
+  },
+  "quality": 2,
+  "resolution": "1280x720",
+  "scene_only": {
+    "avg_fps": 46.6,
+    "avg_ms": 21.46,
+    "dc_avg": 97.0,
+    "dc_max": 97.0,
+    "label": "view2_scene_only",
+    "objects_avg": 97.0,
+    "p95_ms": 28.44,
+    "p99_ms": 29.99,
+    "prims_avg": 12670.0
+  },
+  "timestamp": "2026-12-03T15:55:30",
+  "world_stats": {
+    "barrier_segments": 5,
+    "containers": 4,
+    "crates": 11,
+    "debris": 7,
+    "fence_posts": 14,
+    "lamp_masts": 8,
+    "multimesh_batches": 19,
+    "multimesh_instances": 337,
+    "occluders_total": 57,
+    "office": 1,
+    "perimeter_walls": 5,
+    "rack_bays": 3,
+    "shadow_shapes": 64,
+    "trees": 27,
+    "warehouses": 2
+  }
+}
