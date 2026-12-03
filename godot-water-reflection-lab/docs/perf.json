@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "avg_fps": 170.6,
+      "avg_ms": 5.86,
+      "draw_calls_avg": 110.0,
+      "draw_calls_max": 110,
+      "frames": 1365,
+      "max_fps": 424.6,
+      "min_fps": 73.3,
+      "name": "default",
+      "p95_ms": 8.99,
+      "p99_ms": 11.1,
+      "primitives_avg": 2420.0,
+      "sample_ms": 8000
+    },
+    {
+      "avg_fps": 168.8,
+      "avg_ms": 5.93,
+      "draw_calls_avg": 97.0,
+      "draw_calls_max": 97,
+      "frames": 676,
+      "max_fps": 501.8,
+      "min_fps": 50.9,
+      "name": "reflection_off",
+      "p95_ms": 9.93,
+      "p99_ms": 13.23,
+      "primitives_avg": 2390.0,
+      "sample_ms": 4000
+    },
+    {
+      "avg_fps": 133.1,
+      "avg_ms": 7.51,
+      "draw_calls_avg": 111.0,
+      "draw_calls_max": 111,
+      "frames": 533,
+      "max_fps": 311.4,
+      "min_fps": 26.3,
+      "name": "rain_on",
+      "p95_ms": 11.64,
+      "p99_ms": 25.09,
+      "primitives_avg": 2840.0,
+      "sample_ms": 4000
+    },
+    {
+      "avg_fps": 187.0,
+      "avg_ms": 5.35,
+      "draw_calls_avg": 49.0,
+      "draw_calls_max": 49,
+      "frames": 749,
+      "max_fps": 455.8,
+      "min_fps": 30.4,
+      "name": "ui_hidden",
+      "p95_ms": 8.52,
+      "p99_ms": 9.96,
+      "primitives_avg": 98.0,
+      "sample_ms": 4000
+    }
+  ],
+  "device": "Intel HD Graphics 6000",
+  "duration_default_s": 8.0,
+  "duration_variant_s": 4.0,
+  "engine": "Godot 4.6.stable",
+  "loadavg": "1:09  up 89 days,  2:03, 2 users, load averages: 5.24 5.79 7.15",
+  "max_fps": 0,
+  "reflection_rt": [
+    320,
+    180
+  ],
+  "renderer": "gl_compatibility",
+  "vsync": false,
+  "warmup_frames": 60,
+  "window": [
+    1280,
+    720
+  ],
+  "world_viewport": [
+    640,
+    360
+  ]
+}

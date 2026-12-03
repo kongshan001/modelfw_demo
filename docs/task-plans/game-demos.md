@@ -10,7 +10,10 @@
 - 复用: GT-R01/R04/R06/R07 与 `godot-pixel-ocean`/`godot-pixel-normal-water`/`godot-rain-puddles`/`godot-water-shader` 代码；result/TECH 记录复用/新做
 - 约束: 原创像素素材；不复制作者游戏/场景/UI/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261204-003/result.md
+- 验证: headless `--quit-after 600` rc=0/0 ERROR；smoke `WATER_REFLECTION_SMOKE_OK checks=195 failures=0`；真实 GPU autoplay 600 帧 0 SCRIPT/SHADER/ERROR；probe 1280×720 vsync off **170.6 FPS / P95 8.99ms / dc 110**（雨 133.1 / 关倒影 168.8 / 隐藏 UI 187.0），RT 320×180；截图 15；MP4 10.0s / GIF 5.9MB
+- 结论: 完成。复用 GT-R01/R04/R06/R07/T01（倒角距离/sRGB、动态雨丝/涟漪池、半分辨率 RT/相机同步、脚底轴镜像/像素吸附、交付流程）；新做逐物件脚底轴镜像 RT、160×90 扰动场驱动倒影 UV、26×13（可调回 22×11）网格波、程序化原创场景与三层/四步统一调试；参考帧仅 /tmp 未入库；0 粒子节点；无第三方运行时
+- 状态: done
 
 ## T-20261204-002 · 复刻像素鱼 retry（T-20261203-008 续跑）
 - 线程: T-20261203-008（像素鱼 Unity2D 流体 + 脊柱波）
