@@ -106,4 +106,13 @@ LGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/groun
 QMP4_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_perturb_10s.mp4)
 QGIF_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/ground_fog_perturb_10s.gif)
 echo "media: mp4=${MP4_DUR}s gif=${GIF_DUR}s physics_mp4=${PMP4_DUR}s physics_gif=${PGIF_DUR}s layers_mp4=${LMP4_DUR}s layers_gif=${LGIF_DUR}s perturb_mp4=${QMP4_DUR}s perturb_gif=${QGIF_DUR}s shots=$SHOTS"
+
+echo "== rework-S evidence =="
+test -s docs/rework-S/ground_fog_reworkS_5s.mp4
+test -s docs/rework-S/ground_fog_reworkS_5s.gif
+test -s docs/rework-S/engineer/measurements.json
+test -s docs/rework-S/engineer/01_topdown_still.png
+test -s docs/rework-S/engineer/02_topdown_wake.png
+echo "rework-S media + measurements present"
+
 echo "GROUND_FOG_VERIFY_OK"

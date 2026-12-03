@@ -36,7 +36,9 @@ float hash12(vec2 p) {
 }
 
 vec3 grade(vec3 col) {
-	// T-015：对比增强 0.07→0.02，避免放大雾-地明度落差。
+	// T-20261203-002（brief P0-1 明度分离）：以 0.5 为轴的轻度 levels 拉伸
+	//（约 1.45× 对比），暗地更沉、亮雾更透；再做一点点 filmic 肩部。
+	col = clamp((col - 0.5) * 1.65 + 0.5, 0.0, 1.0);
 	col = mix(col, col * col * (3.0 - 2.0 * col), 0.02);
 	return col;
 }

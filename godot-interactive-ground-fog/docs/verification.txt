@@ -170,3 +170,53 @@ GROUND_FOG_VERIFY_OK
 # 右区 关扰动 std=0.173% diff=0.0064/s corr=0.87s ac_local=0.26
 # 右区 开扰动 std=1.58%  diff=0.0221/s corr=0.73s ac_local=0.10
 # 同机位静止 0.5s 两帧差：before 0.00409 → after 0.00721（+76%）
+
+# ── T-20261203-002 · S 档「明度证明」（2026-12-03）────────────────────────────
+GROUND_FOG_SMOKE_OK checks=298 shaders=8
+headless clean (2 log lines) / GPU clean (3 log lines)     # 600 帧 0 SCRIPT ERROR / 0 ERROR
+
+PERTURB_UNIFORM u_perturb=1.00 time=11.00 seed=20261202 sim=1.00 ptime=11.00
+PERTURB_STATIC on std=0.02848 pixel_std=0.06907 diff=0.01174 ac=0.595 ac_local=0.000 flow=0.0499 spawned=6
+PERTURB_STATIC off std=0.00610 pixel_std=0.04231 diff=0.00313 ac=0.554 ac_local=0.000 flow=0.0884
+PERTURB_WAKE ratio=1.65 wake_len=23.0 keep=0.269
+PERTURB_RETENTION static=0.411 speed8=0.177
+GROUND_FOG_PERTURB_PROBE_OK pixel_std=0.0691 (off 0.0423) diff=0.0117 ac_local=0.00 flow=0.050 wake=1.65 retained=0.41/0.18
+
+LAYER_WAKE speed=5.0 wake_len=33.0 vortices=4 keep=0.256
+LAYER_WAKE speed=8.0 wake_len=53.0 vortices=6 keep=0.181
+LAYER_RATIO near=0.499 mid=0.296 top=0.136 near_top=3.66 mid_top=2.17
+LAYER_PROFILE core=0.256 compress=1.103 wake=0.650 refill=0.967 ambient=1.000
+GROUND_FOG_LAYER_PROBE_OK retention=0.44/0.26/0.18 wake=2/33/53 vortices=2/4/6 near_top=3.66 zones=4
+
+PHYSICS speed=2.0 wake_len=2.0 vortex_count=2 curl_blobs=0 max_curl=0.00
+PHYSICS speed=5.0 wake_len=33.0 vortex_count=4 curl_blobs=5 max_curl=3.79
+PHYSICS speed=8.0 wake_len=53.0 vortex_count=6 curl_blobs=11 max_curl=4.41
+GROUND_FOG_PHYSICS_PROBE_OK speeds=3 wake=2.0/33.0/53.0 vortices=4 curl_blobs=5 max_curl=3.79 recovery=12.33/15.27/10.87 asym=0.29
+
+INTERACTION_TEST world=(10.0, 0.0) baseline=0.994 stir=(6.0, 6.0)
+INTERACTION baseline=0.994 cleared=0.454 keep=0.46 recover2.5=0.669 (0.67x) recover6.5=0.837 (0.84x)
+STIR pre=0.953 stirred=0.770 recovered=0.717
+GROUND_FOG_INTERACTION_PROBE_OK cleared=0.454 keep=0.46 recover2.5=0.67 recover6.5=0.84 stir=0.770
+
+PROBE 中 fps=44.9 avg_ms=22.29 p95_ms=30.44 max_ms=33.05 dc=204 prims=9236
+PROBE 高 fps=43.4 avg_ms=23.04 p95_ms=32.64 max_ms=35.68 dc=258 prims=10622
+PROBE 低 fps=60.5 avg_ms=16.54 p95_ms=20.63 max_ms=25.93 dc=248 prims=10488
+PROBE 仅场景 fps=70.9 avg_ms=14.10 p95_ms=18.81 max_ms=22.41 dc=251 prims=10654
+PROBE 密度场 fps=72.4 avg_ms=13.81 p95_ms=20.43 max_ms=51.63 dc=228 prims=10016
+GROUND_FOG_PROBE_OK quality=medium fps=44.9 p95=30.4ms dc=204 prims=9236
+# verify 全量负载下（共享机，同 build）：中 36.4 FPS / P95 33.68ms、高 35.3 / 31.91ms；probe 自检门禁为 avg ≥30 FPS，verify 通过；独立轮中 30.44ms 达标。
+
+REWORK_S_CAPTURE_OK still=01_topdown_still wake=02_topdown_wake ref=02b_topdown_wake_ref film=150 static=150
+REWORK_S_WAKE_POSE a=(-2.828, 0.000) b=(-2.786, 0.000) delta=0.042 expected_end=-2.786
+
+S 档渲染域（measure_render_s.py，1280×720）：
+  p5–p95 ground = 52.16 L*  (p5 26.0 / p50 51.1 / p95 78.2)
+  ±5 L* flat = 14.3% ; full-frame σ8 = 5.53 ; ground σ8 = 4.98
+  25% thumbnail σ8 = 8.18 ; 25% span = 54.1
+  static 10s bandpass = 4.66% ; frame diff = 4.53%/s ; corr = 1.33s ; ac_local = 0.55 ; PSD peak = 0.20Hz
+  wake 5 m/s ΔL* = −21.20 (42.85 vs 64.06) ; control ROI = −0.07
+  T-map p10/50/90 = 0.37 / 0.67 / 0.95 ; clear>0.70 46.7% ; dense<0.35 7.2%
+  gates: p5_p95_ge_18=true local_contrast_ge_5=true thumb25_ge_8=true flat_pm5_le_55=true bandpass_std_ge_3pct=true wake_delta_le_minus4=true all_s_pass=true
+
+media: docs/rework-S/ground_fog_reworkS_5s.mp4 799K / .gif 4.4M（600px/12fps/96 色）
+verify: GROUND_FOG_VERIFY_OK（含 rework-S evidence 检查）

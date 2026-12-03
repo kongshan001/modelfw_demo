@@ -25,7 +25,10 @@
 - 验收: p5–p95 ≥18、局部对比 ≥5、带通 std ≥3%、25% 对比 ≥8、尾流 ΔL* ≤−4；720p Intel 30fps+ / P95 ≤33.3ms；0 ERROR
 - 约束: 在 artist 底座上做；不改玩法；原创；参考帧不入库；Godot 4.6 GL Compatibility
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued（depends_on T-20261203-001）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-002/result.md
+- 结论: S 档 7/7 门禁通过——俯视地面 p5–p95 **52.2 L\***、σ8 **5.53**、25% 缩略图 **8.18**、静止 10s 带通 **4.66%**、5 m/s 尾流 **−21.2**、±5 集中 **14.3%**；T-map 0.37/0.67/0.95；中 **44.9 FPS/P95 30.44ms**、高 **43.4/32.64ms**（672×378/22 步）；smoke 298 checks/8 shaders；headless/GPU 600 帧 0 ERROR；probe perturb/layers/physics/interaction 全 OK；`GROUND_FOG_VERIFY_OK`。S 是方向证明：1.65× levels 把清水区压到 26 L\*、尾流 −21（M 目标 35–45 / −5…−8）
+- 交接: M 首项 tone 回调（≈1.25–1.35 / shoulder）+ 降细 octave + 收尾流 + T 覆盖直方图；3/4 机位 16–18m/10–12m/48–52°；补 3/4/近景与场景对比；探针口径更新见 TECH §9.18–22
+- 状态: done
 
 ## T-20261202-006 · 扰动版视觉终审 + 重构 brief（T-20261202-003 follow-up）
 - 线程: T-20261201-012（Unity 贴地交互雾）

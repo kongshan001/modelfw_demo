@@ -10,13 +10,14 @@ const BOUNDS := 25.0
 
 var params := {
 	"height": 5.2,
-	"density": 1.15,
+	# T-20261203-002（brief §7）：光学厚度 τ≈0.6–0.9，顶视 T 中位 0.45–0.60，地面可见。
+	"density": 0.65,
 	"noise_scale": 0.9,
 	"interact_radius": 2.8,
 	"recovery": 0.30,
 	"wind": 0.35,
-	"extinction": 0.75,
-	"detail": 0.30,
+	"extinction": 0.65,
+	"detail": 0.55,
 	# T-20261202-001：动量驱动交互（TECH §3.4）。
 	"momentum": 1.0,
 	"street_gain": 1.0,
@@ -41,8 +42,9 @@ var params := {
 	"inject_life": 3.5,
 	"layer_perturb": 1.0,
 	"perturb_seed": 20261202,
-	# GL Compatibility 的 canvas pass 按 sRGB 直出：Color 分量即显示色（目标 #8A9A97 邻域）。
-	"fog_color": Color(0.518, 0.573, 0.573),
+	# GL Compatibility 的 canvas pass 按 sRGB 直出：Color 分量即显示色。
+	# T-20261203-002：低层 #AEB9B7（L*74）；高层在 _sync_fog_uniforms 里 +0.055/+0.051 → #BCC6C4（L*79）。
+	"fog_color": Color(0.682, 0.725, 0.718),
 	"quality": 1,
 	"view_mode": 0,
 }
@@ -405,13 +407,16 @@ func _sync_fog_uniforms() -> void:
 	fog_material.set_shader_parameter("u_noise_scale", float(params["noise_scale"]))
 	fog_material.set_shader_parameter("u_layer_mid_h", float(params["layer_mid_h"]))
 	fog_material.set_shader_parameter("u_layer_top_h", float(params["layer_top_h"]))
-	# 选中的颜色即雾色（目标 #8A9A97）；高层只提亮 12%（过亮会把整场推过 L*70）。
+	# 选中的颜色是低层雾色；高层固定 +0.055/+0.051（#AEB9B7 → #BCC6C4，L*74 → 79）。
 	fog_material.set_shader_parameter("u_color_low", color)
-	fog_material.set_shader_parameter("u_color_high", color)
+	fog_material.set_shader_parameter("u_color_high", Color(
+			minf(color.r + 0.055, 1.0), minf(color.g + 0.051, 1.0),
+			minf(color.b + 0.051, 1.0)))
 	fog_material.set_shader_parameter("u_color_lift", 0.0)
 	fog_material.set_shader_parameter("u_sun_dir", Vector3(-0.40, 0.30, 0.86).normalized())
-	fog_material.set_shader_parameter("u_sun_color", Color(0.91, 0.82, 0.72))
-	fog_material.set_shader_parameter("u_sun_strength", 0.02)
+	fog_material.set_shader_parameter("u_sun_color", Color(0.949, 0.890, 0.788))
+	fog_material.set_shader_parameter("u_sun_strength", 0.15)
+	fog_material.set_shader_parameter("u_sun_phase", 5.0)
 	fog_material.set_shader_parameter("u_lamp_color", Color(0.91, 0.79, 0.66))
 	fog_material.set_shader_parameter("u_lamp_strength", 0.10)
 	fog_material.set_shader_parameter("u_wind", Vector2(0.62, 0.18))
@@ -432,7 +437,8 @@ func _sync_fog_uniforms() -> void:
 
 func _apply_quality(level: int) -> void:
 	params["quality"] = clampi(level, 0, 2)
-	# T-015：中 24 步 / 高 24 步（720×405 出片；T-003 从 28 降到 24 以在随机扰动下守住 P95）/ 低 12 步；细节层数 1/1/2。
+	# T-015：中 24 步 / 高 24 步；T-20261203-002（覆盖 mask + 柱状雾纹理）把高档
+	# 688×387/24 → 672×378/22，守住 P95 ≤33.3ms（中 640×360/24 不变）；细节层数 1/1/2。
 	var size := Vector2i(640, 360)
 	var steps := 24
 	var detail := 1
@@ -442,8 +448,8 @@ func _apply_quality(level: int) -> void:
 			steps = 12
 			detail = 1
 		2:
-			size = Vector2i(688, 387)
-			steps = 24
+			size = Vector2i(672, 378)
+			steps = 22
 			detail = 2
 	if fog_viewport != null:
 		fog_viewport.size = size
@@ -579,8 +585,8 @@ func get_state() -> Dictionary:
 
 func get_render_state() -> Dictionary:
 	var qnames := ["低", "中", "高"]
-	var steps: int = [12, 24, 24][int(params["quality"])]
-	var rt: Vector2i = [Vector2i(480, 270), Vector2i(640, 360), Vector2i(688, 387)][int(params["quality"])]
+	var steps: int = [12, 24, 22][int(params["quality"])]
+	var rt: Vector2i = [Vector2i(480, 270), Vector2i(640, 360), Vector2i(672, 378)][int(params["quality"])]
 	var fs: Dictionary = fog_sim.get_state()
 	return {
 		"sim_res": "256²",

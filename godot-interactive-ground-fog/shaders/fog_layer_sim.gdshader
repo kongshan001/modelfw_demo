@@ -95,37 +95,52 @@ vec2 decode_vel(vec2 rg) {
 	return (rg - 0.5) * (2.0 * VMAX);
 }
 
-// 中层基准：噪声尺度 0.72×底层、漂移 0.40×、独立相位；乘中层密度比例。
+// T-20261203-002 / brief P0-2：15–25m 大尺度覆盖 mask。
+// 与 fog_sim.gdshader 的函数逐字一致（近地/中层/上层共用同一覆盖，层间不错位）。
+float coverage_mask(vec2 world, float t) {
+	vec2 q = world * 0.05 + vec2(t * 0.010, -t * 0.007);
+	vec2 wq = q * 0.6 + vec2(1.7, 9.2);
+	vec2 warp = vec2(vnoise(wq + vec2(t * 0.020, 0.0)),
+			vnoise(wq + vec2(0.0, t * 0.016))) - 0.5;
+	float macro = fbm3(q + warp * 0.55 + vec2(3.1, -1.7));
+	macro = clamp(0.5 + (macro - 0.45) * 1.80, 0.0, 1.0);
+	return mix(0.12, 1.30, smoothstep(0.35, 0.65, macro));
+}
+
+// 中层基准：噪声尺度 0.72×底层、漂移 0.40×、独立相位；乘中层密度比例与覆盖 mask。
 float base_mid(vec2 uv) {
 	vec2 world = uv * u_world_size + u_world_origin;
 	vec2 drift = u_wind * u_time * 0.40;
 	vec2 q = world * u_noise_scale * 0.078 * (0.72 * u_layer_noise) + drift * 0.06
 			+ vec2(-4.3, 6.1);
 	float macro = fbm3(q);
-	float micro = fbm4(q * 2.2 + vec2(5.7, -2.9));
-	float n = macro * 0.82 + micro * 0.18;
-	float cover = smoothstep(0.22, 0.80, n);
-	return clamp(0.34 + cover * 0.52, 0.0, 1.0) * u_mid_density;
+	float micro = fbm3(q * 2.0 + vec2(5.7, -2.9));
+	float n = macro * 0.66 + micro * 0.34;
+	float cover = smoothstep(0.38, 0.62, n);
+	return clamp((0.40 + cover * 0.60) * coverage_mask(world, u_perturb_time), 0.0, 1.0)
+			* u_mid_density;
 }
 
-// 上层基准：更粗的团块（0.52×尺度）、更慢的漂移（0.28×）、独立相位；乘上层密度比例。
+// 上层基准：更粗的团块（0.52×尺度）、更慢的漂移（0.28×）、独立相位；乘上层密度比例与覆盖 mask。
 float base_top(vec2 uv) {
 	vec2 world = uv * u_world_size + u_world_origin;
 	vec2 drift = u_wind * u_time * 0.28;
 	vec2 q = world * u_noise_scale * 0.078 * (0.52 * u_layer_noise) + drift * 0.06
 			+ vec2(8.9, -3.4);
 	float macro = fbm3(q + vec2(1.3, 8.2));
-	float micro = fbm4(q * 2.4 + vec2(-6.4, 2.7));
-	float n = macro * 0.86 + micro * 0.14;
-	float cover = smoothstep(0.26, 0.84, n);
-	return clamp(0.34 + cover * 0.52, 0.0, 1.0) * u_top_density;
+	float micro = fbm3(q * 2.2 + vec2(-6.4, 2.7));
+	float n = macro * 0.72 + micro * 0.28;
+	float cover = smoothstep(0.38, 0.64, n);
+	return clamp((0.40 + cover * 0.60) * coverage_mask(world, u_perturb_time), 0.0, 1.0)
+			* u_top_density;
 }
 
 // 逐层独立相位的扰动速度（m/s）：curl 噪声；中层 0.75 尺度、上层 0.52 尺度。
+// T-20261203-002：时间 0.20/0.16→0.030/0.024（世界 0.4 m/s 慢漂），与底层“大而慢的原地翻涌”一致。
 vec2 perturb_vel(vec2 uv, float seed_off, float scale_mul) {
 	vec2 world = uv * u_world_size + u_world_origin;
 	vec2 q = world * (0.10 * u_perturb_scale * scale_mul)
-			+ vec2(u_perturb_time * 0.20, -u_perturb_time * 0.16) * u_perturb_freq
+			+ vec2(u_perturb_time * 0.030, -u_perturb_time * 0.024) * u_perturb_freq
 			+ vec2(seed_off * 9.1, seed_off * 5.7);
 	float e = 0.35;
 	float p0 = fbm2(q);
@@ -185,14 +200,16 @@ void fragment() {
 		float ft = vnoise(world * (0.55 * u_perturb_scale)
 				+ vec2(-u_perturb_time * 0.30, u_perturb_time * 0.38)
 				+ vec2(seed_t * 0.19, 7.7));
-		vec2 dq = world * (0.09 * u_perturb_scale)
-				+ vec2(u_perturb_time * 0.30, -u_perturb_time * 0.23) * u_perturb_freq;
+		// T-20261203-002：层内密度调制尺度 0.09→0.05、时间 0.30/0.23→0.025/0.019；
+		// 微闪 0.070/0.050→0.035/0.025（与底层同步降高频）。
+		vec2 dq = world * (0.05 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.025, -u_perturb_time * 0.019) * u_perturb_freq;
 		float dm = (fbm2(dq + vec2(seed_m * 0.17, 2.3)) - 0.45) * 2.0;
 		float dt2 = (fbm2(dq * 2.1 + vec2(-seed_t * 0.13, 6.7)) - 0.45) * 2.0;
 		bm = clamp(bm * (1.0 + u_perturb * u_layer_perturb * (0.16 * dm
-				+ 0.070 * (fm - 0.5))), 0.0, 1.0);
+				+ 0.035 * (fm - 0.5))), 0.0, 1.0);
 		bt = clamp(bt * (1.0 + u_perturb * u_layer_perturb * (0.13 * dt2
-				+ 0.050 * (ft - 0.5))), 0.0, 1.0);
+				+ 0.025 * (ft - 0.5))), 0.0, 1.0);
 	}
 	mid = mix(mid, bm, clamp(u_relax * 0.75 * u_dt, 0.0, 1.0));
 	top = mix(top, bt, clamp(u_relax * 0.55 * u_dt, 0.0, 1.0));
@@ -222,12 +239,13 @@ void fragment() {
 			vec2 rel = (uv - u_movers[i].xy) * u_world_size;
 			float along = -dot(rel, un);
 			float lateral = abs(dot(rel, side));
-			float wlen = clamp(mspd * 1.8, 2.5, 16.0);
-			float band = (1.0 - smoothstep(radius * 0.65, radius * 1.25, lateral))
-					* smoothstep(-radius * 0.30, radius * 0.30, along)
+			float wlen = clamp(mspd * 2.0, 2.5, 16.0);
+			float low_boost = 1.0 + 0.30 * (1.0 - smoothstep(0.0, 3.0, mspd));
+			float band = (1.0 - smoothstep(radius * 0.45, radius * 0.95, lateral))
+					* smoothstep(radius * 0.30, radius * 0.65, along)
 					* (1.0 - smoothstep(wlen * 0.70, wlen, along));
 			wake = max(wake, band * clamp(mspd / 5.0, 0.0, 1.0) * w
-					* (1.0 + 0.55 * u_disperse));
+					* (1.0 + 0.55 * u_disperse) * low_boost);
 		}
 	}
 	float clear_n = 1.0 - exp(-clear * 0.9);

@@ -23,17 +23,18 @@ uniform vec2 u_world_origin = vec2(-36.0, -36.0);
 uniform float u_world_size = 72.0;
 
 uniform float u_max_height = 5.2;
-uniform float u_density = 1.15;
-uniform float u_extinction = 0.75;
+uniform float u_density = 0.65;
+uniform float u_extinction = 0.65;
 // 关键：GL Compatibility 的 canvas pass 按 sRGB 直出（实测 screen = scene_sRGB*T + scatter），
-// 因此这里写目标显示色 #8A9A97 / #AEB8B3，而不是线性值。
-uniform vec3 u_color_low : source_color = vec3(0.518, 0.573, 0.573);
-uniform vec3 u_color_high : source_color = vec3(0.518, 0.573, 0.573);
+// 因此这里写目标显示色，而不是线性值。T-20261203-002：低 #AEB9B7（L*74）/ 高 #BCC6C4（L*79）。
+uniform vec3 u_color_low : source_color = vec3(0.682, 0.725, 0.718);
+uniform vec3 u_color_high : source_color = vec3(0.737, 0.776, 0.769);
 uniform float u_color_lift = 0.0;
 
 uniform vec3 u_sun_dir = vec3(-0.45, 0.35, 0.82);
-uniform vec3 u_sun_color : source_color = vec3(0.91, 0.82, 0.72);
-uniform float u_sun_strength = 0.02;
+uniform vec3 u_sun_color : source_color = vec3(0.949, 0.890, 0.788);  // #F2E3C9 暖白
+uniform float u_sun_strength = 0.15;
+uniform float u_sun_phase = 5.0;   // 相位指数（T-20261203-002：7→5，雾顶/受光面更软）
 uniform vec4 u_lamps[6];
 uniform int u_lamp_count = 0;
 // 灯色目标 #E8C9A8（sRGB）；强度 1.25→0.10，只保留很弱的暖池。
@@ -42,7 +43,7 @@ uniform float u_lamp_strength = 0.10;
 
 uniform int u_steps = 24;
 uniform int u_detail = 1;
-uniform float u_detail_amount = 0.30;
+uniform float u_detail_amount = 0.45;
 uniform float u_noise_scale = 0.9;
 uniform vec2 u_wind = vec2(0.62, 0.18);
 uniform float u_time = 0.0;
@@ -139,7 +140,7 @@ void fragment() {
 
 			float transmittance = 1.0;
 			vec3 scatter = vec3(0.0);
-			float phase = pow(max(dot(rd, u_sun_dir), 0.0), 7.0);
+			float phase = pow(max(dot(rd, u_sun_dir), 0.0), u_sun_phase);
 			// 分层纹理每 3 步采样一次（层场平滑，隔步复用不产生可见跳变；省 ~2/3 额外 fetch）。
 			vec4 layer_s = vec4(0.0);
 
@@ -155,22 +156,38 @@ void fragment() {
 				lamp_add += u_lamp_color * glow * u_lamp_strength;
 			}
 
-			// 体积级大尺度密度扰动（T-20261202-003）：~13m 团块，每像素一次；
-			// 与近地密度场同世界坐标，慢速演化，中/上层幅度 ×0.6。
+			// 体积级大尺度密度扰动（T-20261203-002 / brief P0-3）：~20m 团块 + 第二 octave，
+			// 每像素一次；与近地密度场同世界坐标，慢速演化，中/上层幅度 ×0.6。
+			// 尺度 0.075→0.05、时间 0.55/0.42→0.016/0.012（0.3–0.4 m/s）、幅度 0.30→0.50；
+			// 加原地 warp ±0.12（0.05–0.10Hz）；微闪/detail twist/drift 同步降高频。
 			float vol_mod = 1.0;
 			vec2 detail_twist = vec2(0.0);
 			vec2 detail_drift = vec2(0.0);
+			// 柱状雾纹理（T-20261203-002 S 档补充）：沿视线方向一致的 3–6m 密度叶瓣。
+			// 3D detail 噪声沿 y 去相关，ray 积分会把它平均掉；这里用 xz-only 噪声，
+			// 让雾团内部有可读的叶瓣/边缘（局部对比 + 25% 缩略图），且不随时间闪烁。
+			float col_tex = 0.0;
 			if (u_perturb > 0.001) {
 				float pt = u_perturb_time;
-				vec2 vq = lamp_mid.xz * (0.075 * u_perturb_scale)
-						+ vec2(pt * 0.55, -pt * 0.42) * u_perturb_freq
+				vec2 vq = lamp_mid.xz * (0.05 * u_perturb_scale)
+						+ vec2(pt * 0.016, -pt * 0.012) * u_perturb_freq
 						+ vec2(u_perturb_seed * 0.37);
-				vol_mod = 1.0 + u_perturb * 0.30 * (vnoise(vq) - 0.5) * 2.0;
-				detail_twist = vec2(sin(pt * 1.20 + lamp_mid.z * 0.15
+				vec2 vw = vec2(vnoise(vq * 0.6 + vec2(1.7, 9.2) + vec2(pt * 0.06, 0.0)),
+						vnoise(vq * 0.6 + vec2(-4.1, 3.3) + vec2(0.0, -pt * 0.05))) - 0.5;
+				float n1 = vnoise(vq + vw * 0.24);                    // warp ±0.12（噪声坐标）
+				float n2 = vnoise(vq * 2.0 + vec2(7.1, 3.3) - vw * 0.24);
+				vol_mod = 1.0 + u_perturb * (0.55 * (n1 - 0.5) * 2.0
+						+ 0.18 * (n2 - 0.5) * 2.0);
+				detail_twist = vec2(sin(pt * 0.40 + lamp_mid.z * 0.15
 						+ u_perturb_seed * 0.11),
-						cos(pt * 0.95 + lamp_mid.x * 0.13
+						cos(pt * 0.32 + lamp_mid.x * 0.13
 						+ u_perturb_seed * 0.17)) * (0.90 * u_perturb_scale);
-				detail_drift = vec2(pt * 0.55, -pt * 0.42) * u_perturb_freq;
+				detail_drift = vec2(pt * 0.12, -pt * 0.09) * u_perturb_freq;
+				vec2 cq = lamp_mid.xz * (u_noise_scale * 0.35)
+						+ vec2(pt * 0.025, -pt * 0.018);
+				col_tex = (vnoise(cq) - 0.5) * 0.75
+						+ (vnoise(cq * 2.1 + vec2(3.7, 8.1)) - 0.5) * 0.35
+						+ (vnoise(cq * 3.2 + vec2(11.3, -4.7)) - 0.5) * 0.45;
 			}
 
 			for (int i = 0; i < 48; i++) {
@@ -195,8 +212,12 @@ void fragment() {
 						warp = (vec2(dn, dn2) - 0.5) * 0.012;
 					}
 				}
-				float near_d = texture(u_fog_tex,
-						clamp(suv + warp, vec2(0.0015), vec2(0.9985))).b;
+				vec4 near_s = texture(u_fog_tex,
+						clamp(suv + warp, vec2(0.0015), vec2(0.9985)));
+				float near_d = near_s.b;
+				// A = 尾流卷吸年龄；在未加色前把尾流带压暗 4%（brief P0-4 的“冷影”），
+				// 密度差小时也能读出方向。只作用于近地权重。
+				float near_wake = near_s.a;
 				if (i % 3 == 0) {
 					// 中/上层由独立仿真驱动（更慢的漂移/输运），这里只做轻度 UV 扰动。
 					layer_s = texture(u_layer_tex,
@@ -215,12 +236,15 @@ void fragment() {
 				if (u_detail > 0) {
 					// 上层细节略弱，形成“近地细密、上层薄而缓”的层感。
 					float detail_amt = u_detail_amount * (1.0 - 0.35 * w_top);
-					density *= mix(1.0, clamp(0.35 + 1.30 * dn, 0.0, 1.7), detail_amt);
+					density *= mix(1.0, clamp(0.25 + 1.50 * dn, 0.0, 1.8), detail_amt);
 				}
-				// 随机密度微闪：近地强、上层弱（≤±5%/3%），随扰动时间缓慢起伏。
+				// 随机密度微闪：近地强、上层弱（T-20261203-002：0.32/0.20→0.10/0.08），
+				// 随扰动时间缓慢起伏；只做呼吸，不抢大尺度翻涌。
 				if (u_perturb > 0.001) {
-					density *= 1.0 + u_perturb * mix(0.32, 0.20, w_mid) * (dn - 0.5);
+					density *= 1.0 + u_perturb * mix(0.10, 0.08, w_mid) * (dn - 0.5);
 				}
+				// 柱状纹理乘到整列密度：幅度随 detail 参数（默认 0.55 → ±~33%）。
+				density *= max(0.12, 1.0 + col_tex * (5.0 * u_detail_amount));
 				density = clamp(density * profile, 0.0, 1.6);
 				density *= mix(vol_mod, 1.0 + (vol_mod - 1.0) * 0.6, w_mid);
 
@@ -230,6 +254,11 @@ void fragment() {
 				fog_col *= mix(1.0, 1.025, w_top);
 				fog_col += u_sun_color * phase * u_sun_strength;
 				fog_col += lamp_add;
+				// 受光介质近似（brief P1-2）：厚处更亮、薄处略沉；本机 GL 直接光≈0 时，
+				// 这是雾的“光照出口”，不依赖场景方向光。
+				fog_col *= mix(0.94, 1.04, clamp(density * 1.2, 0.0, 1.0));
+				// 尾流带冷影（仅近地）：fog_col ×0.96，让密度差小时也有一层可读的暗形。
+				fog_col *= 1.0 - 0.04 * clamp(near_wake, 0.0, 1.0) * (1.0 - w_mid);
 
 				float sigma = density * u_density * u_extinction;
 				float step_t = exp(-sigma * step_len);

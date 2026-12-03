@@ -31,7 +31,7 @@ uniform float u_turbulence = 0.45;    // curl 噪声强度（0–1.5）
 uniform float u_diffuse = 0.45;       // 扩散回填（0–1.5 /s）
 uniform float u_continuity = 0.60;    // 连续性修正增益
 uniform float u_pile = 1.0;           // 车头/侧缘堆积增益
-uniform float u_wake_floor = 0.42;    // 尾流卷吸亏损上限
+uniform float u_wake_floor = 0.37;    // 尾流卷吸亏损上限（T-20261203-002：0.55→0.37，保留 ≥63%）
 uniform float u_disperse = 1.0;       // 速度驱散（0–2）：车下动态压力亏损 + 尾流强度
 uniform float u_compress = 1.0;       // 边缘压缩带强度（0–2）
 // T-20261202-003 随机扰动（见 TECH §3.6）：时变 curl 噪声 + 空间相干阵风 + 密度微闪。
@@ -162,18 +162,35 @@ vec2 encode_vel(vec2 v) {
 	return clamp(v / VMAX, vec2(-1.0), vec2(1.0)) * 0.5 + 0.5;
 }
 
+// T-20261203-002 / brief P0-2：15–25m 大尺度覆盖 mask（清水区 ↔ 浓雾区）。
+// 与 fog_layer_sim.gdshader 共用同一世界函数与常数（三层覆盖一致，不出现层间错位）：
+//   世界尺度 0.05 ≈ 20m 主团；漂移约 0.2 m/s；warp 让边界原地变形而不是整体平移；
+//   输出为密度乘子：清水区 0.12、浓雾区 1.30。
+float coverage_mask(vec2 world, float t) {
+	vec2 q = world * 0.05 + vec2(t * 0.010, -t * 0.007);
+	vec2 wq = q * 0.6 + vec2(1.7, 9.2);
+	vec2 warp = vec2(vnoise(wq + vec2(t * 0.020, 0.0)),
+			vnoise(wq + vec2(0.0, t * 0.016))) - 0.5;
+	float macro = fbm3(q + warp * 0.55 + vec2(3.1, -1.7));
+	// 拉开直方图，让 smoothstep(0.35,0.65) 的过渡带覆盖足够面积（清/浓两端都可见）。
+	macro = clamp(0.5 + (macro - 0.45) * 1.80, 0.0, 1.0);
+	return mix(0.12, 1.30, smoothstep(0.35, 0.65, macro));
+}
+
 // 基准噪声场：两层 FBM 叠出大团块 + 细丝；随时间顺风缓慢平移。
 // T-015：抬高下限、压低细碎能量（大团 10–20m、细丝 3–5m、细节量 ≤0.35）。
+// T-20261203-002：乘大尺度覆盖 mask，让雾有“清—薄—厚”三档与可见边界。
 float baseline_density(vec2 uv) {
 	vec2 world = uv * u_world_size + u_world_origin;
 	vec2 drift = u_wind * u_time * 0.55;
 	vec2 q = world * u_noise_scale * 0.078 + drift * 0.06;
 	float macro = fbm3(q + vec2(3.1, -1.7));
-	float micro = fbm4(q * 2.4 + vec2(-8.2, 4.4));
-	float n = macro * 0.78 + micro * 0.22;
-	// 大块留白 + 丝状浓雾：保留少量空洞，但避免二值化成棉块。
-	float cover = smoothstep(0.22, 0.80, n);
-	return clamp(0.34 + cover * 0.52, 0.0, 1.0);
+	float micro = fbm3(q * 2.0 + vec2(-8.2, 4.4));
+	// T-20261203-002：micro 权重 0.22→0.34、cover 收窄 0.30–0.72，
+	// 让雾团有 1.5–6m 的叶瓣/边缘（局部对比与 25% 缩略图需要），不再是一层均匀纱。
+	float n = macro * 0.60 + micro * 0.40;
+	float cover = smoothstep(0.38, 0.62, n);
+	return clamp((0.40 + cover * 0.60) * coverage_mask(world, u_perturb_time), 0.0, 1.0);
 }
 
 void fragment() {
@@ -299,31 +316,34 @@ void fragment() {
 		// 卷吸年龄只由移动尾流写入；静止车辆不写。
 		wake_src = max(wake_src, ft * trail_speed * w * 1.00);
 		// 尾流带：沿 −速度方向写入一条速度相关长度的卷吸亏损带
-		// （τ_wake ≈ 1.8·U，2/5/8 m/s → 3.6/9.0/14.4m），让快速车辆留下更长的稀薄尾流。
-		// 强度随速度驱散档位略增，配合更深的速度相关尾流下限。
+		// （τ_wake ≈ 2.0·U，2/5/8 m/s → 4.0/10.0/16.0m），让快速车辆留下更长的稀薄尾流。
+		// 强度随速度驱散档位略增，配合更深的速度相关尾流下限；低速 ×1.3 让 2 m/s 尾流不消失。
 		if (mspd > 0.4) {
 			vec2 side_dir = vec2(-un.y, un.x);
 			vec2 rel = (uv - u_movers[i].xy) * u_world_size;
 			float along = -dot(rel, un);
 			float lateral = abs(dot(rel, side_dir));
-			float wlen = clamp(mspd * 1.8, 2.5, 16.0);
-			float band = (1.0 - smoothstep(radius * 0.65, radius * 1.25, lateral))
-					* smoothstep(-radius * 0.30, radius * 0.30, along)
+			float wlen = clamp(mspd * 2.0, 2.5, 16.0);
+			float low_boost = 1.0 + 0.30 * (1.0 - smoothstep(0.0, 3.0, mspd));
+			float band = (1.0 - smoothstep(radius * 0.45, radius * 0.95, lateral))
+					* smoothstep(radius * 0.30, radius * 0.65, along)
 					* (1.0 - smoothstep(wlen * 0.70, wlen, along));
-			wake_src = max(wake_src, band * trail_speed * w * (1.00 + 0.55 * u_disperse));
+			wake_src = max(wake_src, band * trail_speed * w
+					* (1.00 + 0.55 * u_disperse) * low_boost);
 			// 尾流小尺度湍流强度（在 mover 循环外只算一次 curl，不随 mover 数线性涨成本）。
-			wake_turb = max(wake_turb, band * trail_speed * clamp(mspd / 5.0, 0.0, 1.5));
+			wake_turb = max(wake_turb, band * trail_speed * clamp(mspd / 5.0, 0.0, 1.5)
+					* low_boost);
 		}
 	}
 
 	// 尾流叠加更强小尺度湍流：车后沿 −v 的尾流带里加高频 curl + 密度细碎起伏。
 	if (wake_turb > 0.001 && u_perturb > 0.001) {
 		force += wake_curl(world, u_perturb_time, u_perturb_seed)
-				* (wake_turb * u_perturb * 1.50);
+				* (wake_turb * u_perturb * 1.90);
 		vec2 wf = world * (0.95 * u_perturb_scale)
 				+ vec2(u_perturb_time * 1.50, -u_perturb_time * 1.20) * u_perturb_freq
 				+ vec2(u_perturb_seed * 0.73);
-		wake_flutter = wake_turb * u_perturb * 0.28 * (fbm2(wf) - 0.5);
+		wake_flutter = wake_turb * u_perturb * 0.20 * (fbm2(wf) - 0.5);
 	}
 
 	// 涡街：交替符号涡量；只注入切向力 + 轻微卷吸，不清薄密度。
@@ -376,16 +396,18 @@ void fragment() {
 		float micro2 = vnoise(world * (1.55 * u_perturb_scale)
 				+ vec2(-u_perturb_time * 0.35, u_perturb_time * 0.47)
 				+ vec2(u_perturb_seed * 0.31 + 4.3, 8.1));
-		// 时变随机密度调制（零均值、±~16%）：直接调制基准场；
+		// 时变随机密度调制（零均值）：直接调制基准场；
 		// 固体排除/尾流下限都以调制后的 base 为基准，T-002 保留率不被随机源改变。
-		vec2 dq = world * (0.11 * u_perturb_scale)
-				+ vec2(u_perturb_time * 0.30, -u_perturb_time * 0.23) * u_perturb_freq
+		// T-20261203-002（brief P0-3）：尺度 0.11→0.06（主波长 ≈17m）、时间 0.30/0.23→0.040/0.030
+		// （世界 0.5–0.7 m/s 慢漂，brief 范围上沿）、幅度 0.22→0.30；第二 octave 2.3→1.6、权重 1.0→0.3。
+		vec2 dq = world * (0.06 * u_perturb_scale)
+				+ vec2(u_perturb_time * 0.040, -u_perturb_time * 0.030) * u_perturb_freq
 				+ u_perturb_seed * 0.53;
 		// fbm2 的均值约 0.45：先去均值再放大，得到近似零均值、±0.8 的调制。
 		float dsrc = (fbm2(dq + vec2(3.7, -6.1)) - 0.45) * 2.0
-				+ (fbm2(dq * 2.3 + vec2(-8.3, 4.9)) - 0.45) * 1.0;
-		base = clamp(base * (1.0 + u_perturb * (0.22 * dsrc
-				+ 0.060 * (micro - 0.5) + 0.030 * (micro2 - 0.5))), 0.0, 1.0);
+				+ (fbm2(dq * 1.6 + vec2(-8.3, 4.9)) - 0.45) * 0.3;
+		base = clamp(base * (1.0 + u_perturb * (0.30 * dsrc
+				+ 0.030 * (micro - 0.5) + 0.015 * (micro2 - 0.5))), 0.0, 1.0);
 	}
 	// 连续性修正：辐散变薄、辐合增厚（用上一帧邻域速度的中心差分）。
 	vec2 v_l = decode_vel(s_l.rg);
@@ -412,19 +434,21 @@ void fragment() {
 	float clear_n = 1.0 - exp(-clear * u_clear * 0.9);
 	float keep = clamp(1.0 - 0.72 * clear_n - 0.24 * u_disperse * pressure, 0.08, 1.0);
 	density = min(density, base * keep);
-	// 尾流卷吸亏损：速度越快尾流带越深（下限 55% → 保留 ≥45%），A 通道提供拖尾记忆。
+	// 尾流卷吸亏损：速度越快尾流带越深（T-20261203-002：亏损 ≤37% → 保留 ≥63%），
+	// A 通道提供拖尾记忆。
 	wake = max(wake * exp(-0.18 * u_dt), wake_src);
 	float wake_floor = 1.0 - u_wake_floor * clamp(wake, 0.0, 1.0);
 	density = min(density, base * wake_floor);
-	// 涡核低压：核心密度上限随 |Γ| 加深（≤45%），外环轻微堆积（小量加色，不覆盖尾流封顶）。
-	density = min(density, base * (1.0 - 0.60 * vortex_core));
-	density = clamp(density + vortex_shell * 0.0015, 0.0, 1.0);
+	// 涡核低压：核心密度上限随 |Γ| 加深（T-20261203-002：0.60→0.65），
+	// 外环堆积 0.0015→0.0025（更可读的“清核 + 亮环”，不覆盖尾流封顶）。
+	density = min(density, base * (1.0 - 0.65 * vortex_core));
+	density = clamp(density + vortex_shell * 0.0025, 0.0, 1.0);
 	// 车头/侧缘堆积：与基准回弹平衡，避免亮环。
 	density = clamp(density + rim * 0.0008 * u_pile, 0.0, 1.0);
-	// 边缘压缩带：在车身外缘把密度抬到环境之上（≤1.30×），尾流内衰减；
+	// 边缘压缩带：在车身外缘把密度抬到环境之上（≤1.35×），尾流内衰减；
 	// 与动态压力亏损配对，近似“核心亏损 → 边缘压缩”的再分配。
-	density = min(density + base * 0.17 * u_compress * compression
-			* (1.0 - 0.55 * clamp(wake, 0.0, 1.0)), base * 1.30);
+	density = min(density + base * 0.24 * u_compress * compression
+			* (1.0 - 0.55 * clamp(wake, 0.0, 1.0)), base * 1.35);
 	density = clamp(density, 0.0, 1.0);
 	if (u_seed) {
 		density = base;

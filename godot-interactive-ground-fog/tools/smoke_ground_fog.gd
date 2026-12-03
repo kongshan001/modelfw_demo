@@ -80,6 +80,9 @@ func _run() -> void:
 			_check(not shader.code.contains("hint_screen_texture"),
 					"shader must not depend on screen texture: " + path)
 	var sim_shader := load("res://shaders/fog_sim.gdshader") as Shader
+	# T-20261203-002：大尺度覆盖 mask（brief P0-2）。
+	_check(sim_shader.code.contains("coverage_mask"), "sim shader missing coverage_mask")
+	_check(sim_shader.code.contains("mix(0.12, 1.30"), "coverage mask should map 0.12–1.30")
 	_check(sim_shader.code.contains("u_movers"), "sim shader missing u_movers")
 	_check(sim_shader.code.contains("u_vortices"), "sim shader missing u_vortices")
 	_check(sim_shader.code.contains("baseline_density"), "sim shader missing baseline field")
@@ -101,6 +104,8 @@ func _run() -> void:
 		_check(sim_shader.code.contains(token), "sim shader missing perturb token " + token)
 	var layer_shader := load("res://shaders/fog_layer_sim.gdshader") as Shader
 	_check(layer_shader != null, "cannot load layer sim shader")
+	_check(layer_shader.code.contains("coverage_mask"),
+			"layer shader missing coverage_mask (three layers must share it)")
 	for token in ["u_prev", "u_vel_tex", "u_mid_density", "u_top_density",
 			"u_mid_interact", "u_top_interact", "u_layer_noise"]:
 		_check(layer_shader.code.contains(token), "layer shader missing " + token)
@@ -113,6 +118,8 @@ func _run() -> void:
 	_check(vol_shader.code.contains("exp(-sigma"), "volume shader missing Beer-Lambert")
 	_check(vol_shader.code.contains("u_extinction"), "volume shader missing u_extinction")
 	_check(vol_shader.code.contains("bayer4"), "volume shader missing stable Bayer dither")
+	_check(vol_shader.code.contains("u_sun_phase"), "volume shader missing u_sun_phase")
+	_check(vol_shader.code.contains("near_wake"), "volume shader missing wake tint channel")
 	for token in ["u_layer_tex", "u_layer_mid_h", "u_layer_top_h", "w_mid", "w_top"]:
 		_check(vol_shader.code.contains(token), "volume shader missing layer token " + token)
 	for token in ["u_perturb", "u_perturb_time", "u_perturb_seed", "u_perturb_scale"]:
@@ -133,6 +140,13 @@ func _run() -> void:
 			"perturb", "perturb_scale", "perturb_freq", "gust",
 			"inject_rate", "inject_life", "layer_perturb", "perturb_seed"]:
 		_check(params.has(key), "missing param " + key)
+	# T-20261203-002 S 档默认光学/光照（brief §7）。
+	_check(_near(float(params["density"]), 0.65), "density default should be 0.65")
+	_check(_near(float(params["extinction"]), 0.65), "extinction default should be 0.65")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_sun_strength")), 0.15),
+			"sun strength should reach fog volume uniform")
+	_check(_near(float(_scene.fog_material.get_shader_parameter("u_sun_phase")), 5.0),
+			"sun phase should reach fog volume uniform")
 	_scene.set_param("height", 99.0)
 	_check(_near(float(_scene.get_params()["height"]), 6.0), "height should clamp to 6.0")
 	_scene.set_param("height", 0.01)
@@ -338,8 +352,8 @@ func _run() -> void:
 	_check(st2 < st5 and st5 < st8, "street strength should grow with speed")
 	_check(_near(FogSimScript.street_strength(5.0, 4.2, 2.0), st5 * 2.0),
 			"street gain should scale strength")
-	_check(_near(FogSimScript.wake_deficit_floor(1.0), 0.70, 0.001),
-			"wake deficit should cap at 30% (not a black hole)")
+	_check(_near(FogSimScript.wake_deficit_floor(1.0), 0.63, 0.001),
+			"wake deficit should cap at 37% (keep ≥63%, not a black hole)")
 
 	# 旋涡生命周期 / 符号 / 涡池上限。
 	fog_sim.reset_fog()
@@ -405,8 +419,8 @@ func _run() -> void:
 	_check(int(_scene.get_render_state()["steps"]) == 12, "low quality steps should be 12")
 	_check(_near(float(fog_sim.update_hz), 30.0), "low quality sim should run at 30 Hz")
 	_scene.set_quality(2)
-	_check(_scene.fog_viewport.size == Vector2i(688, 387), "high quality fog RT should be 688x387")
-	_check(int(_scene.get_render_state()["steps"]) == 24, "high quality steps should be 24")
+	_check(_scene.fog_viewport.size == Vector2i(672, 378), "high quality fog RT should be 672x378")
+	_check(int(_scene.get_render_state()["steps"]) == 22, "high quality steps should be 22")
 	_check(_near(float(fog_sim.update_hz), 60.0), "high quality sim should run at 60 Hz")
 	_scene.set_quality(1)
 	_check(_scene.fog_viewport.size == Vector2i(640, 360), "medium quality fog RT should be 640x360")
@@ -432,7 +446,10 @@ func _run() -> void:
 	_check(cam.global_position.y > player.global_position.y + 10.0, "overhead camera should be high")
 	_scene.set_camera_mode(2)
 	camera_rig.update(0.0, true)
-	_check(cam.global_position.y < 2.0, "low camera should be near the fog layer")
+	# T-20261203-002（brief P0-5）：低机位若保留，须在雾层之上 y=2.6–3.0m。
+	_check(cam.global_position.y >= 2.6 and cam.global_position.y <= 3.0,
+			"low camera should sit above the fog slab (y 2.6-3.0, got %.2f)"
+			% cam.global_position.y)
 	_scene.set_camera_mode(3)
 	camera_rig.update(0.0, true)
 	_check(cam.global_position.y > 20.0, "top-down camera should be high and vertical")

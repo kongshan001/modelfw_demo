@@ -204,8 +204,8 @@ func _build_ui() -> void:
 	head.add_child(tag)
 
 	_add_slider("height", "雾高度", 0.4, 6.0, 0.1, 5.2, "m")
-	_add_slider("density", "密度", 0.10, 2.0, 0.01, 1.15, "")
-	_add_slider("extinction", "消光", 0.40, 1.80, 0.01, 0.75, "")
+	_add_slider("density", "密度", 0.10, 2.0, 0.01, 0.65, "")
+	_add_slider("extinction", "消光", 0.40, 1.80, 0.01, 0.65, "")
 	_add_slider("noise_scale", "噪声尺度", 0.5, 3.5, 0.05, 0.9, "")
 	_add_slider("detail", "细节量", 0.0, 0.60, 0.01, 0.30, "")
 	_add_slider("interact_radius", "交互半径", 0.6, 6.0, 0.1, 2.8, "m")
@@ -257,7 +257,7 @@ func _build_ui() -> void:
 	color_row.add_child(color_label)
 	_color_button = ColorPickerButton.new()
 	_color_button.name = "FogColor"
-	_color_button.color = Color(0.518, 0.573, 0.573)
+	_color_button.color = Color(0.682, 0.725, 0.718)
 	_color_button.custom_minimum_size = Vector2(0.0, 26.0)
 	_color_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_color_button.edit_alpha = false

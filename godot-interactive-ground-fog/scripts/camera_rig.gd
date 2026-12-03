@@ -48,12 +48,14 @@ func update(dt: float, snap := false) -> void:
 			desired_look = tpos + Vector3(0.0, 0.7, 0.0)
 			camera.fov = 48.0
 		2:
-			desired_pos = tpos + Vector3(0.0, 1.06, 0.0) - forward * 5.6
-			desired_look = tpos + Vector3(0.0, 0.72, 0.0) + forward * 2.4
-			camera.fov = 62.0
+			# T-20261203-002（brief P0-5）：低机位若保留须在雾层之上（y 2.6–3.0m、fov 45、
+			# 向下 10–15°），避免 y=1.06 时整屏白墙横带。
+			desired_pos = tpos + Vector3(0.0, 2.8, 0.0) - forward * 5.6
+			desired_look = tpos + Vector3(0.0, 1.30, 0.0) + forward * 2.4
+			camera.fov = 45.0
 		3:
-			# 垂直俯视：看整场雾幕与尾流投影；北朝上。抬高到 27m 覆盖更大场坪。
-			desired_pos = tpos + Vector3(0.0, 27.0, 0.02)
+			# 垂直俯视：S 档主片 23.5m（brief P0-5：27→23–24m），北朝上。
+			desired_pos = tpos + Vector3(0.0, 23.5, 0.02)
 			desired_look = tpos + Vector3(0.0, 0.4, 0.0)
 			camera.fov = 50.0
 		_:

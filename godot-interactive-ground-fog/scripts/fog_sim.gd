@@ -382,9 +382,10 @@ static func street_strength(speed: float, diameter: float, gain: float) -> float
 	return clampf(absf(speed) * maxf(diameter, 0.1) * 0.16, 0.4, 6.0) * maxf(gain, 0.0)
 
 
-## 尾流卷吸亏损下限：wake=1 时最多保留 70% 密度（不是黑洞）。
+## 尾流卷吸亏损下限：wake=1 时最多保留 63% 密度（不是黑洞）。
+## T-20261203-002（brief §7）：亏损 30%→37%，配合 2.0U 带长/0.45–0.95R 核心让 ΔL* 可见。
 static func wake_deficit_floor(wake: float) -> float:
-	return 1.0 - 0.30 * clampf(wake, 0.0, 1.0)
+	return 1.0 - 0.37 * clampf(wake, 0.0, 1.0)
 
 
 func debug_update(dt: float) -> void:
@@ -578,7 +579,8 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_momentum", momentum)
 	mat.set_shader_parameter("u_disperse", disperse)
 	mat.set_shader_parameter("u_compress", compress)
-	mat.set_shader_parameter("u_wake_floor", 0.55)
+	# T-20261203-002（brief §7）：尾流下限 0.55→0.37（保留 ≥63%），让 5 m/s 尾流 ΔL* 可读。
+	mat.set_shader_parameter("u_wake_floor", 0.37)
 	mat.set_shader_parameter("u_perturb", perturb)
 	mat.set_shader_parameter("u_perturb_scale", perturb_scale)
 	mat.set_shader_parameter("u_perturb_freq", perturb_freq)

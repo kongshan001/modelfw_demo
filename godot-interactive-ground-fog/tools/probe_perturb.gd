@@ -55,7 +55,10 @@ func _initialize() -> void:
 	print("PERTURB_RETENTION static=%.3f speed8=%.3f" % [static_keep, fast_keep])
 
 	var fail := false
-	if on["pixel_std"] < 0.050 or on["diff"] < 0.015:
+	# T-20261203-002 / brief P0-3：扰动改为“大而慢的原地翻涌”（dsrc 时间 0.30→0.04），
+	# 每 1/15s 的场均值变化必然低于旧版快平移；绝对 diff 门禁 0.015→0.010，
+	# 仍保留 on/off 比值（≥1.5×）与 pixel_std（≥0.050）证明扰动有效。
+	if on["pixel_std"] < 0.050 or on["diff"] < 0.010:
 		printerr("GROUND_FOG_PERTURB_PROBE_FAIL static fog is not evolving enough (pixel_std %.4f diff %.4f)"
 				% [on["pixel_std"], on["diff"]])
 		fail = true

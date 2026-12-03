@@ -87,11 +87,13 @@ func _build_shadow(size: Vector3) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "ContactShadow"
 	mi.mesh = plane
-	mi.rotation.x = -PI * 0.5
+	# T-20261203-002（artist 交接）：Godot 4 的 PlaneMesh 默认已在 XZ 平面，
+	# 原 rotation.x = -90° 会把贴片竖起来，俯视成暗带；删掉旋转才是地面影。
 	mi.position.y = 0.015
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/contact_shadow.gdshader")
 	mat.set_shader_parameter("u_size", Vector2(size.x, size.z))
+	mat.set_shader_parameter("u_strength", 0.40)
 	mi.material_override = mat
 	add_child(mi)
 

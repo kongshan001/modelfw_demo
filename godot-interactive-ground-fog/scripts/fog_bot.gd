@@ -59,7 +59,7 @@ func _build_shadow() -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "ContactShadow"
 	mi.mesh = plane
-	mi.rotation.x = -PI * 0.5
+	# T-20261203-002（artist 交接）：PlaneMesh 默认已在 XZ 平面，删掉多余的 −90° 旋转。
 	mi.position.y = 0.014
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/contact_shadow.gdshader")

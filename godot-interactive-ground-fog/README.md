@@ -1,6 +1,6 @@
 # 贴地交互雾 · Interactive Ground Fog
 
-Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻（T-012 首版，T-015 按美术复评整改为**清晨高调雾港**，T-001 升级为**动量驱动交互**，T-002 增加**三层雾 + 速度驱散**，T-003 增加**随机扰动 + 参考多帧分析**）：俯视 2D 密度/流速仿真（双 RT 乒乓、半拉格朗日回溯、风/梯度涡量/curl 湍流、**时变随机强迫 + 环境涡团**）驱动贴地高度雾；车辆/机器人以偶极势流动量源把雾排开、绕流，并按 Strouhal 频率脱落交替符号涡；**近地/中层/上层三层独立密度/噪声/流速/随机相位，交互按层衰减**；车下保留率随速度从 43% 降到 20%，边缘出现高于环境的压缩环，尾流更长更稀薄；尾流带叠加高频湍流，静止雾也有非周期的缓慢呼吸。密度由平流 + 扩散回填 + 基准回弹恢复，车体只保留固体排除边界（不再直接清薄）。全部场景/车辆/机器人/材质/着色器为程序化原创。
+Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻（T-012 首版，T-015 高调雾港，T-001 动量驱动交互，T-002 三层雾 + 速度驱散，T-003 随机扰动，**T-20261203-001/002 按终审 brief 重做为「暗地 + 亮雾 + 中间调物体」的 S 档明度证明**）：俯视 2D 密度/流速仿真（双 RT 乒乓、半拉格朗日回溯、风/梯度涡量/curl 湍流、**时变随机强迫 + 环境涡团**）驱动贴地高度雾；车辆/机器人以偶极势流动量源把雾排开、绕流，并按 Strouhal 频率脱落交替符号涡；**近地/中层/上层三层独立密度/噪声/流速/随机相位，交互按层衰减**；车下保留率随速度从 43% 降到 20%，边缘出现高于环境的压缩环，尾流更长更稀薄；尾流带叠加高频湍流，静止雾也有非周期的缓慢呼吸。密度由平流 + 扩散回填 + 基准回弹恢复，车体只保留固体排除边界（不再直接清薄）。全部场景/车辆/机器人/材质/着色器为程序化原创。
 
 > 参考多帧量化：[`docs/random-perturbation/参考多帧分析.md`](docs/random-perturbation/参考多帧分析.md) · 扰动实现/证据：[`docs/random-perturbation/perturb-evidence.md`](docs/random-perturbation/perturb-evidence.md)
 
@@ -9,21 +9,36 @@ Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻（T-012 首版�
 
 ## 效果展示
 
-> **T-20261202-006 终审（2026-12-02）**：当前扰动版成片 **3.1/10，P0 未过**（雾/地明度未分离、25% 缩略图不可读、成片含调试视图）。以下媒体保留为**技术演示**；视觉重构 brief：[`docs/art-review/扰动版终审与重构brief.md`](docs/art-review/扰动版终审与重构brief.md)。
+> **T-20261203-002 · S 档「明度证明」（2026-12-03，S 档完成/方向证明）**：按终审 brief 重做为 **暗地 + 亮雾 + 中间调物体**。S 档 7/7 门禁通过：俯视 p5–p95 **52.2 L\***、σ8 **5.53**、25% 缩略图 **8.18**、静止 10s 带通 **4.66%**、5 m/s 尾流 **ΔL\* −21.2**。这是**方向证明**，不是 M 终稿（1.65× levels 把清水区压到 26 L\*、尾流过强，M 再回调）。量化与风险：[`docs/rework-S/engineer/README.md`](docs/rework-S/engineer/README.md)。
 
-![3/4 高角度：随机扰动下的高调雾幕与缓慢呼吸](docs/screenshots_perturb_after/01_open_34.png)
-![俯视 5 m/s：长尾流 + 交替涡街 + 随机密度团块](docs/screenshots_perturb_after/05_wake5_topdown.png)
-![扰动场调试：随机强迫方向/强度 + 密度暗背景](docs/screenshots_perturb_after/10_perturb_field.png)
+![S 档俯视静止：暗地、亮雾覆盖与 23.5m 机位](docs/rework-S/engineer/01_topdown_still.png)
+![S 档俯视 5 m/s：可读尾流与交替涡街](docs/rework-S/engineer/02_topdown_wake.png)
+![S 档增强前后对比（旧扰动版 vs 新明度结构）](docs/rework-S/engineer/cmp_topdown_before_after.png)
 
-10 秒随机扰动演示（3/4 静止呼吸 → 俯视 5 m/s 尾流湍流 → 低机位 5 m/s → 俯视 7 m/s + 扰动场调试；最后一段为调试视图，不是成片）：
+S 档 5 秒主片（俯视静止 2s + 俯视 5 m/s 尾流 3s；无调试视图）：
 
-![10s 随机扰动演示](docs/ground_fog_perturb_10s.gif)
+![S 档 5s 主片](docs/rework-S/ground_fog_reworkS_5s.gif)
 
-MP4：[`docs/ground_fog_perturb_10s.mp4`](docs/ground_fog_perturb_10s.mp4)（1280×720 / 30fps / 10s）
-扰动 before/after 同机位（before 11 张 / after 13 张，含静止两帧差 / 三速 / 3/4 / 低机位 / 密度场 / 扰动场 / 时差 / 回填 / 面板）：[`docs/screenshots_perturb_before/`](docs/screenshots_perturb_before/) · [`docs/screenshots_perturb_after/`](docs/screenshots_perturb_after/)
-T-002 分层媒体：[`docs/ground_fog_layers_10s.gif`](docs/ground_fog_layers_10s.gif) · [`.mp4`](docs/ground_fog_layers_10s.mp4)；T-001 物理媒体：[`docs/ground_fog_physics_10s.gif`](docs/ground_fog_physics_10s.gif) · [`.mp4`](docs/ground_fog_physics_10s.mp4)；T-015 美术整改媒体：[`docs/ground_fog_10s.gif`](docs/ground_fog_10s.gif) · [`docs/screenshots_before/`](docs/screenshots_before/)
+MP4：[`docs/rework-S/ground_fog_reworkS_5s.mp4`](docs/rework-S/ground_fog_reworkS_5s.mp4)（1280×720 / 30fps / 5s）
+S 档证据：俯视静止/尾流/T-map/同步参考/25% 对比 → [`docs/rework-S/engineer/`](docs/rework-S/engineer/)；美术底座 → [`docs/rework-S/art/art-note.md`](docs/rework-S/art/art-note.md)。
+> 历史：T-20261202-006 终审（3.1/10，REJECT 对外）与旧扰动版 10s 媒体保留为技术演示（最后一段含调试视图，不是成片）：[`docs/ground_fog_perturb_10s.gif`](docs/ground_fog_perturb_10s.gif) · [`.mp4`](docs/ground_fog_perturb_10s.mp4)；重构 brief：[`docs/art-review/扰动版终审与重构brief.md`](docs/art-review/扰动版终审与重构brief.md)。T-002 分层媒体：[`docs/ground_fog_layers_10s.gif`](docs/ground_fog_layers_10s.gif) · [`.mp4`](docs/ground_fog_layers_10s.mp4)；T-001 物理媒体：[`docs/ground_fog_physics_10s.gif`](docs/ground_fog_physics_10s.gif) · [`.mp4`](docs/ground_fog_physics_10s.mp4)；T-015 美术整改媒体：[`docs/ground_fog_10s.gif`](docs/ground_fog_10s.gif) · [`docs/screenshots_before/`](docs/screenshots_before/)。
 
 ## 量化指标（1280×720 真实 GPU）
+
+**S 档（T-20261203-002，当前默认参数，真实 GPU）**：
+
+| 指标 | 实测 | S 门禁 |
+| --- | ---: | ---: |
+| 俯视地面 p5–p95 | **52.2 L\*** | ≥18 |
+| 全画面局部对比 σ8 | **5.53** | ≥5 |
+| 25% 缩略图局部对比 σ8 | **8.18** | ≥8 |
+| 静止 10s 带通 std（15fps） | **4.66%** | ≥3% |
+| 5 m/s 尾流 ΔL\*（同帧同步参考） | **−21.2** | ≤−4 |
+| ±5 L\* 集中度 | **14.3%** | ≤55% |
+| T-map p10/50/90（清—薄—厚） | **0.37 / 0.67 / 0.95** | — |
+| 中 / 高性能（Intel HD 6000，单轮） | **44.9 FPS / P95 30.44ms**；**43.4 / 32.64ms** | ≥30fps / ≤33.3ms |
+
+> S 是“方向证明”：1.65× levels 把清水区 p5 压到 26 L\*、雾顶 78 L\*、尾流 −21（brief 的 M 目标分别为 35–45、54–69、−5…−8）。M 要回调 tone、降低细 octave 并收尾流。详见 [`docs/rework-S/engineer/README.md`](docs/rework-S/engineer/README.md)。
 
 T-002 物理/分层（历史基线；T-003 开启随机扰动后的回归值见下方）：
 
@@ -108,6 +123,12 @@ godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/probe_p
 # 性能（1280×720，中/高/低/仅场景/密度场）
 godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/probe_ground_fog.gd
 
+# S 档明度证明（俯视静止/尾流/T-map/同步参考/10s 静止序列/5s 主片）
+REWORK_S_FAST=1 godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/capture_rework_s.gd
+godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/capture_rework_s.gd
+python3 godot-interactive-ground-fog/docs/rework-S/engineer/measure_render_s.py
+./godot-interactive-ground-fog/tools/build_media_rework_s.sh   # 5s MP4 + GIF
+
 # 截图 / 10s 视频（扰动 before/after 同机位 + 扰动演示）
 FOG_SHOT_DIR=res://docs/screenshots_perturb_after godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/screenshot_perturb.gd
 FOG_SHOT_DIR=res://docs/screenshots_layers_after godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/screenshot_layers.gd
@@ -123,11 +144,11 @@ godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/screens
 
 ## 渲染管线（一句话）
 
-`WorldViewport(3D)` + `FogSim A/B(256² HDR-2D 乒乓：RG=流速 ±4 m/s, B=近地密度, A=尾流卷吸年龄)` + `FogLayerSim A/B(256²：B=中层密度, A=上层密度；R/G=时差调试)` → `FogVolumeViewport(640×360；高档 **688×387**；HDR-2D raymarch，三层高度混合 + 体积级随机密度调制，输出散射+T)` → `全分辨率合成(scene×T + scatter)` → `HUD`。
+`WorldViewport(3D)` + `FogSim A/B(256² HDR-2D 乒乓：RG=流速 ±4 m/s, B=近地密度, A=尾流卷吸年龄)` + `FogLayerSim A/B(256²：B=中层密度, A=上层密度；R/G=时差调试)` → `FogVolumeViewport(640×360；高档 **672×378**；HDR-2D raymarch，三层高度混合 + 覆盖 mask + 体积级随机密度调制 + 柱状雾纹理，输出散射+T)` → `全分辨率合成(scene×T + scatter)` → `HUD`。
 
-- 仿真：半拉格朗日反向追溯 + 风/密度梯度涡量/curl 湍流 + **时变随机 curl/阵风/环境涡团** + 偶极势流动量源 + Strouhal 交替涡街 + 基准 FBM 回弹；密度经连续性/扩散/回填恢复，A 通道（0.18/s 衰减）做速度相关卷吸亏损（≤55%）。
+- 仿真：半拉格朗日反向追溯 + 风/密度梯度涡量/curl 湍流 + **时变随机 curl/阵风/环境涡团** + 偶极势流动量源 + Strouhal 交替涡街 + 基准 FBM 回弹；三层共用 20m 覆盖 mask（清 0.12×/浓 1.30×，~0.2 m/s 漂移 + warp）；密度经连续性/扩散/回填恢复，A 通道（0.18/s 衰减）做速度相关卷吸亏损（下限 0.37 → 保留 ≥63%）。
 - 分层：中/上层读取主仿真上一帧速度场（0.82×/0.55× 输运）各自演化；体积按高度权重混合（软过渡 ±0.45m + 噪声扰动），近地:上层默认 4.07:1；层纹理每 3 步采样一次。
-- 体积：在 `y∈[0, 5.2m]` 薄板内沿视线步进，`layerDensity × heightProfile × detailNoise × volMod`，Beer–Lambert `exp(-σΔs)`；灯 glow 整条射线只算一次；稳定 4×4 Bayer 抗条带；体积级随机密度调制每像素一次。
+- 体积：在 `y∈[0, 5.2m]` 薄板内沿视线步进，`layerDensity × heightProfile × detailNoise × volMod × colTex`，Beer–Lambert `exp(-σΔs)`；受光近似（密度-亮度耦合 + 尾流冷影）；灯 glow 整条射线只算一次；稳定 4×4 Bayer 抗条带；体积级随机密度调制/柱状纹理每像素一次。合成端 1.65× levels 明度分离（S 证明用）。
 - 交互：玩家 + 4 台机器人打包为 `u_movers[8]`；偶极动量源 + 固体排除封顶（静止保留 ~39%）+ **动态压力（2/5/8 m/s → 34/27/18%）** + 边缘压缩环 + 速度相关尾流带；涡街由 CPU 每 mover 独立相位调度；鼠标拖拽为径向/速度力 + 小量混合。
 - 关键 GL 坑：非 HDR 的 2D SubViewport 是 RGB10_A2（alpha 仅 2 bit + 抖动）；**雾体 RT、主仿真乒乓 RT、层仿真乒乓 RT 都必须 `use_hdr_2d = true`**。另外本机 canvas pass 为 sRGB 直出，雾色 uniform 写显示色。详见 TECH §4.1/§9。
 
@@ -135,16 +156,21 @@ godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/screens
 
 | 质量档 | 平均 FPS（两轮） | P95（两轮） | 说明 |
 | --- | ---: | ---: | --- |
-| 中（默认） | **42.2 / 38.9** | **32.86 / 32.47 ms** | 640×360 / 24 步 / 60Hz 仿真；237/258 dc |
-| 高 | **40.7 / 39.7** | **32.30 / 33.17 ms** | **688×387 / 24 步 / 细节 2**；出片档 |
+| **中（S 档，单轮）** | **44.9** | **30.44 ms** | 640×360 / 24 步 / 60Hz；204 dc |
+| **高（S 档，单轮）** | **43.4** | **32.64 ms** | **672×378 / 22 步 / 细节 2**；出片档 |
+| 中（T-003 历史，两轮） | 42.2 / 38.9 | 32.86 / 32.47 ms | 640×360 / 24 步 / 60Hz；237/258 dc |
+| 高（T-003 历史，两轮） | 40.7 / 39.7 | 32.30 / 33.17 ms | 688×387 / 24 步 / 细节 2 |
 | 低 | 60.3 / 57.9 | 23.05 / 23.49 ms | 480×270 / 12 步 / 30Hz / 湍流 0 |
 | 仅场景 | 67.0 / 62.4 | 21.35 / 21.56 ms | 雾体 pass 关闭 |
 | 密度场 | 66.2 / 60.9 | 19.81 / 21.63 ms | 俯视密度/速度调试 |
 
-测试为共享 macOS 机器（同时有其它任务 worker）；两轮中/高均满足 720p ≥30 FPS 且 P95 ≤33.3ms（高最接近一次 33.17ms）。最新完整数字、RT/步数/DC 见 [`docs/TECH.md`](docs/TECH.md) §7。
+测试为共享 macOS 机器（同时有其它任务 worker）；S 档单轮中/高均满足 720p ≥30 FPS 且 P95 ≤33.3ms（高 32.64ms）。新增覆盖 mask/柱状纹理后用 672×378/22 步守住预算；最新完整数字、RT/步数/DC 见 [`docs/TECH.md`](docs/TECH.md) §7。
 
 ## 已知限制
 
+- **S 档过曝/过黑（M 必改）**：1.65× levels 明度分离让清水区 p5 **26 L\***、雾顶 p95 **78 L\***、尾流 **−21.2**，超出 brief 的 M 目标（清水 35–45、混合雾罩 54–69、尾流 −5…−8）。S 只证明动态范围/结构成立；M 首项是把 tone 回调到 ≈1.25–1.35 或 shoulder 曲线，并用局部雾纹理保持 σ8/缩略图。
+- **雾纹理偏斑驳**：柱状 3–6m/1.5m/1m 噪声 + 覆盖边界在 1.65 levels 下成块；M 降细 octave、加 6–10m 软边。T-map 清区 46.7%（M 目标 20–35）、浓区 7.2%（10–25%）。
+- **S 档探针口径**：`probe_perturb` 绝对 diff 0.015→0.010（扰动改慢，保留 pixel_std/比值）；`probe_interaction` 改为浓雾点同点 temporal 比、回弹按 brief §9.2 重定标 0.65/0.82（实测 0.67/0.84）；`probe_layers` 通过（0.44/0.26/0.18、3.66:1）。详见 TECH §9.18–22。
 - 无严格对象级深度遮挡：GL Compatibility 不使用屏幕深度，雾是按解析 y 薄板合成；高光学厚度下远处/物体被统一洗淡（与参考同语言），低机位仍有轻微横向明暗层（跨度 15.1、无 `<L*30`）。
 - 2.5D 无法做向上翻腾的烟柱（参考视频也明确说明）；三层是高度带混合，不是真 3D 分层。
 - 成片里的三层差异偏软：主要靠噪声尺度/漂移/密度比（近地:上层 4.07:1）+ ±4%/2.5% tonal；「分层」调试视图（F1 第 8 档）才清晰。加大层密度差/硬层界会牺牲高调观感。
@@ -162,7 +188,8 @@ godot --path godot-interactive-ground-fog --resolution 1280x720 -s tools/screens
 - 原理/时间码/映射：[`docs/原理拆解.md`](docs/原理拆解.md)
 - 技术/性能/坑：[`docs/TECH.md`](docs/TECH.md)（§3.4 物理交互模型 / §3.5 三层雾与速度驱散 / §3.6 随机扰动）
 - 参考多帧量化：[`docs/random-perturbation/参考多帧分析.md`](docs/random-perturbation/参考多帧分析.md) · 扰动实现/证据：[`docs/random-perturbation/perturb-evidence.md`](docs/random-perturbation/perturb-evidence.md)
-- 迭代记录：[`docs/迭代记录.md`](docs/迭代记录.md)（§11 T-001 / §12 T-002 / §13 T-003）
+- 迭代记录：[`docs/迭代记录.md`](docs/迭代记录.md)（§11 T-001 / §12 T-002 / §13 T-003 / §15 S 档重构）
+- S 档工程说明/量化：[`docs/rework-S/engineer/README.md`](docs/rework-S/engineer/README.md) · `measurements.json`；美术底座：[`docs/rework-S/art/art-note.md`](docs/rework-S/art/art-note.md)
 - 物理量化/探针：[`docs/physics/physics-evidence.md`](docs/physics/physics-evidence.md)
 - 分层量化/探针：[`docs/layers/layer-evidence.md`](docs/layers/layer-evidence.md)
 - 整改证据/P0 表：[`docs/art-review/evidence-after.md`](docs/art-review/evidence-after.md) · [原始 JSON](docs/art-review/evidence-after.json)
