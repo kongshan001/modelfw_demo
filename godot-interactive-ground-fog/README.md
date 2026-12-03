@@ -9,7 +9,7 @@ Godot 4.6 / GL Compatibility 的 **2.5D 平流雾** 技术复刻（T-012 首版�
 
 ## 效果展示
 
-> **T-20261203-007 · M 档「工程整合」（2026-12-04，当前默认参数）**：在 artist 场景（T-20261203-004）上完成 tone/覆盖/扰动/受光/尾流/相机的 M 整合。**15/17 门禁通过**：俯视地面 p5–p95 **49.8 L\***、σ8 **8.41/7.17**、25% 缩略图 **10.95/10.16**、T-map 清/浓/中位 **21.1 / 16.7 / 0.518**；演化场主波长 **189px@640**、相关 **0.80s**、带通 **5.66–6.12%**；5 m/s 尾流 **ΔL\* −5.14**（对照 0.00）。未过：地面 <45 **18.3%**（差 1.7pt）、1–4s 局部 AC **0.53/0.59**（参考帧自身 0.42–0.51）。量化：[`docs/rework-M/engineer/README.md`](docs/rework-M/engineer/README.md)。
+> **T-20261203-007 · M 档「工程整合」（2026-12-04，当前默认参数；自验 15/17，独立复评未过，见下）**：在 artist 场景（T-20261203-004）上完成 tone/覆盖/扰动/受光/尾流/相机的 M 整合。**自验 15/17 门禁通过**：俯视地面 p5–p95 **49.8 L\***、σ8 **8.41/7.17**、25% 缩略图 **10.95/10.16**、T-map 清/浓/中位 **21.1 / 16.7 / 0.518**；演化场主波长 **189px@640**、相关 **0.80s**、带通 **5.66–6.12%**；5 m/s 尾流 **ΔL\* −5.14**（对照 0.00）。未过：地面 <45 **18.3%**（差 1.7pt）、1–4s 局部 AC **0.53/0.59**（参考帧自身 0.42–0.51）。量化：[`docs/rework-M/engineer/README.md`](docs/rework-M/engineer/README.md)。
 
 ![M 档俯视静止：局部软雾团、暗地/亮雾分离与 23.5m 机位](docs/rework-M/engineer/01_topdown_still.png)
 ![M 档 3/4 静止：16.2m / 48.5°，雾层与场景遮挡](docs/rework-M/engineer/05_34_still.png)
@@ -21,6 +21,8 @@ M 档 10 秒主片（俯视静止 2s + 俯视尾流 3s + 3/4 中景 2.5s + 俯�
 
 MP4：[`docs/rework-M/ground_fog_reworkM_10s.mp4`](docs/rework-M/ground_fog_reworkM_10s.mp4)（1280×720 / 30fps / 10s）
 M 档证据：stills/尾流/同步参考/T-map/25%/对比 → [`docs/rework-M/engineer/`](docs/rework-M/engineer/)；场景与接触影 → [`docs/rework-M/art/art-note.md`](docs/rework-M/art/art-note.md)。
+
+> **M 复评（T-20261203-006，2026-12-04）**：**5.3/10 · REJECT（对外展示）；内部可玩 demo 保留**。尾流 `−5.14` 仅为中位数差（同 ROI 均值 **−1.84**、仅 15.4% 像素 <−5、25% 不可辨）；雾 **40–52%** 像素 >L\*69（参考 1.7–3.8%）、接触影黑核 L\*≈10。P0/P1、参数与验收见 [`docs/rework-M/review.md`](docs/rework-M/review.md)、证据 [`docs/rework-M/review_evidence/`](docs/rework-M/review_evidence/)。
 
 > **T-20261203-002 · S 档「明度证明」（2026-12-03，S 档完成/方向证明，已被 M 取代为默认）**：按终审 brief 重做为 **暗地 + 亮雾 + 中间调物体**。S 档 7/7 门禁通过：俯视 p5–p95 **52.2 L\***、σ8 **5.53**、25% 缩略图 **8.18**、静止 10s 带通 **4.66%**、5 m/s 尾流 **ΔL\* −21.2**。这是**方向证明**，不是 M 终稿（1.65× levels 把清水区压到 26 L\*、尾流过强，M 再回调）。量化与风险：[`docs/rework-S/engineer/README.md`](docs/rework-S/engineer/README.md)。
 

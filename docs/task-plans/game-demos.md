@@ -96,7 +96,10 @@
 - 交付: `godot-interactive-ground-fog/docs/rework-M/review.md` + 并排/差分图；媒体
 - 约束: 参考帧仅本地不入库；按 brief 参数判定；不安慰式结论
 - 指派: game-art-director worker（dispatcher）
-- 状态: queued（depends_on T-20261203-005）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-006/result.md
+- 结论: **5.3/10，REJECT（对外展示）；内部可玩 demo 保留**。M 自验 15/17；AD 复核：尾流 −5.14 是中位数差（同 ROI 均值 −1.84、仅 15.4% 像素 <−5、25% 不可辨）、雾 40–52% 像素 >L*69（参考 1.7–3.8%）、接触影黑核 L*≈10。P0 尾流/雾亮度包络/接触影；P1 雾面/光照/构图/漂移/性能。详见 review.md。
+- 后续: M 整改（P0×3 + P1×5，engineer+artist+QA）待主 Agent 另立 follow-up；复评 ≥7.0 且硬门槛全绿才外放。
 
 ## T-20261203-001 · 雾气重构 S 档 · 美术底座（调色/材质/接触影）（T-007 retry）
 - 线程: T-20261201-012（Unity 贴地交互雾）
