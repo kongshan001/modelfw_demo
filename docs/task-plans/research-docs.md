@@ -2,6 +2,17 @@
 
 ## 进行中 / 最近完成
 
+## T-20261203-003 · 整理：AI 时代的学习方法（B 站 BV1v4kBz4Emg）
+- 来源: 飞书消息（2026-12-03，https://b23.tv/bfKkfgs → https://www.bilibili.com/video/BV1v4kBz4Emg）
+- 类型: docs-research（访谈拆解 / 学习方法整理）
+- 目标: 拆解视频中硅谷 AI 从业者对「AI 时代如何学习/避免被替代」的观点，整理成可执行的学习方法：原则、具体做法、反模式、工具、30/90 天计划、自检清单；区分事实/观点/推断
+- 交付: `docs/ai-era-learning/README.md`（主文）+ `index.html`（交互版）+ `sources.md`（时间码/来源）+ 截图；中文
+- 约束: 不整段转录/不复制视频；引用短句+时间码；不编造未说观点；参考帧不入库；无外部 CDN；区分事实/观点
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-003/result.md
+- 结论: 字幕接口为空、本机无 whisper；改用画面烧录字幕 OCR（macOS Vision，1 fps，±2 秒）。视频核心可执行结论：关键词（线下拿）→ AI 系统化 → 验证边界 → 交付反馈；视频支持 9 条方法 + 补充 6 条；未证实薪酬/蒸馏数字单独标注。交互版 Playwright 自检 0 console error、0 外部请求、1440/390 无横向溢出。
+
 ## T-20261202-004 · 复刻来源与效果对照文档补齐 · 近期批次（A）
 - 来源: 飞书消息（2026-12-02，用户要求把过往复刻的外链来源与原游戏效果整理到对应工程，便于对比差异）
 - 类型: docs-research（复刻档案 / 来源对照）
