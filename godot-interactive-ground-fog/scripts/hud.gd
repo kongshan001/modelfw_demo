@@ -317,7 +317,7 @@ func _build_ui() -> void:
 	# 分层/驱散说明放在 README 与 TECH §3.5。
 
 	# 底部操作提示。
-	_caption_label = _label("WASD 驾驶  ·  左键拖拽推雾  ·  C 切换视角  ·  空格 暂停雾场  ·  R 重置  ·  H 隐藏面板",
+	_caption_label = _label("WASD 驾驶  ·  左键拖拽推雾  ·  C 切换视角（5 档）  ·  空格 暂停雾场  ·  R 重置  ·  H 隐藏面板",
 			12, C_MUTED)
 	_caption_label.position = Vector2(0.0, H - 34.0)
 	_caption_label.size = Vector2(W, 20.0)

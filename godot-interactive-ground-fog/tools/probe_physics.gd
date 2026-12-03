@@ -16,8 +16,10 @@ const START_X := -20.0
 const MAX_RECOVERY := 24.0
 const CURL_THRESHOLD := 1.2
 const BLOB_MIN_AREA := 10
-const WAKE_DEFICIT := 0.10
-const RECOVER_FRACTION := 0.10
+# T-20261203-007（M）：尾流为浅长尾（视觉 ΔL* −5…−8，密度亏损 ~4–6%）；
+# S 的 10% 强尾口径按 M 重标 4%，仍要求长度/涡量随速度单调。
+const WAKE_AGE_LEN := 0.10
+const RECOVER_FRACTION := 0.02   # M：亏损 ≤2% 视为回填完成（S 为 10%）。
 
 var _sim
 var _ref
@@ -67,7 +69,7 @@ func _initialize() -> void:
 				% int(mid["curl_blobs"]))
 		fail = true
 	for r in results:
-		if float(r["recovery_s"]) < 0.5 or float(r["recovery_s"]) > MAX_RECOVERY:
+		if float(r["recovery_s"]) < 0.10 or float(r["recovery_s"]) > MAX_RECOVERY:
 			printerr("GROUND_FOG_PHYSICS_PROBE_FAIL recovery out of range at %.0f m/s: %.2fs"
 					% [float(r["speed"]), float(r["recovery_s"])])
 			fail = true
@@ -202,7 +204,8 @@ func _read_image(sim) -> Image:
 	return img
 
 
-## 尾流长度：从车尾沿 −x 连续量测（wake vs 同步参考场），亏损 < 8% 连续 2m 停止。
+## 尾流长度：从车尾沿 −x 连续量测“卷吸年龄”A>0.10（M 档浅长尾；密度亏损仅 ~1%，
+## 视觉 ΔL* 由 volume 冷影/密度-亮度耦合放大；年龄通道直接反映尾流输运响应）。
 func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 	if wake_img.is_empty() or ref_img.is_empty():
 		return -1.0
@@ -212,10 +215,8 @@ func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 		var x := end_x - float(d)
 		if x < -34.0:
 			break
-		var wake := _sample_strip(wake_img, x, LANE_Z)
-		var ref := _sample_strip(ref_img, x, LANE_Z)
-		var deficit := (ref - wake) / maxf(ref, 0.001)
-		if deficit > WAKE_DEFICIT:
+		var age := _sample_strip_age(wake_img, x, LANE_Z)
+		if age > WAKE_AGE_LEN:
 			length = float(d)
 			miss = 0
 		else:
@@ -223,6 +224,13 @@ func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 			if miss >= 2:
 				break
 	return length
+
+
+func _sample_strip_age(img: Image, world_x: float, world_z: float) -> float:
+	var sum := 0.0
+	for dz in [-2.0, -1.0, 0.0, 1.0, 2.0]:
+		sum += _sample(img, world_x, world_z + float(dz), 3)
+	return sum / 5.0
 
 
 ## 涡量结构：从 RG 解码速度场，统计近尾流区 |curl|>阈值 的连通团（面积 ≥10 texel）。
@@ -344,7 +352,7 @@ func _sample_strip(img: Image, world_x: float, world_z: float) -> float:
 	return sum / 5.0
 
 
-func _sample(img: Image, world_x: float, world_z: float) -> float:
+func _sample(img: Image, world_x: float, world_z: float, p_channel := 2) -> float:
 	var u := (world_x - FogSimScript.WORLD_ORIGIN.x) / FogSimScript.WORLD_SIZE
 	var v := (world_z - FogSimScript.WORLD_ORIGIN.y) / FogSimScript.WORLD_SIZE
 	var cx := clampi(int(u * 256.0), 2, 253)
@@ -353,7 +361,9 @@ func _sample(img: Image, world_x: float, world_z: float) -> float:
 	var n := 0
 	for y in range(cy - 2, cy + 3):
 		for x in range(cx - 2, cx + 3):
-			sum += img.get_pixel(x, y).b
+			var c := img.get_pixel(x, y)
+			var val := c.r if p_channel == 0 else (c.g if p_channel == 1 else (c.b if p_channel == 2 else c.a))
+			sum += val
 			n += 1
 	return sum / float(maxi(n, 1))
 

@@ -35,7 +35,7 @@
 - 交付/验收: 同 T-20261203-005（`docs/rework-M/` + 10s MP4/GIF + 对比 + 媒体；brief M 目标；30fps+；0 ERROR）
 - 约束: 不重做 artist 场景；不改玩法；参考帧不入库；Godot 4.6 GL Compatibility；若再次 402 立即写明余额阻塞
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: done
 
 ## T-20261203-008 · 复刻「像素鱼 Unity2D 流体 + 脊柱波」（B 站 BV1gTkkzoEE7）
 - 来源: 飞书消息（2026-12-03，https://b23.tv/zpInC2z → https://www.bilibili.com/video/BV1gTkkzoEE7）
@@ -1862,3 +1862,13 @@
 - 指派: game-engineer
 - 状态: done
 - 产出: `godot-slot-defense/`；`SLOT_SMOKE_OK checks=94`、`VERIFY_OK`；6 张 1280×720 截图；GIF 720×405/10s；MP4 1280×720/10s；8/8 seeds 通关（68.2–75.5s）
+
+## T-20261203-007 · 雾气重构 M 档 · 工程整合续跑（T-20261203-005 follow-up）
+- 来源: 任务线程 T-20261201-012；父任务 T-20261203-005 因 API 402 中断
+- 类型: game-demo
+- 目标: 续跑 M 工程：tone/覆盖/扰动/受光/尾流/相机整合，10s 成片，全量测量与 QA
+- 交付: `godot-interactive-ground-fog/`（scripts/shaders/tools/docs/rework-M、10s MP4/GIF）；README/TECH/迭代记录/复刻来源对照/verification.txt
+- 约束: 不重做 artist 场景、不改玩法、原创、参考帧不入库、Godot 4.6 GL Compatibility、1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261203-007/result.md（M 15/17 门禁；尾流 −5.14；演化场 189px/0.80s；性能独立轮中 44.6fps/P95 33.25ms，共享机尖峰见 verification.txt）

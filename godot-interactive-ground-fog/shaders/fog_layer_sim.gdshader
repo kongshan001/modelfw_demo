@@ -95,16 +95,22 @@ vec2 decode_vel(vec2 rg) {
 	return (rg - 0.5) * (2.0 * VMAX);
 }
 
-// T-20261203-002 / brief P0-2：15–25m 大尺度覆盖 mask。
+// T-20261203-002 / brief P0-2：大尺度覆盖 mask。
 // 与 fog_sim.gdshader 的函数逐字一致（近地/中层/上层共用同一覆盖，层间不错位）。
+// T-20261203-005（M）：0.12/1.30 + macro×1.80 → 软过渡薄厚渐变。
+// T-20261203-007：两 octave 覆盖团（5.2m 权重 0.15）+ 0.22/2.10（与近地同步，T-map 覆盖率重标）。
+// T-20261203-007（M 续跑）：与近地同步 —— 尺度 0.095（≈10.5m）、漂移 0.16/0.11、warp 0.20/0.16。
 float coverage_mask(vec2 world, float t) {
-	vec2 q = world * 0.05 + vec2(t * 0.010, -t * 0.007);
-	vec2 wq = q * 0.6 + vec2(1.7, 9.2);
-	vec2 warp = vec2(vnoise(wq + vec2(t * 0.020, 0.0)),
-			vnoise(wq + vec2(0.0, t * 0.016))) - 0.5;
-	float macro = fbm3(q + warp * 0.55 + vec2(3.1, -1.7));
-	macro = clamp(0.5 + (macro - 0.45) * 1.80, 0.0, 1.0);
-	return mix(0.12, 1.30, smoothstep(0.35, 0.65, macro));
+	vec2 q = world * 0.095 + vec2(t * 0.016, -t * 0.011);
+	vec2 wq = q * 0.85 + vec2(1.7, 9.2);
+	vec2 warp = vec2(vnoise(wq + vec2(t * 0.20, 0.0)),
+			vnoise(wq + vec2(0.0, t * 0.16))) - 0.5;
+	// T-20261203-007：覆盖团改为单 octave（10.5m）+ warp 形变 —— 去掉 fbm3 的 5.2m 第二
+	// octave（参考口径 90px 峰的主要来源之一），让 10–12m 主团在演化场中占优；
+	// 高低端 0.54/1.85 维持 T-map 浓雾区 ≥10%、清区 ≤35%。
+	float macro = vnoise(q + warp * 0.55 + vec2(3.1, -1.7)) * 0.85
+			+ vnoise((q + warp * 0.55) * 2.03 + vec2(11.7, 7.3)) * 0.15;
+	return mix(0.22, 2.10, smoothstep(0.15, 0.70, macro));
 }
 
 // 中层基准：噪声尺度 0.72×底层、漂移 0.40×、独立相位；乘中层密度比例与覆盖 mask。
@@ -239,7 +245,7 @@ void fragment() {
 			vec2 rel = (uv - u_movers[i].xy) * u_world_size;
 			float along = -dot(rel, un);
 			float lateral = abs(dot(rel, side));
-			float wlen = clamp(mspd * 2.0, 2.5, 16.0);
+			float wlen = clamp(mspd * 3.0, 4.0, 22.0);
 			float low_boost = 1.0 + 0.30 * (1.0 - smoothstep(0.0, 3.0, mspd));
 			float band = (1.0 - smoothstep(radius * 0.45, radius * 0.95, lateral))
 					* smoothstep(radius * 0.30, radius * 0.65, along)
@@ -253,8 +259,9 @@ void fragment() {
 	mid = min(mid, bm * mix(1.0, keep0, u_mid_interact));
 	top = min(top, bt * mix(1.0, keep0, u_top_interact));
 	wake = clamp(wake, 0.0, 1.0);
-	mid = min(mid, bm * (1.0 - 0.42 * u_mid_interact * wake));
-	top = min(top, bt * (1.0 - 0.42 * u_top_interact * wake));
+	// T-20261203-005（M）：与近地 0.16 亏损同步；中/上层只留软阴影（0.42→0.30）。
+	mid = min(mid, bm * (1.0 - 0.30 * u_mid_interact * wake));
+	top = min(top, bt * (1.0 - 0.30 * u_top_interact * wake));
 
 	// 调试通道（T-20261202-003）：R = 近地密度 EMA（0.35s），
 	// G = 近地密度时间差分（×6 居中 0.5），供合成视图 9「时差」使用。

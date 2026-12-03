@@ -63,8 +63,9 @@ func _run() -> void:
 	_check(_scene.fog_material != null, "fog volume material missing")
 	_check(_scene.composite_material.get_shader_parameter("u_fog_rt") != null,
 			"composite must sample the fog RT")
-	_check(int(_scene.fog_material.get_shader_parameter("u_lamp_count")) == 5,
-			"fog lights should be 4 static + truck headlight")
+	# T-20261203-005（M）：4 高杆灯 + 火盆 + 车头灯。
+	_check(int(_scene.fog_material.get_shader_parameter("u_lamp_count")) == 6,
+			"fog lights should be 4 static + brazier + truck headlight")
 
 	# 着色器编译 + 代码检查（headless dummy renderer 仍会编译）。
 	var shader_paths := _find_shaders("res://shaders")
@@ -82,7 +83,10 @@ func _run() -> void:
 	var sim_shader := load("res://shaders/fog_sim.gdshader") as Shader
 	# T-20261203-002：大尺度覆盖 mask（brief P0-2）。
 	_check(sim_shader.code.contains("coverage_mask"), "sim shader missing coverage_mask")
-	_check(sim_shader.code.contains("mix(0.12, 1.30"), "coverage mask should map 0.12–1.30")
+	# T-20261203-007（M 续跑）：覆盖 mask 两 octave + 0.64–2.10（T-map 浓雾 10%+）。
+	_check(sim_shader.code.contains("mix(0.22, 2.10"), "coverage mask should map 0.22–2.10 (M soft)")
+	_check(load("res://shaders/ground_fog_composite.gdshader").code.contains("* 1.32 + 0.5"),
+			"composite grade should use the M 1.32x levels + shoulder")
 	_check(sim_shader.code.contains("u_movers"), "sim shader missing u_movers")
 	_check(sim_shader.code.contains("u_vortices"), "sim shader missing u_vortices")
 	_check(sim_shader.code.contains("baseline_density"), "sim shader missing baseline field")
@@ -352,8 +356,9 @@ func _run() -> void:
 	_check(st2 < st5 and st5 < st8, "street strength should grow with speed")
 	_check(_near(FogSimScript.street_strength(5.0, 4.2, 2.0), st5 * 2.0),
 			"street gain should scale strength")
-	_check(_near(FogSimScript.wake_deficit_floor(1.0), 0.63, 0.001),
-			"wake deficit should cap at 37% (keep ≥63%, not a black hole)")
+	# T-20261203-007（M 续跑）：尾流亏损 5%（保留 ≥95%），长尾浅亏损，ΔL* −5…−8。
+	_check(_near(FogSimScript.wake_deficit_floor(1.0), 0.95, 0.001),
+			"wake deficit should cap at 5% (keep ≥95%, M subtle wake)")
 
 	# 旋涡生命周期 / 符号 / 涡池上限。
 	fog_sim.reset_fog()
@@ -453,6 +458,10 @@ func _run() -> void:
 	_scene.set_camera_mode(3)
 	camera_rig.update(0.0, true)
 	_check(cam.global_position.y > 20.0, "top-down camera should be high and vertical")
+	_scene.set_camera_mode(4)
+	camera_rig.update(0.0, true)
+	_check(cam.global_position.y > 16.0 and cam.global_position.y < 19.0,
+			"near top-down should be ~17.5m (got %.2f)" % cam.global_position.y)
 	_scene.set_camera_mode(0)
 	_check(int(_scene.cycle_camera()) == 1, "cycle camera should go 0 -> 1")
 	_scene.set_camera_mode(0)

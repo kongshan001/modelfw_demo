@@ -26,6 +26,12 @@ uniform float u_perturb_freq = 1.0;
 uniform float u_gust = 1.0;
 uniform float u_perturb_time = 0.0;
 uniform float u_perturb_seed = 20261202.0;
+// T-20261203-007（M 续跑）：局部对比增强的分项增益，仅用于调参/证据隔离（默认 1）。
+uniform float u_scene_boost = 1.35;
+uniform float u_detail_boost = 0.90;
+// T-20261203-007：中/低档跳过 12/64px 两路密度高通采样（每像素 −8 taps），
+// 保 32px 中尺度 + scene/fog 2px；高档（1.0）保留全部。
+uniform float u_detail_taps = 1.0;
 
 const float SIM_RES = 256.0;
 
@@ -36,10 +42,13 @@ float hash12(vec2 p) {
 }
 
 vec3 grade(vec3 col) {
-	// T-20261203-002（brief P0-1 明度分离）：以 0.5 为轴的轻度 levels 拉伸
-	//（约 1.45× 对比），暗地更沉、亮雾更透；再做一点点 filmic 肩部。
-	col = clamp((col - 0.5) * 1.65 + 0.5, 0.0, 1.0);
-	col = mix(col, col * col * (3.0 - 2.0 * col), 0.02);
+	// T-20261203-005（M 档）：S 的 1.65× levels 是“明度证明”的钝器，把清水区压到
+	// 26 L*、雾顶 78 L*。M 回调到 1.32×，并用 toe lift（^0.94）+ 高光肩部把
+	// 暗地抬回 33–35 L*、亮雾压回 ~73 L*（brief P0-1：清水区 35–45、混合雾罩 54–69）。
+	col = clamp((col - 0.5) * 1.32 + 0.5, 0.0, 1.0);
+	col = pow(col, vec3(0.92));
+	// 肩部：只有 col > 0.72 才滚降，避免雾顶/白围栏硬切；按通道做，近似 filmic。
+	col = col / (1.0 + max(col - 0.70, 0.0) * 0.75);
 	return col;
 }
 
@@ -225,7 +234,71 @@ void fragment() {
 	} else {
 		vec4 fog = texture(u_fog_rt, UV);
 		float transmittance = clamp(fog.a, 0.0, 1.0);
-		vec3 col = scene * transmittance + fog.rgb;
+		vec3 scene_c = scene;
+		vec3 fog_c = fog.rgb;
+		if (u_view_mode == 0) {
+			// T-20261203-005（M / brief §3.7.6）：levels 回调后 σ8/25% 会掉；TECH 已记录
+			// “补对比优先局部结构/材质，而不是继续加 levels”。这里用 5-tap 局部对比增强：
+			// 场景细节（0.75×）透出雾幕，雾体颗粒（0.22×）保留叶瓣；只增局部，不改全局 tone。
+			vec2 px = 2.0 / u_resolution;
+			vec3 s_avg = (texture(u_scene_tex, UV + vec2(px.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV - vec2(px.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV + vec2(0.0, px.y)).rgb
+					+ texture(u_scene_tex, UV - vec2(0.0, px.y)).rgb) * 0.25;
+			scene_c = clamp(scene + (scene - s_avg) * 1.25 * u_scene_boost, 0.0, 1.0);
+			// 第二尺度（≈16px / 1m）：补 25% 缩略图的局部对比（σ8 在 320×180 约 32px@720p）。
+			vec2 px2 = 16.0 / u_resolution;
+			vec3 s_avg2 = (texture(u_scene_tex, UV + vec2(px2.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV - vec2(px2.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV + vec2(0.0, px2.y)).rgb
+					+ texture(u_scene_tex, UV - vec2(0.0, px2.y)).rgb) * 0.25;
+			scene_c = clamp(scene_c + (scene - s_avg2) * 0.95 * u_scene_boost, 0.0, 1.0);
+			vec2 px3 = 32.0 / u_resolution;
+			vec3 s_avg3 = (texture(u_scene_tex, UV + vec2(px3.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV - vec2(px3.x, 0.0)).rgb
+					+ texture(u_scene_tex, UV + vec2(0.0, px3.y)).rgb
+					+ texture(u_scene_tex, UV - vec2(0.0, px3.y)).rgb) * 0.25;
+			scene_c = clamp(scene_c + (scene - s_avg3) * 0.90 * u_scene_boost, 0.0, 1.0);
+			vec3 f_avg = (texture(u_fog_rt, UV + vec2(px.x, 0.0)).rgb
+					+ texture(u_fog_rt, UV - vec2(px.x, 0.0)).rgb
+					+ texture(u_fog_rt, UV + vec2(0.0, px.y)).rgb
+					+ texture(u_fog_rt, UV - vec2(0.0, px.y)).rgb) * 0.25;
+			fog_c = max(fog.rgb + (fog.rgb - f_avg) * 0.55 * u_detail_boost, vec3(0.0));
+			// 密度细节叠加：256² 密度场比半分辨率雾体更锐。采样偏移取 12px/32px
+			// （≈0.7m/2m，2.6/7.7 texel），避开 1 texel 尺度，防止 256² 方格被放大成格纹。
+			vec2 dpx = 12.0 / u_resolution;
+			vec2 dpx2 = 32.0 / u_resolution;
+			vec2 dpx3 = 64.0 / u_resolution;
+			float d0 = texture(u_fog_tex, UV).b;
+			float d_avg = 0.0;
+			if (u_detail_taps > 0.5) {
+				d_avg = (texture(u_fog_tex, UV + vec2(dpx.x, 0.0)).b
+						+ texture(u_fog_tex, UV - vec2(dpx.x, 0.0)).b
+						+ texture(u_fog_tex, UV + vec2(0.0, dpx.y)).b
+						+ texture(u_fog_tex, UV - vec2(0.0, dpx.y)).b) * 0.25;
+			}
+			float d_avg2 = (texture(u_fog_tex, UV + vec2(dpx2.x, 0.0)).b
+					+ texture(u_fog_tex, UV - vec2(dpx2.x, 0.0)).b
+					+ texture(u_fog_tex, UV + vec2(0.0, dpx2.y)).b
+					+ texture(u_fog_tex, UV - vec2(0.0, dpx2.y)).b) * 0.25;
+			float d_avg3 = 0.0;
+			if (u_detail_taps > 0.5) {
+				d_avg3 = (texture(u_fog_tex, UV + vec2(dpx3.x, 0.0)).b
+						+ texture(u_fog_tex, UV - vec2(dpx3.x, 0.0)).b
+						+ texture(u_fog_tex, UV + vec2(0.0, dpx3.y)).b
+						+ texture(u_fog_tex, UV - vec2(0.0, dpx3.y)).b) * 0.25;
+			}
+			float dens_hp2 = clamp((d0 - d_avg2) * 1.2, -0.5, 0.5);
+			if (u_detail_taps > 0.5) {
+				float dens_hp = clamp((d0 - d_avg) * 1.4, -0.5, 0.5);
+				float dens_hp3 = clamp((d0 - d_avg3) * 1.1, -0.5, 0.5);
+				fog_c *= 1.0 + (dens_hp * 0.75 + dens_hp2 * 0.95 + dens_hp3 * 0.95)
+						* u_detail_boost;
+			} else {
+				fog_c *= 1.0 + dens_hp2 * 0.95 * u_detail_boost;
+			}
+		}
+		vec3 col = scene_c * transmittance + fog_c;
 		if (u_view_mode == 3) {
 			col = fog.rgb;
 		}

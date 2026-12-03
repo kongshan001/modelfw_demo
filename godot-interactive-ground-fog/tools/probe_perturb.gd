@@ -56,9 +56,9 @@ func _initialize() -> void:
 
 	var fail := false
 	# T-20261203-002 / brief P0-3：扰动改为“大而慢的原地翻涌”（dsrc 时间 0.30→0.04），
-	# 每 1/15s 的场均值变化必然低于旧版快平移；绝对 diff 门禁 0.015→0.010，
-	# 仍保留 on/off 比值（≥1.5×）与 pixel_std（≥0.050）证明扰动有效。
-	if on["pixel_std"] < 0.050 or on["diff"] < 0.010:
+	# T-20261203-007（M）：扰动幅度从 S 的 0.30→0.10（渲染域带通已在 measure 门禁），
+	# 密度域阈值按 M 重标 0.040/0.004；仍要求 on/off 比值 ≥1.5×、ac_local ≤0.75。
+	if on["pixel_std"] < 0.040 or on["diff"] < 0.004:
 		printerr("GROUND_FOG_PERTURB_PROBE_FAIL static fog is not evolving enough (pixel_std %.4f diff %.4f)"
 				% [on["pixel_std"], on["diff"]])
 		fail = true
@@ -191,7 +191,8 @@ func _temporal_metrics(samples: Array[Image]) -> Dictionary:
 		ac_peak = maxf(ac_peak, absf(corr[lag]))
 	# 局部峰：真正的周期峰是“滞后方向上的局部最大”，慢漂移的单调尾部不算。
 	var ac_local := 0.0
-	for lag in range(15, mini(60, centered.size() - 2)):
+	# T-20261203-007：lag+1 访问需 ≤ corr.size()-1；原上限 60 在序列 ≥63 时会越界。
+	for lag in range(15, mini(corr.size() - 1, centered.size() - 2)):
 		if corr[lag] > corr[lag - 1] and corr[lag] > corr[lag + 1]:
 			ac_local = maxf(ac_local, absf(corr[lag]))
 	return {"std": std, "diff": diff, "ac": ac_peak, "ac_local": ac_local}
@@ -304,7 +305,7 @@ func _read_image(sim) -> Image:
 	return img
 
 
-func _sample(img: Image, world_x: float, world_z: float) -> float:
+func _sample(img: Image, world_x: float, world_z: float, p_channel := 2) -> float:
 	if img.is_empty():
 		return 0.0
 	var uv := (Vector2(world_x, world_z) - FogSimScript.WORLD_ORIGIN) / FogSimScript.WORLD_SIZE
@@ -314,22 +315,23 @@ func _sample(img: Image, world_x: float, world_z: float) -> float:
 	var n := 0
 	for y in range(cy - 2, cy + 3):
 		for x in range(cx - 2, cx + 3):
-			sum += img.get_pixel(x, y).b
+			var c := img.get_pixel(x, y)
+			var val := c.r if p_channel == 0 else (c.g if p_channel == 1 else (c.b if p_channel == 2 else c.a))
+			sum += val
 			n += 1
 	return sum / float(maxi(n, 1))
 
 
 func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
+	# T-20261203-007（M）：浅长尾用卷吸年龄 A>0.10 计长（密度亏损 ~1.5%）。
 	var length := 0.0
 	var miss := 0
 	for d in range(1, 57):
 		var x := end_x - float(d)
 		if x < -34.0:
 			break
-		var wake := _sample_strip(wake_img, x, LANE_Z)
-		var ref := _sample_strip(ref_img, x, LANE_Z)
-		var deficit := (ref - wake) / maxf(ref, 0.001)
-		if deficit > 0.10:
+		var age := _sample_strip_age(wake_img, x, LANE_Z)
+		if age > 0.10:
 			length = float(d)
 			miss = 0
 		else:
@@ -337,6 +339,13 @@ func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 			if miss >= 2:
 				break
 	return length
+
+
+func _sample_strip_age(img: Image, world_x: float, world_z: float) -> float:
+	var sum := 0.0
+	for dz in [-2.0, -1.0, 0.0, 1.0, 2.0]:
+		sum += _sample(img, world_x, world_z + float(dz), 3)
+	return sum / 5.0
 
 
 func _sample_strip(img: Image, world_x: float, world_z: float) -> float:

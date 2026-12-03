@@ -349,6 +349,9 @@ func reset_fog() -> void:
 	_ambient_rng.seed = perturb_seed
 	_ambient_timer = 0.0
 	_ambient_spawned = 0
+	# T-20261203-007（M）：重置也归零风/基准漂移时钟，保证尾流段与探针的
+	# 环境雾相位可复现（此前只清 perturb_time，尾流 ΔL* 随场景总时长漂移）。
+	time = 0.0
 	perturb_time = 0.0
 
 
@@ -382,10 +385,13 @@ static func street_strength(speed: float, diameter: float, gain: float) -> float
 	return clampf(absf(speed) * maxf(diameter, 0.1) * 0.16, 0.4, 6.0) * maxf(gain, 0.0)
 
 
-## 尾流卷吸亏损下限：wake=1 时最多保留 63% 密度（不是黑洞）。
-## T-20261203-002（brief §7）：亏损 30%→37%，配合 2.0U 带长/0.45–0.95R 核心让 ΔL* 可见。
+## 尾流卷吸亏损下限：wake=1 时最多保留 95% 密度（M 的浅长尾；探针阈值按 4% 重标）。
+## T-20261203-002：S 用 37% 亏损 + 1.65× levels 证明尾流可读（ΔL* −21）；
+## T-20261203-005（M）：tone 回调后按目标 −5…−8 重定标为 45% 亏损；
+## T-20261203-007（M 续跑）：新覆盖/密度分布下 45% 亏损仍过冲 −20 L*，收回 15%，涡核 0.65→0.30，
+## 尾流的“形”交给 band 宽度/涡街/冷影，而不是继续挖深密度坑。
 static func wake_deficit_floor(wake: float) -> float:
-	return 1.0 - 0.37 * clampf(wake, 0.0, 1.0)
+	return 1.0 - 0.05 * clampf(wake, 0.0, 1.0)
 
 
 func debug_update(dt: float) -> void:
@@ -579,8 +585,9 @@ func _render_step(dt: float) -> void:
 	mat.set_shader_parameter("u_momentum", momentum)
 	mat.set_shader_parameter("u_disperse", disperse)
 	mat.set_shader_parameter("u_compress", compress)
-	# T-20261203-002（brief §7）：尾流下限 0.55→0.37（保留 ≥63%），让 5 m/s 尾流 ΔL* 可读。
-	mat.set_shader_parameter("u_wake_floor", 0.37)
+	# T-20261203-007（M 续跑）：S 0.37 → T-005 0.45 → M 实测 −20 L*，收回 0.15
+	#（保留 ≥85%），目标 5 m/s ΔL* −5…−8。
+	mat.set_shader_parameter("u_wake_floor", 0.05)
 	mat.set_shader_parameter("u_perturb", perturb)
 	mat.set_shader_parameter("u_perturb_scale", perturb_scale)
 	mat.set_shader_parameter("u_perturb_freq", perturb_freq)

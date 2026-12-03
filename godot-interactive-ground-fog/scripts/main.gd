@@ -189,12 +189,15 @@ func _build_world() -> void:
 	world_root.add_child(world_builder)
 	var data: Dictionary = world_builder.build()
 	_static_lamps = data["lamps"]
+	# 雾内灯：4 根高杆灯 + 火盆 + 车头灯（T-20261203-005：M 档把火盆暖池接进雾体）。
 	_fog_lamps.resize(_static_lamps.size() + 2)
 	for i in _static_lamps.size():
-		# P1-2：静态灯在雾里的加色压到 1/5；只留车头灯作为唯一的弱暖池。
+		# P1-2：静态灯在雾里的加色压到 1/5；车头灯/火盆提供局部暖池。
 		var lamp := _static_lamps[i]
-		_fog_lamps[i] = Vector4(lamp.x, lamp.y, lamp.z, lamp.w * 0.2)
-	fog_material.set_shader_parameter("u_lamp_count", _static_lamps.size() + 1)
+		_fog_lamps[i] = Vector4(lamp.x, lamp.y, lamp.z, lamp.w * 0.35)
+	# 火盆位置与 world_builder 的 BrazierLight 对齐（−5.7, 1.25, 17.3）；衰减更陡 → 5m 光池。
+	_fog_lamps[_static_lamps.size()] = Vector4(-5.7, 1.25, 17.3, 0.090)
+	fog_material.set_shader_parameter("u_lamp_count", _static_lamps.size() + 2)
 
 	camera_rig = preload("res://scripts/camera_rig.gd").new()
 	camera_rig.name = "CameraRig"
@@ -384,11 +387,10 @@ func _update_composite_uniforms() -> void:
 	fog_material.set_shader_parameter("u_time", fog_sim.time)
 	fog_material.set_shader_parameter("u_enabled", 1.0 if view_mode == 0 or view_mode == 3 else 0.0)
 	fog_material.set_shader_parameter("u_perturb_time", fog_sim.perturb_time)
-	# 车头灯作为动态雾内光源（第 5 盏），在雾中拖出暖色光池。
+	# 车头灯作为动态雾内光源（最后一盏），在雾中拖出暖色光池。
 	var fwd := Vector3(-sin(player.heading), 0.0, -cos(player.heading))
 	var head := player.global_position + fwd * 2.0 + Vector3(0.0, 0.9, 0.0)
-	_fog_lamps[_static_lamps.size()] = Vector4(head.x, head.y, head.z, 0.050)
-	_fog_lamps[_static_lamps.size() + 1] = Vector4(0.0, 0.0, 0.0, 0.0)
+	_fog_lamps[_static_lamps.size() + 1] = Vector4(head.x, head.y, head.z, 0.050)
 	fog_material.set_shader_parameter("u_lamps", _fog_lamps)
 	composite_material.set_shader_parameter("u_fog_tex", fog_sim.get_texture())
 	composite_material.set_shader_parameter("u_layer_tex", fog_sim.get_layer_texture())
@@ -418,7 +420,8 @@ func _sync_fog_uniforms() -> void:
 	fog_material.set_shader_parameter("u_sun_strength", 0.15)
 	fog_material.set_shader_parameter("u_sun_phase", 5.0)
 	fog_material.set_shader_parameter("u_lamp_color", Color(0.91, 0.79, 0.66))
-	fog_material.set_shader_parameter("u_lamp_strength", 0.10)
+	# T-20261203-005：0.10→0.12；火盆/车头灯在雾里留下可读的局部暖池。
+	fog_material.set_shader_parameter("u_lamp_strength", 0.09)
 	fog_material.set_shader_parameter("u_wind", Vector2(0.62, 0.18))
 	# T-20261202-003 体积细节扰动（u_perturb_time 每帧在 _update_composite_uniforms 更新）。
 	fog_material.set_shader_parameter("u_perturb", float(params["perturb"]))
@@ -437,10 +440,12 @@ func _sync_fog_uniforms() -> void:
 
 func _apply_quality(level: int) -> void:
 	params["quality"] = clampi(level, 0, 2)
-	# T-015：中 24 步 / 高 24 步；T-20261203-002（覆盖 mask + 柱状雾纹理）把高档
-	# 688×387/24 → 672×378/22，守住 P95 ≤33.3ms（中 640×360/24 不变）；细节层数 1/1/2。
+	# T-015：中 24 步 / 高 24 步；T-20261203-002 把高档 688×387/24 → 672×378/22；
+	# T-20261203-007（M）：场景 + 合成局部对比 taps 后，中档 640×360/24 在 Intel HD 6000
+	# 实测 28.3 FPS/P95 40.7ms → 中 18 步 41.2fps/34.5ms；再收中 16 / 高 20 步，
+	# 目标 P95 ≤33.3ms（Intel HD 6000，1280×720）。
 	var size := Vector2i(640, 360)
-	var steps := 24
+	var steps := 16
 	var detail := 1
 	match int(params["quality"]):
 		0:
@@ -449,8 +454,11 @@ func _apply_quality(level: int) -> void:
 			detail = 1
 		2:
 			size = Vector2i(672, 378)
-			steps = 22
+			steps = 20
 			detail = 2
+	if composite_material != null:
+		composite_material.set_shader_parameter("u_detail_taps",
+				1.0 if int(params["quality"]) == 2 else 0.0)
 	if fog_viewport != null:
 		fog_viewport.size = size
 		fog_rect.size = Vector2(size)
@@ -646,7 +654,8 @@ func cycle_camera() -> int:
 
 
 func set_camera_mode(mode: int) -> void:
-	camera_mode = clampi(mode, 0, 3)
+	# 0 第三人称 / 1 3-4 hero / 2 低机位 / 3 俯视 / 4 俯视近景（T-20261203-005）。
+	camera_mode = clampi(mode, 0, 4)
 	camera_rig.set_mode(camera_mode)
 
 

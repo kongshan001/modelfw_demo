@@ -169,25 +169,34 @@ void fragment() {
 			float col_tex = 0.0;
 			if (u_perturb > 0.001) {
 				float pt = u_perturb_time;
-				vec2 vq = lamp_mid.xz * (0.05 * u_perturb_scale)
-						+ vec2(pt * 0.016, -pt * 0.012) * u_perturb_freq
+				// T-20261203-007（M 续跑）：大团尺度 0.05→0.095（≈10.5m，与覆盖 mask/扰动
+				// 对齐进 150–220px 门禁）、漂移 0.040/0.030（≈0.42/0.32 m/s）、warp 0.10/0.083；
+				// 幅度 0.55/0.18→0.20/0.05（带通 14%→5–6%，时间尺度保持 0.7–0.9s）；
+				// T-20261203-007 续调：漂移 0.100/0.075→0.150/0.110（≈1.58/1.16 m/s，
+				// 全局时间序列相关时间 1.2→0.8–0.9s）。
+				vec2 vq = lamp_mid.xz * (0.095 * u_perturb_scale)
+						+ vec2(pt * 0.150, -pt * 0.110) * u_perturb_freq
 						+ vec2(u_perturb_seed * 0.37);
-				vec2 vw = vec2(vnoise(vq * 0.6 + vec2(1.7, 9.2) + vec2(pt * 0.06, 0.0)),
-						vnoise(vq * 0.6 + vec2(-4.1, 3.3) + vec2(0.0, -pt * 0.05))) - 0.5;
-				float n1 = vnoise(vq + vw * 0.24);                    // warp ±0.12（噪声坐标）
-				float n2 = vnoise(vq * 2.0 + vec2(7.1, 3.3) - vw * 0.24);
-				vol_mod = 1.0 + u_perturb * (0.55 * (n1 - 0.5) * 2.0
-						+ 0.18 * (n2 - 0.5) * 2.0);
-				detail_twist = vec2(sin(pt * 0.40 + lamp_mid.z * 0.15
+				vec2 vw = vec2(vnoise(vq * 0.6 + vec2(1.7, 9.2) + vec2(pt * 0.18, 0.0)),
+						vnoise(vq * 0.6 + vec2(-4.1, 3.3) + vec2(0.0, -pt * 0.145))) - 0.5;
+				float n1 = vnoise(vq + vw * 0.16);                    // warp ±0.08（噪声坐标）
+				float n2 = vnoise(vq * 2.1 + vec2(7.1, 3.3) - vw * 0.16);
+				vol_mod = 1.0 + u_perturb * (0.16 * (n1 - 0.5) * 2.0
+						+ 0.05 * (n2 - 0.5) * 2.0);
+				detail_twist = vec2(sin(pt * 0.50 + lamp_mid.z * 0.15
 						+ u_perturb_seed * 0.11),
-						cos(pt * 0.32 + lamp_mid.x * 0.13
-						+ u_perturb_seed * 0.17)) * (0.90 * u_perturb_scale);
-				detail_drift = vec2(pt * 0.12, -pt * 0.09) * u_perturb_freq;
+						cos(pt * 0.40 + lamp_mid.x * 0.13
+						+ u_perturb_seed * 0.17)) * (0.65 * u_perturb_scale);
+				detail_drift = vec2(pt * 0.16, -pt * 0.12) * u_perturb_freq;
+				// T-20261203-005（M）：柱状纹理保留 3–6m 主叶瓣，但压低 1.5m/1m 细 octave
+				// （0.35/0.45→0.42/0.22），配合 detail 增益 5.0→3.6，减少“脏斑/沙沙”。
+				// T-20261203-007：时间 0.025/0.018→0.035/0.025（≈0.22/0.16 m/s，叶瓣原地卷曲）。
 				vec2 cq = lamp_mid.xz * (u_noise_scale * 0.35)
-						+ vec2(pt * 0.025, -pt * 0.018);
-				col_tex = (vnoise(cq) - 0.5) * 0.75
-						+ (vnoise(cq * 2.1 + vec2(3.7, 8.1)) - 0.5) * 0.35
-						+ (vnoise(cq * 3.2 + vec2(11.3, -4.7)) - 0.5) * 0.45;
+						+ vec2(pt * 0.035, -pt * 0.025);
+				// T-20261203-007：细 octave 0.42/0.30→0.28/0.16；增益 5.0→3.6（注释与代码对齐）。
+				col_tex = (vnoise(cq) - 0.5) * 0.70
+						+ (vnoise(cq * 2.1 + vec2(3.7, 8.1)) - 0.5) * 0.28
+						+ (vnoise(cq * 3.2 + vec2(11.3, -4.7)) - 0.5) * 0.16;
 			}
 
 			for (int i = 0; i < 48; i++) {
@@ -238,13 +247,13 @@ void fragment() {
 					float detail_amt = u_detail_amount * (1.0 - 0.35 * w_top);
 					density *= mix(1.0, clamp(0.25 + 1.50 * dn, 0.0, 1.8), detail_amt);
 				}
-				// 随机密度微闪：近地强、上层弱（T-20261203-002：0.32/0.20→0.10/0.08），
+				// 随机密度微闪：近地强、上层弱（T-20261203-007：0.06/0.05→0.04/0.03），
 				// 随扰动时间缓慢起伏；只做呼吸，不抢大尺度翻涌。
 				if (u_perturb > 0.001) {
-					density *= 1.0 + u_perturb * mix(0.10, 0.08, w_mid) * (dn - 0.5);
+					density *= 1.0 + u_perturb * mix(0.04, 0.03, w_mid) * (dn - 0.5);
 				}
-				// 柱状纹理乘到整列密度：幅度随 detail 参数（默认 0.55 → ±~33%）。
-				density *= max(0.12, 1.0 + col_tex * (5.0 * u_detail_amount));
+				// 柱状纹理乘到整列密度：幅度随 detail 参数（默认 0.55 → ±~28%）。
+				density *= max(0.12, 1.0 + col_tex * (3.6 * u_detail_amount));
 				density = clamp(density * profile, 0.0, 1.6);
 				density *= mix(vol_mod, 1.0 + (vol_mod - 1.0) * 0.6, w_mid);
 
@@ -252,13 +261,25 @@ void fragment() {
 				// 层间微 tonal 分离：中层略沉、上层略亮（±4%/2.5%，软过渡，不改变整体雾色）。
 				fog_col *= mix(1.0, 0.96, w_mid * (1.0 - w_top));
 				fog_col *= mix(1.0, 1.025, w_top);
-				fog_col += u_sun_color * phase * u_sun_strength;
+				// T-20261203-005（M / brief P1-2）：雾受光近似。
+				// 本机 GL Compatibility 直接光≈0，用两个解析项代替：天光高度项 + 低角度太阳
+				// 前向散射（phase）；再加一条沿太阳方位的 15–20m 软“光幕”，只做加色，
+				// 不依赖屏幕深度/体积光，成本为每像素 1 次 vnoise。
+				float sky_amb = mix(0.35, 0.75, h);
+				fog_col += u_sun_color * u_sun_strength * (0.30 + 0.55 * phase) * sky_amb;
+				vec2 sun_xz = normalize(u_sun_dir.xz);
+				vec2 sun_perp = vec2(-sun_xz.y, sun_xz.x);
+				float curtain = vnoise(vec2(dot(lamp_mid.xz, sun_perp) * 0.055
+						+ u_perturb_time * 0.010,
+						dot(lamp_mid.xz, sun_xz) * 0.018));
+				curtain = smoothstep(0.55, 0.92, curtain);
+				fog_col += u_sun_color * (u_sun_strength * 0.25 * curtain);
 				fog_col += lamp_add;
-				// 受光介质近似（brief P1-2）：厚处更亮、薄处略沉；本机 GL 直接光≈0 时，
-				// 这是雾的“光照出口”，不依赖场景方向光。
-				fog_col *= mix(0.94, 1.04, clamp(density * 1.2, 0.0, 1.0));
-				// 尾流带冷影（仅近地）：fog_col ×0.96，让密度差小时也有一层可读的暗形。
-				fog_col *= 1.0 - 0.04 * clamp(near_wake, 0.0, 1.0) * (1.0 - w_mid);
+				// 受光介质近似：厚处更亮、薄处略沉（0.90–1.12）；本机 GL 直接光≈0 时，
+				// 这是雾的“光照出口”，不依赖场景方向光。厚/薄取样目标差 ≥8 L*。
+				fog_col *= mix(0.84, 1.14, clamp(density * 1.15, 0.0, 1.0));
+				// 尾流带冷影（仅近地）：fog_col ×0.96（T-20261203-007：0.92→0.96，尾流 ΔL* 收回 −5…−8）。
+				fog_col *= 1.0 - 0.020 * clamp(near_wake, 0.0, 1.0) * (1.0 - w_mid);
 
 				float sigma = density * u_density * u_extinction;
 				float step_t = exp(-sigma * step_len);

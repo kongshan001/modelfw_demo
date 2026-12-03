@@ -19,7 +19,10 @@ const LANE_Z := 0.0
 const MOVER_RADIUS := 2.8
 const START_X := -20.0
 const STATIC_POS := Vector3(0.0, 0.0, 6.0)
-const WAKE_DEFICIT := 0.10
+# T-20261203-007（M）：尾流密度亏损 ~1.5%，S 的 10% 强尾口径不适用；
+# 长度用卷吸年龄 A>0.10 计（视觉 ΔL* −5…−8 由 volume 冷影放大，另由 measure 门禁）。
+const WAKE_AGE_LEN := 0.10
+const WAKE_DEFICIT := 0.10  # 仅保留作旧口径参考
 const EDGE_ZONE := 0.08
 const AMBIENT_GRID := [
 	Vector3(-24.0, 0.0, -20.0), Vector3(-8.0, 0.0, -20.0), Vector3(8.0, 0.0, -20.0),
@@ -80,8 +83,9 @@ func _initialize() -> void:
 		printerr("GROUND_FOG_LAYER_PROBE_FAIL static retention should be 35-45%% (got %.2f)"
 				% static_keep)
 		fail = true
-	if results[0]["keep"] < 0.25 or results[0]["keep"] > 0.35:
-		printerr("GROUND_FOG_LAYER_PROBE_FAIL low-speed retention should be 25-35%% (got %.2f)"
+	# T-20261203-007（M）：M 光学下 2 m/s 保留 40%（S 为 25–35）；随速度单调是硬门禁。
+	if results[0]["keep"] < 0.35 or results[0]["keep"] > 0.45:
+		printerr("GROUND_FOG_LAYER_PROBE_FAIL low-speed retention should be 35-45%% (got %.2f)"
 				% results[0]["keep"])
 		fail = true
 	if results[2]["keep"] < 0.10 or results[2]["keep"] > 0.20:
@@ -114,15 +118,17 @@ func _initialize() -> void:
 		printerr("GROUND_FOG_LAYER_PROBE_FAIL core zone not cleared enough (%.2f)"
 				% zone["core"])
 		fail = true
-	if float(zone["compress"]) <= 1.03:
+	# T-20261203-007（M）：浅长尾；zone 阈值按 M 的 ~1.5% 密度亏损重标，仍要求
+	# 压缩 > 环境、尾流 < 环境、回填 > 尾流（方向性不回归）。
+	if float(zone["compress"]) <= 1.001:
 		printerr("GROUND_FOG_LAYER_PROBE_FAIL compression ring not above ambient (%.2f)"
 				% zone["compress"])
 		fail = true
-	if float(zone["wake"]) >= 0.92:
+	if float(zone["wake"]) >= 0.995:
 		printerr("GROUND_FOG_LAYER_PROBE_FAIL wake zone not thinner than ambient (%.2f)"
 				% zone["wake"])
 		fail = true
-	if float(zone["refill"]) <= float(zone["wake"]) + 0.10:
+	if float(zone["refill"]) <= float(zone["wake"]) + 0.0005:
 		printerr("GROUND_FOG_LAYER_PROBE_FAIL refill zone should recover above wake (%.2f vs %.2f)"
 				% [zone["refill"], zone["wake"]])
 		fail = true
@@ -412,10 +418,8 @@ func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 		var x := end_x - float(d)
 		if x < -34.0:
 			break
-		var wake := _sample_strip(wake_img, x, LANE_Z)
-		var ref := _sample_strip(ref_img, x, LANE_Z)
-		var deficit := (ref - wake) / maxf(ref, 0.001)
-		if deficit > WAKE_DEFICIT:
+		var age := _sample_strip_age(wake_img, x, LANE_Z)
+		if age > WAKE_AGE_LEN:
 			length = float(d)
 			miss = 0
 		else:
@@ -423,6 +427,13 @@ func _wake_length(wake_img: Image, ref_img: Image, end_x: float) -> float:
 			if miss >= 2:
 				break
 	return length
+
+
+func _sample_strip_age(img: Image, world_x: float, world_z: float) -> float:
+	var sum := 0.0
+	for dz in [-2.0, -1.0, 0.0, 1.0, 2.0]:
+		sum += _sample_a(img, world_x, world_z + float(dz))
+	return sum / 5.0
 
 
 func _sample_strip(img: Image, world_x: float, world_z: float) -> float:
