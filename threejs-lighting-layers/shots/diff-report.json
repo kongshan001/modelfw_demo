@@ -1,0 +1,121 @@
+{
+  "layers": [
+    {
+      "key": "sun",
+      "cn": "太阳和影子",
+      "file": "shots/02_01_sun.png",
+      "mean": 8.15,
+      "changedPct": 28.45,
+      "measurable": true
+    },
+    {
+      "key": "sky",
+      "cn": "天光",
+      "file": "shots/02_02_sky.png",
+      "mean": 6.113,
+      "changedPct": 55.63,
+      "measurable": true
+    },
+    {
+      "key": "warmcool",
+      "cn": "冷暖分离",
+      "file": "shots/02_03_warmcool.png",
+      "mean": 3.625,
+      "changedPct": 45.86,
+      "measurable": true
+    },
+    {
+      "key": "ao",
+      "cn": "环境光遮蔽",
+      "file": "shots/02_04_ao.png",
+      "mean": 8.422,
+      "changedPct": 42.35,
+      "measurable": true
+    },
+    {
+      "key": "tonemap",
+      "cn": "色调映射",
+      "file": "shots/02_05_tonemap.png",
+      "mean": 15.367,
+      "changedPct": 83.12,
+      "measurable": true
+    },
+    {
+      "key": "fog",
+      "cn": "雾",
+      "file": "shots/02_06_fog.png",
+      "mean": 6.046,
+      "changedPct": 28.37,
+      "measurable": true
+    },
+    {
+      "key": "rim",
+      "cn": "轮廓光",
+      "file": "shots/02_07_rim.png",
+      "mean": 2.362,
+      "changedPct": 3.89,
+      "measurable": true
+    },
+    {
+      "key": "bloom",
+      "cn": "辉光",
+      "file": "shots/02_08_bloom.png",
+      "mean": 1.428,
+      "changedPct": 7.67,
+      "measurable": true
+    },
+    {
+      "key": "motion",
+      "cn": "动起来",
+      "file": "shots/02_09_motion.png",
+      "mean": 3.58,
+      "changedPct": 15.24,
+      "measurable": true
+    },
+    {
+      "key": "grade",
+      "cn": "调色+暗角",
+      "file": "shots/02_10_grade.png",
+      "mean": 14.834,
+      "changedPct": 70.52,
+      "measurable": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "至少 3 层 toggle 有可测差异",
+      "ok": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "全开 vs 全关 有明显差异",
+      "ok": true,
+      "detail": "mean=25.092 changed=87.44%"
+    },
+    {
+      "name": "动起来开启后画面随时间变化",
+      "ok": true,
+      "detail": "mean=5.154 changed=19.9%"
+    },
+    {
+      "name": "动起来关闭后画面静止",
+      "ok": true,
+      "detail": "mean=0.406 changed=0.0%"
+    }
+  ],
+  "failures": 0,
+  "all_on_vs_off": {
+    "mean": 25.092,
+    "changedPct": 87.44
+  },
+  "motion": {
+    "on": {
+      "mean": 5.154,
+      "changedPct": 19.9
+    },
+    "off": {
+      "mean": 0.406,
+      "changedPct": 0.0
+    }
+  }
+}

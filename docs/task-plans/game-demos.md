@@ -30,7 +30,10 @@
 - 交付: `threejs-lighting-layers/` 单页 Web（本地 three.module.js，无 CDN）；`docs/参考拆解.md`（时间码/参数/层表）；README/TECH/迭代/CREDITS；逐层截图 ≥10 + 全关/全开 + GIF/MP4；Playwright 0 console/page error；30fps+
 - 约束: 原创场景/角色/UI；不复制作者素材/角色/品牌；参考为 Three.js 单页演示，Three.js 属明确例外（TECH 写理由）；1280×720；Intel 30fps+
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261204-004/result.md
+- 验证: Playwright headful / Intel HD 6000 / 1280×720 **ALL PASS**；高质量 **60.0 FPS / P95 18.5ms**（perf loadavg 7.25/13.90/15.68）；低质量 59.7/18.7（7 pass）；52 dc / 34,070 tris / 9 pass；console/pageerror/外部请求 0；逐层 10/10 可测；motion on 19.90% vs off 0.00%；全开 vs 全关 mean 25.09 / changed 87.44%
+- 结论: 完成。复用 GT-S03/GT-R14/GT-T01（r180 本地 vendor、真实 GPU 验收、媒体/交付流程）与 threejs 项目 Playwright 模式；新做原创低模河谷/小旅人/十层控制器/自写 HDR 后处理/中文 UI/逐层差异验收；参考帧仅 `/tmp`；无 addons/CDN/第三方运行时
+- 状态: done
 
 ## T-20261204-003 · 复刻「独立游戏 | 水和倒影」（B 站 BV13z1izHEAb，UP 零号su）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/X9aXlTI → https://www.bilibili.com/video/BV13z1izHEAb，85s，UP 零号su；简介：一块平涂的蓝色怎么变成水；水面三层，倒影四步）

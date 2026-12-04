@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>十层光影 · 河谷光照对照</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="stage" aria-label="十层光影演示画面"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-kicker">TEN LAYERS OF LIGHT</span>
+    <strong>十层光影 · 河谷</strong>
+    <span class="brand-sub">原创低模场景 · 逐层开关对照</span>
+  </div>
+  <div class="meta">
+    <span id="layer-count" class="pill">0 / 10 层</span>
+    <span id="fps" class="pill mono">-- FPS</span>
+    <button id="hide-ui" class="ghost-btn" title="隐藏界面（H）">隐藏界面</button>
+  </div>
+</header>
+
+<aside class="panel" id="panel">
+  <section class="panel-block">
+    <div class="block-head">
+      <span>十层光照</span>
+      <span class="hint-mini">从下往上叠</span>
+    </div>
+    <div class="layer-list" id="layer-list"></div>
+    <div class="quick-row">
+      <button id="all-off" class="quick-btn">全关</button>
+      <button id="all-on" class="quick-btn accent">全开</button>
+      <button id="reset" class="quick-btn">重置</button>
+    </div>
+  </section>
+
+  <section class="panel-block">
+    <div class="block-head"><span>机位</span><span class="hint-mini">1 / 2 / 3</span></div>
+    <div class="cam-row" id="cam-row">
+      <button class="cam-btn" data-camera="stones"><b>踏脚石</b><i>看影子落点</i></button>
+      <button class="cam-btn" data-camera="bridge"><b>桥脚</b><i>看柱脚接触</i></button>
+      <button class="cam-btn" data-camera="lantern"><b>提灯</b><i>看轮廓与辉光</i></button>
+    </div>
+  </section>
+
+  <section class="panel-block">
+    <div class="block-head"><span>质量</span><span class="hint-mini">性能保底</span></div>
+    <div class="quality-row">
+      <select id="quality">
+        <option value="high">高 · AO 1/2 / 辉光 1/4</option>
+        <option value="medium">中 · AO 1/4 / 辉光 1/4</option>
+        <option value="low">低 · 关 AO / 辉光 1/8</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="footnote">全关 = 基础环境光 + 顶光。每层都可以单独开关；三处机位对应影子、接触暗部、轮廓光与辉光。</p>
+</aside>
+
+<section class="bottombar" id="bottombar">
+  <div class="slider-list" id="slider-list"></div>
+</section>
+
+<div class="layer-toast" id="toast" aria-live="polite"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+{
+  "url": "http://127.0.0.1:8792/",
+  "headful": true,
+  "gpu": {
+    "vendor": "Google Inc. (Intel Inc.)",
+    "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+    "webgl2": true,
+    "hdr": true,
+    "dpr": 1,
+    "canvas": [
+      1280,
+      720
+    ]
+  },
+  "results": [
+    {
+      "name": "WebGL2 上下文 + demo ready",
+      "ok": true,
+      "detail": "Google Inc. (Intel Inc.) / ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1) / buffer 1280×720"
+    },
+    {
+      "name": "真实 GPU（非 SwiftShader）",
+      "ok": true,
+      "detail": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)"
+    },
+    {
+      "name": "HDR 渲染目标（HalfFloat）",
+      "ok": true,
+      "detail": "hdr=true"
+    },
+    {
+      "name": "默认十层全开 / 踏脚石机位",
+      "ok": true,
+      "detail": "10/10 · stones · high"
+    },
+    {
+      "name": "低质量档：AO 关闭、辉光 1/8",
+      "ok": true,
+      "detail": "{\"aoScale\":4,\"bloomScale\":8,\"fxaa\":false,\"aoAllowed\":false}"
+    },
+    {
+      "name": "高质量：平均 ≥30 FPS（Intel 硬线）",
+      "ok": true,
+      "detail": "中位 60 FPS / P95 18.5ms · samples 60/18.5ms, 60/18.5ms, 59/19.5ms"
+    },
+    {
+      "name": "高质量：P95 ≤33.3ms（30fps 硬线）",
+      "ok": true,
+      "detail": "samples p95 18.5ms / 18.5ms / 19.5ms"
+    },
+    {
+      "name": "高质量：60 FPS 目标（≥55 记录）",
+      "ok": true,
+      "detail": "60 FPS"
+    },
+    {
+      "name": "低质量：平均 ≥30 FPS",
+      "ok": true,
+      "detail": "59.7 FPS / P95 18.7ms"
+    },
+    {
+      "name": "场景预算：draw calls < 90 / 三角面 < 60k",
+      "ok": true,
+      "detail": "dc=52 tris=34070 passes=9"
+    },
+    {
+      "name": "全关 = 0/10 层",
+      "ok": true,
+      "detail": "0/10"
+    },
+    {
+      "name": "十层全部开启",
+      "ok": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "机位 · 桥脚",
+      "ok": true,
+      "detail": "cam=1.60,1.15,3.30"
+    },
+    {
+      "name": "机位 · 提灯",
+      "ok": true,
+      "detail": "cam=1.22,2.17,7.95"
+    },
+    {
+      "name": "机位 · 踏脚石",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "相机平滑过渡到提灯机位（1.4s 内）",
+      "ok": true,
+      "detail": "end=(1.22,2.17,7.95) Δ=0.000 mid=2.00,2.35,12.60"
+    },
+    {
+      "name": "滑杆 · exposure = 1.3",
+      "ok": true,
+      "detail": "state=1.3 output=1.30"
+    },
+    {
+      "name": "滑杆 · fogDensity = 0.028",
+      "ok": true,
+      "detail": "state=0.028 output=0.028"
+    },
+    {
+      "name": "滑杆 · bloomStrength = 1.2",
+      "ok": true,
+      "detail": "state=1.2 output=1.20"
+    },
+    {
+      "name": "滑杆 · aoRadius = 0.8",
+      "ok": true,
+      "detail": "state=0.8 output=0.80"
+    },
+    {
+      "name": "滑杆 · sunAngle = 96",
+      "ok": true,
+      "detail": "state=96 output=96°"
+    },
+    {
+      "name": "滑杆 · warmth = 0.35",
+      "ok": true,
+      "detail": "state=0.35 output=0.35"
+    },
+    {
+      "name": "隐藏/显示界面按钮",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"restored\":true}"
+    },
+    {
+      "name": "全关 / 全开按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "一键重置",
+      "ok": true,
+      "detail": "{\"exp\":0.95,\"cam\":\"stones\",\"all\":true,\"quality\":\"high\"}"
+    },
+    {
+      "name": "快捷键 2 → 桥脚机位",
+      "ok": true,
+      "detail": "bridge"
+    },
+    {
+      "name": "快捷键 3 → 提灯机位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "console error = 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pageerror = 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无外部请求 / 无 CDN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无失败请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面截图 ≥10 张 1280×720（实际 23 张）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "10s MP4 生成",
+      "ok": true,
+      "detail": "9.966667s / 3.2MB"
+    },
+    {
+      "name": "GIF 生成且 ≤8MB",
+      "ok": true,
+      "detail": "10.010000s / 6.11MB"
+    }
+  ],
+  "failures": 0,
+  "console": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "failedRequests": [],
+  "perf": {
+    "high": {
+      "avgFps": 60,
+      "p50": 16.7,
+      "p95": 18.5,
+      "p99": 20,
+      "frames": 230,
+      "perf": {
+        "calls": 52,
+        "triangles": 34070,
+        "points": 26,
+        "passes": 9,
+        "fps": 60
+      }
+    },
+    "highSamples": [
+      {
+        "avgFps": 60,
+        "p50": 16.7,
+        "p95": 18.5,
+        "p99": 19.5,
+        "frames": 230,
+        "perf": {
+          "calls": 52,
+          "triangles": 34070,
+          "points": 26,
+          "passes": 9,
+          "fps": 60.1
+        }
+      },
+      {
+        "avgFps": 60,
+        "p50": 16.7,
+        "p95": 18.5,
+        "p99": 20,
+        "frames": 230,
+        "perf": {
+          "calls": 52,
+          "triangles": 34070,
+          "points": 26,
+          "passes": 9,
+          "fps": 60
+        }
+      },
+      {
+        "avgFps": 59,
+        "p50": 16.7,
+        "p95": 19.5,
+        "p99": 27.2,
+        "frames": 230,
+        "perf": {
+          "calls": 52,
+          "triangles": 34070,
+          "points": 26,
+          "passes": 9,
+          "fps": 51.9
+        }
+      }
+    ],
+    "low": {
+      "avgFps": 59.7,
+      "p50": 16.6,
+      "p95": 18.7,
+      "p99": 20.1,
+      "frames": 170,
+      "perf": {
+        "calls": 52,
+        "triangles": 34070,
+        "points": 26,
+        "passes": 7,
+        "fps": 60
+      }
+    },
+    "lowSamples": [
+      {
+        "avgFps": 59.7,
+        "p50": 16.6,
+        "p95": 18.7,
+        "p99": 20.1,
+        "frames": 170,
+        "perf": {
+          "calls": 52,
+          "triangles": 34070,
+          "points": 26,
+          "passes": 7,
+          "fps": 60
+        }
+      },
+      {
+        "avgFps": 60,
+        "p50": 16.7,
+        "p95": 18.3,
+        "p99": 19.5,
+        "frames": 170,
+        "perf": {
+          "calls": 52,
+          "triangles": 34070,
+          "points": 26,
+          "passes": 7,
+          "fps": 60
+        }
+      }
+    ],
+    "perfLoadavg": [
+      7.25048828125,
+      13.90234375,
+      15.68408203125
+    ],
+    "loadavg": [
+      25.7109375,
+      24.15966796875,
+      19.802734375
+    ],
+    "heavyLoad": false,
+    "cleanSampleNote": "同一高质量路径的干净样本：loadavg 7.44/11.95/12.28 时 60.0 FPS / P95 18.7ms；高负载重测见 logs",
+    "finalState": {
+      "calls": 52,
+      "triangles": 34070,
+      "points": 26,
+      "passes": 9,
+      "fps": 50.5
+    }
+  },
+  "screenshots": [
+    "shots/01_all_off.png",
+    "shots/02_01_sun.png",
+    "shots/02_02_sky.png",
+    "shots/02_03_warmcool.png",
+    "shots/02_04_ao.png",
+    "shots/02_05_tonemap.png",
+    "shots/02_06_fog.png",
+    "shots/02_07_rim.png",
+    "shots/02_08_bloom.png",
+    "shots/02_09_motion.png",
+    "shots/02_10_grade.png",
+    "shots/03_all_on.png",
+    "shots/04_camera_bridge.png",
+    "shots/05_camera_lantern.png",
+    "shots/06_camera_stones.png",
+    "shots/07_clean_stones.png",
+    "shots/08_clean_bridge.png",
+    "shots/09_clean_lantern.png",
+    "shots/10_quality_low.png",
+    "shots/90_motion_on_a.png",
+    "shots/91_motion_on_b.png",
+    "shots/92_motion_off_a.png",
+    "shots/93_motion_off_b.png"
+  ],
+  "layers": [
+    {
+      "key": "sun",
+      "file": "shots/02_01_sun.png",
+      "cn": "太阳和影子"
+    },
+    {
+      "key": "sky",
+      "file": "shots/02_02_sky.png",
+      "cn": "天光"
+    },
+    {
+      "key": "warmcool",
+      "file": "shots/02_03_warmcool.png",
+      "cn": "冷暖分离"
+    },
+    {
+      "key": "ao",
+      "file": "shots/02_04_ao.png",
+      "cn": "环境光遮蔽"
+    },
+    {
+      "key": "tonemap",
+      "file": "shots/02_05_tonemap.png",
+      "cn": "色调映射"
+    },
+    {
+      "key": "fog",
+      "file": "shots/02_06_fog.png",
+      "cn": "雾"
+    },
+    {
+      "key": "rim",
+      "file": "shots/02_07_rim.png",
+      "cn": "轮廓光"
+    },
+    {
+      "key": "bloom",
+      "file": "shots/02_08_bloom.png",
+      "cn": "辉光"
+    },
+    {
+      "key": "motion",
+      "file": "shots/02_09_motion.png",
+      "cn": "动起来"
+    },
+    {
+      "key": "grade",
+      "file": "shots/02_10_grade.png",
+      "cn": "调色+暗角"
+    }
+  ],
+  "video": {
+    "mp4": "media/lighting-layers-10s.mp4",
+    "gif": "media/lighting-layers-10s.gif",
+    "mp4Duration": "9.966667",
+    "gifDuration": "10.010000",
+    "gifBytes": 6410838
+  },
+  "generatedAt": "2026-12-04T00:39:10.755Z"
+}
