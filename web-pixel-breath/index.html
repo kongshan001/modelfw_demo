@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>像素呼吸实验室 · Pixel Sway Lab</title>
+<meta name="description" content="原创交互 demo：用阻尼弹簧、多节链与伪 3D 让静态像素角色自然呼吸、摆尾、挥剑。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23070d18'/%3E%3Crect x='4' y='3' width='3' height='3' fill='%23ffca7a'/%3E%3Crect x='9' y='6' width='3' height='3' fill='%2379f2c0'/%3E%3Crect x='6' y='10' width='4' height='2' fill='%23e2573f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="640" height="360" aria-label="原创像素角色动画舞台"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="titleblock">
+    <p class="kicker"><span class="pip"></span> PIXEL SWAY LAB · 原创机制复刻</p>
+    <h1>像素呼吸实验室</h1>
+    <p class="sub">一张静图，用弹簧与链式物理自然动起来</p>
+  </header>
+
+  <div class="keys" aria-label="快捷键">
+    <span><b>拖拽</b> 画面</span>
+    <span><b>空格</b> 暂停</span>
+    <span><b>1/2/3</b> 姿势</span>
+    <span><b>D</b> 调试</span>
+    <span><b>C</b> 对照</span>
+  </div>
+
+  <div class="hud" aria-live="polite">
+    <span class="pill fps"><b id="fps">60 FPS</b></span>
+    <span class="pill"><span id="frameMs">16.7 ms</span></span>
+    <span class="pill"><span id="ops">0 ops</span></span>
+    <span class="pill state" id="stateLine">待机 · 尾巴在后 · 8 节</span>
+  </div>
+
+  <aside class="panel" aria-label="物理参数">
+    <div class="panel-head">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="panel-title">实时物理</span>
+      <span class="badge">60 FPS TARGET</span>
+    </div>
+
+    <section class="group">
+      <div class="group-title">节奏 <span class="rule"></span></div>
+      <div class="btn-row">
+        <button id="pauseBtn" class="btn primary" type="button" aria-pressed="false">暂停</button>
+        <button id="resetBtn" class="btn" type="button">重置</button>
+        <button id="compareBtn" class="btn toggle" type="button" aria-pressed="false">左静 / 右动</button>
+      </div>
+      <div class="btn-row">
+        <button id="debugBtn" class="btn toggle wide" type="button" aria-pressed="false">调试视图：锚点 / 弹簧 / 相位</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-title">姿势 <span class="rule"></span></div>
+      <div class="segmented" role="group" aria-label="姿势预设">
+        <button data-pose="idle" class="seg on" type="button" aria-pressed="true">待机</button>
+        <button data-pose="run" class="seg" type="button" aria-pressed="false">奔跑</button>
+        <button data-pose="attack" class="seg attack" type="button" aria-pressed="false">挥击</button>
+      </div>
+      <p class="hint" id="dragHint">在画面里按住拖动，拉出弹簧目标</p>
+    </section>
+
+    <section class="group params">
+      <div class="group-title">参数 <span class="rule"></span><span class="group-note">实时可调</span></div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="stiffness">刚度</label><output id="stiffnessV" for="stiffness">0.52</output></div>
+        <input type="range" id="stiffness" data-param="stiffness" min="0" max="1" step="0.01" value="0.52">
+        <div class="ends"><span>软 / 飘逸</span><span>硬 / 紧绷</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="damping">阻尼</label><output id="dampingV" for="damping">0.42</output></div>
+        <input type="range" id="damping" data-param="damping" min="0" max="1" step="0.01" value="0.42">
+        <div class="ends"><span>回弹久</span><span>很快停</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="segments">尾巴节数</label><output id="segmentsV" for="segments">8</output></div>
+        <input type="range" id="segments" data-param="segments" min="5" max="8" step="1" value="8">
+        <div class="ends"><span>5 节</span><span>8 节</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="amplitude">振幅</label><output id="amplitudeV" for="amplitude">1.00×</output></div>
+        <input type="range" id="amplitude" data-param="amplitude" min="0" max="2" step="0.05" value="1">
+        <div class="ends"><span>静</span><span>甩得远</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="frequency">频率</label><output id="frequencyV" for="frequency">0.55 Hz</output></div>
+        <input type="range" id="frequency" data-param="frequency" min="0.2" max="1.2" step="0.01" value="0.55">
+        <div class="ends"><span>慢</span><span>快</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="tailDepth">尾巴椭圆（伪 3D）</label><output id="tailDepthV" for="tailDepth">0.60</output></div>
+        <input type="range" id="tailDepth" data-param="tailDepth" min="0" max="1" step="0.05" value="0.6">
+        <div class="ends"><span>平面</span><span>前后画圈</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="inertia">惯性</label><output id="inertiaV" for="inertia">1.00</output></div>
+        <input type="range" id="inertia" data-param="inertia" min="0" max="2" step="0.05" value="1">
+        <div class="ends"><span>跟手</span><span>拖尾</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top"><label for="zThreshold">z 切换阈值</label><output id="zThresholdV" for="zThreshold">0.12</output></div>
+        <input type="range" id="zThreshold" data-param="zThreshold" min="0" max="0.3" step="0.01" value="0.12">
+        <div class="ends"><span>易切层</span><span>稳定</span></div>
+      </div>
+    </section>
+
+    <section class="group extra">
+      <label class="check"><input type="checkbox" id="shakeToggle" data-param="screenShake" checked> 命中震屏</label>
+      <span class="mini">弹簧跟随 · 多节链 · 伪 3D · 惯性</span>
+    </section>
+
+    <div class="panel-foot">
+      <span>原创角色「灯笼驿使 · 阿烬」</span>
+      <span>v1.0</span>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <span>原创像素角色 / 场景 / 代码 · 参考仅做机制研究</span>
+    <span>Canvas 2D · 640×360 → 1280×720 · 固定 1/120 s</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

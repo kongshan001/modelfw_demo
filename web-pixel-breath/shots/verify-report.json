@@ -1,0 +1,329 @@
+{
+  "task": "T-20261204-006",
+  "project": "web-pixel-breath",
+  "generatedAt": "2026-12-04T00:32:17.594Z",
+  "mode": "headful Chromium (real GPU)",
+  "viewport": "1280x720",
+  "loadavg": [
+    7.255859375,
+    18.13818359375,
+    17.22412109375
+  ],
+  "loadavgAfter": [
+    13.40771484375,
+    17.64599609375,
+    17.09326171875
+  ],
+  "perfIdle": {
+    "frames": 179,
+    "avgMs": 16.86,
+    "p95Ms": 18.8,
+    "fps": 59.3,
+    "ops": 2004,
+    "durationMs": 3003
+  },
+  "perfCompare": {
+    "frames": 104,
+    "avgMs": 23.2,
+    "p95Ms": 50,
+    "fps": 43.1,
+    "ops": 2187,
+    "durationMs": 2531
+  },
+  "initial": {
+    "pose": "idle",
+    "attackActive": false,
+    "attackT": 0,
+    "attackHit": false,
+    "tailLayer": "front",
+    "tailZ": 0.4118719159487788,
+    "phase": 11.75217451830393,
+    "segments": 8,
+    "aim": 0,
+    "lift": 0,
+    "weaponAngle": 0.32,
+    "armAngle": 1.15,
+    "lean": 0.012,
+    "hitStop": 0,
+    "dragging": false,
+    "params": {
+      "stiffness": 0.52,
+      "damping": 0.42,
+      "segments": 8,
+      "amplitude": 1,
+      "frequency": 0.55,
+      "tailDepth": 0.6,
+      "inertia": 1,
+      "zThreshold": 0.12,
+      "screenShake": true
+    },
+    "paused": false,
+    "compare": false,
+    "debug": false,
+    "fps": 54.1,
+    "avgMs": 18.49,
+    "ops": 2060,
+    "frames": 55
+  },
+  "finalParams": {
+    "stiffness": 0.9,
+    "damping": 0.12,
+    "segments": 5,
+    "amplitude": 1.6,
+    "frequency": 0.8,
+    "tailDepth": 0.9,
+    "inertia": 1.6,
+    "zThreshold": 0.06,
+    "screenShake": true
+  },
+  "passes": 45,
+  "fails": 0,
+  "results": [
+    {
+      "name": "本地静态服务器启动",
+      "ok": true,
+      "detail": "http://127.0.0.1:8781"
+    },
+    {
+      "name": "初始状态为待机、未暂停",
+      "ok": true,
+      "detail": "{\"pose\":\"idle\",\"paused\":false}"
+    },
+    {
+      "name": "分段数默认 8",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "性能采样返回帧数",
+      "ok": true,
+      "detail": "{\"frames\":179,\"avgMs\":16.86,\"p95Ms\":18.8,\"fps\":59.3,\"ops\":2004,\"durationMs\":3003}"
+    },
+    {
+      "name": "真实 GPU：平均 ≥55 FPS",
+      "ok": true,
+      "detail": "59.3 FPS"
+    },
+    {
+      "name": "真实 GPU：P95 ≤22 ms",
+      "ok": true,
+      "detail": "18.8 ms"
+    },
+    {
+      "name": "暂停按钮生效",
+      "ok": true,
+      "detail": "paused=true"
+    },
+    {
+      "name": "播放按钮恢复",
+      "ok": true,
+      "detail": "paused=false"
+    },
+    {
+      "name": "奔跑姿势切换",
+      "ok": true,
+      "detail": "run"
+    },
+    {
+      "name": "振幅滑杆联动",
+      "ok": true,
+      "detail": "{\"v\":1.5,\"out\":\"1.50×\"}"
+    },
+    {
+      "name": "调试视图开关",
+      "ok": true,
+      "detail": "debug=true"
+    },
+    {
+      "name": "左静 / 右动对照开关",
+      "ok": true,
+      "detail": "compare=true"
+    },
+    {
+      "name": "键盘 2 切换奔跑",
+      "ok": true,
+      "detail": "run"
+    },
+    {
+      "name": "空格暂停",
+      "ok": true,
+      "detail": "paused=true"
+    },
+    {
+      "name": "R 重置回待机 / 默认参数",
+      "ok": true,
+      "detail": "{\"stiffness\":0.52,\"damping\":0.42,\"segments\":8,\"amplitude\":1,\"frequency\":0.55,\"tailDepth\":0.6,\"inertia\":1,\"zThreshold\":0.12,\"screenShake\":true}"
+    },
+    {
+      "name": "鼠标拖拽产生弹簧目标",
+      "ok": true,
+      "detail": "{\"aim\":1,\"lift\":1}"
+    },
+    {
+      "name": "截图 05_drag 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "松手后拖拽结束",
+      "ok": true,
+      "detail": "dragging=false"
+    },
+    {
+      "name": "截图 04_attack 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "挥击结束回到待机",
+      "ok": true,
+      "detail": "attackActive=false"
+    },
+    {
+      "name": "截图 01_idle 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "截图 03_run 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "截图 02_compare 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "截图 06_tail_front 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "尾巴前层状态被记录",
+      "ok": true,
+      "detail": "z=0.51"
+    },
+    {
+      "name": "截图 07_tail_back 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "尾巴后层状态被记录",
+      "ok": true,
+      "detail": "z=-0.88"
+    },
+    {
+      "name": "极端参数生效",
+      "ok": true,
+      "detail": "{\"stiffness\":0.9,\"damping\":0.12,\"segments\":5,\"amplitude\":1.6,\"frequency\":0.8,\"tailDepth\":0.9,\"inertia\":1.6,\"zThreshold\":0.06,\"screenShake\":true}"
+    },
+    {
+      "name": "截图 08_params 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "截图 09_debug 1280×720",
+      "ok": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "对照模式性能采样",
+      "ok": true,
+      "detail": "{\"frames\":104,\"avgMs\":23.2,\"p95Ms\":50,\"fps\":43.1,\"ops\":2187,\"durationMs\":2531}"
+    },
+    {
+      "name": "0 外部请求",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "0 失败请求",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "0 console error",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "0 console warning",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "0 pageerror",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "Playwright 录屏文件生成",
+      "ok": true,
+      "detail": "/Users/ks_128/Documents/modelfw_demo/web-pixel-breath/media/_raw/page@c9389a2900f50c7a006ab89e183f22d0.webm"
+    },
+    {
+      "name": "MP4 转码",
+      "ok": true,
+      "detail": "/Users/ks_128/Documents/modelfw_demo/web-pixel-breath/media/pixel-sway-10s.mp4"
+    },
+    {
+      "name": "GIF 转码",
+      "ok": true,
+      "detail": "/Users/ks_128/Documents/modelfw_demo/web-pixel-breath/media/pixel-sway-10s.gif"
+    },
+    {
+      "name": "GIF ≤ 8 MB",
+      "ok": true,
+      "detail": "2.31 MB"
+    },
+    {
+      "name": "MP4 时长 ≥ 9 s",
+      "ok": true,
+      "detail": "10.20 s"
+    },
+    {
+      "name": "录屏期间 0 console error",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "录屏期间 0 console warning",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "录屏期间 0 pageerror",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "录屏期间 0 外部请求",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestCount": 12,
+  "externalRequests": [],
+  "failedRequests": [],
+  "screenshots": [
+    "01_idle.png",
+    "02_compare.png",
+    "03_run.png",
+    "04_attack.png",
+    "05_drag.png",
+    "06_tail_front.png",
+    "07_tail_back.png",
+    "08_params.png",
+    "09_debug.png"
+  ],
+  "media": [
+    "pixel-sway-10s.gif",
+    "pixel-sway-10s.mp4"
+  ]
+}

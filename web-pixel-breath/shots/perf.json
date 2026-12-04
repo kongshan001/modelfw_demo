@@ -1,0 +1,50 @@
+{
+  "task": "T-20261204-006",
+  "project": "web-pixel-breath",
+  "generatedAt": "2026-12-04T00:29:29.051Z",
+  "mode": "headful Chromium / real GPU / vsync disabled / anti-throttling flags",
+  "env": {
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "dpr": 1,
+    "cores": 2,
+    "screen": [
+      1280,
+      720
+    ],
+    "canvas": [
+      640,
+      360
+    ]
+  },
+  "loadavg": {
+    "before": [
+      28.9150390625,
+      24.8916015625,
+      19.14208984375
+    ],
+    "after": [
+      24.17822265625,
+      24.0458984375,
+      18.9404296875
+    ]
+  },
+  "idle": {
+    "frames": 298,
+    "avgMs": 16.78,
+    "p95Ms": 18.5,
+    "fps": 59.6,
+    "ops": 2078,
+    "durationMs": 5005
+  },
+  "compare": {
+    "frames": 301,
+    "avgMs": 16.67,
+    "p95Ms": 18.5,
+    "fps": 60,
+    "ops": 2188,
+    "durationMs": 5002
+  },
+  "idleOps": 2082,
+  "compareOps": 2195,
+  "errors": []
+}

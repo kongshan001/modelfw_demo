@@ -2,6 +2,36 @@
 
 ## 进行中
 
+## T-20261204-006 · 复刻「静态像素图自然动起来｜PixelBreath」（B 站 BV1Z51CzDEo1）
+- 来源: 飞书消息（2026-12-04，https://b23.tv/3W30cKe → https://www.bilibili.com/video/BV1Z51CzDEo1，79.2s，UP FGtiancai；开源 PixelBreath，Apache-2.0，github.com/FGTCA/PixelBreath）
+- 类型: game-demo（Web 交互 / 像素动画物理）
+- 目标: 复刻 PixelBreath 的核心动画物理：单图拆件、弹簧跟随（身体先动、头发/尾巴慢半拍）、多节弹簧链、尾巴伪 3D（左右摆+前后椭圆、近大远小、自动切前后层）、摆姿/挥刀惯性；做可交互单页 demo（原创像素素材），参数可调
+- 交付: `web-pixel-breath/` 单页 Web（本地，无 CDN）；`docs/参考拆解.md`（时间码/物理参数/与开源实现对照）；README/TECH/迭代/CREDITS（若复用 Apache-2.0 代码需署名/保留许可）；截图 ≥6 + GIF/MP4；Playwright 0 error；60fps
+- 约束: 原创像素素材（不复制视频中的角色/精灵）；复用开源代码必须遵守 Apache-2.0；Web 例外（参考是浏览器工具）；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261204-006/result.md
+- 复用: `GT-T01`（交付/QA 流程）、`GT-R15`（本次新增）、`threejs-face-illusions/TECH.md`（单页 Playwright 验收模式）；`asset_ids` 无；PixelBreath Apache-2.0 仅机制研究，未复制代码/示例角色/UI/媒体
+
+## T-20261204-005 · 复刻「Switch Sports 高尔夫 9 洞」（B 站 BV1Yu411E7zW）
+- 来源: 飞书消息（2026-12-04，https://b23.tv/tGoSB8r → https://www.bilibili.com/video/BV1Yu411E7zW，693.8s，UP leighlei13；Switch Sports 高尔夫经典 9 洞世界纪录 -21）
+- 类型: game-demo（3D 高尔夫 / 体育）
+- 目标: 复刻核心高尔夫体验：瞄准、蓄力/精准度、球杆选择、风、地形（球道/长草/沙坑/果岭）、坡度/推杆、进洞、9 洞计分、OB/水障碍；原创低模球场/球手，不复刻任天堂球场/角色/UI/品牌
+- 交付: `godot-fairway-nine/` 可玩项目（9 洞 + 计分卡）；`docs/参考拆解.md`；README/TECH/迭代/CREDITS；截图 ≥6 + GIF/MP4；smoke + 30fps+
+- 约束: 原创名称/资产/球场/UI；不复制 Nintendo Switch Sports 的角色/球场/UI/品牌/音频；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+
+- 复用: `godot-marble-race`（RigidBody3D/相机/物理）、`game-assets` KayKit（CC0 球手）或程序化；result 记录复用/新做
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
+## T-20261204-004 · 复刻「AI做游戏 3D画面怎么做出高级感」十层光照（B 站 BV1wKkCz7EGF）
+- 来源: 飞书消息（2026-12-04，https://b23.tv/7SEemxO → https://www.bilibili.com/video/BV1wKkCz7EGF，90s，UP 做游戏的花生；简介：00:00–01:20 十层光照/画面提升）
+- 类型: game-demo（Three.js / 低多边形光照 / 渲染分层）
+- 目标: 原创低模河谷 + 小人/踏脚石/桥/提灯，复刻十层：太阳+影子、天光、冷暖分离、环境光遮蔽、色调映射、雾、轮廓光、辉光、动画、调色+暗角；每层可开关、全关/全开对比、三处机位（踏脚石/桥脚/提灯特写）
+- 交付: `threejs-lighting-layers/` 单页 Web（本地 three.module.js，无 CDN）；`docs/参考拆解.md`（时间码/参数/层表）；README/TECH/迭代/CREDITS；逐层截图 ≥10 + 全关/全开 + GIF/MP4；Playwright 0 console/page error；30fps+
+- 约束: 原创场景/角色/UI；不复制作者素材/角色/品牌；参考为 Three.js 单页演示，Three.js 属明确例外（TECH 写理由）；1280×720；Intel 30fps+
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+
 ## T-20261204-003 · 复刻「独立游戏 | 水和倒影」（B 站 BV13z1izHEAb，UP 零号su）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/X9aXlTI → https://www.bilibili.com/video/BV13z1izHEAb，85s，UP 零号su；简介：一块平涂的蓝色怎么变成水；水面三层，倒影四步）
 - 类型: game-demo（2D 像素水 / 倒影 / 渲染）
