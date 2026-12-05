@@ -1,0 +1,1366 @@
+{
+  "shots": {
+    "01_morning_camp.png": {
+      "file": "godot-valley-life/shots/01_morning_camp.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 5.2,
+      "L_p50": 20.7,
+      "L_p95": 67.2,
+      "L_lt10": 0.2498,
+      "L_gt90": 0.0032,
+      "S_p50": 0.552,
+      "S_gt55": 0.5013,
+      "S_gt70": 0.3658,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.0751
+        },
+        {
+          "hex": "#1c1c14",
+          "share": 0.0499
+        },
+        {
+          "hex": "#0c2c04",
+          "share": 0.039
+        },
+        {
+          "hex": "#040404",
+          "share": 0.029
+        },
+        {
+          "hex": "#241c14",
+          "share": 0.027
+        },
+        {
+          "hex": "#1c3c0c",
+          "share": 0.0218
+        },
+        {
+          "hex": "#244c14",
+          "share": 0.0213
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.0199
+        }
+      ]
+    },
+    "02_gather_fish.png": {
+      "file": "godot-valley-life/shots/02_gather_fish.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 14.4,
+      "L_p95": 76.2,
+      "L_lt10": 0.4081,
+      "L_gt90": 0.0041,
+      "S_p50": 0.583,
+      "S_gt55": 0.5438,
+      "S_gt70": 0.4003,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.0922
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.0758
+        },
+        {
+          "hex": "#14140c",
+          "share": 0.0363
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.033
+        },
+        {
+          "hex": "#140c0c",
+          "share": 0.0246
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0211
+        },
+        {
+          "hex": "#041404",
+          "share": 0.0188
+        },
+        {
+          "hex": "#1c747c",
+          "share": 0.0153
+        }
+      ]
+    },
+    "03_cook_panel.png": {
+      "file": "godot-valley-life/shots/03_cook_panel.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 4.8,
+      "L_p50": 10.3,
+      "L_p95": 70.5,
+      "L_lt10": 0.4971,
+      "L_gt90": 0.0027,
+      "S_p50": 0.476,
+      "S_gt55": 0.4038,
+      "S_gt70": 0.3041,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.2599
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.0477
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0461
+        },
+        {
+          "hex": "#141414",
+          "share": 0.0328
+        },
+        {
+          "hex": "#0c2c04",
+          "share": 0.0322
+        },
+        {
+          "hex": "#042404",
+          "share": 0.0275
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0262
+        },
+        {
+          "hex": "#143404",
+          "share": 0.0221
+        }
+      ]
+    },
+    "04_dusk_lamp_prompt.png": {
+      "file": "godot-valley-life/shots/04_dusk_lamp_prompt.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 9.0,
+      "L_p95": 78.8,
+      "L_lt10": 0.5199,
+      "L_gt90": 0.016,
+      "S_p50": 0.476,
+      "S_gt55": 0.4093,
+      "S_gt70": 0.3296,
+      "clusters": [
+        {
+          "hex": "#140c0c",
+          "share": 0.1505
+        },
+        {
+          "hex": "#14140c",
+          "share": 0.136
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0811
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0264
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0252
+        },
+        {
+          "hex": "#2c241c",
+          "share": 0.0228
+        },
+        {
+          "hex": "#4c0404",
+          "share": 0.0212
+        },
+        {
+          "hex": "#5c0404",
+          "share": 0.0136
+        }
+      ]
+    },
+    "05_dusk_guests_crossing.png": {
+      "file": "godot-valley-life/shots/05_dusk_guests_crossing.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.6,
+      "L_p50": 13.9,
+      "L_p95": 82.4,
+      "L_lt10": 0.3802,
+      "L_gt90": 0.0131,
+      "S_p50": 0.429,
+      "S_gt55": 0.3034,
+      "S_gt70": 0.1675,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.0697
+        },
+        {
+          "hex": "#140c0c",
+          "share": 0.0665
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0522
+        },
+        {
+          "hex": "#241c14",
+          "share": 0.0389
+        },
+        {
+          "hex": "#141414",
+          "share": 0.029
+        },
+        {
+          "hex": "#2c241c",
+          "share": 0.0264
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0235
+        },
+        {
+          "hex": "#241c1c",
+          "share": 0.0141
+        }
+      ]
+    },
+    "06_dusk_serve.png": {
+      "file": "godot-valley-life/shots/06_dusk_serve.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 2.4,
+      "L_p50": 13.7,
+      "L_p95": 70.4,
+      "L_lt10": 0.4204,
+      "L_gt90": 0.0035,
+      "S_p50": 0.52,
+      "S_gt55": 0.4485,
+      "S_gt70": 0.2985,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.1598
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.0452
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0327
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0312
+        },
+        {
+          "hex": "#24440c",
+          "share": 0.0246
+        },
+        {
+          "hex": "#141414",
+          "share": 0.0226
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0192
+        },
+        {
+          "hex": "#2c4c0c",
+          "share": 0.0168
+        }
+      ]
+    },
+    "07_night_upgrade.png": {
+      "file": "godot-valley-life/shots/07_night_upgrade.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 1.8,
+      "L_p50": 8.1,
+      "L_p95": 81.2,
+      "L_lt10": 0.555,
+      "L_gt90": 0.0286,
+      "S_p50": 0.455,
+      "S_gt55": 0.3536,
+      "S_gt70": 0.2732,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.3212
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0378
+        },
+        {
+          "hex": "#042404",
+          "share": 0.0348
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0336
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.03
+        },
+        {
+          "hex": "#041404",
+          "share": 0.0274
+        },
+        {
+          "hex": "#1c1414",
+          "share": 0.0207
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0162
+        }
+      ]
+    },
+    "08_festival_guests.png": {
+      "file": "godot-valley-life/shots/08_festival_guests.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 3.4,
+      "L_p50": 16.1,
+      "L_p95": 80.8,
+      "L_lt10": 0.374,
+      "L_gt90": 0.0042,
+      "S_p50": 0.478,
+      "S_gt55": 0.3674,
+      "S_gt70": 0.2359,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.1364
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.0408
+        },
+        {
+          "hex": "#1c1c14",
+          "share": 0.0317
+        },
+        {
+          "hex": "#2c241c",
+          "share": 0.0276
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0251
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0226
+        },
+        {
+          "hex": "#241c14",
+          "share": 0.0185
+        },
+        {
+          "hex": "#24440c",
+          "share": 0.0184
+        }
+      ]
+    },
+    "09_festival_result.png": {
+      "file": "godot-valley-life/shots/09_festival_result.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 1.3,
+      "L_p50": 10.6,
+      "L_p95": 84.0,
+      "L_lt10": 0.4837,
+      "L_gt90": 0.0345,
+      "S_p50": 0.529,
+      "S_gt55": 0.4576,
+      "S_gt70": 0.383,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.1913
+        },
+        {
+          "hex": "#042404",
+          "share": 0.0546
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0535
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0437
+        },
+        {
+          "hex": "#041404",
+          "share": 0.0314
+        },
+        {
+          "hex": "#1c1414",
+          "share": 0.0291
+        },
+        {
+          "hex": "#1c140c",
+          "share": 0.0267
+        },
+        {
+          "hex": "#34241c",
+          "share": 0.0236
+        }
+      ]
+    },
+    "10_clean_dusk_wide.png": {
+      "file": "godot-valley-life/shots/10_clean_dusk_wide.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 2.2,
+      "L_p50": 33.2,
+      "L_p95": 82.5,
+      "L_lt10": 0.1496,
+      "L_gt90": 0.0036,
+      "S_p50": 0.664,
+      "S_gt55": 0.6362,
+      "S_gt70": 0.4577,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.0346
+        },
+        {
+          "hex": "#24440c",
+          "share": 0.0298
+        },
+        {
+          "hex": "#2c4c0c",
+          "share": 0.0274
+        },
+        {
+          "hex": "#0c2404",
+          "share": 0.0233
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0196
+        },
+        {
+          "hex": "#34540c",
+          "share": 0.0159
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0109
+        },
+        {
+          "hex": "#0c2c04",
+          "share": 0.0102
+        }
+      ]
+    },
+    "r01_night_camp_clean.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r01_night_camp_clean.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 8.1,
+      "L_p95": 82.6,
+      "L_lt10": 0.5742,
+      "L_gt90": 0.0321,
+      "S_p50": 0.657,
+      "S_gt55": 0.5716,
+      "S_gt70": 0.4748,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.156
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.1248
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0807
+        },
+        {
+          "hex": "#041404",
+          "share": 0.064
+        },
+        {
+          "hex": "#04140c",
+          "share": 0.0189
+        },
+        {
+          "hex": "#0c1c0c",
+          "share": 0.0138
+        },
+        {
+          "hex": "#0c0404",
+          "share": 0.0123
+        },
+        {
+          "hex": "#042404",
+          "share": 0.012
+        }
+      ]
+    },
+    "r02_night_camp_proposed_a.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r02_night_camp_proposed_a.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 13.0,
+      "L_p95": 60.1,
+      "L_lt10": 0.4698,
+      "L_gt90": 0.004,
+      "S_p50": 0.573,
+      "S_gt55": 0.543,
+      "S_gt70": 0.4152,
+      "clusters": [
+        {
+          "hex": "#041404",
+          "share": 0.1382
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0962
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0788
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0573
+        },
+        {
+          "hex": "#04140c",
+          "share": 0.0102
+        },
+        {
+          "hex": "#0c1c0c",
+          "share": 0.01
+        },
+        {
+          "hex": "#445c84",
+          "share": 0.0091
+        },
+        {
+          "hex": "#4c648c",
+          "share": 0.0075
+        }
+      ]
+    },
+    "r03_dusk_camp_proposed_b.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r03_dusk_camp_proposed_b.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 25.1,
+      "L_p95": 83.8,
+      "L_lt10": 0.2425,
+      "L_gt90": 0.0221,
+      "S_p50": 0.709,
+      "S_gt55": 0.6846,
+      "S_gt70": 0.5082,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.1036
+        },
+        {
+          "hex": "#24440c",
+          "share": 0.0307
+        },
+        {
+          "hex": "#1c3404",
+          "share": 0.0216
+        },
+        {
+          "hex": "#2c4c0c",
+          "share": 0.0191
+        },
+        {
+          "hex": "#0c2c04",
+          "share": 0.0191
+        },
+        {
+          "hex": "#243c04",
+          "share": 0.0183
+        },
+        {
+          "hex": "#243c0c",
+          "share": 0.0177
+        },
+        {
+          "hex": "#0c0404",
+          "share": 0.0173
+        }
+      ]
+    },
+    "r04_dusk_camp_proposed_a_ui.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r04_dusk_camp_proposed_a_ui.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.4,
+      "L_p50": 14.6,
+      "L_p95": 76.2,
+      "L_lt10": 0.3731,
+      "L_gt90": 0.0113,
+      "S_p50": 0.478,
+      "S_gt55": 0.376,
+      "S_gt70": 0.2794,
+      "clusters": [
+        {
+          "hex": "#14140c",
+          "share": 0.1338
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0551
+        },
+        {
+          "hex": "#1c1c14",
+          "share": 0.0385
+        },
+        {
+          "hex": "#2c241c",
+          "share": 0.0344
+        },
+        {
+          "hex": "#244404",
+          "share": 0.0273
+        },
+        {
+          "hex": "#241c14",
+          "share": 0.0255
+        },
+        {
+          "hex": "#2c2414",
+          "share": 0.0227
+        },
+        {
+          "hex": "#141c14",
+          "share": 0.022
+        }
+      ]
+    },
+    "r05_morning_follow_proposed.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r05_morning_follow_proposed.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.8,
+      "L_p50": 23.5,
+      "L_p95": 78.6,
+      "L_lt10": 0.1709,
+      "L_gt90": 0.0085,
+      "S_p50": 0.736,
+      "S_gt55": 0.6307,
+      "S_gt70": 0.5248,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.0522
+        },
+        {
+          "hex": "#0c2c04",
+          "share": 0.047
+        },
+        {
+          "hex": "#1c3c0c",
+          "share": 0.0388
+        },
+        {
+          "hex": "#143404",
+          "share": 0.0286
+        },
+        {
+          "hex": "#24440c",
+          "share": 0.0227
+        },
+        {
+          "hex": "#1c2404",
+          "share": 0.0222
+        },
+        {
+          "hex": "#042404",
+          "share": 0.0189
+        },
+        {
+          "hex": "#0c2404",
+          "share": 0.0182
+        }
+      ]
+    },
+    "r06_festival_night_clean.png": {
+      "file": "godot-valley-life/docs/art-review/img/probe/r06_festival_night_clean.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.8,
+      "L_p50": 21.4,
+      "L_p95": 58.8,
+      "L_lt10": 0.4087,
+      "L_gt90": 0.0021,
+      "S_p50": 0.614,
+      "S_gt55": 0.5865,
+      "S_gt70": 0.4134,
+      "clusters": [
+        {
+          "hex": "#041404",
+          "share": 0.0812
+        },
+        {
+          "hex": "#040404",
+          "share": 0.0767
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0686
+        },
+        {
+          "hex": "#041c04",
+          "share": 0.0605
+        },
+        {
+          "hex": "#0c1c0c",
+          "share": 0.014
+        },
+        {
+          "hex": "#0c240c",
+          "share": 0.0135
+        },
+        {
+          "hex": "#4c648c",
+          "share": 0.0112
+        },
+        {
+          "hex": "#445c84",
+          "share": 0.0108
+        }
+      ]
+    },
+    "LIED_threejs_07_clean_stones.png": {
+      "file": "threejs-lighting-layers/shots/07_clean_stones.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 35.7,
+      "L_p95": 82.2,
+      "L_lt10": 0.1844,
+      "L_gt90": 0.0089,
+      "S_p50": 0.489,
+      "S_gt55": 0.4264,
+      "S_gt70": 0.3099,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.0649
+        },
+        {
+          "hex": "#140404",
+          "share": 0.0158
+        },
+        {
+          "hex": "#449494",
+          "share": 0.0148
+        },
+        {
+          "hex": "#2c0404",
+          "share": 0.0139
+        },
+        {
+          "hex": "#dcd4c4",
+          "share": 0.0134
+        },
+        {
+          "hex": "#746c64",
+          "share": 0.0107
+        },
+        {
+          "hex": "#1c0404",
+          "share": 0.0105
+        },
+        {
+          "hex": "#d4ccc4",
+          "share": 0.0105
+        }
+      ]
+    },
+    "SCENE_godot_07_clean_stones.png": {
+      "file": "godot-lighting-layers/shots/07_clean_stones.png",
+      "size": [
+        1280,
+        720
+      ],
+      "L_p5": 0.0,
+      "L_p50": 38.1,
+      "L_p95": 89.0,
+      "L_lt10": 0.224,
+      "L_gt90": 0.0394,
+      "S_p50": 0.513,
+      "S_gt55": 0.454,
+      "S_gt70": 0.3435,
+      "clusters": [
+        {
+          "hex": "#040404",
+          "share": 0.0742
+        },
+        {
+          "hex": "#240404",
+          "share": 0.0189
+        },
+        {
+          "hex": "#040c04",
+          "share": 0.0154
+        },
+        {
+          "hex": "#2c0404",
+          "share": 0.014
+        },
+        {
+          "hex": "#340404",
+          "share": 0.0109
+        },
+        {
+          "hex": "#e4dccc",
+          "share": 0.0092
+        },
+        {
+          "hex": "#c4c4bc",
+          "share": 0.0087
+        },
+        {
+          "hex": "#d4d4c4",
+          "share": 0.0083
+        }
+      ]
+    }
+  },
+  "roi": {
+    "10_clean_dusk_wide.png": {
+      "sky": {
+        "box": [
+          600,
+          0,
+          780,
+          60
+        ],
+        "L_med": 82.3,
+        "L_p90": 85.6,
+        "S_med": 0.309,
+        "hex_med": "#e8c8a0"
+      },
+      "water": {
+        "box": [
+          30,
+          420,
+          260,
+          620
+        ],
+        "L_med": 46.9,
+        "L_p90": 59.5,
+        "S_med": 0.606,
+        "hex_med": "#32797b"
+      },
+      "grass": {
+        "box": [
+          800,
+          470,
+          1250,
+          700
+        ],
+        "L_med": 24.3,
+        "L_p90": 30.8,
+        "S_med": 0.875,
+        "hex_med": "#244108"
+      },
+      "bridge_deck": {
+        "box": [
+          120,
+          205,
+          380,
+          265
+        ],
+        "L_med": 71.0,
+        "L_p90": 82.6,
+        "S_med": 0.27,
+        "hex_med": "#8db4a5"
+      },
+      "lamp": {
+        "box": [
+          592,
+          198,
+          700,
+          282
+        ],
+        "L_med": 59.8,
+        "L_p90": 86.6,
+        "S_med": 0.49,
+        "hex_med": "#a78d55"
+      },
+      "camp": {
+        "box": [
+          560,
+          140,
+          1000,
+          520
+        ],
+        "L_med": 24.9,
+        "L_p90": 60.1,
+        "S_med": 0.724,
+        "hex_med": "#284211"
+      }
+    },
+    "r01_night_camp_clean.png": {
+      "sky": {
+        "box": [
+          700,
+          0,
+          900,
+          60
+        ],
+        "L_med": 40.4,
+        "L_p90": 46.3,
+        "S_med": 0.368,
+        "hex_med": "#645f51"
+      },
+      "water": {
+        "box": [
+          0,
+          380,
+          260,
+          520
+        ],
+        "L_med": 89.7,
+        "L_p90": 99.1,
+        "S_med": 0.061,
+        "hex_med": "#e6e1d8"
+      },
+      "ground": {
+        "box": [
+          900,
+          550,
+          1250,
+          700
+        ],
+        "L_med": 0.8,
+        "L_p90": 1.8,
+        "S_med": 1.0,
+        "hex_med": "#000400"
+      },
+      "lamp": {
+        "box": [
+          590,
+          80,
+          700,
+          210
+        ],
+        "L_med": 51.3,
+        "L_p90": 90.2,
+        "S_med": 0.582,
+        "hex_med": "#9f7142"
+      }
+    },
+    "r06_festival_night_clean.png": {
+      "sky": {
+        "box": [
+          700,
+          0,
+          900,
+          60
+        ],
+        "L_med": 40.4,
+        "L_p90": 43.5,
+        "S_med": 0.464,
+        "hex_med": "#486086"
+      },
+      "water": {
+        "box": [
+          0,
+          380,
+          260,
+          520
+        ],
+        "L_med": 42.0,
+        "L_p90": 55.3,
+        "S_med": 0.505,
+        "hex_med": "#42665f"
+      },
+      "ground": {
+        "box": [
+          900,
+          550,
+          1250,
+          700
+        ],
+        "L_med": 3.9,
+        "L_p90": 6.9,
+        "S_med": 1.0,
+        "hex_med": "#001201"
+      },
+      "lamp": {
+        "box": [
+          590,
+          150,
+          700,
+          280
+        ],
+        "L_med": 30.5,
+        "L_p90": 78.1,
+        "S_med": 0.402,
+        "hex_med": "#474a34"
+      }
+    },
+    "LIED_threejs_07_clean_stones.png": {
+      "sky": {
+        "box": [
+          900,
+          0,
+          1270,
+          130
+        ],
+        "L_med": 51.4,
+        "L_p90": 71.6,
+        "S_med": 0.077,
+        "hex_med": "#7f7a75"
+      },
+      "water": {
+        "box": [
+          350,
+          380,
+          850,
+          680
+        ],
+        "L_med": 52.7,
+        "L_p90": 60.3,
+        "S_med": 0.51,
+        "hex_med": "#498479"
+      },
+      "bridge_deck": {
+        "box": [
+          420,
+          295,
+          820,
+          340
+        ],
+        "L_med": 33.9,
+        "L_p90": 69.4,
+        "S_med": 0.326,
+        "hex_med": "#48533a"
+      }
+    }
+  },
+  "ui": {
+    "01_morning_camp.png": {
+      "panels": [
+        "status",
+        "resource",
+        "inventory",
+        "action",
+        "hint"
+      ],
+      "area_px": 249720,
+      "coverage": 0.271
+    },
+    "02_gather_fish.png": {
+      "panels": [
+        "status",
+        "resource",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 277000,
+      "coverage": 0.3006
+    },
+    "03_cook_panel.png": {
+      "panels": [
+        "status",
+        "resource",
+        "inventory",
+        "action",
+        "cook",
+        "toast"
+      ],
+      "area_px": 496504,
+      "coverage": 0.5387
+    },
+    "04_dusk_lamp_prompt.png": {
+      "panels": [
+        "status",
+        "resource",
+        "guest",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 385240,
+      "coverage": 0.418
+    },
+    "05_dusk_guests_crossing.png": {
+      "panels": [
+        "status",
+        "resource",
+        "guest",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 385240,
+      "coverage": 0.418
+    },
+    "06_dusk_serve.png": {
+      "panels": [
+        "status",
+        "resource",
+        "guest",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 385240,
+      "coverage": 0.418,
+      "char_bbox": [
+        612,
+        330,
+        700,
+        440
+      ],
+      "char_bbox_height_pct": 15.3,
+      "guest_panel_overlap_px": 0,
+      "guest_panel_overlap_pct_of_char": 0.0
+    },
+    "07_night_upgrade.png": {
+      "panels": [
+        "status",
+        "resource",
+        "inventory",
+        "night"
+      ],
+      "area_px": 543732,
+      "coverage": 0.59
+    },
+    "08_festival_guests.png": {
+      "panels": [
+        "status",
+        "resource",
+        "guest",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 385240,
+      "coverage": 0.418,
+      "char_bbox": [
+        900,
+        285,
+        985,
+        450
+      ],
+      "char_bbox_height_pct": 22.9,
+      "guest_panel_overlap_px": 8085,
+      "guest_panel_overlap_pct_of_char": 57.6
+    },
+    "09_festival_result.png": {
+      "panels": [
+        "result"
+      ],
+      "area_px": 268800,
+      "coverage": 0.2917
+    },
+    "10_clean_dusk_wide.png": {
+      "panels": [],
+      "area_px": 0,
+      "coverage": 0.0
+    },
+    "r01_night_camp_clean.png": {
+      "panels": [],
+      "area_px": 0,
+      "coverage": 0.0
+    },
+    "r04_dusk_camp_proposed_a_ui.png": {
+      "panels": [
+        "status",
+        "resource",
+        "guest",
+        "inventory",
+        "action",
+        "prompt",
+        "hint"
+      ],
+      "area_px": 385240,
+      "coverage": 0.418,
+      "char_bbox": [
+        930,
+        200,
+        990,
+        360
+      ],
+      "char_bbox_height_pct": 22.2,
+      "guest_panel_overlap_px": 8640,
+      "guest_panel_overlap_pct_of_char": 90.0
+    }
+  },
+  "char": {
+    "01_morning_camp.png": {
+      "bbox": [
+        612,
+        315,
+        700,
+        455
+      ],
+      "height_px": 140,
+      "height_pct_of_720": 19.4,
+      "width_pct_of_1280": 6.9
+    },
+    "10_clean_dusk_wide.png": {
+      "bbox": [
+        915,
+        255,
+        990,
+        385
+      ],
+      "height_px": 130,
+      "height_pct_of_720": 18.1,
+      "width_pct_of_1280": 5.9
+    },
+    "06_dusk_serve.png": {
+      "bbox": [
+        612,
+        330,
+        700,
+        440
+      ],
+      "height_px": 110,
+      "height_pct_of_720": 15.3,
+      "width_pct_of_1280": 6.9
+    },
+    "08_festival_guests.png": {
+      "bbox": [
+        900,
+        285,
+        985,
+        450
+      ],
+      "height_px": 165,
+      "height_pct_of_720": 22.9,
+      "width_pct_of_1280": 6.6
+    },
+    "r04_dusk_camp_proposed_a_ui.png": {
+      "bbox": [
+        930,
+        200,
+        990,
+        360
+      ],
+      "height_px": 160,
+      "height_pct_of_720": 22.2,
+      "width_pct_of_1280": 4.7
+    },
+    "r05_morning_follow_proposed.png": {
+      "bbox": [
+        600,
+        300,
+        700,
+        470
+      ],
+      "height_px": 170,
+      "height_pct_of_720": 23.6,
+      "width_pct_of_1280": 7.8
+    },
+    "r03_dusk_camp_proposed_b.png": {
+      "bbox": [
+        900,
+        145,
+        985,
+        300
+      ],
+      "height_px": 155,
+      "height_pct_of_720": 21.5,
+      "width_pct_of_1280": 6.6
+    }
+  },
+  "palette": {
+    "current_panel_bg_hex_measured": "#171310",
+    "current_font_cream_hex": "#f5e3c2",
+    "current_contrast_font_on_panel": 14.64,
+    "proposal_paper_hex": "#f2e3c6",
+    "proposal_ink_hex": "#3a2a1f",
+    "proposal_ink_on_paper": 10.83,
+    "proposal_secondary_hex": "#6a5a48",
+    "proposal_secondary_on_paper": 5.23,
+    "proposal_wood_hex": "#6e4a2f",
+    "proposal_brass_hex": "#c8924a",
+    "proposal_cream_on_wood": 13.33,
+    "proposal_brass_on_wood": 5.95,
+    "proposal_lamp_hex": "#ffb85c",
+    "proposal_night_bg_hex": "#1b2433",
+    "proposal_night_text_hex": "#f0e2c4",
+    "proposal_night_contrast": 12.16
+  },
+  "comparison": {},
+  "evidence_images": [
+    "img/compare_current_vs_liked.png",
+    "img/thumb25_squint.png",
+    "img/ui_coverage.png",
+    "img/night_gap.png",
+    "img/camera_compare.png",
+    "img/guest_silhouettes.png",
+    "img/crops_4x.png",
+    "img/player_ui_overlap.png",
+    "img/scene_link.png",
+    "img/staging_05.png"
+  ]
+}
