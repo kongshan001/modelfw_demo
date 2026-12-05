@@ -170,6 +170,7 @@ docs/                      参考拆解 / 来源对照 / GL 探针 / 迭代记�
 - [GL Compatibility 探针](docs/gl-probe.md) — 直射光/SSAO/glow/sky/ACES/屏幕后处理实测
 - [TECH](TECH.md) — Three.js→Godot 映射、参数、性能、验收、许可
 - [迭代记录](docs/迭代记录.md) — 参数调整与踩坑
+- [场景终审与整改 brief](docs/art-review/场景终审与整改brief.md) — 独立美术复评 **4.53/10（REJECT 外放）**、P0×3/P1×3/P2×2、量化指标与验收线（2026-12-05）
 - [CREDITS](CREDITS.md) — 许可与原创声明
 
 ## 许可 / 原创边界

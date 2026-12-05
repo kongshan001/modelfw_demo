@@ -1,0 +1,289 @@
+{
+  "task": "T-20261205-004",
+  "generated": "2026-12-05",
+  "note": "Godot/Three 截图 1280×720；参考帧为 B 站 BV1wKkCz7EGF 01:14 的 480×345 场景裁剪（仅本地研究，不入库）。L* 为 CIE L*（D65），饱和度为 HSV S。",
+  "images": {
+    "godot_all_on": "godot-lighting-layers/shots/07_clean_stones.png",
+    "godot_all_off": "godot-lighting-layers/shots/00_clean_all_off.png",
+    "godot_bridge": "godot-lighting-layers/shots/08_clean_bridge.png",
+    "godot_lantern": "godot-lighting-layers/shots/09_clean_lantern.png",
+    "three_all_on": "threejs-lighting-layers/shots/07_clean_stones.png",
+    "ref_all_on_local": "/tmp/ref_lighting_layers/key_74.jpg crop 480,95,960,440"
+  },
+  "global": {
+    "godot": {
+      "L_p5_p50_p95": [
+        0.0,
+        38.1,
+        89.0
+      ],
+      "L_below10_pct": 22.4,
+      "L_above90_pct": 3.9,
+      "sat_p50": 0.513,
+      "sat_gt055_pct": 45.4,
+      "sat_gt070_pct": 34.4,
+      "edge": 1.39,
+      "far_near_edge_ratio": 2.67
+    },
+    "three": {
+      "L_p5_p50_p95": [
+        0.0,
+        35.7,
+        82.2
+      ],
+      "L_below10_pct": 18.4,
+      "L_above90_pct": 0.9,
+      "sat_p50": 0.489,
+      "sat_gt055_pct": 42.7,
+      "sat_gt070_pct": 31.0,
+      "edge": 1.1,
+      "far_near_edge_ratio": 1.75
+    },
+    "ref": {
+      "L_p5_p50_p95": [
+        10.4,
+        43.6,
+        79.9
+      ],
+      "L_below10_pct": 3.1,
+      "L_above90_pct": 1.0,
+      "sat_p50": 0.244,
+      "sat_gt055_pct": 10.8,
+      "sat_gt070_pct": 2.8,
+      "edge": 2.48,
+      "far_near_edge_ratio": 1.0
+    }
+  },
+  "palette_top8": {
+    "godot": [
+      [
+        "#07140a",
+        23.8
+      ],
+      [
+        "#dbd5bc",
+        16.4
+      ],
+      [
+        "#2a4c40",
+        14.9
+      ],
+      [
+        "#c8aa6c",
+        13.0
+      ],
+      [
+        "#6d765b",
+        9.4
+      ],
+      [
+        "#5fa7ac",
+        9.0
+      ],
+      [
+        "#2e0401",
+        8.3
+      ],
+      [
+        "#851f0b",
+        5.1
+      ]
+    ],
+    "three": [
+      [
+        "#131007",
+        27.0
+      ],
+      [
+        "#42493b",
+        16.3
+      ],
+      [
+        "#7f6f51",
+        15.3
+      ],
+      [
+        "#582a04",
+        11.1
+      ],
+      [
+        "#428f8e",
+        9.6
+      ],
+      [
+        "#918b7c",
+        7.8
+      ],
+      [
+        "#dad2c8",
+        7.1
+      ],
+      [
+        "#bab4af",
+        5.8
+      ]
+    ],
+    "ref": [
+      [
+        "#898c7a",
+        14.9
+      ],
+      [
+        "#3f3525",
+        14.5
+      ],
+      [
+        "#191e18",
+        14.1
+      ],
+      [
+        "#555340",
+        13.5
+      ],
+      [
+        "#aeac94",
+        13.2
+      ],
+      [
+        "#746f59",
+        12.0
+      ],
+      [
+        "#506c6b",
+        11.1
+      ],
+      [
+        "#dad0ad",
+        6.8
+      ]
+    ]
+  },
+  "sun_layer_delta_L": {
+    "sand_right": 21.21,
+    "water": 0.24,
+    "grass_bank": 2.22,
+    "stones_top": 19.61,
+    "far_wall": 1.97,
+    "trees_right": 3.56
+  },
+  "all_on_vs_off_median_L": {
+    "char_bbox": [
+      11.3,
+      52.4
+    ],
+    "sand_near_char": [
+      28.4,
+      76.3
+    ],
+    "water": [
+      42.8,
+      65.2
+    ],
+    "stones": [
+      29.6,
+      45.1
+    ],
+    "sky": [
+      73.9,
+      82.3
+    ]
+  },
+  "material_L": {
+    "godot_stone_top": 90.0,
+    "godot_stone_side": 35.0,
+    "godot_bridge_plank": 86.9,
+    "godot_water": 66.3,
+    "godot_sand_near_char": 76.3,
+    "godot_sky": 82.2,
+    "ref_stone_top": 68.6,
+    "ref_stone_side": 25.4,
+    "ref_bridge_deck": 16.1,
+    "ref_water": 53.3,
+    "ref_water_light": 77.0,
+    "ref_coat": 50.0,
+    "ref_coat_shade": 32.4,
+    "ref_face": 75.5
+  },
+  "character": {
+    "godot_coat_hex": "#d89a1b",
+    "godot_coat_L": 67.9,
+    "godot_sand_near_L": 76.3,
+    "delta_L": -8.4,
+    "delta_E76": 31.4,
+    "note": "ΔL 仅 8.4：灰度/25% 下角色与沙地并合；彩色下靠高彩度 C*68 vs 40 勉强分开。"
+  },
+  "ui": {
+    "left_panel_px": [
+      326,
+      688
+    ],
+    "left_panel_pos": [
+      16,
+      16
+    ],
+    "bottom_panel_px": [
+      910,
+      94
+    ],
+    "stats_panel_px": [
+      274,
+      112
+    ],
+    "coverage_pct_of_1280x720": 36.9,
+    "char_overlap": "06_camera_stones：角色 bbox x≈235–335 落在面板 x≤342 内，面板 alpha 0.88 只透 12%",
+    "fps_pills_in_shots": [
+      "03_all_on：4 FPS / 250.0 ms",
+      "06_camera_stones：10 FPS / 100.0 ms",
+      "02_01_sun：19 FPS / 52.6 ms"
+    ],
+    "font_sizes_px": {
+      "title": 17,
+      "layer_title": 13,
+      "layer_desc": 10,
+      "stats": 13,
+      "stats_sub": 10,
+      "slider_label": 11
+    },
+    "slider_min_height_px": 18,
+    "secondary_text_contrast_wcag": "5.4–5.9:1 vs panel over bright scene (AA pass); issue is 10 px size and occlusion"
+  },
+  "reference_timecodes": {
+    "00:00-00:12": "全关/全开",
+    "00:13-00:21": "太阳和影子",
+    "00:21-00:30": "天光",
+    "00:30-00:35": "冷暖分离",
+    "00:35-00:42": "环境光遮蔽",
+    "00:42-00:48": "色调映射",
+    "00:48-00:52": "雾",
+    "00:52-00:58": "轮廓光",
+    "00:58-01:03": "辉光",
+    "01:03-01:07": "动起来",
+    "01:07-01:14": "调色+暗角",
+    "01:14-01:20": "十层全开",
+    "01:20-01:30": "最终 hero（黄昏/灯笼）"
+  },
+  "objects_and_coverage": {
+    "godot": {
+      "trees": "~8",
+      "bushes": "~9 green blobs",
+      "rocks": "~10",
+      "grass_instances": 2600,
+      "flowers": 90,
+      "stones": 6,
+      "green_pct": 21.7,
+      "cyan_pct": 23.5,
+      "warm_pct": 26.8,
+      "neutral_pct": 19.2
+    },
+    "ref": {
+      "trees": "~3 big + 1 pine",
+      "bushes": "~30+ clusters (manual estimate)",
+      "rocks": "~15",
+      "green_pct": 12.5,
+      "cyan_pct": 12.9,
+      "warm_pct": 21.5,
+      "neutral_pct": 29.8
+    },
+    "ui_rect_coverage_pct": 36.9
+  }
+}

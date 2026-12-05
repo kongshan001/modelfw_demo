@@ -2,6 +2,31 @@
 
 ## 进行中
 
+## T-20261205-005 · 养成版视觉/UI 终审 + 整改 brief（T-20261205-003 follow-up）
+- 线程: T-20261205-002/003（河谷养成）
+- 父任务: T-20261205-003（done）；依据: T-20261205-004 场景终审（若已出）
+- 类型: game-demo（游戏视觉 / UI 终审）
+- 目标: 用户反馈「效果真不好」；对 `godot-valley-life` 的截图/视频做终审：相机/构图、场景明度/资产、UI 工艺/信息层级、角色/营地可读性、反馈/VFX；对比用户喜欢的河谷图/参考视频；给 P0–P2 整改 brief；明确是否换相机（电影感 3/4）与 UI 重做
+- 交付: `godot-valley-life/docs/art-review/养成版视觉终审与整改brief.md` + 并排/差分图；不实现
+- 约束: 参考帧本地不入库；不复制资产；给可测参数；允许推翻当前相机/UI/场景做法
+- 指派: game-art-director worker（dispatcher）
+- 状态: queued（depends_on T-20261205-004）
+
+## T-20261205-004 · 河谷场景表现终审 + 整改 brief（T-20261205-001 follow-up）
+- 线程: T-20261205-001（Godot 十层光照场景）/ T-20261204-004（Three.js 原版）
+- 父任务: T-20261205-001（done）
+- 类型: game-demo（场景美术终审）
+- 目标: 用户反馈「效果真不好」；对 Godot/Three.js 河谷场景做独立终审 vs 参考视频，诊断平/灰/空/廉价的原因（构图/剪影/材质/植被/水面/天空/光照/后处理/密度），给 P0–P2 可测整改 brief；明确以 Godot 版为整改目标
+- 交付: `godot-lighting-layers/docs/art-review/场景终审与整改brief.md` + 并排/差分图；不实现
+- 约束: 参考帧本地不入库；不复制参考资产；按图像/参考给参数；允许推翻现有场景做法
+- 指派: game-art-director worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261205-004/result.md
+- 交付物: `godot-lighting-layers/docs/art-review/场景终审与整改brief.md`（4.53/10，REJECT 外放）、`measure_scene.py`、`metrics.json`、`img/` 6 张证据图；飞书 3 张对比图（含参考帧，仅内部评审，不入库）
+- 验证: Godot 07_clean_stones L* p5/p50/p95 **0.0/38.1/89.0**，L*<10 **22.4%**，S 中位 **0.513**、S>0.55 **45.4%**；参考 01:14 **10.4/43.6/79.9**、3.1%、0.244/10.8%；太阳层水面 ΔL* **+0.24**、右岸沙地 +21.2；角色外套 vs 沙地 ΔL* **−8.4**；桥面 L* **86.9** vs 参考 16.1；UI 覆盖 **36.9%**、角色 100% 在左面板下；远/近边缘能量比 **2.67** vs 参考 1.0；逐层仍 10/10、性能/ smoke 未改
+- 结论: 独立美术终审完成；不是层不够，是值域/彩度、太阳影、构图/UI、瀑布背景墙把十层信号淹没。给 **P0×3 / P1×3 / P2×2** 五段式 brief（问题→参考参数/时间码→根因→改法→可测验收），MVP 3.5–5 人日预计 6.3–6.6，P1 后 7.5–7.8；明确 Godot 为整改目标、Three.js 仅对照。新增根因：水 shader 无太阳漫反射、瀑布固定亮色、影贴片近黑、UI 盖主角、桥面过亮、近实远虚反向。未改代码/资产；参考帧只在本地
+- 已知限制: 无 5 人盲测；参考精确参数不可得；P1 后性能未测；下游 `godot-valley-life` 需回归
+
 ## T-20261205-002 · 养成玩法设计：河谷旅人营地（场景图 + 原创养成）
 - 来源: 飞书消息（2026-12-05，用户贴同款低模河谷场景图，要求复刻场景表现 + 养成玩法；`base.apk` 因飞书大小限制未收到，原养成循环未拿到）
 - 类型: game-demo（养成玩法设计 / 垂直切片 brief）
@@ -38,6 +63,7 @@
 - 验证: headless 600 / autoplay 900 → 0 SCRIPT/SHADER ERROR；smoke **189 checks / 0 failures**（`LIGHTING_LAYERS_SMOKE_OK`）；24 张截图；逐层 **10/10** 可测（最小 rim 1.60/1.90%）；全开 vs 全关 **43.25 mean / 89.89% changed>4**；motion on 3.62/8.97% vs off 0/0；真实 GPU **高 112.8 FPS / P95 14.31ms**，中 114.7/15.57，低 107.3/16.30；122 dc / 40,270 tris；MP4 10 s/5.3 MB、GIF 10 s/6.1 MB
 - 结论: 完成。GL 直射光/SSAO 本机不可用，已用 unshaded 自算光照 + 贴合地形投影影条带 + 顶点/接触 AO + Environment glow/ACES/屏幕纹理后处理；规范 DirectionalLight3D/OmniLight3D 参数保留并记录。复用 GT-R16/GT-T01 与 godot-marble-race/godot-fairway-nine 的 GL/验收模式；新做原创河谷/小旅人/吊灯、十层控制器、中文 UI、24 张截图/差异/perf/媒体工具与 **GT-R17**；`asset_ids=[]`
 - 已知限制: 影子是投影条带（无真实遮挡）；AO 非 SSAO；低质量档 FPS 受共享机采样噪声影响；未做独立美术复评；截图 FPS 不是性能结论
+- 后续: T-20261205-004 场景美术终审（4.53/10，REJECT 外放；P0×3/P1×3/P2×2；Godot 为整改目标）
 
 ## T-20261204-006 · 复刻「静态像素图自然动起来｜PixelBreath」（B 站 BV1Z51CzDEo1）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/3W30cKe → https://www.bilibili.com/video/BV1Z51CzDEo1，79.2s，UP FGtiancai；开源 PixelBreath，Apache-2.0，github.com/FGTCA/PixelBreath）
