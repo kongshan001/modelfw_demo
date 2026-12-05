@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1712"/>
+      <stop offset="1" stop-color="#12100d"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f93a1"/>
+      <stop offset="0.55" stop-color="#2f7f8f"/>
+      <stop offset="1" stop-color="#276a79"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffcf7d" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#ffb45e" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffb45e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="mapClip"><rect x="40" y="108" width="828" height="568" rx="12"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="28" y="46" font-size="28" font-weight="700" fill="#f3ead8">河谷旅人营地 · 场景交互点示意</text>
+  <text x="28" y="74" font-size="15" fill="#b9a98c">T-20261205-002 · 原创养成设计 · 场景复用 godot-lighting-layers（T-20261205-001）· 示意图，非最终坐标</text>
+
+  <rect x="24" y="92" width="860" height="600" rx="16" fill="#1a1611" stroke="#3a3125"/>
+  <rect x="900" y="92" width="356" height="600" rx="16" fill="#1a1611" stroke="#3a3125"/>
+
+  <g clip-path="url(#mapClip)">
+    <!-- ground -->
+    <rect x="40" y="108" width="828" height="568" fill="#b99a63"/>
+    <!-- grass patches -->
+    <polygon points="40,108 300,108 250,330 40,360" fill="#5d6b3f"/>
+    <polygon points="40,400 190,380 180,676 40,676" fill="#5d6b3f"/>
+    <polygon points="640,108 868,108 868,250 700,230" fill="#5d6b3f"/>
+    <polygon points="720,330 868,300 868,676 760,676" fill="#5d6b3f"/>
+    <polygon points="250,108 380,108 330,200 220,200" fill="#6a7546"/>
+    <!-- river -->
+    <path d="M470,108 L590,108 L640,300 L610,470 L560,676 L410,676 L440,470 L430,300 Z" fill="url(#water)"/>
+    <path d="M500,108 L560,108 L590,300 L570,470 L530,676 L490,676 L500,470 L500,300 Z" fill="#5db3c0" opacity="0.35"/>
+    <!-- shallow bands -->
+    <path d="M470,108 L590,108 L600,180 L460,180 Z" fill="#8fd0d4" opacity="0.25"/>
+    <path d="M440,560 L470,676 L410,676 Z" fill="#8fd0d4" opacity="0.22"/>
+    <!-- waterfall -->
+    <rect x="470" y="108" width="120" height="92" fill="#2b3236"/>
+    <g stroke="#e8f6f7" stroke-width="5" opacity="0.85">
+      <path d="M492,112 L492,198"/><path d="M512,112 L512,198"/><path d="M532,112 L532,198"/>
+      <path d="M552,112 L552,198"/><path d="M572,112 L572,198"/>
+    </g>
+    <g fill="#7d858a">
+      <polygon points="452,112 486,96 520,112 500,132 466,132"/>
+      <polygon points="540,96 578,90 606,110 584,128 550,122"/>
+    </g>
+    <!-- bridge -->
+    <rect x="230" y="292" width="520" height="38" rx="4" fill="#7a5230"/>
+    <g stroke="#4e3320" stroke-width="3">
+      <path d="M250,292 L250,330"/><path d="M300,292 L300,330"/><path d="M350,292 L350,330"/>
+      <path d="M400,292 L400,330"/><path d="M450,292 L450,330"/><path d="M500,292 L500,330"/>
+      <path d="M550,292 L550,330"/><path d="M600,292 L600,330"/><path d="M650,292 L650,330"/>
+      <path d="M700,292 L700,330"/>
+    </g>
+    <rect x="240" y="286" width="12" height="52" fill="#5c3d24"/>
+    <rect x="728" y="286" width="12" height="52" fill="#5c3d24"/>
+    <path d="M246,286 Q485,238 734,286" fill="none" stroke="#d9c39a" stroke-width="3" opacity="0.8"/>
+    <path d="M246,296 Q485,252 734,296" fill="none" stroke="#d9c39a" stroke-width="2" opacity="0.55"/>
+    <!-- stepping stones -->
+    <g fill="#d8cfae" stroke="#9c9272" stroke-width="3">
+      <polygon points="380,560 412,544 446,560 446,590 412,606 380,590"/>
+      <polygon points="452,572 484,556 518,572 518,602 484,618 452,602"/>
+      <polygon points="524,584 556,568 590,584 590,614 556,630 524,614"/>
+    </g>
+    <g fill="#c9bf9d" stroke="#9c9272" stroke-width="3">
+      <polygon points="380,620 412,604 446,620 446,650 412,666 380,650"/>
+      <polygon points="452,632 484,616 518,632 518,662 484,678 452,662"/>
+      <polygon points="524,644 556,628 590,644 590,674 556,690 524,674"/>
+    </g>
+    <!-- trees -->
+    <g>
+      <rect x="146" y="178" width="10" height="46" fill="#4b3320"/>
+      <polygon points="151,112 106,196 196,196" fill="#b64a2e"/>
+      <polygon points="151,140 114,206 188,206" fill="#d06a35"/>
+      <rect x="258" y="150" width="9" height="40" fill="#4b3320"/>
+      <polygon points="262,104 224,176 300,176" fill="#c98a35"/>
+      <rect x="796" y="150" width="10" height="44" fill="#4b3320"/>
+      <polygon points="801,104 756,190 846,190" fill="#c1502e"/>
+      <polygon points="801,132 766,202 836,202" fill="#d97a37"/>
+      <rect x="812" y="300" width="9" height="38" fill="#4b3320"/>
+      <polygon points="816,262 780,334 852,334" fill="#a8462a"/>
+      <rect x="690" y="392" width="8" height="34" fill="#4b3320"/>
+      <polygon points="694,358 662,422 726,422" fill="#d08a34"/>
+    </g>
+    <!-- rocks -->
+    <g fill="#3f4a56" stroke="#2b343d" stroke-width="2">
+      <polygon points="222,368 260,350 292,372 284,402 236,404"/>
+      <polygon points="744,456 782,438 814,460 806,492 758,492"/>
+      <polygon points="672,492 700,480 724,496 716,520 680,520"/>
+      <polygon points="300,438 324,428 342,444 334,462 306,462"/>
+    </g>
+    <!-- camp -->
+    <g>
+      <polygon points="100,520 150,458 200,520" fill="#8d5b3a" stroke="#5f3b24" stroke-width="3"/>
+      <polygon points="118,520 150,478 182,520" fill="#b98657"/>
+      <rect x="146" y="520" width="8" height="10" fill="#3d2a1a"/>
+      <circle cx="222" cy="522" r="16" fill="#f2a94e"/>
+      <circle cx="222" cy="522" r="8" fill="#ffd98a"/>
+      <path d="M206,542 L238,542" stroke="#5c3d24" stroke-width="6"/>
+      <rect x="236" y="512" width="34" height="16" rx="4" fill="#7a5230"/>
+    </g>
+    <!-- lantern post -->
+    <rect x="738" y="250" width="8" height="54" fill="#3b2a1c"/>
+    <rect x="720" y="244" width="44" height="8" rx="2" fill="#3b2a1c"/>
+    <circle cx="742" cy="292" r="62" fill="url(#glow)"/>
+    <rect x="730" y="276" width="24" height="32" rx="4" fill="#ffcf7d" stroke="#7a5230" stroke-width="3"/>
+    <rect x="736" y="282" width="12" height="20" rx="2" fill="#fff1c9"/>
+  </g>
+
+  <!-- hotspot markers -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <g><circle cx="330" cy="430" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="330" y="435" fill="#f2b45c">1</text></g>
+    <g><circle cx="480" cy="311" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="480" y="316" fill="#f2b45c">2</text></g>
+    <g><circle cx="525" cy="152" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="525" y="157" fill="#f2b45c">3</text></g>
+    <g><circle cx="742" cy="266" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="742" y="271" fill="#f2b45c">4</text></g>
+    <g><circle cx="820" cy="250" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="820" y="255" fill="#f2b45c">5</text></g>
+    <g><circle cx="500" cy="592" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="500" y="597" fill="#f2b45c">6</text></g>
+    <g><circle cx="130" cy="500" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="130" y="505" fill="#f2b45c">7</text></g>
+    <g><circle cx="240" cy="390" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="240" y="395" fill="#f2b45c">8</text></g>
+    <g><circle cx="90" cy="380" r="15" fill="#14120f" stroke="#f2b45c" stroke-width="2"/><text x="90" y="385" fill="#f2b45c">9</text></g>
+  </g>
+
+  <!-- lantern spots -->
+  <g>
+    <circle cx="742" cy="300" r="40" fill="none" stroke="#ffce7a" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="700" cy="545" r="40" fill="none" stroke="#ffce7a" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="150" cy="500" r="40" fill="none" stroke="#ffce7a" stroke-width="2" stroke-dasharray="6 6"/>
+    <g font-size="16" font-weight="700" text-anchor="middle">
+      <circle cx="790" cy="300" r="13" fill="#f2b45c"/><text x="790" y="305" fill="#14120f">A</text>
+      <circle cx="748" cy="545" r="13" fill="#f2b45c"/><text x="748" y="550" fill="#14120f">B</text>
+      <circle cx="198" cy="500" r="13" fill="#f2b45c"/><text x="198" y="505" fill="#14120f">C</text>
+    </g>
+  </g>
+
+  <!-- right legend -->
+  <text x="924" y="128" font-size="20" font-weight="700" fill="#f3ead8">交互点</text>
+  <g font-size="16" fill="#e7dcc6">
+    <g><circle cx="940" cy="156" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="161" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">1</text><text x="962" y="162">河湾浅滩 · 捕鱼 / 采水芹</text></g>
+    <g><circle cx="940" cy="186" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">2</text><text x="962" y="192">木桥 · 客人来路 / 过河</text></g>
+    <g><circle cx="940" cy="216" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="221" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">3</text><text x="962" y="222">瀑布 · 远景 / P1 水力</text></g>
+    <g><circle cx="940" cy="246" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="251" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">4</text><text x="962" y="252">吊灯 · 挂灯 / 照明</text></g>
+    <g><circle cx="940" cy="276" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="281" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">5</text><text x="962" y="282">秋树 · 柿子 / 木柴</text></g>
+    <g><circle cx="940" cy="306" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="311" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">6</text><text x="962" y="312">踏脚石 · 捷径 / 限带 3 件</text></g>
+    <g><circle cx="940" cy="336" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="341" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">7</text><text x="962" y="342">营地 · 灶台 / 篮子 / 升级</text></g>
+    <g><circle cx="940" cy="366" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="371" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">8</text><text x="962" y="372">岩石 · 香菇 / 石滩</text></g>
+    <g><circle cx="940" cy="396" r="11" fill="#2a241b" stroke="#f2b45c" stroke-width="2"/><text x="940" y="401" font-size="13" font-weight="700" text-anchor="middle" fill="#f2b45c">9</text><text x="962" y="402">草地 · 野菜 / 花</text></g>
+  </g>
+
+  <text x="924" y="440" font-size="20" font-weight="700" fill="#f3ead8">挂灯位（每晚三选一）</text>
+  <g font-size="15" fill="#e7dcc6">
+    <g><circle cx="940" cy="466" r="11" fill="#f2b45c"/><text x="940" y="471" font-size="13" font-weight="700" text-anchor="middle" fill="#14120f">A</text><text x="962" y="472">桥头 · 商旅优先，小费 +1</text></g>
+    <g><circle cx="940" cy="494" r="11" fill="#f2b45c"/><text x="940" y="499" font-size="13" font-weight="700" text-anchor="middle" fill="#14120f">B</text><text x="962" y="500">渡口 · 渔夫优先，鱼菜 +2</text></g>
+    <g><circle cx="940" cy="522" r="11" fill="#f2b45c"/><text x="940" y="527" font-size="13" font-weight="700" text-anchor="middle" fill="#14120f">C</text><text x="962" y="528">营地 · 任意客人，小费 +1</text></g>
+  </g>
+
+  <text x="924" y="566" font-size="20" font-weight="700" fill="#f3ead8">图例</text>
+  <g font-size="15" fill="#b9a98c">
+    <circle cx="936" cy="590" r="8" fill="#d8cfae" stroke="#9c9272" stroke-width="2"/><text x="954" y="595">采集节点（每天 3 次）</text>
+    <rect x="928" y="610" width="16" height="16" rx="3" fill="#8d5b3a" stroke="#5f3b24" stroke-width="2"/><text x="954" y="623">设施 / 营地</text>
+    <circle cx="936" cy="646" r="9" fill="none" stroke="#ffce7a" stroke-width="2" stroke-dasharray="4 4"/><text x="954" y="651">灯位 / 夜晚焦点</text>
+  </g>
+  <text x="924" y="678" font-size="13" fill="#8f8168">示意图，非最终布局；实现时按 T-20261205-001 世界坐标对位。</text>
+</svg>

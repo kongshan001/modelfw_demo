@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1712"/>
+      <stop offset="1" stop-color="#12100d"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f2b45c"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <text x="28" y="46" font-size="28" font-weight="700" fill="#f3ead8">灯下渡口 · 一天 3–5 分钟的核心循环</text>
+  <text x="28" y="74" font-size="15" fill="#b9a98c">T-20261205-002 · 原创养成设计 · 数值为【提案】，待 T-20261205-003 balance_sim 实测 · 未自我批准</text>
+
+  <!-- phase cards -->
+  <g>
+    <rect x="24" y="96" width="288" height="176" rx="14" fill="#241e17" stroke="#4a3d2c"/>
+    <text x="44" y="130" font-size="20" font-weight="700" fill="#f2b45c">晨 · 采</text>
+    <text x="292" y="130" font-size="14" fill="#b9a98c" text-anchor="end">60–90 s</text>
+    <text x="44" y="160" font-size="15" fill="#e7dcc6">三条路线选 1.5 条</text>
+    <text x="44" y="186" font-size="15" fill="#e7dcc6">篮子只有 6 格</text>
+    <text x="44" y="212" font-size="15" fill="#e7dcc6">踏脚石快，但限带 3 件</text>
+    <text x="44" y="248" font-size="14" fill="#d98a6a">放弃：另一条路线的食材</text>
+
+    <rect x="336" y="96" width="288" height="176" rx="14" fill="#241e17" stroke="#4a3d2c"/>
+    <text x="356" y="130" font-size="20" font-weight="700" fill="#f2b45c">午 · 炊</text>
+    <text x="604" y="130" font-size="14" fill="#b9a98c" text-anchor="end">30–60 s</text>
+    <text x="356" y="160" font-size="15" fill="#e7dcc6">2 食材 → 1 道菜</text>
+    <text x="356" y="186" font-size="15" fill="#e7dcc6">3–6 道食谱</text>
+    <text x="356" y="212" font-size="15" fill="#e7dcc6">灶台升级缩短烹饪</text>
+    <text x="356" y="248" font-size="14" fill="#d98a6a">放弃：备菜/升级的时间</text>
+
+    <rect x="648" y="96" width="288" height="176" rx="14" fill="#2d2317" stroke="#f2b45c"/>
+    <text x="668" y="130" font-size="20" font-weight="700" fill="#ffce7a">暮 · 灯</text>
+    <text x="916" y="130" font-size="14" fill="#ffce7a" text-anchor="end">60–90 s · 核心</text>
+    <text x="668" y="160" font-size="15" fill="#f3ead8">桥头 / 渡口 / 营地 / 不挂</text>
+    <text x="668" y="186" font-size="15" fill="#f3ead8">灯位决定今晚来谁</text>
+    <text x="668" y="212" font-size="15" fill="#f3ead8">客人耐心 30–45 s</text>
+    <text x="668" y="248" font-size="14" fill="#d98a6a">放弃：其他灯位的客人 + 1 份灯油</text>
+
+    <rect x="960" y="96" width="296" height="176" rx="14" fill="#241e17" stroke="#4a3d2c"/>
+    <text x="980" y="130" font-size="20" font-weight="700" fill="#f2b45c">夜 · 升</text>
+    <text x="1236" y="130" font-size="14" fill="#b9a98c" text-anchor="end">20–40 s</text>
+    <text x="980" y="160" font-size="15" fill="#e7dcc6">铜钱 + 木柴 → 设施</text>
+    <text x="980" y="186" font-size="15" fill="#e7dcc6">每天最多 1 个 L2</text>
+    <text x="980" y="212" font-size="15" fill="#e7dcc6">7 天追一条流派</text>
+    <text x="980" y="248" font-size="14" fill="#d98a6a">放弃：另一条升级线</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#f2b45c" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M314,184 L330,184"/>
+    <path d="M626,184 L642,184"/>
+    <path d="M938,184 L954,184"/>
+  </g>
+
+  <!-- core verb pill -->
+  <rect x="492" y="292" width="296" height="40" rx="20" fill="#f2b45c"/>
+  <text x="640" y="318" font-size="18" font-weight="700" fill="#14120f" text-anchor="middle">核心动词：招待 · 一晚只亮一盏灯</text>
+
+  <!-- chart panel -->
+  <rect x="24" y="348" width="752" height="340" rx="14" fill="#1a1611" stroke="#3a3125"/>
+  <text x="44" y="382" font-size="20" font-weight="700" fill="#f3ead8">7 天节奏（基线路径 · 提案）</text>
+  <text x="44" y="404" font-size="13" fill="#8f8168">柱=当日收入（铜钱）；点=累计口碑；门槛：河灯会 ≥30 口碑且 3 位全满意</text>
+
+  <!-- axes -->
+  <g stroke="#4a3d2c" stroke-width="1.5">
+    <path d="M70,610 L740,610"/>
+    <path d="M70,610 L70,440"/>
+  </g>
+  <g font-size="12" fill="#8f8168">
+    <text x="58" y="614" text-anchor="end">0</text>
+    <text x="58" y="534" text-anchor="end">20</text>
+    <text x="58" y="454" text-anchor="end">40</text>
+    <text x="44" y="430" font-size="12" fill="#b9a98c">收入</text>
+  </g>
+
+  <!-- bars: values 19,23,21,23,34,37,44; 4px per coin, baseline 610 -->
+  <g fill="#c98a35">
+    <rect x="88" y="534" width="44" height="76" rx="4"/>
+    <rect x="178" y="518" width="44" height="92" rx="4"/>
+    <rect x="268" y="526" width="44" height="84" rx="4"/>
+    <rect x="358" y="518" width="44" height="92" rx="4"/>
+    <rect x="448" y="474" width="44" height="136" rx="4"/>
+    <rect x="538" y="462" width="44" height="148" rx="4"/>
+    <rect x="628" y="434" width="44" height="176" rx="4" fill="#f2b45c"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#f3ead8" text-anchor="middle">
+    <text x="110" y="528">19</text>
+    <text x="200" y="512">23</text>
+    <text x="290" y="520">21</text>
+    <text x="380" y="512">23</text>
+    <text x="470" y="468">34</text>
+    <text x="560" y="456">37</text>
+    <text x="650" y="428">44</text>
+  </g>
+  <g font-size="13" fill="#b9a98c" text-anchor="middle">
+    <text x="110" y="632">D1</text>
+    <text x="200" y="632">D2</text>
+    <text x="290" y="632">D3</text>
+    <text x="380" y="632">D4</text>
+    <text x="470" y="632">D5</text>
+    <text x="560" y="632">D6</text>
+    <text x="650" y="632">D7</text>
+  </g>
+
+  <!-- reputation line: 4,8,13,17,24,31,38 -> y=610-rep*4.6 -->
+  <polyline points="110,592 200,573 290,550 380,532 470,500 560,467 650,435" fill="none" stroke="#5db3c0" stroke-width="2.5"/>
+  <g fill="#5db3c0">
+    <circle cx="110" cy="592" r="4"/><circle cx="200" cy="573" r="4"/><circle cx="290" cy="550" r="4"/>
+    <circle cx="380" cy="532" r="4"/><circle cx="470" cy="500" r="4"/><circle cx="560" cy="467" r="4"/>
+    <circle cx="650" cy="435" r="5"/>
+  </g>
+  <g font-size="11" fill="#7fc9d4" text-anchor="middle">
+    <text x="110" y="584">4</text><text x="200" y="565">8</text><text x="290" y="542">13</text>
+    <text x="380" y="524">17</text><text x="470" y="492">24</text><text x="560" y="459">31</text><text x="650" y="427">38</text>
+  </g>
+
+  <!-- milestones -->
+  <g font-size="12" fill="#d98a6a">
+    <text x="200" y="654" text-anchor="middle">渡口 L2</text>
+    <text x="380" y="654" text-anchor="middle">客房 L2</text>
+    <text x="470" y="654" text-anchor="middle">灶台 L2</text>
+    <text x="650" y="654" text-anchor="middle">河灯会</text>
+    <text x="650" y="670" text-anchor="middle" fill="#f2b45c">口碑 ≥30</text>
+  </g>
+  <g stroke="#4a3d2c" stroke-width="1" stroke-dasharray="3 4">
+    <path d="M70,472 L740,472"/>
+  </g>
+  <text x="736" y="468" font-size="11" fill="#8f8168" text-anchor="end">口碑 30 门槛线（约）</text>
+
+  <!-- right panel -->
+  <rect x="800" y="348" width="456" height="340" rx="14" fill="#1a1611" stroke="#3a3125"/>
+  <text x="822" y="382" font-size="20" font-weight="700" fill="#f3ead8">三条可行流派（待平衡验证）</text>
+  <g font-size="15">
+    <text x="822" y="416" font-weight="700" fill="#f2b45c">渡口鱼宴</text>
+    <text x="930" y="416" fill="#e7dcc6">渡口 L2 → 沈篓/阿川 → 果香烤鱼</text>
+    <text x="822" y="446" font-weight="700" fill="#f2b45c">果园甜点</text>
+    <text x="930" y="446" fill="#e7dcc6">果园 L2 → 柳担/青弦 → 蜜渍山果</text>
+    <text x="822" y="476" font-weight="700" fill="#f2b45c">桥头商旅</text>
+    <text x="930" y="476" fill="#e7dcc6">桥头灯位 → 陆丰/柳担 → 小费 +1</text>
+  </g>
+  <path d="M822,500 L1234,500" stroke="#3a3125" stroke-width="1"/>
+  <text x="822" y="530" font-size="17" font-weight="700" fill="#f3ead8">MVP 范围锁</text>
+  <g font-size="14" fill="#b9a98c">
+    <text x="822" y="558">3 道菜 · 3 类客人 · 3 个灯位（+不挂）</text>
+    <text x="822" y="584">3 条设施 × L1/L2 · 7 天 · 河灯会</text>
+    <text x="822" y="610">1 个场景 · 6 个采集节点 · 6 格篮子</text>
+    <text x="822" y="636">白天采集/烹饪/挂灯；夜晚升级</text>
+  </g>
+  <rect x="822" y="650" width="412" height="26" rx="6" fill="#2d2317"/>
+  <text x="1028" y="668" font-size="12" fill="#d98a6a" text-anchor="middle">砍：四季/天气/存档/音频/6 类客人/5 条设施线</text>
+</svg>

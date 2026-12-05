@@ -2,6 +2,26 @@
 
 ## 进行中
 
+## T-20261205-002 · 养成玩法设计：河谷旅人营地（场景图 + 原创养成）
+- 来源: 飞书消息（2026-12-05，用户贴同款低模河谷场景图，要求复刻场景表现 + 养成玩法；`base.apk` 因飞书大小限制未收到，原养成循环未拿到）
+- 类型: game-demo（养成玩法设计 / 垂直切片 brief）
+- 目标: 基于已复刻的低模河谷场景，设计一个原创养成循环：采集/钓鱼/烹饪/招待/升级/解锁，3–5 分钟单局、7 天/季节节奏、资源产出/消耗、成长曲线、阶段目标、场景/交互/UI；给 2–3 个方案评分并选 1 个；明确「原 APK 养成循环未收到，本设计为原创，后续可对齐」
+- 交付: `godot-valley-life/docs/养成玩法brief.md`（结论先行/循环图/数值表/MVP/验收）+ 截图；不写代码
+- 约束: 原创，不复制原游戏美术/品牌/UI；场景复用 Godot 十层光照版；30fps 目标；成本从简
+- 指派: game-designer worker（dispatcher）
+- 状态: done
+
+## T-20261205-003 · 河谷养成 vertical slice（T-20261205-002 依赖）
+- 线程: T-20261205-002（河谷养成）
+- 父任务: T-20261205-002；依据: 其 brief + `godot-lighting-layers` 场景（T-20261205-001 done）
+- 类型: game-demo（Godot 3D 养成实现）
+- 目标: 在 Godot 十层光照场景基础上做可玩养成 vertical slice：玩家移动/交互、采集/钓鱼/烹饪/招待/升级/解锁，资源/成长/日循环，3–5 分钟一局；复用场景/光照/资产；原创
+- 交付: `godot-valley-life/` 可玩 demo；截图/GIF/MP4；README/TECH/迭代/CREDITS；smoke + 30fps+
+- 验收: brief MVP 全绿；核心循环可完成；数值/节奏按 brief；0 ERROR；30fps+
+- 约束: 原创；不复制 APK/参考素材/品牌；Godot 4.6 GL Compatibility；1280×720
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued（depends_on T-20261205-002）
+
 ## T-20261205-001 · 十层光照 Godot 版（T-20261204-004 follow-up）
 - 线程: T-20261204-004（十层光照 Three.js 版）
 - 父任务: T-20261204-004（done）；依据: 同参考 B 站 BV1wKkCz7EGF 与 Three.js 版参数
