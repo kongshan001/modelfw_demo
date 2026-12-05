@@ -1,0 +1,60 @@
+{
+  "layers": {
+    "sun": {
+      "mean": 10.73,
+      "changed_pct": 31.1
+    },
+    "sky": {
+      "mean": 7.19,
+      "changed_pct": 56.83
+    },
+    "warmcool": {
+      "mean": 3.62,
+      "changed_pct": 34.05
+    },
+    "ao": {
+      "mean": 2.2,
+      "changed_pct": 12.04
+    },
+    "tonemap": {
+      "mean": 11.5,
+      "changed_pct": 63.46
+    },
+    "fog": {
+      "mean": 4.49,
+      "changed_pct": 15.02
+    },
+    "rim": {
+      "mean": 1.6,
+      "changed_pct": 1.9
+    },
+    "bloom": {
+      "mean": 3.35,
+      "changed_pct": 27.29
+    },
+    "motion": {
+      "mean": 3.59,
+      "changed_pct": 12.49
+    },
+    "grade": {
+      "mean": 6.61,
+      "changed_pct": 52.19
+    }
+  },
+  "checks": {
+    "all_on_vs_off": {
+      "mean": 43.25,
+      "changed_pct": 89.89
+    },
+    "motion_on": {
+      "mean": 3.62,
+      "changed_pct": 8.97
+    },
+    "motion_off": {
+      "mean": 0.0,
+      "changed_pct": 0.0
+    }
+  },
+  "failures": [],
+  "pass": true
+}

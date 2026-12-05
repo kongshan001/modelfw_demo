@@ -2,6 +2,20 @@
 
 ## 进行中
 
+## T-20261205-001 · 十层光照 Godot 版（T-20261204-004 follow-up）
+- 线程: T-20261204-004（十层光照 Three.js 版）
+- 父任务: T-20261204-004（done）；依据: 同参考 B 站 BV1wKkCz7EGF 与 Three.js 版参数
+- 类型: game-demo（Godot 3D 光照 / 后处理移植）
+- 目标: 把 Three.js 十层光照 demo 移植到 Godot 4.6 GL Compatibility：原创低模河谷/小人/踏脚石/桥/提灯，十层 toggle（太阳影、天光、冷暖、AO、tonemap、雾、rim、glow、动画、调色+暗角）、三机位、参数/质量档、逐层对照
+- 交付: `godot-lighting-layers/`；`docs/参考拆解.md`（Three.js→Godot 映射 + GL 限制/fallback）；README/TECH/迭代/CREDITS；逐层/全关/全开截图 + 10s GIF/MP4；smoke + 真实 GPU 30fps+
+- 约束: 原创资产；不复制参考/Three.js 版素材；Godot 4.6 GL Compatibility；1280×720；glow/AO/fog 在 GL 的不可用项必须写 fallback
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261205-001/result.md
+- 验证: headless 600 / autoplay 900 → 0 SCRIPT/SHADER ERROR；smoke **189 checks / 0 failures**（`LIGHTING_LAYERS_SMOKE_OK`）；24 张截图；逐层 **10/10** 可测（最小 rim 1.60/1.90%）；全开 vs 全关 **43.25 mean / 89.89% changed>4**；motion on 3.62/8.97% vs off 0/0；真实 GPU **高 112.8 FPS / P95 14.31ms**，中 114.7/15.57，低 107.3/16.30；122 dc / 40,270 tris；MP4 10 s/5.3 MB、GIF 10 s/6.1 MB
+- 结论: 完成。GL 直射光/SSAO 本机不可用，已用 unshaded 自算光照 + 贴合地形投影影条带 + 顶点/接触 AO + Environment glow/ACES/屏幕纹理后处理；规范 DirectionalLight3D/OmniLight3D 参数保留并记录。复用 GT-R16/GT-T01 与 godot-marble-race/godot-fairway-nine 的 GL/验收模式；新做原创河谷/小旅人/吊灯、十层控制器、中文 UI、24 张截图/差异/perf/媒体工具与 **GT-R17**；`asset_ids=[]`
+- 已知限制: 影子是投影条带（无真实遮挡）；AO 非 SSAO；低质量档 FPS 受共享机采样噪声影响；未做独立美术复评；截图 FPS 不是性能结论
+
 ## T-20261204-006 · 复刻「静态像素图自然动起来｜PixelBreath」（B 站 BV1Z51CzDEo1）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/3W30cKe → https://www.bilibili.com/video/BV1Z51CzDEo1，79.2s，UP FGtiancai；开源 PixelBreath，Apache-2.0，github.com/FGTCA/PixelBreath）
 - 类型: game-demo（Web 交互 / 像素动画物理）
@@ -21,7 +35,7 @@
 - 约束: 原创名称/资产/球场/UI；不复制 Nintendo Switch Sports 的角色/球场/UI/品牌/音频；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+
 - 复用: `godot-marble-race`（RigidBody3D/相机/物理）、`game-assets` KayKit（CC0 球手）或程序化；result 记录复用/新做
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
+- 状态: failed
 
 ## T-20261204-004 · 复刻「AI做游戏 3D画面怎么做出高级感」十层光照（B 站 BV1wKkCz7EGF）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/7SEemxO → https://www.bilibili.com/video/BV1wKkCz7EGF，90s，UP 做游戏的花生；简介：00:00–01:20 十层光照/画面提升）
@@ -34,6 +48,7 @@
 - 验证: Playwright headful / Intel HD 6000 / 1280×720 **ALL PASS**；高质量 **60.0 FPS / P95 18.5ms**（perf loadavg 7.25/13.90/15.68）；低质量 59.7/18.7（7 pass）；52 dc / 34,070 tris / 9 pass；console/pageerror/外部请求 0；逐层 10/10 可测；motion on 19.90% vs off 0.00%；全开 vs 全关 mean 25.09 / changed 87.44%
 - 结论: 完成。复用 GT-S03/GT-R14/GT-T01（r180 本地 vendor、真实 GPU 验收、媒体/交付流程）与 threejs 项目 Playwright 模式；新做原创低模河谷/小旅人/十层控制器/自写 HDR 后处理/中文 UI/逐层差异验收；参考帧仅 `/tmp`；无 addons/CDN/第三方运行时
 - 状态: done
+- 后续: T-20261205-001（Godot 4.6 GL Compatibility 版，done；`godot-lighting-layers/`、GT-R17）
 
 ## T-20261204-003 · 复刻「独立游戏 | 水和倒影」（B 站 BV13z1izHEAb，UP 零号su）
 - 来源: 飞书消息（2026-12-04，https://b23.tv/X9aXlTI → https://www.bilibili.com/video/BV13z1izHEAb，85s，UP 零号su；简介：一块平涂的蓝色怎么变成水；水面三层，倒影四步）

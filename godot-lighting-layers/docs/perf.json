@@ -1,0 +1,40 @@
+{
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": " 2.29 2.60 2.96 ",
+  "method": "gl_compatibility",
+  "note": "SubViewport 1280x720，不含窗口缩放；UI 与全部十层开启。",
+  "results": {
+    "high": {
+      "avg_ms": 8.87,
+      "dc": 122,
+      "fps": 112.8,
+      "max_ms": 26.92,
+      "p95_ms": 14.31,
+      "p99_ms": 23.27,
+      "tris": 40270
+    },
+    "low": {
+      "avg_ms": 9.32,
+      "dc": 121,
+      "fps": 107.3,
+      "max_ms": 30.01,
+      "p95_ms": 16.3,
+      "p99_ms": 22.63,
+      "tris": 39484
+    },
+    "medium": {
+      "avg_ms": 8.72,
+      "dc": 122,
+      "fps": 114.7,
+      "max_ms": 26.64,
+      "p95_ms": 15.57,
+      "p99_ms": 19.26,
+      "tris": 40264
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "vendor": "Intel Inc.",
+  "vsync": "off",
+  "warmup_frames": 75
+}
