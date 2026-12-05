@@ -20,7 +20,10 @@
 - 验收: brief MVP 全绿；核心循环可完成；数值/节奏按 brief；0 ERROR；30fps+
 - 约束: 原创；不复制 APK/参考素材/品牌；Godot 4.6 GL Compatibility；1280×720
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued（depends_on T-20261205-002）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261205-003/result.md
+- 验证: headless 600 → 0 SCRIPT/SHADER/ERROR；smoke **161 checks / 0 failures**（`VALLEY_LIFE_SMOKE_OK`）；balance **2/2 路线**过河灯会（`BALANCE_SIM_OK`，113/145 钱、口碑 38）；真实 GPU autoplay 完成 Day 1（6 采集→2 菜→挂灯→2 客→收入 21/口碑 4→Day 2）0 ERROR；10 张截图；MP4 10 s/1.4 MB、GIF 10 s/4.2 MB；perf 高 **101.0 FPS / P95 15.27 ms / 131 dc / 50,786 tris**，中 96.1/16.82、低 85.8/21.36（Intel HD 6000 / SubViewport 1280×720）
+- 结论: 完成。复用 T-20261205-001 河谷/十层光照（GT-R16/GT-R17）与 GT-T01 交付流程；新做 DaySim/数值/玩家/相机/交互/营地/3 灯位/6 采集点/客人换色/中文 UI/四时段/验收工具；`asset_ids=[]`。原 APK 未收到，玩法为原创，非 1:1；季节/雨雪/R6/L3/存档/音频/手柄未做；资源数字 16 px；未做独立 QA/美术复评/5 人 playtest
 
 ## T-20261205-001 · 十层光照 Godot 版（T-20261204-004 follow-up）
 - 线程: T-20261204-004（十层光照 Three.js 版）

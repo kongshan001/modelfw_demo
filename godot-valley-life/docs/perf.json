@@ -1,0 +1,41 @@
+{
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "n/a",
+  "method": "gl_compatibility",
+  "note": "SubViewport 1280x720，不含窗口缩放；截图工具的 10 FPS 是 fixed-fps 写盘读数，不是性能结论。",
+  "results": {
+    "high": {
+      "avg_ms": 9.9,
+      "dc": 131,
+      "fps": 101.0,
+      "max_ms": 30.6,
+      "p95_ms": 15.27,
+      "p99_ms": 22.55,
+      "tris": 50786
+    },
+    "low": {
+      "avg_ms": 11.65,
+      "dc": 128,
+      "fps": 85.8,
+      "max_ms": 32.59,
+      "p95_ms": 21.36,
+      "p99_ms": 31.1,
+      "tris": 49592
+    },
+    "medium": {
+      "avg_ms": 10.4,
+      "dc": 129,
+      "fps": 96.1,
+      "max_ms": 31.19,
+      "p95_ms": 16.82,
+      "p99_ms": 23.08,
+      "tris": 50466
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "state": "Day 7 dusk, camp lamp lit, 3 guests waiting, UI visible, world labels active-only",
+  "vendor": "Intel Inc.",
+  "vsync": "off",
+  "warmup_frames": 75
+}
