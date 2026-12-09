@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Grok Bot 11000 PR · 约束写进代码，token 花在验证</title>
+<meta name="description" content="拆解 Lauren Tan（poteto）在 AI Engineer Code Summit 2026 的演讲：信任金字塔、useEffect/注释禁令、70% token 验证、11000 PR 与自动合并，以及对本仓库流水线的 8 条改造建议。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0B0D'/%3E%3Cpath d='M6 24h20v2H6z' fill='%23FF7A2F'/%3E%3Cpath d='M9 9h14v2H9zM9 13h10v2H9z' fill='%237DF3B1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0B0D; --bg-2:#0E1013; --panel:#12151A; --panel-2:#0F1216;
+  --ink:#E9E6DD; --ink-soft:#A7A296; --ink-faint:#6D6A62;
+  --line:rgba(233,230,221,.13); --line-strong:rgba(233,230,221,.28);
+  --orange:#FF7A2F; --orange-dim:rgba(255,122,47,.12);
+  --green:#7DF3B1; --green-dim:rgba(125,243,177,.10);
+  --yellow:#F5C542; --yellow-dim:rgba(245,197,66,.12);
+  --red:#FF5D5D; --red-dim:rgba(255,93,93,.12);
+  --grid:rgba(233,230,221,.035);
+  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Monaco,"Cascadia Mono",monospace;
+  --maxw:1180px;
+  --shadow:0 24px 60px -36px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(880px 420px at 86% -10%,var(--orange-dim),transparent 62%),
+    radial-gradient(760px 380px at 4% 6%,var(--green-dim),transparent 60%);
+}
+.wrap{position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--green));z-index:80;transition:width .1s linear}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--orange);color:#140A02;padding:8px 14px;border-radius:4px;font-weight:700}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px clamp(16px,4vw,32px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.brand .sq{width:9px;height:9px;background:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;padding:5px 9px;border-radius:3px;border:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-color:var(--line-strong);outline:none}
+.nav a.on{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 40%,var(--line))}
+
+/* ---------- hero ---------- */
+header.hero{max-width:var(--maxw);margin:0 auto;padding:clamp(42px,6vw,82px) clamp(18px,4.5vw,32px) 26px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kicker .sep{color:var(--ink-faint)}
+h1{
+  font-family:var(--display);font-weight:700;letter-spacing:-.015em;
+  font-size:clamp(34px,6.4vw,72px);line-height:1.06;margin:.32em 0 .18em;
+}
+h1 .o{color:var(--orange)}
+h1 .g{color:var(--green)}
+.hero-sub{max-width:74ch;color:var(--ink-soft);font-size:clamp(15px,1.7vw,18px);margin:0 0 22px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-sub .tag{color:var(--orange);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.stat{background:var(--panel);padding:15px 16px 13px;position:relative}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(22px,3.2vw,34px);line-height:1.05;letter-spacing:-.02em;display:block}
+.stat .n.o{color:var(--orange)} .stat .n.g{color:var(--green)} .stat .n.y{color:var(--yellow)}
+.stat .l{font-size:12px;color:var(--ink-soft);margin-top:5px;display:block}
+.stat .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;position:absolute;top:10px;right:10px;border:1px solid var(--line-strong);color:var(--ink-faint)}
+.stat .t.claim{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 42%,var(--line))}
+.stat .t.fact{color:var(--green);border-color:color-mix(in srgb,var(--green) 38%,var(--line))}
+.hero-note{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.hero-note a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+.hero-note a:hover{color:var(--orange)}
+
+/* ---------- generic section ---------- */
+section{max-width:var(--maxw);margin:0 auto;padding:clamp(30px,5vw,58px) clamp(18px,4.5vw,32px)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--orange);padding-top:4px}
+h2{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.16;margin:0;letter-spacing:-.01em}
+.sec-desc{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+h3{font-family:var(--sans);font-size:clamp(16px,2vw,20px);margin:26px 0 10px;letter-spacing:.01em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(15.5px,1.8vw,18px);color:var(--ink-soft)}
+.lead b{color:var(--ink)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-faint)}
+.small{font-size:12.5px}
+.callout{
+  border:1px solid color-mix(in srgb,var(--orange) 34%,var(--line));
+  background:linear-gradient(180deg,var(--orange-dim),transparent 70%);
+  border-left:3px solid var(--orange);border-radius:4px;padding:14px 16px;margin:16px 0;
+  color:var(--ink);font-size:14.5px;
+}
+.callout.green{border-color:color-mix(in srgb,var(--green) 34%,var(--line));border-left-color:var(--green);background:linear-gradient(180deg,var(--green-dim),transparent 70%)}
+.callout .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+.callout.green .k{color:var(--green)}
+
+/* ---------- claims ---------- */
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);
+  background:transparent;border:1px solid var(--line-strong);border-radius:999px;
+  padding:5px 11px;cursor:pointer;transition:.18s;
+}
+.chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.p0[aria-pressed="true"]{background:var(--orange);color:#160A02;border-color:var(--orange)}
+.chip.p1[aria-pressed="true"]{background:var(--yellow);color:#161002;border-color:var(--yellow)}
+.chip.p2[aria-pressed="true"]{background:var(--green);color:#05150D;border-color:var(--green)}
+.count{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-left:auto}
+.claim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.claim{
+  background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:13px 15px 12px;
+  display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;
+}
+.claim .idx{font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-top:2px}
+.claim .body{min-width:0}
+.claim .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.claim .num{font-family:var(--mono);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.claim .num.o{color:var(--orange)} .claim .num.g{color:var(--green)} .claim .num.y{color:var(--yellow)}
+.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;padding:1px 6px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ink-faint);white-space:nowrap}
+.badge.fact{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.badge.claim{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 38%,var(--line))}
+.badge.infer{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 40%,var(--line))}
+.badge.tc{color:var(--ink-soft);border-color:var(--line)}
+.claim .txt{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.claim .txt b{color:var(--ink);font-weight:600}
+.claim .src{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:6px;display:block}
+
+/* ---------- pyramid ---------- */
+.pyramid-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:clamp(18px,4vw,44px);align-items:center}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.lvl{
+  border:1px solid var(--line-strong);background:var(--panel-2);color:var(--ink);
+  font-family:var(--sans);cursor:pointer;padding:11px 10px;border-radius:3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:border-color .18s,background .18s,transform .18s;text-align:center;
+  min-height:54px;
+}
+.lvl:hover{border-color:var(--ink-faint);transform:translateY(-1px)}
+.lvl[aria-pressed="true"]{border-color:var(--orange);background:linear-gradient(180deg,var(--orange-dim),var(--panel))}
+.lvl .name{font-weight:700;font-size:14.5px;line-height:1.25}
+.lvl .sub{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);letter-spacing:.03em;margin-top:3px}
+.lvl[aria-pressed="true"] .sub{color:var(--ink-soft)}
+.w100{width:100%} .w92{width:92%} .w78{width:78%} .w62{width:62%} .w46{width:46%}
+.cost-axis{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.08em}
+.cost-axis .bar{width:1px;height:26px;background:linear-gradient(180deg,var(--ink-faint),transparent)}
+.detail{
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 20px 18px;
+  min-height:260px;box-shadow:var(--shadow);
+}
+.detail .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.detail h3{margin:6px 0 8px;font-size:20px}
+.detail p{font-size:14px;color:var(--ink-soft)}
+.detail ul{margin:8px 0 0;padding-left:18px;color:var(--ink-soft);font-size:13.5px}
+.detail li{margin:5px 0}
+.detail li b{color:var(--ink)}
+.detail .foot{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+
+/* ---------- mechanism ---------- */
+.mech{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:0;align-items:stretch}
+.mech-col{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.mech-col h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.mech-col h3 .pill{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:2px 7px;border-radius:2px;background:var(--orange);color:#160A02;font-weight:700}
+.mech-col.outer h3 .pill{background:var(--green);color:#05150D}
+.flow{display:flex;flex-direction:column;gap:7px}
+.node{
+  border:1px solid var(--line);background:var(--panel-2);border-radius:3px;padding:9px 11px;
+  font-size:13px;display:flex;gap:10px;align-items:baseline;
+}
+.node .n{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);min-width:24px}
+.node b{color:var(--ink);font-weight:600}
+.node.hot{border-color:color-mix(in srgb,var(--orange) 40%,var(--line));background:linear-gradient(90deg,var(--orange-dim),var(--panel-2))}
+.node.ok{border-color:color-mix(in srgb,var(--green) 34%,var(--line));background:linear-gradient(90deg,var(--green-dim),var(--panel-2))}
+.arrow-row{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--ink-faint)}
+.arrow-row .a{font-size:20px;line-height:1}
+.arrow-row .lbl{font-family:var(--mono);font-size:8.5px;writing-mode:vertical-rl;letter-spacing:.14em;color:var(--ink-faint)}
+.mech-note{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:12px;line-height:1.7}
+.mech-note b{color:var(--ink-soft);font-weight:600}
+
+/* ---------- compare table ---------- */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);background:var(--panel-2);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td .dim{color:var(--ink);font-weight:600}
+td.gap{color:var(--yellow)}
+td.ev{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);word-break:break-all}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.pillrow .p{font-family:var(--mono);font-size:10px;letter-spacing:.06em;border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px;color:var(--ink-soft)}
+.pillrow .p b{color:var(--green);font-weight:700}
+
+/* ---------- actions ---------- */
+.actions-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.progress-panel{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+.progress-panel .bar{flex:1;height:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden;max-width:420px}
+.progress-panel .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));transition:width .3s}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.action{
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px;
+  position:relative;transition:border-color .18s;display:flex;flex-direction:column;
+}
+.action:hover{border-color:var(--line-strong)}
+.action.done{border-color:color-mix(in srgb,var(--green) 38%,var(--line))}
+.action .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.action h3{margin:0;font-size:16px;flex:1;min-width:150px;line-height:1.35}
+.action .why{font-size:13px;color:var(--ink-soft);margin:0 0 10px;flex:1}
+.action .why b{color:var(--ink)}
+.action .meta{font-family:var(--mono);font-size:10px;color:var(--ink-faint);line-height:1.7;border-top:1px dashed var(--line);padding-top:8px}
+.action .meta b{color:var(--ink-soft);font-weight:600}
+.tick{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);cursor:pointer;user-select:none;margin-top:10px}
+.tick input{appearance:none;width:14px;height:14px;border:1px solid var(--line-strong);border-radius:2px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.tick input:checked{background:var(--green);border-color:var(--green)}
+.tick input:checked::after{content:"✓";font-size:10px;color:#05150D;font-weight:900;line-height:1}
+.prio{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:2px;font-weight:700}
+.prio.P0{background:var(--orange);color:#160A02}
+.prio.P1{background:var(--yellow);color:#161002}
+.prio.P2{background:var(--green);color:#05150D}
+.hide{display:none !important}
+
+/* ---------- timeline ---------- */
+.timeline{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 0 2px}
+.tl{min-width:158px;padding:13px 14px;border-right:1px solid var(--line);flex:1}
+.tl:last-child{border-right:0}
+.tl .t{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.06em}
+.tl .n{font-size:13px;color:var(--ink);font-weight:600;line-height:1.4;margin:3px 0}
+.tl .d{font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+/* ---------- sources / footer ---------- */
+.src-list{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.src-list li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+.src-list li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--ink-faint);padding-top:3px}
+.src-list a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line-strong);word-break:break-all}
+.src-list a:hover{color:var(--orange)}
+.src-list .kind{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);margin-left:6px}
+footer{max-width:var(--maxw);margin:0 auto;padding:26px clamp(18px,4.5vw,32px) 46px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .stamp{border:1px solid var(--line-strong);padding:4px 9px;letter-spacing:.12em;color:var(--ink-soft)}
+footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pyramid-wrap{grid-template-columns:1fr}
+  .claim-grid{grid-template-columns:1fr}
+  .action-grid{grid-template-columns:1fr}
+  .mech{grid-template-columns:1fr;gap:10px}
+  .arrow-row{flex-direction:row;padding:2px 0}
+  .arrow-row .lbl{writing-mode:horizontal-tb}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .hero-sub{font-size:14.5px}
+  .stat{padding:12px 12px 11px}
+  .stat .n{font-size:23px}
+  .detail{min-height:0}
+  .mech-col{padding:13px}
+  .node{font-size:12px}
+  th,td{padding:9px 10px}
+  section{padding-left:16px;padding-right:16px}
+  header.hero{padding-left:16px;padding-right:16px}
+  .topbar-in{padding-left:16px;padding-right:16px}
+  footer{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto !important;transition:none !important}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.progress,.filters,.actions-head{display:none}
+  .claim,.action,.detail,.mech-col,.panel{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="sq"></span> FIELD NOTE · AGENT ENGINEERING · 001</div>
+    <nav class="nav" aria-label="章节导航">
+      <a href="#claims">数字</a>
+      <a href="#pyramid">金字塔</a>
+      <a href="#mech">机制</a>
+      <a href="#compare">对照</a>
+      <a href="#actions">建议</a>
+      <a href="#timeline">时间码</a>
+      <a href="#sources">来源</a>
+    </nav>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+<header class="hero">
+  <div class="kicker"><span class="dot"></span> AI ENGINEER CODE SUMMIT 2026 <span class="sep">/</span> 17:31 <span class="sep">/</span> DECONSTRUCTED 2026-12-09</div>
+  <h1>把约束写进<span class="o">代码</span>，<br>把 token 花在<span class="g">验证</span></h1>
+  <p class="hero-sub">
+    Lauren Tan（<span class="tag">@poteto</span>）在 SpaceXSI 的 Grok Bot 团队，一个月合入约 <b>11,000</b> 个生产 PR。
+    真正值得抄的不是「自动合并」，而是它前面的六个月：<b>每条反复出现的 review 意见 → lint / API / 目录约束</b>；
+    <b>每次改动 → 可审的运行/形式化证据</b>；人只审证据与少量代码。
+  </p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><span class="t claim">主张</span><span class="n o" data-count="10926">10,926</span><span class="l">10 月团队合入 PR（约 11k）</span></div>
+    <div class="stat" role="listitem"><span class="t claim">主张</span><span class="n y">0.5%</span><span class="l">回滚率；只计 revert，不含后续修复</span></div>
+    <div class="stat" role="listitem"><span class="t claim">主张</span><span class="n g">227</span><span class="l">10 月至少贡献 1 个 PR 的人</span></div>
+    <div class="stat" role="listitem"><span class="t claim">第三方</span><span class="n">70%</span><span class="l">Cindy：验证 token 占比（Tan：大部分）</span></div>
+  </div>
+  <div class="hero-note">
+    <span>视频 <a href="https://www.bilibili.com/video/BV1BQs86jEP9" target="_blank" rel="noopener">BV1BQs86jEP9</a></span>
+    <span>原演讲 <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">YouTube O_zcc6Xl12g</a></span>
+    <span>逐字稿 <a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine" target="_blank" rel="noopener">ai.engineer</a></span>
+    <span>单文件 · 无外部 CDN · 0 网络请求</span>
+  </div>
+</header>
+
+<section id="claims">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2>先把数字分层</h2>
+    <span class="sec-desc">FACT / CLAIM / INFERENCE</span>
+  </div>
+  <p class="lead">标题里的数字都来自<b>演讲者自述与幻灯片</b>，除公开产物外无法独立核实。更重要的是口径：<b>11,000 是 10,926 的约数</b>；<b>0.5% 只统计 revert</b>；<b>70% 是 Cindy 的数字</b>，讲者说自己也「大部分花在验证」。</p>
+  <div class="filters" role="group" aria-label="按证据类型筛选">
+    <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+    <button class="chip" data-filter="fact" aria-pressed="false">事实</button>
+    <button class="chip" data-filter="claim" aria-pressed="false">主张</button>
+    <button class="chip" data-filter="infer" aria-pressed="false">推断</button>
+    <span class="count" id="claimCount">13 条</span>
+  </div>
+  <div class="claim-grid" id="claimGrid">
+    <article class="claim" data-type="claim"><span class="idx">01</span><div class="body"><div class="top"><span class="num o">10,926</span><span class="badge claim">主张</span><span class="badge tc">13:30</span></div><p class="txt">10 月团队合入 <b>10,926</b> 个生产 PR；五个月合计 23,370（6 月仅 809）。「11k」是四舍五入，不是稳态。</p><span class="src">幻灯片柱状图 · 公司内部数据，未公开</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">02</span><div class="body"><div class="top"><span class="num y">0.5%</span><span class="badge claim">主张</span><span class="badge tc">14:22</span></div><p class="txt">回滚率「稳定在约 0.5%」。<b>只统计被 revert 的 PR</b>；在后续 PR 修掉的 bug 不计入（官方文章明确）。</p><span class="src">发布风险指标，不是缺陷率</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">03</span><div class="body"><div class="top"><span class="num g">227</span><span class="badge claim">主张</span><span class="badge tc">14:06</span></div><p class="txt">10 月约 <b>227 人</b>至少贡献 1 个 PR；讲者个人 10 月 <b>3,127</b> 个（约 3,000），3–10 月合计 10,732。</p><span class="src">幻灯片 · 0:47</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">04</span><div class="body"><div class="top"><span class="num">70%</span><span class="badge claim">第三方</span><span class="badge tc">11:51</span></div><p class="txt">Cindy Sridharan：约 <b>70% 日常 token 用于验证</b>，20–30% 用于生成。Tan：「这跟我的观察一致，我的大部分 token 也花在验证上。」</p><span class="src">推文引用（2026-11-05），未独立抓取</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">05</span><div class="body"><div class="top"><span class="num o">65,824 → 1,227</span><span class="badge claim">主张</span><span class="badge tc">8:18</span></div><p class="txt">注释数量从 7/31 的 <b>65,824</b> 降到演讲时的 <b>1,227</b>；团队决定禁掉 99% 注释。</p><span class="src">幻灯片 · 仓库内部数据</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">06</span><div class="body"><div class="top"><span class="num y">183</span><span class="badge claim">主张</span><span class="badge tc">7:27</span></div><p class="txt">Cursor 的 timer 事故：9/9 一个零延时 setTimeout → 10/3 复制进共享模块 → 10/17 <b>183 个定时器</b>；GC 抖动拖垮性能。</p><span class="src">幻灯片时间线 · Cursor 案例</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">07</span><div class="body"><div class="top"><span class="num g">7 → 167</span><span class="badge claim">主张</span><span class="badge tc">9:28</span></div><p class="txt">「每次纠正 agent」沉淀的 lint 规则数：7/1 的 <b>7</b> 条 → 11/1 的 <b>167</b> 条。</p><span class="src">幻灯片阶梯图</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">08</span><div class="body"><div class="top"><span class="num">6 个月</span><span class="badge claim">主张</span><span class="badge tc">1:42</span></div><p class="txt">讲者花了 <b>6 个月</b>才习惯这种节奏；「很多 PR 是睡着时合的」。</p><span class="src">建立信任的成本信号</span></div></article>
+    <article class="claim" data-type="claim"><span class="idx">09</span><div class="body"><div class="top"><span class="num">每天 1 个稳定版</span><span class="badge claim">主张</span><span class="badge tc">13:47</span></div><p class="txt">客户端「大约每天」切一个稳定版；发版触发全应用 fuzz（外环）。</p><span class="src">15:11–16:21</span></div></article>
+    <article class="claim" data-type="fact"><span class="idx">10</span><div class="body"><div class="top"><span class="num g">pstack 公开</span><span class="badge fact">事实</span><span class="badge tc">GitHub</span></div><p class="txt">演讲提到的方法有公开产物：<b>no-comments</b>、<b>create-verification-skill</b>、<b>create-formal-verification-skill</b>、<b>statechart</b> 等技能在仓库中实际存在。</p><span class="src">github.com/cursor/plugins/tree/main/pstack</span></div></article>
+    <article class="claim" data-type="fact"><span class="idx">11</span><div class="body"><div class="top"><span class="num g">章节一致</span><span class="badge fact">事实</span><span class="badge tc">0–911s</span></div><p class="txt">B 站与 YouTube 的章节时间码完全一致；官方 talk 页提供逐字稿与逐页幻灯片文本。</p><span class="src">三处交叉核对</span></div></article>
+    <article class="claim" data-type="fact"><span class="idx">12</span><div class="body"><div class="top"><span class="num g">热度</span><span class="badge fact">事实</span><span class="badge tc">2026-12-09</span></div><p class="txt">YouTube 约 <b>247.6 万播放 / 3.55 万赞</b>；B 站搬运约 <b>3,721 播放 / 77 赞</b>（抓取时点）。</p><span class="src">平台元数据</span></div></article>
+    <article class="claim" data-type="infer"><span class="idx">13</span><div class="body"><div class="top"><span class="num o">可复制的是机制</span><span class="badge infer">推断</span><span class="badge tc">本文</span></div><p class="txt">直接复制「自动合并」会放大 slop；可复制的是顺序：<b>约束进代码 → 清理旧例子 → 验证可审 → 再自动化</b>。</p><span class="src">基于演讲逻辑 + 本仓库现状</span></div></article>
+  </div>
+</section>
+
+<section id="pyramid">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2>信任金字塔：越靠塔尖越贵</h2>
+    <span class="sec-desc">CLICK A LAYER</span>
+  </div>
+  <div class="pyramid-wrap">
+    <div>
+      <div class="pyr" role="group" aria-label="信任金字塔分层">
+        <button class="lvl w100" data-layer="codebase" aria-pressed="true"><span class="name">codebase 代码库</span><span class="sub">好 API / 架构 / 重构</span></button>
+        <button class="lvl w92" data-layer="static" aria-pressed="false"><span class="name">static analysis 静态分析</span><span class="sub">lint / 类型 / 编译器 / 测试 / CI</span></button>
+        <button class="lvl w78" data-layer="verify" aria-pressed="false"><span class="name">verification 验证</span><span class="sub">formal + runtime</span></button>
+        <button class="lvl w62" data-layer="prose" aria-pressed="false"><span class="name">prose 文字</span><span class="sub">rules / skills / AGENTS.md</span></button>
+        <button class="lvl w46" data-layer="human" aria-pressed="false"><span class="name">human review 人审</span><span class="sub">塔尖 · 最贵</span></button>
+      </div>
+      <div class="cost-axis"><span>cost ↑</span><span class="bar"></span><span>越往下越贵</span></div>
+    </div>
+    <aside class="detail" aria-live="polite">
+      <span class="tag">LAYER 01 / 05</span>
+      <h3 id="dTitle">codebase 代码库</h3>
+      <p id="dText">代码是 agent 最大的输入，也是会被下一个 agent 模仿的「记忆」。优先把判断写进 API、目录、类型，让正确的写法成为唯一自然的写法。</p>
+      <ul id="dList">
+        <li><b>实例：</b>renderer 与 main 分顶层目录，依赖图分析器禁止互 import。</li>
+        <li><b>实例：</b>高频代码用 <span class="mono">tick.hot.ts</span> 命名，命名即约束。</li>
+        <li><b>动作：</b>每次纠正 agent，先问「能不能从 API 上消灭这个问题」。</li>
+      </ul>
+      <div class="foot" id="dFoot">时间码 2:03–4:55 · 成本最低、杠杆最大</div>
+    </aside>
+  </div>
+</section>
+
+<section id="mech">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2>机制：内环写代码，外环打地基</h2>
+    <span class="sec-desc">INNER LOOP / OUTER LOOP</span>
+  </div>
+  <div class="mech">
+    <div class="mech-col">
+      <h3><span class="pill">INNER</span> 一个 PR 的路径</h3>
+      <div class="flow">
+        <div class="node hot"><span class="n">01</span><div><b>需求 → agent 写改动</b><br><span class="muted small">先用 feature map 对齐「用户说的是哪个功能」</span></div></div>
+        <div class="node"><span class="n">02</span><div><b>约束层拦截</b><br><span class="muted small">Dune 目录/API 限制 + lint/类型/测试</span></div></div>
+        <div class="node"><span class="n">03</span><div><b>验证层出证据</b><br><span class="muted small">CLI 驱动真实应用、截图/录屏、TLA+/Lean/UI 性质测试</span></div></div>
+        <div class="node"><span class="n">04</span><div><b>人审收缩</b><br><span class="muted small">主要看验证产物；少量读代码</span></div></div>
+        <div class="node ok"><span class="n">05</span><div><b>合并 / 回滚</b><br><span class="muted small">0.5% revert 是结果，不是手段</span></div></div>
+      </div>
+      <p class="mech-note"><b>关键顺序：</b>先 lint → 再清理旧例子 → 再强化验证 → 最后自动化。内环产 slop，自动化只会放大 slop。</p>
+    </div>
+    <div class="arrow-row" aria-hidden="true"><span class="a">⇄</span><span class="lbl">FEEDBACK</span></div>
+    <div class="mech-col outer">
+      <h3><span class="pill">OUTER</span> 发版之后</h3>
+      <div class="flow">
+        <div class="node"><span class="n">A</span><div><b>切新版本</b><br><span class="muted small">约每天一个稳定版</span></div></div>
+        <div class="node"><span class="n">B</span><div><b>自动开 Cursor 项目</b><br><span class="muted small">像真实用户一样 fuzz 整个 build</span></div></div>
+        <div class="node"><span class="n">C</span><div><b>每个 bug 开修复 PR</b><br><span class="muted small">继承 Dune 约束 + 运行时工具</span></div></div>
+        <div class="node"><span class="n">D</span><div><b>自动合并</b><br><span class="muted small">因为修复路径已被地基覆盖</span></div></div>
+        <div class="node ok"><span class="n">E</span><div><b>下一版继续</b><br><span class="muted small">外环不是起点，是地基的产物</span></div></div>
+      </div>
+      <p class="mech-note"><b>不要照抄：</b>对方是单一 Electron 产品 + 数百贡献者；我们是 67 个 demo + 3 个 worker。先做「巡检 → 修复任务」，暂不自动合并。</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2>对照本仓库：结构相似，门禁未上锁</h2>
+    <span class="sec-desc">GAP ANALYSIS</span>
+  </div>
+  <p class="lead">我们并不缺「验收」——仓库里已有 <b>34 个 <span class="mono">verify.sh</span></b>、<b>72 个 smoke 脚本</b>；缺的是把它们<b>接进 dispatcher / git_publisher</b>。这正是成本最低的改造点。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>维度</th><th>Grok Bot</th><th>本仓库</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td class="dim">约束位置</td><td>代码库/API/目录/lint，可强制执行</td><td class="gap">主要是 prose：CLAUDE.md、task prompt、playbook</td><td class="ev">docs/workflows/game-replication-playbook.md §3.3 G0–G7</td></tr>
+        <tr><td class="dim">验收执行</td><td>合并前跑 CI / 验证 gates</td><td class="gap">verify.sh 存在，但 dispatcher 不跑、publisher 不查</td><td class="ev">tools/task_dispatcher.py；tools/git_publisher.py:74-121</td></tr>
+        <tr><td class="dim">合并门禁</td><td>自动合并前有约束+验证</td><td class="gap">任务 done 即推送，QA 不阻塞发布</td><td class="ev">tools/task-routing.md §6；tools/task_monitor.py</td></tr>
+        <tr><td class="dim">任务粒度</td><td>一个月 10,926 个小 PR</td><td class="gap">单任务常见 100–254M tokens；雾气线程 858M / 12 任务 / 10 轮</td><td class="ev">docs/cost-analysis/2026-12-deepseek-usage.md §3–§5</td></tr>
+        <tr><td class="dim">验证预算</td><td>验证占大头（Cindy 70%）</td><td class="gap">98%+ 是上下文/缓存读取；无按任务 token 记录</td><td class="ev">同上 §1、§6.7</td></tr>
+        <tr><td class="dim">证据审查</td><td>视频/截图/状态图/证明是 review 主界面</td><td class="gap">媒体要求写在 prompt/playbook，工具不校验</td><td class="ev">docs/task-routing.md §5</td></tr>
+        <tr><td class="dim">旧模式清理</td><td>加 lint + 清理旧例子</td><td class="gap">failed/WIP 工程与重复技术栈仍在仓库</td><td class="ev">playbook §0.1、§4</td></tr>
+        <tr><td class="dim">运行时验证</td><td>feature map + 复用 CLI + DevTools</td><td>有零散 probe，无统一 feature map/CLI</td><td class="ev">各项目 tools/*.gd、tools/*.py</td></tr>
+        <tr><td class="dim">上下文</td><td>代码库即记忆，尽量自解释</td><td class="gap">worker prompt 长；context_paths 可能塞满文档</td><td class="ev">tools/task_dispatcher.py:265-286</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pillrow">
+    <span class="p"><b>已有</b> E0/E1/E2 证据分层</span>
+    <span class="p"><b>已有</b> 34 个 verify.sh + 72 个 smoke</span>
+    <span class="p"><b>已有</b> 角色分离（designer→AD→artist→engineer→QA→复评）</span>
+    <span class="p"><b>已有</b> dispatcher + git_publisher + 飞书回执</span>
+    <span class="p"><b>缺</b> 机械门禁</span>
+    <span class="p"><b>缺</b> token 记账</span>
+    <span class="p"><b>缺</b> 小任务纪律</span>
+  </div>
+  <div class="callout">
+    <span class="k">READ THIS</span>
+    对比不是「我们差」：Grok Bot 是单一产品 + TypeScript 强生态；我们是 67 个视觉/游戏 demo，验收天然更依赖截图、视频、性能与人工判读。要抄的是<b>机制与顺序</b>，不是 TLA+/Lean、99% 禁注释或每天 11k PR 这些结果。
+  </div>
+</section>
+
+<section id="actions">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2>8 条改造建议</h2>
+    <span class="sec-desc">P0 / P1 / P2 · CHECKABLE</span>
+  </div>
+  <div class="actions-head">
+    <button class="chip p0" data-prio="all" aria-pressed="true">全部</button>
+    <button class="chip p0" data-prio="P0" aria-pressed="false">P0</button>
+    <button class="chip p1" data-prio="P1" aria-pressed="false">P1</button>
+    <button class="chip p2" data-prio="P2" aria-pressed="false">P2</button>
+    <span class="count" id="actionCount">8 条</span>
+  </div>
+  <div class="progress-panel"><span>已勾选</span><span class="bar"><i id="pbar"></i></span><span id="ptext">0 / 8</span><span class="muted">（本机保存）</span></div>
+  <div class="action-grid" id="actionGrid">
+    <article class="action" data-prio="P0">
+      <div class="head"><span class="prio P0">P0-1</span><h3>把 verify 接进发布门禁</h3></div>
+      <p class="why">task JSON 增加 <b>verify_cmd</b> 与 <b>required_artifacts</b>；dispatcher 在写 done 前执行；git_publisher 未通过则拒绝发布。<b>直接复用现有 34 个 verify.sh。</b></p>
+      <div class="meta"><b>验收</b> 10 个任务 0 个未验证被发布；故意失败任务被拦截<br><b>成本</b> 1–2 天 + 补脚本 · <b>对应</b> 合并前静态分析/验证</div>
+      <label class="tick"><input type="checkbox" data-id="p01">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P0">
+      <div class="head"><span class="prio P0">P0-2</span><h3>token 记账与预算</h3></div>
+      <p class="why">从 <span class="mono">claude -p --output-format json</span> 解析 usage/费用写入 result.json；monitor 按任务/线程汇总；超预算告警。<b>让「验证预算」可观测。</b></p>
+      <div class="meta"><b>验收</b> 任一任务可回答「花了多少、返工几轮」<br><b>成本</b> 小改 dispatcher/monitor · <b>对应</b> 70% 验证的成本可见性</div>
+      <label class="tick"><input type="checkbox" data-id="p02">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P0">
+      <div class="head"><span class="prio P0">P0-3</span><h3>任务原子化 + 轮次上限</h3></div>
+      <p class="why">一个任务一个交付物/一个角色/一个主目录；增加 <b>max_rounds</b>（2–3）；对跨 3+ 项目、commit_paths 过多、同线程第 4 轮告警/拒绝。</p>
+      <div class="meta"><b>验收</b> 单任务 token 中位数下降；同线程 ≤3 轮<br><b>成本</b> 策略 + 校验 · <b>对应</b> 10,926 个小 PR 的可回滚性</div>
+      <label class="tick"><input type="checkbox" data-id="p03">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P1">
+      <div class="head"><span class="prio P1">P1-4</span><h3>发布后自动巡检</h3></div>
+      <p class="why">新增 <span class="mono">post_release_audit.py</span>：对最近发布项目跑 verify+smoke+性能探针；失败自动建修复任务。<b>先「巡检→建单」，暂不自动合并。</b></p>
+      <div class="meta"><b>验收</b> 两周夜间覆盖 ≥10 项目，至少捕获 1 个回归<br><b>成本</b> 中，复用 verify.sh · <b>对应</b> 发版→fuzz→修复 PR</div>
+      <label class="tick"><input type="checkbox" data-id="p04">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P1">
+      <div class="head"><span class="prio P1">P1-5</span><h3>feature map + 复用 CLI</h3></div>
+      <p class="why">每个活跃项目补 <b>docs/feature-map.md</b>（功能/到达方式/证明）与统一 driver（启动、输入、快照、截图）；QA/美术/工程共用。</p>
+      <div class="meta"><b>验收</b> 不再花大段时间研究「怎么跑起来」<br><b>成本</b> 每项目一次 · <b>对应</b> runtime verification</div>
+      <label class="tick"><input type="checkbox" data-id="p05">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P1">
+      <div class="head"><span class="prio P1">P1-6</span><h3>review 意见 → 检查脚本</h3></div>
+      <p class="why">建 <span class="mono">tools/checks/</span>：每轮 P0/P1 至少沉淀 1 条可自动化的检查（每单位 Node、平均 FPS、NEAREST 回退、跨项目复制素材…），由 verify.sh 调用。</p>
+      <div class="meta"><b>验收</b> 连续 5 个任务不重复出现同一 P0<br><b>成本</b> 增量 · <b>对应</b> lint 规则 7→167</div>
+      <label class="tick"><input type="checkbox" data-id="p06">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P2">
+      <div class="head"><span class="prio P2">P2-7</span><h3>prose 瘦身</h3></div>
+      <p class="why">把 skills 行、媒体、README 效果展示、commit_paths 完整性等硬规则移进 dispatcher 检查；文档只留判断类规则；<b>禁止用注释/文字为跳过验证辩护</b>。</p>
+      <div class="meta"><b>验收</b> worker prompt 体积下降；漏项为 0<br><b>成本</b> 编辑 · <b>对应</b> prose 是最窄一层 / 注释不可强制</div>
+      <label class="tick"><input type="checkbox" data-id="p07">已完成 / 待实施</label>
+    </article>
+    <article class="action" data-prio="P2">
+      <div class="head"><span class="prio P2">P2-8</span><h3>目录边界 + 可信基线</h3></div>
+      <p class="why">明确 game-tech/game-assets/项目边界；failed/WIP 标注「不可作为模板」；建 <b>docs/baselines.md</b> 与轻量依赖/复制检查，防止新 agent 复制 slop。</p>
+      <div class="meta"><b>验收</b> 新任务不再从 WIP/failed 复制模式；跨项目数据混用为 0<br><b>成本</b> 一次审计 · <b>对应</b> ElectronRenderer/Main 目录约束</div>
+      <label class="tick"><input type="checkbox" data-id="p08">已完成 / 待实施</label>
+    </article>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <h2>章节与时间码</h2>
+    <span class="sec-desc">BILIBILI = YOUTUBE CHAPTERS</span>
+  </div>
+  <div class="timeline" role="list">
+    <div class="tl" role="listitem"><div class="t">0:00</div><div class="n">把 slop 变成金子</div><div class="d">3,000 PR / 6 个月 / 信任</div></div>
+    <div class="tl" role="listitem"><div class="t">2:03</div><div class="n">信任金字塔</div><div class="d">codebase → static → verify → prose → human</div></div>
+    <div class="tl" role="listitem"><div class="t">5:00</div><div class="n">Dune 与可强制架构</div><div class="d">useEffect 白名单 / 目录边界</div></div>
+    <div class="tl" role="listitem"><div class="t">6:56</div><div class="n">lint 取代注释</div><div class="d">183 timers / 65,824→1,227 / 7→167</div></div>
+    <div class="tl" role="listitem"><div class="t">9:40</div><div class="n">运行时验证</div><div class="d">feature map + CLI + DevTools</div></div>
+    <div class="tl" role="listitem"><div class="t">10:50</div><div class="n">形式化验证</div><div class="d">TLA+ / Lean / Bombadil</div></div>
+    <div class="tl" role="listitem"><div class="t">11:51</div><div class="n">token 花在验证上</div><div class="d">Cindy 70% / Tan 大部分</div></div>
+    <div class="tl" role="listitem"><div class="t">13:32</div><div class="n">PR 量与回滚率</div><div class="d">10,926 / 227 / 0.5%</div></div>
+    <div class="tl" role="listitem"><div class="t">15:11</div><div class="n">先打地基，再建工厂</div><div class="d">发版 fuzz / 自动修复合入</div></div>
+  </div>
+  <p class="small muted" style="margin-top:10px">引用位置经 B 站烧录字幕 OCR 核对，误差约 ±1–2 秒；章节与 YouTube 完全一致。</p>
+</section>
+
+<section id="sources">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <h2>来源</h2>
+    <span class="sec-desc">ACCESSED 2026-12-09</span>
+  </div>
+  <ol class="src-list">
+    <li><div><a href="https://www.bilibili.com/video/BV1BQs86jEP9" target="_blank" rel="noopener">B 站 BV1BQs86jEP9</a><span class="kind">主视频 · UP ChHsich · 2026-11-19 · 17:31</span><br><span class="small muted">3,721 播放 / 77 赞 / 204 收藏（抓取时点）；简介自述「AI 辅助转录 + 翻译并经人工校对」。</span></div></li>
+    <li><div><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">YouTube O_zcc6Xl12g</a><span class="kind">原演讲 · AI Engineer · 2026-11-14</span><br><span class="small muted">《All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI》；约 247.6 万播放 / 3.55 万赞。</span></div></li>
+    <li><div><a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine" target="_blank" rel="noopener">AI Engineer talk 页</a><span class="kind">逐字稿 + 幻灯片文本 + 时间码</span><br><span class="small muted">本文的主要文本证据；`.md` 版本可直接抓取。</span></div></li>
+    <li><div><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">pstack 插件仓库</a><span class="kind">公开产物核对</span><br><span class="small muted">已确认 no-comments / create-verification-skill / create-formal-verification-skill / statechart 等技能存在。</span></div></li>
+    <li><div><a href="https://x.com/poteto" target="_blank" rel="noopener">Lauren Tan (@poteto)</a><span class="kind">讲者</span><br><span class="small muted">GitHub: github.com/poteto。</span></div></li>
+    <li><div><span class="mono">@copyconstruct</span><span class="kind">Cindy Sridharan · 推文引用</span><br><span class="small muted">2026-05-15 / 2026-11-05；本文按幻灯片转述，未独立抓取原帖。</span></div></li>
+    <li><div>本仓库证据<span class="kind">对照与建议</span><br><span class="small muted">tools/task_dispatcher.py · tools/git_publisher.py · tools/task_monitor.py · docs/task-routing.md · docs/workflows/game-replication-playbook.md · docs/cost-analysis/2026-12-deepseek-usage.md</span></div></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <span class="stamp">FACT / CLAIM / INFERENCE</span>
+  <span>引用 ≤25 字/条 · 不整段转录 · 参考帧不入库</span>
+  <span style="margin-left:auto">单文件 · 0 外部请求 · <a href="grok-bot-11000-prs.md">Markdown 全文</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- progress bar ---------- */
+  var prog = document.getElementById('progress');
+  function updateProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    prog.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    var links = document.querySelectorAll('.nav a');
+    var current = '';
+    document.querySelectorAll('main section[id], header.hero').forEach(function(sec){
+      var top = sec.getBoundingClientRect().top;
+      if (top < 140) current = sec.id || 'hero';
+    });
+    links.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ---------- claim filters ---------- */
+  var claimGrid = document.getElementById('claimGrid');
+  var claimCount = document.getElementById('claimCount');
+  var claimChips = document.querySelectorAll('.chip[data-filter]');
+  function filterClaims(type){
+    var n = 0;
+    claimGrid.querySelectorAll('article.claim').forEach(function(c){
+      var show = (type === 'all' || c.getAttribute('data-type') === type);
+      c.classList.toggle('hide', !show);
+      if (show) n++;
+    });
+    claimCount.textContent = n + ' 条';
+  }
+  claimChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      claimChips.forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      filterClaims(chip.getAttribute('data-filter'));
+    });
+  });
+
+  /* ---------- pyramid ---------- */
+  var LAYERS = {
+    codebase: {tag:'LAYER 01 / 05', title:'codebase 代码库', text:'代码是 agent 最大的输入，也是会被下一个 agent 模仿的「记忆」。优先把判断写进 API、目录、类型，让正确的写法成为唯一自然的写法。', list:['实例：renderer 与 main 分顶层目录，依赖图分析器禁止互 import。','实例：高频代码用 tick.hot.ts 命名，命名即约束。','动作：每次纠正 agent，先问「能不能从 API 上消灭这个问题」。'], foot:'时间码 2:03–4:55 · 成本最低、杠杆最大'},
+    static: {tag:'LAYER 02 / 05', title:'static analysis 静态分析', text:'lint、类型、编译器、测试与 CI 负责「代码仍然允许的错误选择」。规则不是写给新人看的，而是让 agent 在违规当下被拦下。', list:['实例：每条反复出现的 review 意见 → 一条 lint 规则。','数字：7/1 到 11/1，规则从 7 条增长到 167 条（幻灯片）。','原则：lint 信息要指向根因，而不是让人绕着改。'], foot:'时间码 5:00–9:35 · 可强制执行'},
+    verify: {tag:'LAYER 03 / 05', title:'verification 验证', text:'运行时验证让 agent 自己跑应用并留下证据；形式化验证回答「重要性质是否在所有状态下成立」。两者都产出可审的证据，而不是口头保证。', list:['运行时：feature map + 自定义 CLI + Chrome DevTools + 截图/录屏。','形式化：TLA+ 查跨设备通知、Lean 证明虚拟化库、Bombadil 做 UI 性质测试。','定性：讲者说形式化「不是银弹」，只是又一层。'], foot:'时间码 9:40–11:50 · 证据可审'},
+    prose: {tag:'LAYER 04 / 05', title:'prose 文字', text:'规则、技能、AGENTS.md 只应该承载「仍需判断」的内容。能写成检查的，不要写成散文；不可强制的知识，迟早会过期。', list:['反例：用注释论证 quick fix 合理 → 183 个定时器。','反例：把一次小纠正写成永久硬规则 → agent 过度旋转。','动作：能 lint 的就 lint；不能 lint 的写清判据与例外。'], foot:'时间码 2:43–2:56、8:18–9:35 · 最窄一层'},
+    human: {tag:'LAYER 05 / 05', title:'human review 人审', text:'人审在塔尖，成本最高。Grok Bot 的人审收缩为看验证产物与少量代码；这要求下面四层已经把大部分判断吃掉。', list:['常态：大多数产品改动不再需要深度人审。','例外：仍要「有时读代码」，因为留下的代码会被复制。','前提：自动合并的修复继承 Dune 约束且有工具验证。'], foot:'时间码 4:49、16:44–16:56 · 最后一道，不是第一道'}
+  };
+  var lvls = document.querySelectorAll('.lvl');
+  var dTag = document.querySelector('.detail .tag');
+  var dTitle = document.getElementById('dTitle');
+  var dText = document.getElementById('dText');
+  var dList = document.getElementById('dList');
+  var dFoot = document.getElementById('dFoot');
+  lvls.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-layer');
+      var d = LAYERS[key];
+      if (!d) return;
+      lvls.forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      dTag.textContent = d.tag;
+      dTitle.textContent = d.title;
+      dText.textContent = d.text;
+      dList.innerHTML = d.list.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      dFoot.textContent = d.foot;
+    });
+  });
+
+  /* ---------- action filter + checkboxes ---------- */
+  var actionGrid = document.getElementById('actionGrid');
+  var actionCount = document.getElementById('actionCount');
+  var prioChips = document.querySelectorAll('.chip[data-prio]');
+  var acts = Array.prototype.slice.call(actionGrid.querySelectorAll('.action'));
+  function filterActions(p){
+    var n = 0;
+    acts.forEach(function(a){
+      var show = (p === 'all' || a.getAttribute('data-prio') === p);
+      a.classList.toggle('hide', !show);
+      if (show) n++;
+    });
+    actionCount.textContent = n + ' 条';
+  }
+  prioChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      prioChips.forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      filterActions(chip.getAttribute('data-prio'));
+    });
+  });
+  var KEY = 'grokbot-actions-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+  var boxes = document.querySelectorAll('.tick input');
+  function refreshTicks(){
+    var done = 0;
+    boxes.forEach(function(b){
+      var card = b.closest('.action');
+      if (b.checked) done++;
+      card.classList.toggle('done', b.checked);
+    });
+    document.getElementById('ptext').textContent = done + ' / ' + boxes.length;
+    document.getElementById('pbar').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-id');
+    if (saved[id]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      refreshTicks();
+    });
+  });
+  refreshTicks();
+})();
+</script>
+</body>
+</html>

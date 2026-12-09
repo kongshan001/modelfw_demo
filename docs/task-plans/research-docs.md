@@ -2,6 +2,24 @@
 
 ## 进行中 / 最近完成
 
+## T-20261209-001 · 拆解「Grok Bot 1 个月 11000 PR · 70% token 验证」（B 站 BV1BQs86jEP9）
+- 来源: 飞书消息（2026-12-09，https://b23.tv/hhKZ4G7 → https://www.bilibili.com/video/BV1BQs86jEP9，UP ChHsich，约 17.5 分钟；poteto / Grok Bot）
+- 类型: docs-research（Agent 工程 / 验证体系 / token 经济）
+- 目标: 拆解其「把约束写进代码」的信任金字塔、Dune/useEffect 与注释禁令、70% token 用于验证（TLA+/Lean/fuzz）、自动合并与 0.5% 回滚；区分事实/观点；对照本仓库 `task_dispatcher` + worker + smoke/verify，给可落地的改造建议与优先级
+- 交付: `docs/agent-engineering/grok-bot-11000-prs.md` + `index.html`（检查表/流程图，无 CDN）+ 截图；媒体
+- 约束: 不整段转录；短引用 + 时间码；不编造；参考帧不入库；成本从简（只分析本视频 + 本仓库现有流程）
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+
+## T-20261204-001 · 拆解《后AI时代的游戏》（B 站 BV1sE1MzwEfz）
+- 来源: 飞书消息（2026-12-04，https://b23.tv/oo30zDS → https://www.bilibili.com/video/BV1sE1MzwEfz，UP 未来博士wepon，约 3:50）
+- 类型: docs-research（视频拆解 / 行业观点）
+- 目标: 拆解视频论点链、冯骥八千字长文的核心主张与证据、对从业者的影响与建议；附时间码、事实/观点区分；给对本团队/复刻工作的启示
+- 交付: `docs/post-ai-games/README.md`（结论先行/论点图/主张表/启示/开放问题）+ `index.html`（时间线/论点图，无外部 CDN）+ 截图；媒体
+- 约束: 不整段转录/不编造；短引用 + 时间码；参考帧不入库；中文；成本从简（只分析本视频，不做泛化调研）
+- 指派: general-purpose worker（dispatcher）
+- 状态: failed
+
 ## T-20261203-003 · 整理：AI 时代的学习方法（B 站 BV1v4kBz4Emg）
 - 来源: 飞书消息（2026-12-03，https://b23.tv/bfKkfgs → https://www.bilibili.com/video/BV1v4kBz4Emg）
 - 类型: docs-research（访谈拆解 / 学习方法整理）
