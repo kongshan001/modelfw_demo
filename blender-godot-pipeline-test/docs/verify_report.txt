@@ -1,0 +1,48 @@
+Blender 3.4.1 -> GLB -> Godot 4.6 import verification
+Godot 4.6-stable (official)
+
+[correct] res://assets/props/lantern/lantern_correct.glb
+  PASS correct_loads | PackedScene loaded
+  PASS correct_has_mesh | 1 MeshInstance3D
+  AABB size=(0.36, 1.052, 0.36) min=(-0.18, 0.0, -0.18) max=(0.18, 1.052, 0.18)
+  mesh.transform scale=(1.0, 1.0, 1.0) tris=342 material=LanternPalette tex=(64, 64)
+  PASS correct_tris_match_blender | godot=342 json=342
+  PASS correct_metric_1u1m | 0.360 x 1.052 x 0.360 m (expected 1.052 m tall, 0.36 m footprint)
+  PASS correct_pivot_at_base | min.y=0.0000
+  PASS correct_identity_transform | scale=(1.0, 1.0, 1.0) rot=(0, 0, 0, 1)
+  PASS correct_embedded_texture | 64x64 palette embedded in GLB -> albedo_texture
+  PASS godot_aabb_matches_glb_json | godot=1.0520 json=1.0520
+
+[lod1] res://assets/props/lantern/lantern_lod1.glb
+  PASS lod1_loads | PackedScene loaded
+  PASS lod1_has_mesh | 1 MeshInstance3D
+  AABB size=(0.36, 1.04953, 0.36) min=(-0.18, 0.0, -0.18) max=(0.18, 1.04953, 0.18)
+  mesh.transform scale=(1.0, 1.0, 1.0) tris=118 material=LanternPalette tex=(64, 64)
+  PASS lod1_decimated | 118 tris (LOD0 342, -65%)
+  PASS lod1_bounds_kept | height=1.050 m
+
+[wrong] res://assets/props/lantern/lantern_wrong.glb
+  PASS wrong_loads | PackedScene loaded
+  PASS wrong_has_mesh | 1 MeshInstance3D
+  AABB size=(0.862093, 1.746983, 0.972689) min=(-0.881546, -0.040082, -0.780191) max=(-0.019453, 1.706901, 0.192499)
+  mesh.transform scale=(1.6, 1.6, 1.6) tris=342 material=LanternPalette tex=(64, 64)
+  PASS wrong_baked_scale | imported mesh scale=(1.6, 1.6, 1.6) (Blender object scale 1.6 not applied)
+  naive box centre=(0.0, 0.526, 0.0) visual AABB centre=(-0.4505, 0.83341, -0.293846)
+  PASS wrong_center_mismatch | delta=0.620 m
+  PASS wrong_size_mismatch | delta=(0.502093, 0.694983, 0.612689)
+
+[zup] res://assets/props/lantern/lantern_zup.glb
+  PASS zup_loads | PackedScene loaded
+  PASS zup_has_mesh | 1 MeshInstance3D
+  AABB size=(0.36, 0.36, 1.052) min=(-0.18, -0.18, 0.0) max=(0.18, 0.18, 1.052)
+  mesh.transform scale=(1.0, 1.0, 1.0) tris=342 material=LanternPalette tex=(64, 64)
+  PASS zup_height_along_z | size=(0.36, 0.36, 1.052) — export_yup=False leaves height on Z (Y-up is required)
+
+[collision] trimesh from imported mesh vs naive box
+  PASS trimesh_ray_hit | hit y=1.052
+  naive box centre=(0.0, 0.526, 0.0) visual centre=(-0.4505, 0.83341, -0.293846)
+  PASS naive_box_misses_visual | ray at visual centre -> MISS (mismatch)
+  PASS naive_box_itself_hit | ray at naive-box centre hits the box, not the art
+
+SUMMARY checks=23 failures=0
+PIPELINE_VERIFY_OK

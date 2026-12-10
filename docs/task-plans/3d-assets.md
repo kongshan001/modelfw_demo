@@ -2,6 +2,28 @@
 
 ## 进行中
 
+## T-20261210-001 · 拆解并验证 Blender→Godot 零成本 3D 资产管线（今日头条文章）
+- 来源: 飞书消息（2026-12-10，https://m.toutiao.com/is/aDjoaiPJxIw/ → 文章 7684841589188903464，作者 伯衡君）
+- 类型: 3d-asset（管线拆解 / 小样验证）
+- 目标: 提取文章 Blender→Godot 资产工作流（建模/材质/GLB 导出/导入/缩放/碰撞/LOD/优化/许可），对照 GT-S01/Tripo→Blender→GLB、BlenderMCP/game-assets；用 Blender 3.4.1 + Godot 4.6 做原创低模道具 round-trip 并截图验证；给可落地建议
+- 交付: `docs/asset-pipeline/blender-godot-zero-cost.md` + `blender-godot-pipeline-test/` 小样资产/Godot 场景 + 截图 + 清单；媒体
+- 约束: 零成本/开源；不复制文章/他人资产；原创小样；记录许可/版本；Blender 3.4.1（Intel），Godot 4.6 GL；不改其他项目
+- 指派: game-artist worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261210-001/result.md
+- 验证: headless 23/23 + 场景 11/11；AABB 0.36×1.052×0.36 m、原点 min.y=0；未 apply 变换对照 Δ中心 0.620 m；trimesh 射线命中 y=1.052；本机 GL 灯光失效复现（MD5 相同），灯光/阴影用 Forward Mobile 验证
+- 关键结论: 文章工作流可用但缺 apply transforms/单位/原点/Y-up/导入参数/碰撞/LOD 验收；Godot 4.6 默认 `generate_lods=true`、内嵌贴图抽取（`embedded_image_handling=1`）、碰撞需 `generate/physics`；调色板贴图有 sRGB 二次转换与 mipmap 串色两坑
+- 技术复用: GT-S01（GLB/Blender 3.4.1）、GT-S02（朝向）、GT-S03（LOD）、GT-R13（GL/Mobile 灯光限制）、blender-hb7（3.4.1 渲染）；未新增 game-tech 条目（commit_paths 未含，建议 follow-up 沉淀 GT-S04）
+
+## T-20261130-012 · Mesh2Motion 对接验证（鬼灭私有模型 + CC0 fallback）
+- 来源: 飞书消息（B 站《Mesh2Motion免费开源Mixamo替代品大更新：道具、权重绘制与动画混剪》，https://b23.tv/T7Yl52r，2026-11-30，824s，UP 极客异想家；用户要求用上次生成的鬼灭模型对接验证）
+- 类型: 3d-asset（动画工具实测 / 绑定 / 权重 / 道具 / 混剪）
+- 目标: 本地自托管 Mesh2Motion（MIT/CC0），验证 GLB 导入、骨架/权重绘制、道具挂载、动画混剪、GLB 导出、Blender/Godot 播放；鬼灭模型仅本地私有；模型缺失时用 KayKit CC0 验证并给私有阻塞
+- 交付: `mesh2motion-test/`（setup/报告/CC0 导出/Godot 预览/截图/GIF/MP4；不含 app 代码/鬼灭资产）；媒体
+- 约束: 鬼灭模型不提交/不上传第三方/不再分发；只用 /tmp/本地；公开 media 只用 CC0/原创；MIT/CC0 署名；不登录/绕过
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+
 ## T-20261129-005 · 建立 game-assets 共享美术资产库
 - 来源: 飞书消息（2026-11-29，“通用美术资产放到跟游戏项目平级的目录，例如 game-assets 管理”）
 - 类型: 3d-asset（共享资产库 / 许可与复用）

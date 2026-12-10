@@ -1,0 +1,277 @@
+{
+  "task": "T-20261210-001",
+  "asset": "WoodLantern (original, project-owned)",
+  "blender_version": "3.4.1",
+  "python": "3.10.8",
+  "unit_system": "metric, scale_length=1.0 (1 Blender unit = 1 m)",
+  "exports": [
+    {
+      "bytes": 25940,
+      "sha256": "72568dd9ffdda70184fa63db54e3e927ed70e6fe32c147e25cf30adeeb7dc1ae",
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v3.4.50",
+      "up_axis": "Y (glTF spec)",
+      "nodes": [
+        {
+          "name": "WoodLantern",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation_quat_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "node_summary": "WoodLantern",
+      "triangles": 342,
+      "vertices": 688,
+      "position_min": [
+        -0.18000000715255737,
+        0,
+        -0.18000000715255737
+      ],
+      "position_max": [
+        0.18000000715255737,
+        1.0519999265670776,
+        0.18000000715255737
+      ],
+      "materials": [
+        "LanternPalette"
+      ],
+      "images": 1,
+      "textures": 1,
+      "extensions_used": [],
+      "file": "lantern_correct.glb",
+      "note": "clean export: all transforms applied, origin at base centre",
+      "export_options": {
+        "filepath": "lantern_correct.glb",
+        "export_format": "GLB",
+        "use_selection": "True",
+        "export_apply": "True",
+        "export_yup": "True",
+        "export_materials": "EXPORT",
+        "export_image_format": "AUTO",
+        "export_texcoords": "True",
+        "export_normals": "True",
+        "export_animations": "False",
+        "export_cameras": "False",
+        "export_lights": "False",
+        "export_extras": "True"
+      }
+    },
+    {
+      "bytes": 11224,
+      "sha256": "64a2b821bb4b63fb7e31428f3c494f69d812b51e52eb4bb012c75fa1bb592de3",
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v3.4.50",
+      "up_axis": "Y (glTF spec)",
+      "nodes": [
+        {
+          "name": "WoodLantern_LOD1",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation_quat_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "node_summary": "WoodLantern_LOD1",
+      "triangles": 118,
+      "vertices": 270,
+      "position_min": [
+        -0.18000000715255737,
+        0,
+        -0.18000000715255737
+      ],
+      "position_max": [
+        0.18000000715255737,
+        1.049530267715454,
+        0.18000000715255737
+      ],
+      "materials": [
+        "LanternPalette"
+      ],
+      "images": 1,
+      "textures": 1,
+      "extensions_used": [],
+      "file": "lantern_lod1.glb",
+      "note": "decimate ratio 0.35 applied at export via export_apply",
+      "export_options": {
+        "filepath": "lantern_lod1.glb",
+        "export_format": "GLB",
+        "use_selection": "True",
+        "export_apply": "True",
+        "export_yup": "True",
+        "export_materials": "EXPORT",
+        "export_image_format": "AUTO",
+        "export_texcoords": "True",
+        "export_normals": "True",
+        "export_animations": "False",
+        "export_cameras": "False",
+        "export_lights": "False",
+        "export_extras": "True"
+      }
+    },
+    {
+      "bytes": 26152,
+      "sha256": "09616af768e37f37a6e0e8fdccc54b658cf678a53d04e765952eedc93c741cf9",
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v3.4.50",
+      "up_axis": "Y (glTF spec)",
+      "nodes": [
+        {
+          "name": "WoodLantern_Wrong",
+          "translation": [
+            -0.5,
+            0,
+            -0.4000000059604645
+          ],
+          "rotation_quat_xyzw": [
+            0.06810297071933746,
+            0.21591238677501678,
+            -0.01509806513786316,
+            0.9739177823066711
+          ],
+          "scale": [
+            1.600000023841858,
+            1.600000023841858,
+            1.600000023841858
+          ]
+        }
+      ],
+      "node_summary": "WoodLantern_Wrong",
+      "triangles": 342,
+      "vertices": 688,
+      "position_min": [
+        -0.18000000715255737,
+        0,
+        -0.18000000715255737
+      ],
+      "position_max": [
+        0.18000000715255737,
+        1.0519999265670776,
+        0.18000000715255737
+      ],
+      "materials": [
+        "LanternPalette"
+      ],
+      "images": 1,
+      "textures": 1,
+      "extensions_used": [],
+      "file": "lantern_wrong.glb",
+      "note": "deliberate: scale 1.6 / rot Z 25deg / loc (-0.5,0.4,0) NOT applied",
+      "export_options": {
+        "filepath": "lantern_wrong.glb",
+        "export_format": "GLB",
+        "use_selection": "True",
+        "export_apply": "True",
+        "export_yup": "True",
+        "export_materials": "EXPORT",
+        "export_image_format": "AUTO",
+        "export_texcoords": "True",
+        "export_normals": "True",
+        "export_animations": "False",
+        "export_cameras": "False",
+        "export_lights": "False",
+        "export_extras": "True"
+      }
+    },
+    {
+      "bytes": 25940,
+      "sha256": "c8328816efdd14964e3ad15741556f374290dea2f2bb82a5f2fdb08802ecd771",
+      "glb_version": 2,
+      "generator": "Khronos glTF Blender I/O v3.4.50",
+      "up_axis": "Y (glTF spec)",
+      "nodes": [
+        {
+          "name": "WoodLantern",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation_quat_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "node_summary": "WoodLantern",
+      "triangles": 342,
+      "vertices": 688,
+      "position_min": [
+        -0.18000000715255737,
+        -0.18000000715255737,
+        0
+      ],
+      "position_max": [
+        0.18000000715255737,
+        0.18000000715255737,
+        1.0519999265670776
+      ],
+      "materials": [
+        "LanternPalette"
+      ],
+      "images": 1,
+      "textures": 1,
+      "extensions_used": [],
+      "file": "lantern_zup.glb",
+      "note": "deliberate: export_yup=False, height will lie along Z",
+      "export_options": {
+        "filepath": "lantern_zup.glb",
+        "export_format": "GLB",
+        "use_selection": "True",
+        "export_apply": "True",
+        "export_yup": "False",
+        "export_materials": "EXPORT",
+        "export_image_format": "AUTO",
+        "export_texcoords": "True",
+        "export_normals": "True",
+        "export_animations": "False",
+        "export_cameras": "False",
+        "export_lights": "False",
+        "export_extras": "True"
+      }
+    }
+  ],
+  "mesh": {
+    "name": "WoodLantern",
+    "triangles_lod0": 342,
+    "triangles_lod1": 118,
+    "lod1_source": "Decimate modifier ratio 0.35, applied by export_apply at export",
+    "materials": 1,
+    "texture": "lantern_palette.png 64x64 (embedded in GLB)",
+    "dimensions_note": "0.36 m x 0.36 m footprint, ~1.05 m tall including handle"
+  },
+  "preview_png": "blender/preview_lantern.png",
+  "blend": "blender/lantern_build.blend",
+  "palette_png": "blender/lantern_palette.png"
+}

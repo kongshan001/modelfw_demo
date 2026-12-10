@@ -1,0 +1,25 @@
+; Blender -> Godot zero-cost asset pipeline test (T-20261210-001).
+; Original asset/code only. Godot 4.6 · GL Compatibility.
+
+config_version=5
+
+[application]
+
+config/name="Blender → Godot Pipeline Test"
+config/description="Round-trip test: original low-poly lantern built in Blender 3.4.1, exported as GLB, verified in Godot 4.6 (GL Compatibility): units, pivot, material, texture embed, collision, LOD, and a deliberate un-applied-transform export."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.09, 0.11, 0.13, 1)
