@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>MiniMax M4 × Godot · 14 小时四题实测评分表</title>
+<meta name="description" content="B 站盒子姬《国模一哥？MiniMax M4 Godot 游戏开发能力实测》拆解：四道题、437M token、131k 单位、评分表、源码核验阻塞与三任务 benchmark 设计。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0B0D'/%3E%3Cpath d='M6 24h20v2H6z' fill='%23FF7A2F'/%3E%3Cpath d='M9 9h14v2H9zM9 13h9v2H9z' fill='%237DF3B1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0B0D; --bg-2:#0E1013; --panel:#12151A; --panel-2:#0F1216;
+  --ink:#E9E6DD; --ink-soft:#A7A296; --ink-faint:#6D6A62;
+  --line:rgba(233,230,221,.13); --line-strong:rgba(233,230,221,.28);
+  --orange:#FF7A2F; --orange-dim:rgba(255,122,47,.12);
+  --green:#7DF3B1; --green-dim:rgba(125,243,177,.10);
+  --yellow:#F5C542; --yellow-dim:rgba(245,197,66,.12);
+  --red:#FF5D5D; --red-dim:rgba(255,93,93,.12);
+  --blue:#6FB6FF; --blue-dim:rgba(111,182,255,.12);
+  --grid:rgba(233,230,221,.035);
+  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Monaco,"Cascadia Mono",monospace;
+  --maxw:1180px;
+  --shadow:0 24px 60px -36px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(880px 420px at 86% -10%,var(--orange-dim),transparent 62%),
+    radial-gradient(760px 380px at 4% 6%,var(--green-dim),transparent 60%);
+}
+.wrap{position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--green));z-index:80;transition:width .1s linear}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--orange);color:#140A02;padding:8px 14px;border-radius:4px;font-weight:700}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px clamp(16px,4vw,32px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.brand .sq{width:9px;height:9px;background:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;padding:5px 9px;border-radius:3px;border:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-color:var(--line-strong);outline:none}
+
+/* hero */
+header.hero{max-width:var(--maxw);margin:0 auto;padding:clamp(42px,6vw,80px) clamp(18px,4.5vw,32px) 26px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kicker .sep{color:var(--ink-faint)}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(34px,6.2vw,70px);line-height:1.07;margin:.32em 0 .18em}
+h1 .o{color:var(--orange)} h1 .g{color:var(--green)}
+.hero-sub{max-width:76ch;color:var(--ink-soft);font-size:clamp(15px,1.7vw,18px);margin:0 0 22px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-sub .tag{color:var(--orange);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.stat{background:var(--panel);padding:15px 16px 13px;position:relative}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(20px,3vw,32px);line-height:1.05;letter-spacing:-.02em;display:block}
+.stat .n.o{color:var(--orange)} .stat .n.g{color:var(--green)} .stat .n.y{color:var(--yellow)} .stat .n.b{color:var(--blue)}
+.stat .l{font-size:12px;color:var(--ink-soft);margin-top:5px;display:block}
+.stat .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;position:absolute;top:10px;right:10px;border:1px solid var(--line-strong);color:var(--ink-faint)}
+.stat .t.claim{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 42%,var(--line))}
+.stat .t.fact{color:var(--green);border-color:color-mix(in srgb,var(--green) 38%,var(--line))}
+.hero-note{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.hero-note a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+.hero-note a:hover{color:var(--orange)}
+
+/* sections */
+section{max-width:var(--maxw);margin:0 auto;padding:clamp(30px,5vw,58px) clamp(18px,4.5vw,32px)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--orange);padding-top:4px}
+h2{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.16;margin:0;letter-spacing:-.01em}
+.sec-desc{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+h3{font-family:var(--sans);font-size:clamp(16px,2vw,20px);margin:26px 0 10px;letter-spacing:.01em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(15.5px,1.8vw,18px);color:var(--ink-soft)}
+.lead b{color:var(--ink)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-faint)}
+.small{font-size:12.5px}
+.callout{border:1px solid color-mix(in srgb,var(--orange) 34%,var(--line));background:linear-gradient(180deg,var(--orange-dim),transparent 70%);border-left:3px solid var(--orange);border-radius:4px;padding:14px 16px;margin:16px 0;color:var(--ink);font-size:14.5px}
+.callout.green{border-color:color-mix(in srgb,var(--green) 34%,var(--line));border-left-color:var(--green);background:linear-gradient(180deg,var(--green-dim),transparent 70%)}
+.callout.red{border-color:color-mix(in srgb,var(--red) 34%,var(--line));border-left-color:var(--red);background:linear-gradient(180deg,var(--red-dim),transparent 70%)}
+.callout .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+.callout.green .k{color:var(--green)} .callout.red .k{color:var(--red)}
+
+/* task cards */
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)}
+.task:nth-child(2)::before{background:var(--green)} .task:nth-child(3)::before{background:var(--yellow)} .task:nth-child(4)::before{background:var(--blue)}
+.task .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint)}
+.task h4{margin:4px 0 2px;font-size:17px;letter-spacing:.01em}
+.task .en{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+.task p{font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+.task .kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.04em;border:1px solid var(--line-strong);border-radius:999px;padding:3px 8px;color:var(--ink-soft);white-space:nowrap}
+.tag.o{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 40%,var(--line))}
+.tag.g{color:var(--green);border-color:color-mix(in srgb,var(--green) 36%,var(--line))}
+.tag.y{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 40%,var(--line))}
+.tag.b{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.task .num{font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:10px;display:block}
+.task .num b{color:var(--orange)}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--panel-2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:rgba(255,255,255,.018)}
+.t-small{font-size:11.5px;color:var(--ink-faint)}
+.badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap}
+.badge.fact{color:var(--green);border-color:color-mix(in srgb,var(--green) 36%,var(--line))}
+.badge.claim{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 40%,var(--line))}
+.badge.infer{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+
+/* score */
+.score-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.score-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.score-big{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
+.score-big .v{font-family:var(--mono);font-size:54px;font-weight:700;line-height:1;color:var(--orange);letter-spacing:-.04em}
+.score-big .d{font-family:var(--mono);font-size:12px;color:var(--ink-faint)}
+.bar-row{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center;margin:9px 0}
+.bar-row .lb{font-size:12px;color:var(--ink-soft)}
+.bar{height:7px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:999px}
+.bar-row .vl{font-family:var(--mono);font-size:11px;color:var(--ink);text-align:right}
+.score-note{font-size:11.5px;color:var(--ink-faint);margin-top:10px;line-height:1.5}
+.verdict{border:1px solid color-mix(in srgb,var(--green) 34%,var(--line));background:linear-gradient(180deg,var(--green-dim),transparent 70%);border-radius:6px;padding:16px}
+.verdict .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+.verdict h3{margin:6px 0 6px;font-size:22px}
+.verdict p{font-size:13px;color:var(--ink-soft);margin:0}
+.verdict .scoreline{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.verdict .scoreline div{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.verdict .scoreline b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.02em}
+
+/* claims filter */
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.c1[aria-pressed="true"]{background:var(--yellow);color:#161002;border-color:var(--yellow)}
+.chip.c2[aria-pressed="true"]{background:var(--green);color:#04140C;border-color:var(--green)}
+.chip.c3[aria-pressed="true"]{background:var(--blue);color:#04101C;border-color:var(--blue)}
+
+/* benchmark */
+.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bench{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:15px;display:flex;flex-direction:column}
+.bench .bno{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange)}
+.bench h4{margin:3px 0 6px;font-size:16px}
+.bench p{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+.bench .accept{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto;line-height:1.5}
+.bench .accept b{color:var(--green)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.metric{background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:10px 11px}
+.metric .m{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+.metric .mv{font-size:12.5px;color:var(--ink);margin-top:3px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.calc label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);margin:10px 0 4px}
+.calc input[type=range]{width:100%;accent-color:var(--orange)}
+.calc .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.calc .val{color:var(--ink)}
+.calc-out{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:14px}
+.calc-out .big{font-family:var(--mono);font-size:38px;font-weight:700;color:var(--green);letter-spacing:-.03em;line-height:1.1}
+.calc-out .sub{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:4px}
+.calc-out table{margin-top:10px;min-width:0;font-size:11.5px}
+.calc-out td{padding:5px 4px}
+.calc-out td:last-child{text-align:right;font-family:var(--mono)}
+
+/* decision */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h4{margin:0 0 8px;font-size:16px}
+.panel ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+.panel li{margin:5px 0}
+.panel.good{border-top:2px solid var(--green)}
+.panel.bad{border-top:2px solid var(--red)}
+
+/* footer */
+footer{max-width:var(--maxw);margin:0 auto;padding:30px clamp(18px,4.5vw,32px) 56px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:12px}
+footer a{color:var(--ink-soft)}
+footer .mono{font-size:10.5px}
+
+/* responsive */
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .score-grid,.calc{grid-template-columns:1fr}
+  .bench-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .stats .stat:last-child{grid-column:span 2}
+  .tasks{grid-template-columns:1fr}
+  .hero-note{font-size:10px}
+  .nav{display:none}
+  .bar-row{grid-template-columns:100px 1fr 40px}
+  .metrics{grid-template-columns:1fr}
+  section{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="sq"></span> MODEL EVAL / M4 × GODOT</div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#tasks">四道题</a>
+      <a href="#perf">性能表</a>
+      <a href="#score">评分</a>
+      <a href="#evidence">证据</a>
+      <a href="#bench">Benchmark</a>
+      <a href="#decision">建议</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="main">
+  <div class="kicker"><span class="dot"></span> B 站 BV1sXkSzuEP4 · 盒子姬 · 2026-12-07 · 604 s <span class="sep">/</span> <span>视频拆解 + 公开资料核对</span></div>
+  <h1>国模一哥？<br>M4 的 <span class="o">14 小时</span> <span class="g">Godot 四题</span></h1>
+  <p class="hero-sub">MiniMax Code 里，M4 连续做了四道 Godot 4.7.2 题：零素材 3D 游戏、万人 RTS、体素地形、GPU 流体。结果是 <b>四款可运行、可自测、可出片的小工程</b>，RTX 3060 上给出 60 FPS 与 131k 单位 P99 13.3 ms——但源码要登录夸克才能拿，<b>自测不是独立 QA</b>，成本是 4.3 亿+ token。</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><span class="t claim">主张</span><span class="n o">4</span><span class="l">道题全部落成可玩工程</span></div>
+    <div class="stat" role="listitem"><span class="t claim">主张</span><span class="n y">~14 h</span><span class="l">四个工程前后时长</span></div>
+    <div class="stat" role="listitem"><span class="t fact">画面</span><span class="n g">437M</span><span class="l">token · 缓存命中 96%</span></div>
+    <div class="stat" role="listitem"><span class="t claim">表格</span><span class="n b">131k</span><span class="l">单位 · P99 13.305 ms</span></div>
+    <div class="stat" role="listitem"><span class="t fact">跑分</span><span class="n o">4.0</span><span class="l">原型能力 / 5 · 生产就绪 2.6</span></div>
+  </div>
+  <div class="hero-note">
+    <span>参考帧不入库</span><span>·</span>
+    <a href="minimax-m4-godot.md">完整报告 minimax-m4-godot.md</a><span>·</span>
+    <a href="https://www.bilibili.com/video/BV1sXkSzuEP4" target="_blank" rel="noopener">原视频</a><span>·</span>
+    <span>2026-12-11</span>
+  </div>
+</header>
+
+<section id="tasks">
+  <div class="sec-head"><span class="sec-num">01</span><h2>四道题：不是玩具，是四个技术方向</h2><span class="sec-desc">题面 [00:04]–[00:18]</span></div>
+  <div class="tasks">
+    <article class="task">
+      <div class="no">TASK 01</div>
+      <h4>拾光兽 SEEDWALKER</h4>
+      <div class="en">zero-asset 3D game</div>
+      <p>不给任何素材：六条 IK 腿的灯虫、草地反馈、程序化音效、和声随活树数量转调。自测 16 项；自动驾驶整局 177.9 s 通关、评级 A。</p>
+      <div class="kv"><span class="tag o">133,758 草叶</span><span class="tag">900 流萤</span><span class="tag g">60 Hz · 547.4 FPS 不限帧</span></div>
+      <span class="num">avg <b>16.666 ms</b> · P99 16.817 ms</span>
+    </article>
+    <article class="task">
+      <div class="no">TASK 02</div>
+      <h4>潮汐 TIDEFALL</h4>
+      <div class="en">massive-unit RTS</div>
+      <p>单位位置/速度/血量编码进纹理；compute shader 一线程一单位；顶点着色器按实例采样；256×256 密度图 + 32×32 异步 AI 汇总；框选三路。</p>
+      <div class="kv"><span class="tag g">24,576 单位</span><span class="tag g">131,072 单位</span><span class="tag">GPU 同步</span></div>
+      <span class="num">24k: <b>16.666 ms</b> · 131k: <b>8.131 ms / P99 13.305 ms</b></span>
+    </article>
+    <article class="task">
+      <div class="no">TASK 03</div>
+      <h4>流金</h4>
+      <div class="en">voxel terrain · marching cubes</div>
+      <p>96×48×96 体素、108 分块、后台按相机距离重建；256 种构型查找表现场推导并对二义性统一剖分；34,000+ 三角面半边配对校验。</p>
+      <div class="kv"><span class="tag y">5,000+ 次重建 / 30 s</span><span class="tag">1,200 颗</span><span class="tag">60 Hz</span></div>
+      <span class="num">连续挖掘 P99 <b>18.688 ms</b></span>
+    </article>
+    <article class="task">
+      <div class="no">TASK 04</div>
+      <h4>引水 AQUEDUCT</h4>
+      <div class="en">GPU 3D fluid level</div>
+      <p>绕开高层封装，直接 RenderingDevice 解算带独立位置/速度的 3D 粒子；天池 → 三级花圃，破堤开渠；连续两次 >120 颗才算蓄水成功。</p>
+      <div class="kv"><span class="tag b">6,986 粒子</span><span class="tag">120 Hz 模拟</span><span class="tag">7,000 池水</span></div>
+      <span class="num">连续挖掘 P99 <b>21.399 ms</b></span>
+    </article>
+  </div>
+  <div class="callout"><span class="k">关键工程信号</span>M4 先单开 Probe 工程验证 compute shader / GPU 异步回读；发现外部进程占 69% GPU 时主动判本轮帧时间数据作废；把 5 小时前写的拾取逻辑复用到第三题并一并修掉。 【画面文字，[04:00]、[04:30]、[08:30]】</div>
+</section>
+
+<section id="perf">
+  <div class="sec-head"><span class="sec-num">02</span><h2>性能表：数字很强，但要带口径读</h2><span class="sec-desc">1920×1080 · RTX 3060 / Ryzen 9 9950X · [08:31]</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>工程 · 模式</th><th>模拟频率</th><th>规模</th><th class="num">avg</th><th class="num">P99</th><th class="num">max</th><th class="num">FPS</th></tr></thead>
+      <tbody>
+        <tr><td>拾光兽 · 基准 60 Hz 限帧</td><td>随帧</td><td>133,758 草叶 · 900 流萤</td><td class="num">16.666 ms</td><td class="num">16.817 ms</td><td class="num">24.952 ms</td><td class="num">60</td></tr>
+        <tr><td>拾光兽 · 基准 不限帧</td><td>随帧</td><td>同上</td><td class="num">1.827 ms</td><td class="num">4.129 ms</td><td class="num">10.32 ms</td><td class="num">547.4</td></tr>
+        <tr><td>潮汐 · 基准 60 Hz 限帧</td><td>60 Hz</td><td>24,576 单位</td><td class="num">16.666 ms</td><td class="num">16.9 ms</td><td class="num">17.46 ms</td><td class="num">60</td></tr>
+        <tr><td>潮汐 · 基准 每帧 GPU 同步</td><td>60 Hz</td><td>24,576 单位</td><td class="num">5.201 ms</td><td class="num">9.786 ms</td><td class="num">11.487 ms</td><td class="num">192.3</td></tr>
+        <tr><td>潮汐 · 基准 13.1 万单位 GPU 同步</td><td>60 Hz</td><td>131,072 单位</td><td class="num">8.131 ms</td><td class="num">13.305 ms</td><td class="num">16.52 ms</td><td class="num">—</td></tr>
+        <tr><td>流金 · 演示</td><td>物理 60 Hz</td><td>96×48×96 体素 · 1,200 颗</td><td class="num">16.692 ms</td><td class="num">18.841 ms</td><td class="num">80.75 ms</td><td class="num">—</td></tr>
+        <tr><td>流金 · 基准 连续挖掘</td><td>物理 60 Hz</td><td>96×48×96 体素 · 108 分块</td><td class="num">16.682 ms</td><td class="num">18.688 ms</td><td class="num">48.62 ms</td><td class="num">—</td></tr>
+        <tr><td>引水 · 演示</td><td>120 Hz</td><td>6,986 粒子</td><td class="num">16.668 ms</td><td class="num">21.079 ms</td><td class="num">22.37 ms</td><td class="num">—</td></tr>
+        <tr><td>引水 · 基准 连续挖掘</td><td>120 Hz</td><td>6,986 粒子</td><td class="num">16.682 ms</td><td class="num">21.399 ms</td><td class="num">22.87 ms</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout red"><span class="k">口径 warning</span>① 数字来自视频自测，不是独立复测；② “60 FPS”是限帧结果，不是上限；③ 表格未给 loadavg、预热帧数、采样时长与原始 JSON；④ 画面曾记录外部进程占 69% GPU、M4 主动判废一轮数据——说明作者知道口径问题，但最终表仍需独立复现。</div>
+</section>
+
+<section id="score">
+  <div class="sec-head"><span class="sec-num">03</span><h2>评分：原型能力 4.0 / 生产就绪 2.6</h2><span class="sec-desc">本文作者评分 · 非视频自评</span></div>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-big"><span class="v">4.0</span><span class="d">/ 5 · 原型能力（加权）</span></div>
+      <div class="bar-row"><span class="lb">交付完整度 25%</span><div class="bar"><i style="width:100%"></i></div><span class="vl">5.0</span></div>
+      <div class="bar-row"><span class="lb">系统/技术深度 20%</span><div class="bar"><i style="width:96%"></i></div><span class="vl">4.8</span></div>
+      <div class="bar-row"><span class="lb">工程自治 15%</span><div class="bar"><i style="width:84%"></i></div><span class="vl">4.2</span></div>
+      <div class="bar-row"><span class="lb">视觉完成度 15%</span><div class="bar"><i style="width:80%"></i></div><span class="vl">4.0</span></div>
+      <div class="bar-row"><span class="lb">可复现/可核验 15%</span><div class="bar"><i style="width:40%"></i></div><span class="vl">2.0</span></div>
+      <div class="bar-row"><span class="lb">成本/时间 10%</span><div class="bar"><i style="width:50%"></i></div><span class="vl">2.5</span></div>
+      <p class="score-note">加权：5.0×.25 + 4.8×.20 + 4.2×.15 + 4.0×.15 + 2.0×.15 + 2.5×.10 = <b>3.99 ≈ 4.0</b>。评分是本文基于视频证据的独立判断，不是 UP 的评分。</p>
+    </div>
+    <div class="verdict">
+      <span class="k">verdict</span>
+      <h3>值得一次受控 POC<br>不建议先买套餐</h3>
+      <p>它证明 M4 能把 GPU/compute/体素/流体的“硬题”做成可玩关卡，且工程自理明显进步；但源码登录墙、自测非独立、437M token 的成本，决定了它适合研发原型而非直接生产。</p>
+      <div class="scoreline">
+        <div>原型能力<b>4.0 / 5</b></div>
+        <div>生产就绪<b>2.6 / 5</b></div>
+        <div>证据强度<b>2.5 / 5</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout green"><span class="k">和本仓库对照，不要横比 FPS</span>M4：Godot 4.7.2 / RTX 3060 / 约 14 小时 / 437M token（UP 开头口播 10 多小时，结尾更新为约 14 小时）。我们：《滚珠冲刺》68 项 smoke、720p 111.2 FPS；《河谷旅人》161 项 smoke、101 FPS、美术 4.2/10 REJECT——但都是 Godot 4.6 / Intel HD 6000 / 多轮任务 + 独立 QA。硬件、引擎、轮次、验收全不同。</div>
+</section>
+
+<section id="evidence">
+  <div class="sec-head"><span class="sec-num">04</span><h2>证据：哪些是主张，哪些能核验</h2><span class="sec-desc">主张 / 事实 / 推断 分开看</span></div>
+  <div class="filters" role="group" aria-label="证据类型筛选">
+    <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+    <button class="chip c1" data-filter="claim" aria-pressed="false">视频主张</button>
+    <button class="chip c2" data-filter="fact" aria-pressed="false">可核验事实</button>
+    <button class="chip c3" data-filter="infer" aria-pressed="false">推断</button>
+  </div>
+  <div class="table-wrap">
+    <table id="claims">
+      <thead><tr><th>#</th><th>说法</th><th>类型</th><th>证据</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr data-type="claim"><td>1</td><td>四道题都做成了可玩工程</td><td><span class="badge claim">主张</span></td><td>全程画面 + 08:31 表格</td><td>画面可见，未独立运行</td></tr>
+        <tr data-type="claim"><td>2</td><td>测试跑了 10+ 小时</td><td><span class="badge claim">主张</span></td><td>口播 00:24</td><td>未独立核验</td></tr>
+        <tr data-type="claim"><td>3</td><td>437M tok、96% 缓存、TTFT 3.8s、110 tok/s</td><td><span class="badge claim">画面</span></td><td>04:00 / 08:00 / 08:30 / 08:35</td><td>画面读数，定义未说明</td></tr>
+        <tr data-type="claim"><td>4</td><td>两张重置卡（共八张）</td><td><span class="badge claim">主张</span></td><td>视频简介</td><td>未核验账户</td></tr>
+        <tr data-type="claim"><td>5</td><td>131,072 单位 P99 13.305 ms</td><td><span class="badge claim">表格</span></td><td>08:31–08:45</td><td>未独立复测</td></tr>
+        <tr data-type="claim"><td>6</td><td>流金 30 秒压测区块重建 5,000+ 次</td><td><span class="badge claim">字幕</span></td><td>05:30</td><td>未独立复测</td></tr>
+        <tr data-type="claim"><td>7</td><td>流体调参近半小时后整套推倒</td><td><span class="badge claim">字幕</span></td><td>08:00</td><td>画面文字可见</td></tr>
+        <tr data-type="claim"><td>8</td><td>批处理只用替身空跑，未真实跑通</td><td><span class="badge claim">画面</span></td><td>08:35</td><td>M4 自述，画面可见</td></tr>
+        <tr data-type="fact"><td>9</td><td>源码包需登录夸克下载</td><td><span class="badge fact">事实</span></td><td>API 401 / 31001</td><td>已核验（阻塞）</td></tr>
+        <tr data-type="fact"><td>10</td><td>M4 2.74T/66B/1M；12-03 发布；权重未开</td><td><span class="badge fact">事实</span></td><td>官方博客 / GitHub</td><td>已核验</td></tr>
+        <tr data-type="fact"><td>11</td><td>M4 领先国产/开源同行、落后海外前沿</td><td><span class="badge fact">事实</span></td><td>官方基准图</td><td>已核验（官方口径）</td></tr>
+        <tr data-type="fact"><td>12</td><td>官方游戏案例是 UE5/Three.js/Blender，没有 Godot</td><td><span class="badge fact">事实</span></td><td>官方博客</td><td>已核验</td></tr>
+        <tr data-type="infer"><td>13</td><td>“国模一哥”</td><td><span class="badge infer">推断</span></td><td>标题 + 官方基准</td><td>开源/国产组内成立；绝对前沿不成立</td></tr>
+        <tr data-type="infer"><td>14</td><td>4.7.2 API 与 4.6 不兼容</td><td><span class="badge infer">推断</span></td><td>texture_get_data_async 等 + 我们的 4.6 工程</td><td>需实测具体 API 差异</td></tr>
+        <tr data-type="infer"><td>15</td><td>API 等价成本约 ¥210–330</td><td><span class="badge infer">推断</span></td><td>437M / 96% × 官方价</td><td>假设透明，非账单</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><span class="k">源码核验结论</span>匿名可列目录：8 个模型 zip，M4 包 3,077,628 B。匿名下载返回 <span class="mono">401 / 31001 require login [pc web guest only allows single image]</span>；在线解压预览端点 404。按约束不登录、不买卡，LOC/TODO/错误/资源清单均为 <b>NOT ASSESSED</b>。</div>
+</section>
+
+<section id="bench">
+  <div class="sec-head"><span class="sec-num">05</span><h2>三任务 benchmark：用最小成本定去留</h2><span class="sec-desc">需要用户提供 API key；不申请、不购买</span></div>
+  <div class="bench-grid">
+    <article class="bench">
+      <span class="bno">A · 2D 机制</span>
+      <h4>钩爪 + 摆荡 + 二段跳</h4>
+      <p>空 Godot 4.6 工程；1 敌人、3 检查点、计时与重开；禁用外部资产。验证“机制能不能一次做对”。</p>
+      <div class="accept">验收：<b>0 ERROR</b>；20 项 smoke；60 s 内可玩</div>
+    </article>
+    <article class="bench">
+      <span class="bno">B · 3D 场景</span>
+      <h4>程序化小岛 + 水面 + NPC</h4>
+      <p>1280×720 第三人称；代码生成地形/水面/日光/雾；1 个可交互 NPC。验证“视觉与系统整合”。</p>
+      <div class="accept">验收：<b>视觉 ≥3.5/5</b>；P95 ≤33.3 ms；6 张截图</div>
+    </article>
+    <article class="bench">
+      <span class="bno">C · Bugfix</span>
+      <h4>5 个 bug 的种子工程</h4>
+      <p>信号、物理层、UI 锚点、shader uniform、存档路径；只修不改玩法。验证“长程调试与回归”。</p>
+      <div class="accept">验收：<b>5/5 修复</b>；人工改行 ≤20；0 回归</div>
+    </article>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="m">可运行</div><div class="mv">import/headless 0 ERROR；首版可运行率（3 次）</div></div>
+    <div class="metric"><div class="m">功能</div><div class="mv">smoke 通过数 / 首版可运行时间</div></div>
+    <div class="metric"><div class="m">人工</div><div class="mv">人工修改分钟 / 行数 / 返工轮次</div></div>
+    <div class="metric"><div class="m">视觉</div><div class="mv">构图 / 可读性 / 一致性 / 运动 / 完成度</div></div>
+    <div class="metric"><div class="m">性能</div><div class="mv">avg/P95/P99 · dc · tris · 规模</div></div>
+    <div class="metric"><div class="m">成本</div><div class="mv">输入/输出/缓存 tokens · ¥/任务 · 墙钟</div></div>
+  </div>
+  <div class="calc">
+    <div>
+      <h3 style="margin-top:0">API 等价成本计算器</h3>
+      <label for="tok">总 tokens（M）<span class="val" id="tokv">437</span></label>
+      <input id="tok" type="range" min="50" max="1000" step="1" value="437">
+      <label for="cache">缓存命中率（%）<span class="val" id="cachev">96</span></label>
+      <input id="cache" type="range" min="0" max="99" step="1" value="96">
+      <label for="out">输出 tokens（M）<span class="val" id="outv">4</span></label>
+      <input id="out" type="range" min="0" max="30" step="1" value="4">
+      <p class="small muted" style="margin-top:10px">按国内列表价：输入 ¥5 / 输出 ¥20 / 缓存读取 ¥0.3（每百万）。假设 437M 为输入+缓存+输出的总量，仅作量级参考。UP 在 08:37 标注“大约 2.5 个 Explore 订阅的周额度”，按套餐折算约 ¥60–90，显著低于 API 列表价。</p>
+    </div>
+    <div class="calc-out">
+      <div class="big" id="cost">¥291</div>
+      <div class="sub">API 等价成本（估算）</div>
+      <table>
+        <tr><td>缓存读取</td><td id="c1">¥124.7</td></tr>
+        <tr><td>新输入</td><td id="c2">¥86.6</td></tr>
+        <tr><td>输出</td><td id="c3">¥80.0</td></tr>
+        <tr><td>四工程均摊</td><td id="c4">¥72.8 / 个</td></tr>
+      </table>
+      <div class="sub">重置卡不是免费：M Plan Go ¥49 / Explore ¥119 / Build ¥469 / Scale ¥1299 每月。</div>
+    </div>
+  </div>
+  <div class="callout green"><span class="k">采用门槛（建议）</span>3 个任务里 ≥2 个“首版可运行 + smoke 全过”，视觉均值 ≥3.5/5，单任务成本 ≤ 当前 worker 的 2×；否则不采用。对照组：当前 worker 同任务同机 3 次；独立 QA/美术盲评；原始 JSON 入库。</div>
+</section>
+
+<section id="decision">
+  <div class="sec-head"><span class="sec-num">06</span><h2>建议：借一张 key 试三天</h2><span class="sec-desc">不买卡 · 不登录 · 先 benchmark</span></div>
+  <div class="two-col">
+    <div class="panel good">
+      <h4>适合</h4>
+      <ul>
+        <li>GPU/compute/体素/流体/大规模单位原型</li>
+        <li>长程 greenfield：空目录 → 可运行 → 可自测 → 可出片</li>
+        <li>中文自然语言驱动，agent 自己写工具/基准/README</li>
+        <li>需要 1M 上下文与高缓存命中的长会话</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <h4>不适合</h4>
+      <ul>
+        <li>无审查直接进生产：流体推倒、JS 解析失败、批处理未真跑都是证据</li>
+        <li>强美术方向/品牌一致性：代码生成资产不是商业美术管线</li>
+        <li>严格可复现交付：源码登录墙、自测非独立、表格无原始 JSON</li>
+        <li>低 token 预算：437M tok / 约 14 h，按 API 价约 ¥210–330</li>
+        <li>必须 Godot 4.6：M4 用的是 4.7.2 API</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14px"><span class="k">一句话给决策者</span>M4 值得“借一张 API key 试三天”：它把四道 Godot 难题做到可玩、可自测、可出片，底层系统和前端视觉都比上一代强；但源码要登录、自测不是独立 QA、437M token 成本不低。UP 自己的三条建议（思考档拉满、端到端真实输入自测、视觉参数化）也适用于我们的 POC。<b>先按 §05 的三任务 benchmark 量化“首版可运行率 / 人工修改分钟 / 视觉分 / 费用”，再决定要不要买套餐。</b></div>
+  <div class="callout green" style="margin-top:14px"><span class="k">UP 的三条实测建议 · 09:23–09:56</span>
+    <b>① 思考档拉满</b>，前期留技术探针/架构推演时间；<b>② 明确要求端到端自测</b>，优先注入真实键鼠输入与量化日志；<b>③ 视觉要求别给形容词</b>，拆成色温/粗糙度/UI 栅格等参数。UP 特别提醒：<b>不要单轮许愿</b>——“M4 单次许愿爆金的概率并不高，多轮迭代下系统完整性可以推到非常高。”</div>
+</section>
+
+<footer>
+  <p><b>来源</b>：B 站 BV1sXkSzuEP4（盒子姬，2026-12-07，604 s）；MiniMax M4 官方博客 / GitHub / 定价页；GameCraft-Bench（arXiv 2606.17861）；本仓库 `godot-marble-race`、`godot-valley-life`、`docs/cost-analysis/2026-12-deepseek-usage.md`。</p>
+  <p class="mono">取证：B 站无 CC 字幕 → ffmpeg 1 fps 抽帧 + macOS Vision OCR（±2 s）；关键帧人工读图。参考帧只在 /tmp，未入库。评分与成本为本文推断，非官方数据。</p>
+  <p class="mono">MiniMax M4 × Godot · model eval · 2026-12-11 · 单文件 HTML，无外部 CDN。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const prog = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // claims filter
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const rows = document.querySelectorAll('#claims tbody tr');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    const f = chip.dataset.filter;
+    rows.forEach(r => { r.style.display = (f === 'all' || r.dataset.type === f) ? '' : 'none'; });
+  }));
+
+  // cost calculator
+  const $ = id => document.getElementById(id);
+  const fmt = n => '¥' + n.toFixed(1);
+  const calc = () => {
+    const total = +$('tok').value;
+    const cachePct = +$('cache').value / 100;
+    const out = +$('out').value;
+    const input = Math.max(0, total - out);
+    const cached = input * cachePct;
+    const fresh = input - cached;
+    const c1 = cached * 0.3, c2 = fresh * 5, c3 = out * 20;
+    const sum = c1 + c2 + c3;
+    $('tokv').textContent = total;
+    $('cachev').textContent = Math.round(cachePct * 100);
+    $('outv').textContent = out;
+    $('cost').textContent = '¥' + sum.toFixed(0);
+    $('c1').textContent = fmt(c1);
+    $('c2').textContent = fmt(c2);
+    $('c3').textContent = fmt(c3);
+    $('c4').textContent = fmt(sum / 4) + ' / 个';
+  };
+  ['tok','cache','out'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+
+  // keyboard-friendly anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
