@@ -10,7 +10,7 @@
 - 约束: 不登录/不买卡/不用账号；源码只本地分析不提交（许可未知）；不复制视频；短引用 + 时间码；不编造
 - 指派: general-purpose worker（dispatcher）
 - 状态: done
-- 产出: `docs/model-evals/minimax-m4-godot.md`（结论先行/方法/四题/性能表/评分/源码核验受阻/对照/试用建议/3 任务 benchmark/来源）+ `docs/model-evals/index.html`（单文件评分表 + 成本计算器 + 证据筛选，无外部 CDN）+ `docs/model-evals/shots/`（3 张 1440/390 截图）
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261211-002/result.md
 - 结论: 视频实为 MiniMax Code 中 4 道 Godot 4.7.2 题（零素材 3D 游戏/万人 RTS/体素地形/GPU 流体），UP 结尾称约 14 小时、437M tok、缓存 96%、约 2.5 个 Explore 周额度；四工程可运行、可自测、可出片，RTX 3060 上 131,072 单位 P99 13.305 ms。但源码包匿名下载返回 401/31001「require login」，在线解压预览 404，按约束不登录 → LOC/TODO/错误/资源清单 NOT ASSESSED；自测非独立 QA。建议先借用户 API key 按 3 任务 benchmark（2D 机制/3D 场景/5-bug 修复；指标：0 ERROR、首版可运行率、人工分钟、视觉分、tokens/费用）做 POC，不购买账号/套餐。
 - 验证: B 站无 CC 字幕 → ffmpeg 1 fps 604 帧 + macOS Vision OCR（±2 s）；关键帧人工读图；HTML Playwright 实测 0 console/page error、0 外部请求、证据筛选 4 行、成本计算 ¥291、390px 无横向溢出；截图为真实 Chrome 渲染。
 - 备注: 第三方源码未获取、未入库；参考帧只在 `/tmp`；评分与成本为本文推断，非官方数据。相对父任务新增：首个模型评测专页、可交互评分/成本表、源码阻塞的可复现证据与 benchmark 设计。
