@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鸿蒙应用分成速览 · HTML 预览</title>
+<style>
+  :root {
+    --ink: #0b1220;
+    --muted: #5b6577;
+    --faint: #8a94a6;
+    --line: #e6ebf3;
+    --blue: #0a59f7;
+    --blue-deep: #0a1b3d;
+    --blue-soft: #e8f0fe;
+    --green: #0e8a5f;
+    --green-soft: #e7f6ef;
+    --amber: #8a6d1d;
+    --amber-soft: #fff9ec;
+    --bg: #f3f6fb;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(10, 27, 61, .07);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(73, 139, 255, .55), transparent 60%),
+      radial-gradient(700px 360px at 8% 110%, rgba(28, 196, 160, .22), transparent 60%),
+      linear-gradient(135deg, #081326 0%, #0a1b3d 42%, #0a3fae 100%);
+    padding: 40px 0 36px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .kicker { font-size: 11px; letter-spacing: .22em; color: #9cc3ff; font-weight: 600; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; color: #d7e5ff;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.08);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+  h1 { margin: 14px 0 6px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.02em; line-height: 1.15; }
+  .sub { margin: 0; color: #c9d8f2; font-size: 14px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .date-pill, .source-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: #c9d8f2;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .date-pill strong { color: #fff; font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+  .kpi {
+    border: 1px solid rgba(255,255,255,.16);
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+    border-radius: 16px;
+    padding: 16px 18px;
+    backdrop-filter: blur(10px);
+  }
+  .kpi-value { font-size: 27px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+  .kpi-label { margin-top: 4px; font-size: 12px; color: #e4ecff; font-weight: 600; }
+  .kpi-hint { font-size: 10px; color: #9fb4d8; margin-top: 2px; }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 12px 0;
+    background: rgba(243, 246, 251, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(230, 235, 243, .8);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button {
+    appearance: none; border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font: inherit; font-size: 12px; font-weight: 600;
+    padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .filters button span { font-weight: 500; color: var(--faint); margin-left: 3px; }
+  .filters button:hover { border-color: #c9d6ee; color: var(--ink); }
+  .filters button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .filters button.active span { color: #cfe0ff; }
+  .toolbar-note { font-size: 11px; color: var(--faint); white-space: nowrap; }
+
+  /* Sections */
+  .section { margin-top: 26px; }
+  .section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .bar { width: 4px; height: 18px; border-radius: 2px; background: var(--blue); align-self: center; }
+  .bar.green { background: var(--green); }
+  .bar.amber { background: #d9a514; }
+  .section-head h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+  .count { font-size: 11px; color: var(--faint); margin-left: auto; }
+  .section-sub { margin: -4px 0 12px 14px; font-size: 12px; color: var(--faint); }
+
+  /* Table */
+  .table {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .thead, .row {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.05fr) minmax(238px, 1.02fr) minmax(240px, 1.7fr) 170px;
+    gap: 18px;
+    align-items: start;
+  }
+  .thead {
+    padding: 12px 20px;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); background: #f8faff; border-bottom: 1px solid var(--line);
+  }
+  .row { padding: 18px 20px; border-top: 1px solid var(--line); transition: background .15s ease; }
+  .row:first-child { border-top: 0; }
+  .row:hover { background: #fbfcff; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .badge {
+    display: inline-flex; align-items: center;
+    font-size: 10px; font-weight: 600; line-height: 1;
+    padding: 5px 8px; border-radius: 999px;
+    background: #f1f4f9; color: var(--faint);
+  }
+  .badge.cat { background: var(--blue-soft); color: var(--blue); }
+  .badge.official { background: var(--blue-soft); color: var(--blue); }
+  .badge.incentive { background: var(--green-soft); color: var(--green); }
+  .cell-title h3 { margin: 0; font-size: 14.5px; line-height: 1.35; font-weight: 650; letter-spacing: -.005em; }
+  .ratio { margin-top: 2px; font-size: 18px; font-weight: 800; color: var(--blue); letter-spacing: -.015em; line-height: 1.35; }
+  .condition { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .source { font-size: 10.5px; color: var(--faint); line-height: 1.5; }
+  .source a.origin {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 7px;
+    font-size: 11px; font-weight: 700; color: var(--blue);
+    background: var(--blue-soft); border-radius: 999px; padding: 5px 10px;
+  }
+  .source a.origin:hover { text-decoration: none; background: #dbe8ff; }
+  .source a.origin::after { content: "↗"; font-size: 10px; }
+  .empty { text-align: center; color: var(--faint); font-size: 13px; padding: 28px 0 8px; }
+
+  /* Settlement grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .note-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 15px 16px; box-shadow: 0 4px 14px rgba(10, 27, 61, .04);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .note-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(10, 27, 61, .07); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+  .note-card h3 { margin: 0 0 5px; font-size: 13.5px; font-weight: 700; }
+  .note-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  /* Media */
+  .media-box {
+    background: var(--amber-soft); border: 1px solid #f3e2b8; border-radius: var(--radius);
+    padding: 6px 18px;
+  }
+  .media-item { padding: 13px 0; border-top: 1px dashed #ead9ab; }
+  .media-item:first-child { border-top: 0; }
+  .media-item h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; color: #6d5515; }
+  .media-item p { margin: 0; font-size: 12px; color: #7a6528; line-height: 1.65; }
+
+  /* Disclaimer + footer */
+  .disclaimer {
+    margin: 26px 0 0;
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--amber);
+    border-radius: 14px; padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(10, 27, 61, .04);
+  }
+  .disclaimer strong { font-size: 13px; }
+  .disclaimer p { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .disclaimer .mono {
+    font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px; color: #a35a00; background: #fff7e6;
+    border: 1px solid #f6e3bd; border-radius: 8px; padding: 8px 10px;
+  }
+  footer { padding: 28px 0 48px; }
+  .source-list { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: var(--faint); }
+  .footer-note { margin-top: 12px; font-size: 10.5px; color: #a6aebc; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; align-items: flex-start; }
+    .toolbar-note { white-space: normal; }
+    .thead { display: none; }
+    .row { display: block; padding: 16px; }
+    .row > div + div { margin-top: 10px; }
+    .cell-title::before { content: "项目"; display: block; font-size: 10px; letter-spacing: .1em; color: var(--faint); margin-bottom: 4px; }
+    .cell-ratio::before { content: "分成比例"; display: block; font-size: 10px; letter-spacing: .1em; color: var(--faint); margin-bottom: 2px; }
+    .cell-condition::before { content: "条件"; display: block; font-size: 10px; letter-spacing: .1em; color: var(--faint); margin-bottom: 2px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .hero-top { align-items: flex-start; flex-direction: column; }
+    .kpi-value { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="kicker">HARMONYOS REVENUE SHARE</div>
+        <span class="pill">HTML 预览 · 与 ArkTS 工程内容同步</span>
+      </div>
+      <h1>鸿蒙应用分成速览</h1>
+      <p class="sub">华为应用市场 / AppGallery 公开分成政策摘要</p>
+      <div class="meta-row">
+        <span class="date-pill">访问日期 <strong>2026-12-11</strong></span>
+        <span class="source-pill">来源：华为开发者联盟官方页面</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-value">50 : 50</div>
+          <div class="kpi-label">游戏内购 · 中国大陆</div>
+          <div class="kpi-hint">华为 : 开发者</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">30 : 70</div>
+          <div class="kpi-label">非游戏 · 标准档</div>
+          <div class="kpi-hint">华为 : 开发者</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">15%</div>
+          <div class="kpi-label">海外订阅抽成（非游戏）</div>
+          <div class="kpi-hint">开发者 85% · 中国大陆不适用</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="按类别筛选">
+        <button class="active" data-filter="all" aria-pressed="true">全部 <span>11</span></button>
+        <button data-filter="游戏" aria-pressed="false">游戏 <span>2</span></button>
+        <button data-filter="应用" aria-pressed="false">应用 <span>2</span></button>
+        <button data-filter="订阅" aria-pressed="false">订阅 <span>2</span></button>
+        <button data-filter="广告" aria-pressed="false">广告 <span>2</span></button>
+        <button data-filter="激励" aria-pressed="false">激励 <span>3</span></button>
+      </div>
+      <div class="toolbar-note">比例默认「华为 : 开发者」；基数为 RSRA（收入分成总额）。</div>
+    </div>
+
+    <section class="section" id="standard">
+      <div class="section-head">
+        <span class="bar"></span>
+        <h2>标准分成与激励</h2>
+        <span class="count" id="visible-count">11 条</span>
+      </div>
+      <p class="section-sub">点击「官方原文」在新窗口打开华为开发者联盟页面；官方协议可能更新，以最新页面为准。</p>
+
+      <div class="table">
+        <div class="thead" aria-hidden="true">
+          <div>项目</div>
+          <div>分成比例</div>
+          <div>条件 / 口径</div>
+          <div>来源</div>
+        </div>
+        <div id="policy-list">
+          <article class="row" data-category="游戏">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">游戏</span><span class="badge official">官方</span></div>
+              <h3>游戏内购 / 数字内容（中国大陆）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 50% : 开发者 50%</div></div>
+            <div class="cell-condition"><p class="condition">应用内购买的数字内容与服务；按 RSRA 计算；中国大陆标准档。这是最常被忽略的例外。</p></div>
+            <div class="cell-source">
+              <div class="source">《华为应用市场联运服务协议》§3.4<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="游戏">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">游戏</span><span class="badge official">官方</span></div>
+              <h3>游戏内购 / 数字内容（中国大陆以外）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 30% : 开发者 70%</div></div>
+            <div class="cell-condition"><p class="condition">其他国家或地区；按 RSRA 计算；标准分成比例。海外游戏内购与国内口径不同。</p></div>
+            <div class="cell-source">
+              <div class="source">《华为应用市场联运服务协议》§3.4<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="应用">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">应用</span><span class="badge official">官方</span></div>
+              <h3>非游戏应用内购 / 数字内容</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 30% : 开发者 70%</div></div>
+            <div class="cell-condition"><p class="condition">影音娱乐、工具、社交等列明品类；教育类为 20%:80%。</p></div>
+            <div class="cell-source">
+              <div class="source">《华为应用市场联运服务协议》§3.4<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="应用">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">应用</span><span class="badge official">官方</span></div>
+              <h3>付费应用（下载付费）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 30% : 开发者 70%</div></div>
+            <div class="cell-condition"><p class="condition">游戏与非游戏列明品类；教育类 20%:80%；中国大陆与海外同档。</p></div>
+            <div class="cell-source">
+              <div class="source">《华为应用市场联运服务协议》§3.4<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="订阅">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">订阅</span><span class="badge official">官方</span></div>
+              <h3>自动续费订阅（非游戏 · 海外适用地区）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">开发者 85% : 华为 15%</div></div>
+            <div class="cell-condition"><p class="condition">仅非游戏、自动续费订阅商品；适用附件 A 第 II/III/IV 部分国家或地区；自 2024-06-01 起；不再扣支付渠道费。</p></div>
+            <div class="cell-source">
+              <div class="source">联运协议 §3.4.3 / 附件 C §5<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="激励">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">激励</span><span class="badge incentive">官方激励</span></div>
+              <h3>2022 激励计划（海外）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">前 30 万美元/年：华为 15% : 开发者 85%</div></div>
+            <div class="cell-condition"><p class="condition">按开发者账号组汇总自然年 RSRA；超出 30 万美元后恢复标准比例；不再扣渠道费；适用附件 A 第 II/III/IV 部分国家或地区；持续有效（除非终止）。</p></div>
+            <div class="cell-source">
+              <div class="source">联运协议 附件 C §4<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="订阅">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">订阅</span><span class="badge official">官方</span></div>
+              <h3>AppTouch 会员订阅（海外）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 70% : 开发者 30%</div></div>
+            <div class="cell-condition"><p class="condition">仅海外；华为比例含 AppTouch 平台合作方分成；不参与附件 C 激励计划。</p></div>
+            <div class="cell-source">
+              <div class="source">《华为应用市场联运服务协议》§3.4 表<br>更新 2026-11-02</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="广告">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">广告</span><span class="badge official">官方</span></div>
+              <h3>广告变现：非中国大陆优质三方媒体</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">&lt;1M/日 30:70；≥1M/日 20:80</div></div>
+            <div class="cell-condition"><p class="condition">华为:开发者（页面表格未标注方向）；超出日均 1M 部分再 +10% 分成；需接入 ≥30 天、月流量质量 ≥98 分、展示率 ≥30%、无违规；激励期至 2026-12-31。</p></div>
+            <div class="cell-source">
+              <div class="source">鲸鸿动能《优质媒体阶梯分成激励》<br>更新 2026-09-30</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/monetize/liuliangzhiliangfenchengjiangli-0000001412921257" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="广告">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">广告</span><span class="badge incentive">官方激励</span></div>
+              <h3>广告变现：IAA 游戏新用户专项（中国大陆）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">华为 10% : 开发者 90%</div></div>
+            <div class="cell-condition"><p class="condition">2026-07-01 至 12-31；经鲸鸿动能竞价广告买量带来的 IAA 新用户，其游戏内广告变现收入；持续 180 天，到期恢复基础分成。</p></div>
+            <div class="cell-source">
+              <div class="source">鲸鸿动能激励政策（广告激励）<br>更新 2026-07-08</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/doccenter-games/games-policy-ads-0000002430513337" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="激励">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">激励</span><span class="badge incentive">官方激励</span></div>
+              <h3>鸿蒙应用开发者激励计划 2026（现金）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">热门 1 万元/个；新应用 3000 元/个*</div></div>
+            <div class="cell-condition"><p class="condition">*3000 元/个来自官方 FAQ/攻略摘要，本次论坛页未能直接渲染（可能需登录），以活动页为准。热门应用含游戏；单个开发者上限 100 万元；报名 2026-04-15 至 12-25；上架 2026-03-12 至 12-31；先到先得。属于现金激励，不是分成。</p></div>
+            <div class="cell-source">
+              <div class="source">华为开发者联盟活动页<br>访问 2026-12-11</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/activity/harmonyos-incentive/2026" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+
+          <article class="row" data-category="激励">
+            <div class="cell-title">
+              <div class="badges"><span class="badge cat">激励</span><span class="badge incentive">官方激励</span></div>
+              <h3>AppGallery 应用推广激励 2026（投放返利）</h3>
+            </div>
+            <div class="cell-ratio"><div class="ratio">首投 1 万 → 5 万；返利 25%</div></div>
+            <div class="cell-condition"><p class="condition">中国大陆注册并推广；HarmonyOS 5.0 及以上应用/游戏（不含元服务）；2026 全年；激励金不可提现、有有效期。属于投放返利，不是流水分成。</p></div>
+            <div class="cell-source">
+              <div class="source">2026 年 AppGallery 应用推广激励<br>更新 2026-10-21</div>
+              <a class="origin" href="https://developer.huawei.com/consumer/cn/doc/promotion/bp-jili-0000002504476484" target="_blank" rel="noopener noreferrer">官方原文</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="empty" id="empty" hidden>没有匹配的条目。</p>
+    </section>
+
+    <section class="section" id="settlement">
+      <div class="section-head">
+        <span class="bar green"></span>
+        <h2>结算条件</h2>
+      </div>
+      <div class="grid-2">
+        <div class="note-card">
+          <h3>RSRA 是分成基数</h3>
+          <p>RSRA = 用户支付的含税价 − 折扣 − 适用增值税 − 退款 − 渠道费用。自 2022-01-01 起，适用标准分成或 2022 激励计划时，华为在计算 RSRA 时不再扣除渠道费用（适用附件 A 第 II/III/IV 部分国家或地区）。</p>
+        </div>
+        <div class="note-card">
+          <h3>结算周期</h3>
+          <p>每一日历月为一个结算周期，以北京时间计算。非话费渠道订单在次月出结算单；话费渠道订单再顺延一个月。</p>
+        </div>
+        <div class="note-card">
+          <h3>结算单与对账</h3>
+          <p>华为通常在每个结算周期第 15 天发送上一周期结算单。差异未达结算款 3% 时以华为数据为准；达到 3% 可在收到结算单后 15 个日历日内提出异议。</p>
+        </div>
+        <div class="note-card">
+          <h3>最低结算金额</h3>
+          <p>中国大陆最低结算金额为 0 元人民币；中国大陆以外为 ¥1,000。未达到则顺延；累计半年仍未达到，则每半年结算一次。</p>
+        </div>
+        <div class="note-card">
+          <h3>付款与税费</h3>
+          <p>确认结算单后 30 个日历日内付款（需开票的，为收到合规发票后 30 日）。适用增值税、预提税、个人所得税等按税法代扣代缴。</p>
+        </div>
+        <div class="note-card">
+          <h3>开通商户服务</h3>
+          <p>结算前需在华为开发者联盟开通商户服务，维护收款账户、税务信息与联系人信息；未开通将无法接收分成或激励款。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="section-head">
+        <span class="bar amber"></span>
+        <h2>媒体口径（未获官方协议确认）</h2>
+      </div>
+      <div class="media-box">
+        <div class="media-item">
+          <h3>「NEXT 商用首年游戏分成全额返还」</h3>
+          <p>媒体（GameLook 等）报道：2025-10-21 前上架并验收的鸿蒙游戏可享首年华为分成全额返还。官方协议正文未检索到该条款，且该时间窗口已过；不应作为当前政策依据。</p>
+        </div>
+        <div class="media-item">
+          <h3>「腾讯游戏抽成降至 10%–20%」</h3>
+          <p>媒体报道，双方未公开确认具体比例；属于头部厂商商务议价，不能作为面向所有开发者的普遍标准。</p>
+        </div>
+        <div class="media-item">
+          <h3>「海外前两年开发者最高拿 85% / 抽成低至 15%」</h3>
+          <p>二手报道口径。官方现行协议可确认的是：非游戏自动续费订阅 85:15；2022 激励计划前 30 万美元/年 15:85；不存在面向所有开发者的统一 15% 抽成。</p>
+        </div>
+        <div class="media-item">
+          <h3>广告基础分成比例</h3>
+          <p>《华为开发者商户服务协议》只给出结算公式（扣除渠道/返点成本、平台损耗费后按约定比例分成），未公布中国大陆广告变现的统一基础百分比；以签约协议与后台为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>免责声明</strong>
+      <p>非官方 / 非法律意见，以华为最新政策与签署协议为准。分成政策、适用地区、激励资格与结算规则均以华为最新官方页面和已签署协议为准。</p>
+      <p class="mono">SOURCE ONLY / NOT BUILD-VERIFIED — 本机未安装 HarmonyOS SDK，ArkTS 工程未编译；本页是独立 HTML 预览，不代表已在鸿蒙设备运行。</p>
+      <p>数据镜像：<code>entry/src/main/ets/data/policy.ets</code>；预览与数据文件需同步更新。</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="source-list">
+      <a href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-20204-0000002735809104" target="_blank" rel="noopener noreferrer">联运服务协议</a>
+      <a href="https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/hdc-agreement-merchant-0000002765488435" target="_blank" rel="noopener noreferrer">商户服务协议</a>
+      <a href="https://developer.huawei.com/consumer/cn/doc/monetize/liuliangzhiliangfenchengjiangli-0000001412921257" target="_blank" rel="noopener noreferrer">优质媒体分成激励</a>
+      <a href="https://developer.huawei.com/consumer/cn/doc/doccenter-games/games-policy-ads-0000002430513337" target="_blank" rel="noopener noreferrer">鲸鸿动能广告激励</a>
+      <a href="https://developer.huawei.com/consumer/cn/activity/harmonyos-incentive/2026" target="_blank" rel="noopener noreferrer">开发者激励计划 2026</a>
+      <a href="https://developer.huawei.com/consumer/cn/doc/promotion/bp-jili-0000002504476484" target="_blank" rel="noopener noreferrer">应用推广激励 2026</a>
+    </div>
+    <div class="footer-note">官方来源：developer.huawei.com · 访问日期 2026-12-11 · 非华为官方应用 · 仅作信息展示</div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#policy-list .row'));
+      var countEl = document.getElementById('visible-count');
+      var emptyEl = document.getElementById('empty');
+
+      function applyFilter(filter) {
+        var visible = 0;
+        rows.forEach(function (row) {
+          var show = filter === 'all' || row.getAttribute('data-category') === filter;
+          row.hidden = !show;
+          if (show) { visible += 1; }
+        });
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === filter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (countEl) { countEl.textContent = visible + ' 条'; }
+        if (emptyEl) { emptyEl.hidden = visible !== 0; }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      applyFilter('all');
+    }());
+  </script>
+</body>
+</html>

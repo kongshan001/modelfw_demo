@@ -1,0 +1,68 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "鸿蒙应用分成信息展示"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "鸿蒙应用分成速览主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "鸿蒙分成速览"
+    },
+    {
+      "name": "page_kicker",
+      "value": "HARMONYOS REVENUE SHARE"
+    },
+    {
+      "name": "page_title",
+      "value": "鸿蒙应用分成速览"
+    },
+    {
+      "name": "page_subtitle",
+      "value": "华为应用市场 / AppGallery 公开分成政策摘要"
+    },
+    {
+      "name": "page_access_date",
+      "value": "访问日期"
+    },
+    {
+      "name": "page_section_standard",
+      "value": "标准分成（华为 : 开发者）"
+    },
+    {
+      "name": "page_section_settlement",
+      "value": "结算条件"
+    },
+    {
+      "name": "page_section_media",
+      "value": "媒体口径（未获官方协议确认）"
+    },
+    {
+      "name": "page_disclaimer",
+      "value": "非官方 / 非法律意见，以华为最新政策与签署协议为准。"
+    },
+    {
+      "name": "page_source_note",
+      "value": "数据来源：华为开发者联盟官方页面；应用内数据文件 policy.ets 可更新。"
+    },
+    {
+      "name": "page_source_only",
+      "value": "SOURCE ONLY / NOT BUILD-VERIFIED：本机未安装 HarmonyOS SDK，工程未编译。"
+    },
+    {
+      "name": "page_official_link",
+      "value": "官方原文"
+    },
+    {
+      "name": "page_ratio_label",
+      "value": "分成比例"
+    },
+    {
+      "name": "page_condition_label",
+      "value": "条件 / 来源"
+    }
+  ]
+}
