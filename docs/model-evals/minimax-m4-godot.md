@@ -2,7 +2,7 @@
 
 > **一句话结论**：这支视频里，M4 在 MiniMax Code 中花 **约 14 小时、4.3 亿+ token**，把四道 Godot 题（零素材 3D 游戏 / 万人 RTS / 体素地形 / GPU 流体）都做成了可运行、可自测、可出片的小工程，且在 RTX 3060 上给出了 60 FPS 与 13.1 万单位 P99 13.3 ms 的量化数据——**底层系统和前端视觉都比上一代明显进步**。但它仍是“高强度 agent 会话的研发原型”，不是可直接外放的生产代码：批处理没有用真实 Godot 完整跑过、流体调参近半小时后整套推倒、源码包需要夸克登录才能下载，**我们没有拿到源码做独立核验**。
 >
-> **视频**：B 站《国模一哥？MiniMax M4 Godot 游戏开发能力实测》，UP 盒子姬，2026-12-07 发布，604 秒（10:04）。<https://www.bilibili.com/video/BV1sXkSzuEP4>（短链 <https://b23.tv/cIWnBgu>）。属于合集「Godot AI 评测」第 7 集。
+> **视频**：B 站《国模一哥？MiniMax M4 Godot 游戏开发能力实测》，UP 盒子姬，2026-12-07 发布，604 秒（10:04）。<https://www.bilibili.com/video/BV1sXkSzuEP4>（短链 <https://b23.tv/cIWnBgu>）。属于合集「Godot AI 评测」（共 7 集）的 M4 专场。
 > **取证**：B 站 `x/player/v2` 的 `subtitles` 为空；视频是烧录字幕。用 ffmpeg 抽 1 fps 共 604 帧 → macOS Vision OCR（zh-Hans，accurate），时间码误差约 ±2 秒；界面/表格另做单帧 OCR 与人工读帧。参考帧只在 `/tmp`，**未入库**。
 > **边界**：本文区分【视频主张】【可核验事实】【推断】；不复述整段视频；不把 UP 的自测当作独立 QA；不登录夸克、不购买账号、不申请 API。
 > **交互版**：[index.html](index.html)（单文件、无外部 CDN、响应式评分表 + 三任务 benchmark 设计器）。
@@ -186,7 +186,7 @@
 | Gemini4Carbon-Godot项目源码.zip | 140,785 |
 | Fable5.2-Godot-四个工程.zip | 227,173 |
 
-> 注意：另外 7 个 zip 说明这是**合集**（7 集分别测不同模型），不代表本视频做了 8 模型横评。本文只评估 M4 这集。
+> 注意：另外 7 个 zip 说明这是**合集**（7 集分别测不同模型；Qwen 4 与 Kimi 3.1 Pro 同集），不代表本视频做了 8 模型横评。本文只评估 M4 这集。
 
 3. 请求匿名下载（`POST /1/clouddrive/file/download`，带 `fids`、`fids_token`、`pwd_id`、`stoken`）：
    - 返回 **HTTP 401 / `code 31001` / “require login [pc web guest only allows single image]”**（`drive.quark.cn` 与 `drive-h.quark.cn` 均同）。
