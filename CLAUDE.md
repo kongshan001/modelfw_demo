@@ -95,14 +95,14 @@ python3 tools/task_dispatcher.py status <id>
 | 环境 / 安装 / MCP / 部署 / 工具链 | `docs/task-plans/infra.md` | `general-purpose` |
 | 不确定 / 需要澄清 | `docs/task-plans/inbox.md` | `general-purpose` + 一条纯文本澄清 |
 
-### 备忘录（memo）触发规则
+### 备忘录（memo）触发规则（独立私有仓库）
 
 当用户消息包含关键词 **「备忘」** 时，除正常任务路由外：
 
-1. 在 `memo/` 新建 `YYYY-MM-DD-HHMM-<slug>.md`，按 `memo/TEMPLATE.md` 记录：保留用户原话（敏感信息打码）、提炼要点/待办/相关链接与任务 ID。
-2. 更新 `memo/INDEX.md`。
+1. 写入本机独立**私有**仓库 `~/Documents/private-memos/`（GitHub private，禁止写入本公开仓库）：新建 `YYYY-MM-DD-HHMM-<slug>.md`，按其 `TEMPLATE.md` 记录：保留用户原话（敏感信息打码）、提炼要点/待办/相关链接与任务 ID。
+2. 更新该仓库的 `INDEX.md`，提交并 push 到私有仓库 origin。
 3. 不记录密码/密钥/AppSecret/Token/隐私；必要处打码。
-4. 与任务派发**并行**，不因备忘跳过任务；提交时只 add `memo/` 与相关声明路径。
+4. 与任务派发**并行**，不因备忘跳过任务；公开仓库不得出现备忘录内容。
 
 ### 任务记录格式
 
