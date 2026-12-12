@@ -79,6 +79,7 @@ python3 tools/task_dispatcher.py status <id>
 
 - 一个任务一个角色；主 Agent 只编排，不兼做。
 - **复用硬门禁**：复刻/3D/游戏任务必须读 `docs/workflows/game-replication-playbook.md`、`game-tech/INDEX.md`（若有）、`game-assets/MANIFEST.json` 与相关项目 TECH；task 写 `tech_refs`/`asset_ids`/active skills，result/TECH 记录复用了什么、什么是新做；QA/复评检查是否重复造轮子。
+- **来源对照文档**：每个复刻工程必须有 `docs/复刻来源与效果对照.md`（来源链接/原游戏或原效果/我们的实现/差异对照/许可边界）；参考帧只存本地、不入库；新任务 result/TECH 链接该文档。
 - 默认顺序：**Game Designer 设计方案** → Art Director brief（若无）→ **Game Artist** → **Game Engineer**（技术/性能/AA）→ **QA Lead** → **Art Director 独立复评**。
 - 策划负责“做什么、给谁玩、核心循环、MVP/优先级、验收口径”，不写代码、不画资产、不做 QA/独立评审。
 - 同一项目并行时先声明文件所有权；视觉文件归 artist，玩法/性能文件归 engineer。
@@ -93,6 +94,15 @@ python3 tools/task_dispatcher.py status <id>
 | 技术文档 / 视频拆解 / 交互 HTML / 调研 | `docs/task-plans/research-docs.md` | `general-purpose` |
 | 环境 / 安装 / MCP / 部署 / 工具链 | `docs/task-plans/infra.md` | `general-purpose` |
 | 不确定 / 需要澄清 | `docs/task-plans/inbox.md` | `general-purpose` + 一条纯文本澄清 |
+
+### 备忘录（memo）触发规则
+
+当用户消息包含关键词 **「备忘」** 时，除正常任务路由外：
+
+1. 在 `memo/` 新建 `YYYY-MM-DD-HHMM-<slug>.md`，按 `memo/TEMPLATE.md` 记录：保留用户原话（敏感信息打码）、提炼要点/待办/相关链接与任务 ID。
+2. 更新 `memo/INDEX.md`。
+3. 不记录密码/密钥/AppSecret/Token/隐私；必要处打码。
+4. 与任务派发**并行**，不因备忘跳过任务；提交时只 add `memo/` 与相关声明路径。
 
 ### 任务记录格式
 
