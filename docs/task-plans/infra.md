@@ -2,6 +2,15 @@
 
 ## 进行中
 
+## T-20261212-002 · 私有备忘录/任务甘特总览与定期总结（MVP）
+- 来源: 飞书消息（2026-12-12，用户要求备忘录转任务 + 甘特图/进度/里程碑总览 + 定期总结；隐私数据放独立私有仓库）
+- 类型: infra（任务管理仪表盘 / 私有）
+- 目标: 在 `~/Documents/private-memos/dashboard/` 建私有仪表盘：解析任务队列/状态 + 私有备忘 + `milestones.json`，生成自包含 HTML：甘特（任务/进度/里程碑）、任务表、里程碑板、备忘总览与未转待办；`--summary` 生成周报；不把私有内容写入公开仓库
+- 交付: 私有 `dashboard/` + `tools/dashboard.py` + `milestones.json` + 截图；公开计划文件
+- 约束: 私有数据只进 private-memos；公开 repo 不得出现；里程碑无日期标 TBD 不编造；不自动创建 cron（给建议命令）；HTML 无 CDN
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+
 ## T-20261212-001 · 自用微信小程序：个人台账 + 云开发 + openid 白名单
 - 来源: 飞书消息（2026-12-12，用户确认用本地找到的 AppID `wxd918ed02c6c0cb2d` 搭自用小程序；要在手机/外面用，后端不上本地电脑）
 - 类型: infra（微信小程序 / 云开发 / 自用工具）
