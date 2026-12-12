@@ -1,0 +1,151 @@
+<view class="page">
+  <view class="masthead">
+    <view class="eyebrow">PRIVATE LEDGER · 私人账本</view>
+    <view class="title-row">
+      <text class="title">我的台账</text>
+      <view class="seal">自用</view>
+    </view>
+    <view class="sub">收入 · 支出 · 分成 · 数据只存进你自己的云环境</view>
+  </view>
+
+  <!-- 云环境未配置 -->
+  <view wx:if="{{envMissing}}" class="card notice">
+    <view class="setup-title">云环境还没配置</view>
+    <view class="setup-desc">打开 miniprogram/config.js，把 YOUR_CLOUD_ENV_ID 换成你在开发者工具里创建的云环境 ID，然后重新编译。</view>
+    <button class="btn primary" hover-class="btn-hover" bindtap="goGuide">打开设置指南</button>
+  </view>
+
+  <block wx:elif="{{loading && records.length === 0}}">
+    <view class="card skeleton">
+      <view class="sk-line w60"></view>
+      <view class="sk-line w90"></view>
+      <view class="sk-line w40"></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{!allowed}}">
+    <view class="card">
+      <block wx:if="{{error}}">
+        <view class="setup-title">暂时连不上云函数</view>
+        <view class="setup-desc">{{error}}</view>
+        <button class="btn primary" hover-class="btn-hover" bindtap="retry">重试</button>
+        <view class="link center" bindtap="goGuide">按设置指南检查 →</view>
+      </block>
+      <block wx:else>
+        <view class="setup-title">这个微信还不在白名单</view>
+        <view class="setup-desc">复制下面的 openid，填进云函数环境变量 ALLOWED_OPENIDS（多个用英文逗号分隔），保存后点「重试」。</view>
+        <view class="openid-box" bindtap="copyOpenid">
+          <text class="openid-label">我的 openid（点击复制）</text>
+          <text class="openid-value">{{openid || '未获取到，请先部署云函数 api'}}</text>
+        </view>
+        <button class="btn primary" hover-class="btn-hover" bindtap="retry">已配置，重试</button>
+        <view class="link center" bindtap="goGuide">打开设置指南 →</view>
+      </block>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 台账主体 -->
+    <view wx:if="{{error}}" class="inline-error">
+      {{error}}
+      <text class="link" bindtap="retry"> 重试</text>
+    </view>
+
+    <view class="card summary">
+      <view class="summary-head">
+        <text class="section-title">本期汇总</text>
+        <text class="summary-count">共 {{summary.count}} 笔</text>
+      </view>
+      <view class="summary-grid">
+        <view class="stat">
+          <text class="stat-label">收入</text>
+          <text class="stat-value tone-income">¥{{summary.incomeText}}</text>
+        </view>
+        <view class="stat">
+          <text class="stat-label">支出</text>
+          <text class="stat-value tone-expense">¥{{summary.expenseText}}</text>
+        </view>
+        <view class="stat">
+          <text class="stat-label">分成</text>
+          <text class="stat-value tone-share">¥{{summary.shareText}}</text>
+        </view>
+      </view>
+      <view class="balance-row">
+        <text class="balance-label">结余（收入 + 分成 − 支出）</text>
+        <text class="balance-value {{summary.balanceNegative ? 'tone-expense' : 'tone-income'}}">¥{{summary.balanceText}}</text>
+      </view>
+      <view wx:if="{{summary.otherCount > 0}}" class="other-line">另有 {{summary.otherCount}} 笔「其他」共 ¥{{summary.otherText}}，不计入结余</view>
+    </view>
+
+    <view class="card form-card">
+      <text class="section-title">记一笔</text>
+      <view class="type-row">
+        <view
+          wx:for="{{types}}"
+          wx:key="value"
+          class="type-chip {{item.value}} {{form.type === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onTypeTap"
+        >{{item.label}}</view>
+      </view>
+      <input
+        class="input"
+        placeholder="标题，例如：项目尾款"
+        placeholder-class="input-placeholder"
+        maxlength="40"
+        value="{{form.title}}"
+        bindinput="onTitleInput"
+      />
+      <view class="row2">
+        <input
+          class="input"
+          type="digit"
+          placeholder="金额（元）"
+          placeholder-class="input-placeholder"
+          maxlength="12"
+          value="{{form.amount}}"
+          bindinput="onAmountInput"
+        />
+        <picker class="picker-wrap" mode="date" start="2000-01-01" end="2100-12-31" value="{{form.date}}" bindchange="onDateChange">
+          <view class="picker">{{form.date}}</view>
+        </picker>
+      </view>
+      <input
+        class="input"
+        placeholder="备注（选填）"
+        placeholder-class="input-placeholder"
+        maxlength="100"
+        value="{{form.note}}"
+        bindinput="onNoteInput"
+      />
+      <button class="btn primary" hover-class="btn-hover" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">保存这笔</button>
+    </view>
+
+    <view class="list-head">
+      <text class="section-title">全部记录</text>
+      <text wx:if="{{records.length > 0}}" class="link" bindtap="refresh">刷新</text>
+    </view>
+
+    <view wx:if="{{records.length === 0}}" class="card empty">还没有记录，先记第一笔吧。</view>
+    <view wx:else class="records">
+      <view wx:for="{{records}}" wx:key="_id" class="card record tone-{{item.type}}">
+        <view class="record-main">
+          <view class="record-top">
+            <text class="record-title">{{item.title}}</text>
+            <text class="record-amount tone-{{item.type}}">{{item.sign}}¥{{item.amountText}}</text>
+          </view>
+          <view class="record-meta">
+            <text class="tag tone-{{item.type}}">{{item.typeLabel}}</text>
+            <text>{{item.date}}</text>
+            <text wx:if="{{item.note}}" class="note">{{item.note}}</text>
+          </view>
+        </view>
+        <view class="delete" hover-class="delete-hover" data-id="{{item._id}}" bindtap="confirmDelete">删除</view>
+      </view>
+    </view>
+
+    <view class="footer">云开发 CloudBase · 仅白名单 openid 可读写 · 不存 AppSecret</view>
+  </block>
+
+  <view wx:if="{{envMissing}}" class="footer">未登录微信、未创建云环境时，本工程只完成源码级交付。</view>
+</view>

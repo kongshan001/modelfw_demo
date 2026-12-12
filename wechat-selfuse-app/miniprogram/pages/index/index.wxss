@@ -1,0 +1,4 @@
+/* 首页样式主要复用 app.wxss；这里只放页面级微调。 */
+.page {
+  min-height: 100vh;
+}

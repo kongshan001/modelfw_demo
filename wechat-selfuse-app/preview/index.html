@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>我的台账 · 预览</title>
+<style>
+  :root {
+    --paper: #f4eee1;
+    --paper-deep: #ece3d1;
+    --card: #fbf7ec;
+    --card-strong: #fffdf7;
+    --ink: #26231d;
+    --soft: #5f5547;
+    --muted: #7a6a55;
+    --line: #ded2bc;
+    --income: #2f5d50;
+    --expense: #b23a2e;
+    --share: #35507a;
+    --other: #7a6a55;
+    --seal: #b23a2e;
+    --shadow: 0 12px 28px rgba(92, 72, 44, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 26px 20px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 16% 0%, rgba(120, 150, 130, 0.12), transparent 42%),
+      radial-gradient(circle at 100% 100%, rgba(178, 58, 46, 0.08), transparent 38%),
+      #1f251f;
+  }
+
+  .app {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100vh - 52px);
+    padding: 24px 20px 34px;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(178, 58, 46, 0.03) 1px, transparent 1px) 0 0 / 52px 100%,
+      linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 32%),
+      var(--paper);
+    border: 1px solid #cdbfa5;
+    border-radius: 26px;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .app::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.55'/></svg>");
+    background-size: 180px 180px;
+  }
+
+  .app > * { position: relative; z-index: 1; }
+
+  /* ---------- 页头 ---------- */
+
+  .masthead { padding: 2px 2px 18px; }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.15;
+  }
+
+  .seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    color: var(--seal);
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 2px solid var(--seal);
+    border-radius: 7px;
+    transform: rotate(7deg);
+    opacity: 0.88;
+    box-shadow: inset 0 0 0 2px rgba(178, 58, 46, 0.1);
+  }
+
+  .sub {
+    margin: 6px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--soft);
+  }
+
+  /* ---------- 卡片 ---------- */
+
+  .card {
+    margin: 0 0 12px;
+    padding: 17px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    margin: 0;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .tone-income { color: var(--income); }
+  .tone-expense { color: var(--expense); }
+  .tone-share { color: var(--share); }
+  .tone-other { color: var(--other); }
+
+  /* ---------- 汇总 ---------- */
+
+  .summary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fcf8ee 0%, #f6efdf 100%);
+  }
+
+  .summary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 2px;
+    background: var(--seal);
+    opacity: 0.68;
+  }
+
+  .summary::after {
+    content: "账";
+    position: absolute;
+    right: 2px;
+    bottom: -38px;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 122px;
+    line-height: 1;
+    color: rgba(178, 58, 46, 0.055);
+    pointer-events: none;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .count {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .stats {
+    display: flex;
+    margin-top: 14px;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding-right: 10px;
+  }
+
+  .stat + .stat {
+    padding-left: 12px;
+    border-left: 1px dashed var(--line);
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    display: block;
+    margin-top: 3px;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .balance {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .balance-label {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--soft);
+  }
+
+  .balance-value {
+    font-family: "DIN Alternate", "Bahnschrift", "Helvetica Neue", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .other-note {
+    margin: 6px 0 0;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ---------- 表单 ---------- */
+
+  .form-card { padding-bottom: 16px; }
+
+  .form-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .form-hint {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .chip {
+    flex: 1;
+    height: 36px;
+    padding: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--soft);
+    background: var(--card-strong);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .chip.active { color: #fff9ec; font-weight: 600; border-color: transparent; }
+  .chip.active[data-type="income"] { background: var(--income); }
+  .chip.active[data-type="expense"] { background: var(--expense); }
+  .chip.active[data-type="share"] { background: var(--share); }
+  .chip.active[data-type="other"] { background: var(--other); }
+
+  .field { display: block; margin-bottom: 9px; }
+
+  input {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--card-strong);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input::placeholder { color: #a79a86; }
+
+  input:focus {
+    border-color: var(--income);
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.12);
+  }
+
+  input.invalid {
+    border-color: var(--expense);
+    box-shadow: 0 0 0 3px rgba(178, 58, 46, 0.1);
+  }
+
+  .row2 { display: flex; gap: 9px; }
+  .row2 .field { flex: 1; min-width: 0; }
+
+  .btn-primary {
+    width: 100%;
+    height: 47px;
+    margin-top: 3px;
+    padding: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #fbf7ec;
+    background: #2c4a40;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(44, 74, 64, 0.2);
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .text-btn {
+    padding: 3px 0;
+    font: inherit;
+    font-size: 11px;
+    color: var(--share);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* ---------- 列表 ---------- */
+
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 20px 2px 9px;
+  }
+
+  .list-head h2 {
+    margin: 0;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .records {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 13px 12px 13px 17px;
+  }
+
+  .record::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    bottom: 13px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--other);
+  }
+
+  .record.tone-income::before { background: var(--income); }
+  .record.tone-expense::before { background: var(--expense); }
+  .record.tone-share::before { background: var(--share); }
+
+  .record-main { flex: 1; min-width: 0; }
+
+  .record-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .record-title {
+    max-width: 56%;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .record-amount {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .record-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    margin-top: 5px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .tag {
+    padding: 1px 6px;
+    font-size: 9.5px;
+    line-height: 1.5;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+  }
+
+  .tag.tone-income { color: var(--income); }
+  .tag.tone-expense { color: var(--expense); }
+  .tag.tone-share { color: var(--share); }
+  .tag.tone-other { color: var(--other); }
+
+  .note {
+    max-width: 170px;
+    overflow: hidden;
+    color: var(--soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .delete {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 2px 0 6px;
+    font: inherit;
+    font-size: 11px;
+    color: #a79a86;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .delete:hover, .delete:focus-visible { color: var(--expense); }
+
+  .empty {
+    padding: 30px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+  }
+
+  /* ---------- 未授权 ---------- */
+
+  .setup-title {
+    margin: 0 0 7px;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .setup-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--soft);
+  }
+
+  .openid-box {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
+    padding: 12px;
+    font: inherit;
+    text-align: left;
+    background: #f7f0e0;
+    border: 1px dashed #c9b99e;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .openid-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .openid-value {
+    display: block;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink);
+    word-break: break-all;
+  }
+
+  .link-btn {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--share);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* ---------- Toast / 弹窗 ---------- */
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 60;
+    max-width: 82vw;
+    padding: 9px 17px;
+    font-size: 12.5px;
+    color: #fbf7ec;
+    white-space: nowrap;
+    background: rgba(38, 35, 29, 0.93);
+    border-radius: 999px;
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(24, 28, 24, 0.46);
+    backdrop-filter: blur(3px);
+  }
+
+  .modal {
+    width: min(330px, 100%);
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--seal);
+    border-radius: 16px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.28);
+  }
+
+  .modal h3 {
+    margin: 0 0 6px;
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 19px;
+    letter-spacing: 0.04em;
+  }
+
+  .modal p {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--soft);
+  }
+
+  .modal-actions { display: flex; gap: 9px; }
+
+  .modal-actions button {
+    flex: 1;
+    height: 42px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .btn-ghost {
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+
+  .btn-danger {
+    color: #fff9ec;
+    background: var(--expense);
+    border: 1px solid transparent;
+  }
+
+  /* ---------- 页脚 / 其他 ---------- */
+
+  .footer {
+    margin: 22px 2px 0;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #a79a86;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--share);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible { outline: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .masthead, .summary, .form-card {
+    animation: rise 0.34s ease-out both;
+  }
+
+  .summary { animation-delay: 0.04s; }
+  .form-card { animation-delay: 0.08s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 0; background: var(--paper); }
+    .app {
+      max-width: none;
+      min-height: 100vh;
+      padding: 19px 17px 32px;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <p class="eyebrow">PRIVATE LEDGER · 私人账本</p>
+    <div class="title-row">
+      <h1>我的台账</h1>
+      <span class="seal" aria-hidden="true">自用</span>
+    </div>
+    <p class="sub">收入 · 支出 · 分成 · 数据只存进你自己的云环境</p>
+  </header>
+
+  <section class="card auth-card" id="authCard" hidden>
+    <h2 class="setup-title">这个微信还不在白名单</h2>
+    <p class="setup-desc">复制下面的 openid，填进云函数环境变量 ALLOWED_OPENIDS（多个用英文逗号分隔），保存后点「重试」。</p>
+    <button class="openid-box" id="openidBox" type="button">
+      <span class="openid-label">我的 openid（点击复制）</span>
+      <code class="openid-value">o8f3kL9mQ2wR5tY7uI1pA3sD6fG8hJ0k</code>
+    </button>
+    <button class="btn-primary" id="authRetry" type="button">已配置，重试</button>
+    <button class="link-btn" id="guideLink" type="button">打开设置指南 →</button>
+  </section>
+
+  <div id="main">
+    <section class="card summary" aria-labelledby="summaryTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="summaryTitle">本期汇总</h2>
+        <span class="count" id="count">共 0 笔</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">收入</span>
+          <strong class="stat-value tone-income" id="sumIncome">¥0.00</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">支出</span>
+          <strong class="stat-value tone-expense" id="sumExpense">¥0.00</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">分成</span>
+          <strong class="stat-value tone-share" id="sumShare">¥0.00</strong>
+        </div>
+      </div>
+      <div class="balance">
+        <span class="balance-label">结余（收入 + 分成 − 支出）</span>
+        <strong class="balance-value tone-income" id="sumBalance">¥0.00</strong>
+      </div>
+      <p class="other-note" id="otherNote" hidden></p>
+    </section>
+
+    <form class="card form-card" id="addForm" novalidate>
+      <div class="form-head">
+        <h2 class="card-title">记一笔</h2>
+        <span class="form-hint">金额单位：元</span>
+      </div>
+      <div class="chips" role="group" aria-label="记录类型">
+        <button class="chip active" type="button" data-type="income" aria-pressed="true">收入</button>
+        <button class="chip" type="button" data-type="expense" aria-pressed="false">支出</button>
+        <button class="chip" type="button" data-type="share" aria-pressed="false">分成</button>
+        <button class="chip" type="button" data-type="other" aria-pressed="false">其他</button>
+      </div>
+      <label class="field">
+        <span class="sr-only">标题</span>
+        <input id="title" name="title" placeholder="标题，例如：项目尾款" maxlength="40" autocomplete="off">
+      </label>
+      <div class="row2">
+        <label class="field">
+          <span class="sr-only">金额</span>
+          <input id="amount" name="amount" inputmode="decimal" placeholder="金额（元）" maxlength="12" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="sr-only">日期</span>
+          <input id="date" name="date" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">
+        <span class="sr-only">备注</span>
+        <input id="note" name="note" placeholder="备注（选填）" maxlength="100" autocomplete="off">
+      </label>
+      <button class="btn-primary" id="saveBtn" type="submit">保存这笔</button>
+    </form>
+
+    <section aria-labelledby="listTitle">
+      <div class="list-head">
+        <h2 id="listTitle">全部记录</h2>
+        <button class="text-btn" id="resetBtn" type="button">重置演示</button>
+      </div>
+      <ul class="records" id="records"></ul>
+      <div class="empty" id="empty" hidden>还没有记录，先记第一笔吧。</div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    预览为演示数据 · 真机读写走云函数 api<br>
+    云开发 CloudBase · 仅白名单 openid 可读写 · 不存 AppSecret
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <h3 id="modalTitle">删除这条记录？</h3>
+    <p id="modalText">删除后不可恢复。</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelDelete" type="button">取消</button>
+      <button class="btn-danger" id="confirmDelete" type="button">删除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TYPE_META = {
+    income: { label: '收入', sign: '+' },
+    expense: { label: '支出', sign: '-' },
+    share: { label: '分成', sign: '+' },
+    other: { label: '其他', sign: '' }
+  };
+
+  var MOCK = [
+    { id: 'r1', type: 'income', title: '项目尾款', amountFen: 480000, date: '2026-12-12', note: '设计外包 · 第二期' },
+    { id: 'r2', type: 'expense', title: '云服务续费', amountFen: 9900, date: '2026-12-09', note: 'CloudBase 按量' },
+    { id: 'r3', type: 'share', title: '联名分成', amountFen: 125000, date: '2026-12-08', note: '内容合作' },
+    { id: 'r4', type: 'expense', title: '软件订阅', amountFen: 6800, date: '2026-12-06', note: '设计工具' },
+    { id: 'r5', type: 'other', title: '押金退回', amountFen: 30000, date: '2026-11-30', note: '不计入结余' }
+  ];
+
+  var records = MOCK.map(function (item) { return Object.assign({}, item); });
+  var selectedType = 'income';
+  var deleteTarget = null;
+  var lastFocus = null;
+  var toastTimer = null;
+
+  var els = {
+    authCard: document.getElementById('authCard'),
+    main: document.getElementById('main'),
+    openidBox: document.getElementById('openidBox'),
+    authRetry: document.getElementById('authRetry'),
+    guideLink: document.getElementById('guideLink'),
+    count: document.getElementById('count'),
+    sumIncome: document.getElementById('sumIncome'),
+    sumExpense: document.getElementById('sumExpense'),
+    sumShare: document.getElementById('sumShare'),
+    sumBalance: document.getElementById('sumBalance'),
+    otherNote: document.getElementById('otherNote'),
+    form: document.getElementById('addForm'),
+    title: document.getElementById('title'),
+    amount: document.getElementById('amount'),
+    date: document.getElementById('date'),
+    note: document.getElementById('note'),
+    records: document.getElementById('records'),
+    empty: document.getElementById('empty'),
+    resetBtn: document.getElementById('resetBtn'),
+    toast: document.getElementById('toast'),
+    modal: document.getElementById('modal'),
+    modalText: document.getElementById('modalText'),
+    cancelDelete: document.getElementById('cancelDelete'),
+    confirmDelete: document.getElementById('confirmDelete')
+  };
+
+  function pad2(value) {
+    return value < 10 ? '0' + value : String(value);
+  }
+
+  function todayString() {
+    var now = new Date();
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
+
+  function formatFen(fen) {
+    var n = Number(fen);
+    var safe = Number.isFinite(n) ? Math.round(n) : 0;
+    var negative = safe < 0;
+    var abs = Math.abs(safe);
+    var yuan = Math.floor(abs / 100);
+    var cents = String(abs % 100).padStart(2, '0');
+    var grouped = String(yuan).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (negative ? '-' : '') + grouped + '.' + cents;
+  }
+
+  function isValidDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    var year = Number(value.slice(0, 4));
+    var month = Number(value.slice(5, 7));
+    var day = Number(value.slice(8, 10));
+    if (year < 2000 || year > 2100) return false;
+    var dt = new Date(Date.UTC(year, month - 1, day));
+    return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
+  }
+
+  function toast(message) {
+    window.clearTimeout(toastTimer);
+    els.toast.textContent = message;
+    els.toast.classList.add('show');
+    toastTimer = window.setTimeout(function () {
+      els.toast.classList.remove('show');
+    }, 1800);
+  }
+
+  function setType(type) {
+    selectedType = type;
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i += 1) {
+      var chip = chips[i];
+      var active = chip.dataset.type === type;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function renderSummary() {
+    var totals = { income: 0, expense: 0, share: 0, other: 0 };
+    var otherCount = 0;
+
+    records.forEach(function (record) {
+      totals[record.type] += record.amountFen;
+      if (record.type === 'other') otherCount += 1;
+    });
+
+    var balance = totals.income + totals.share - totals.expense;
+    els.sumIncome.textContent = '¥' + formatFen(totals.income);
+    els.sumExpense.textContent = '¥' + formatFen(totals.expense);
+    els.sumShare.textContent = '¥' + formatFen(totals.share);
+    els.sumBalance.textContent = '¥' + formatFen(balance);
+    els.sumBalance.classList.toggle('tone-expense', balance < 0);
+    els.sumBalance.classList.toggle('tone-income', balance >= 0);
+    els.count.textContent = '共 ' + records.length + ' 笔';
+
+    if (otherCount > 0) {
+      els.otherNote.hidden = false;
+      els.otherNote.textContent = '另有 ' + otherCount + ' 笔「其他」共 ¥' + formatFen(totals.other) + '，不计入结余';
+    } else {
+      els.otherNote.hidden = true;
+    }
+  }
+
+  function recordNode(record) {
+    var meta = TYPE_META[record.type];
+    var li = document.createElement('li');
+    li.className = 'card record tone-' + record.type;
+
+    var main = document.createElement('div');
+    main.className = 'record-main';
+
+    var top = document.createElement('div');
+    top.className = 'record-top';
+    var title = document.createElement('span');
+    title.className = 'record-title';
+    title.textContent = record.title;
+    var amount = document.createElement('span');
+    amount.className = 'record-amount tone-' + record.type;
+    amount.textContent = (meta.sign || '') + '¥' + formatFen(record.amountFen);
+    top.appendChild(title);
+    top.appendChild(amount);
+
+    var metaRow = document.createElement('div');
+    metaRow.className = 'record-meta';
+    var tag = document.createElement('span');
+    tag.className = 'tag tone-' + record.type;
+    tag.textContent = meta.label;
+    var time = document.createElement('time');
+    time.dateTime = record.date;
+    time.textContent = record.date;
+    metaRow.appendChild(tag);
+    metaRow.appendChild(time);
+    if (record.note) {
+      var note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = record.note;
+      metaRow.appendChild(note);
+    }
+
+    main.appendChild(top);
+    main.appendChild(metaRow);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'delete';
+    del.dataset.id = record.id;
+    del.textContent = '删除';
+    del.setAttribute('aria-label', '删除 ' + record.title);
+
+    li.appendChild(main);
+    li.appendChild(del);
+    return li;
+  }
+
+  function renderRecords() {
+    els.records.textContent = '';
+    records.forEach(function (record) {
+      els.records.appendChild(recordNode(record));
+    });
+    els.empty.hidden = records.length > 0;
+  }
+
+  function render() {
+    renderSummary();
+    renderRecords();
+  }
+
+  function addRecord(event) {
+    event.preventDefault();
+
+    var title = els.title.value.trim();
+    var amount = els.amount.value.trim();
+    var date = els.date.value.trim();
+    var note = els.note.value.trim();
+
+    els.title.classList.remove('invalid');
+    els.amount.classList.remove('invalid');
+    els.date.classList.remove('invalid');
+
+    if (!title) {
+      els.title.classList.add('invalid');
+      els.title.focus();
+      toast('请填写标题');
+      return;
+    }
+    if (!/^\d{1,9}(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0 || Number(amount) > 100000000) {
+      els.amount.classList.add('invalid');
+      els.amount.focus();
+      toast('金额需为 0.01 起，最多两位小数');
+      return;
+    }
+    if (!isValidDate(date)) {
+      els.date.classList.add('invalid');
+      els.date.focus();
+      toast('日期格式需为 YYYY-MM-DD');
+      return;
+    }
+
+    var parts = amount.split('.');
+    var fen = Number(parts[0]) * 100 + Number(((parts[1] || '') + '00').slice(0, 2));
+
+    records.unshift({
+      id: 'r' + Date.now(),
+      type: selectedType,
+      title: title,
+      amountFen: fen,
+      date: date,
+      note: note
+    });
+
+    render();
+    els.form.reset();
+    els.date.value = todayString();
+    setType('income');
+    toast('已记一笔');
+  }
+
+  function openDelete(id) {
+    var record = records.filter(function (item) { return item.id === id; })[0];
+    if (!record) return;
+    deleteTarget = id;
+    lastFocus = document.activeElement;
+    els.modalText.textContent = '「' + record.title + '」删除后不可恢复。';
+    els.modal.hidden = false;
+    els.confirmDelete.focus();
+  }
+
+  function closeDelete() {
+    els.modal.hidden = true;
+    deleteTarget = null;
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  function confirmDelete() {
+    if (!deleteTarget) return;
+    records = records.filter(function (item) { return item.id !== deleteTarget; });
+    closeDelete();
+    render();
+    toast('已删除');
+  }
+
+  function resetDemo() {
+    records = MOCK.map(function (item) { return Object.assign({}, item); });
+    render();
+    toast('演示数据已重置');
+  }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      setType(chip.dataset.type);
+    });
+  });
+
+  els.form.addEventListener('submit', addRecord);
+
+  els.records.addEventListener('click', function (event) {
+    var button = event.target.closest('button.delete');
+    if (button) openDelete(button.dataset.id);
+  });
+
+  els.resetBtn.addEventListener('click', resetDemo);
+  els.cancelDelete.addEventListener('click', closeDelete);
+  els.confirmDelete.addEventListener('click', confirmDelete);
+  els.modal.addEventListener('click', function (event) {
+    if (event.target === els.modal) closeDelete();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !els.modal.hidden) closeDelete();
+  });
+
+  els.openidBox.addEventListener('click', function () {
+    var text = els.openidBox.querySelector('.openid-value').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    toast('openid 已复制');
+  });
+
+  els.authRetry.addEventListener('click', function () {
+    toast('预览页为演示模式；真机请配置后点重试');
+  });
+
+  els.guideLink.addEventListener('click', function () {
+    toast('设置指南见小程序 pages/guide');
+  });
+
+  els.date.value = todayString();
+  setType('income');
+  render();
+
+  if (new URLSearchParams(window.location.search).get('state') === 'unauth') {
+    els.main.hidden = true;
+    els.authCard.hidden = false;
+  }
+}());
+</script>
+</body>
+</html>

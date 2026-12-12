@@ -1,0 +1,112 @@
+<view class="page guide">
+  <view class="masthead">
+    <view class="eyebrow">SETUP · 一次配置，手机随时用</view>
+    <view class="title-row">
+      <text class="title">设置指南</text>
+      <view class="seal">七步</view>
+    </view>
+    <view class="sub">微信原生小程序 + 云开发 CloudBase，不需要本地电脑常开</view>
+  </view>
+
+  <view class="card intro">
+    <view class="setup-desc">这套工程只使用你的 AppID 和云环境。云函数、数据库都在腾讯云上，手机打开体验版即可使用；本机不跑后端，也不需要把电脑暴露到公网。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">1</text><text class="step-title">导入项目</text></view>
+    <view class="step-text">微信开发者工具 →「导入项目」→ 选择本目录 <text class="code-inline">wechat-selfuse-app</text>。AppID 已写在 project.config.json 里（wxd918ed02c6c0cb2d），不需要填 AppSecret。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">2</text><text class="step-title">开通云开发并创建环境</text></view>
+    <view class="step-text">工具栏点「云开发」→ 开通 → 新建环境（例如 ledger）。套餐按当前页面显示为准，个人自用通常落在免费额度内，但请以你开通时看到的计费说明为准。</view>
+    <view class="step-text">创建完成后，在环境设置里复制「环境 ID」（形如 ledger-1g2h3j4k）。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">3</text><text class="step-title">填写 cloudEnvId</text></view>
+    <view class="step-text">打开 <text class="code-inline">miniprogram/config.js</text>，把占位符替换成刚才的环境 ID：</view>
+    <view class="code">cloudEnvId: 'YOUR_CLOUD_ENV_ID'
+// 改成
+cloudEnvId: 'ledger-1g2h3j4k'</view>
+    <view class="step-text">保存后重新编译。这里只放环境 ID，不要放 AppSecret 或任何密钥。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">4</text><text class="step-title">部署云函数 api</text></view>
+    <view class="step-text">在开发者工具文件树里右键 <text class="code-inline">cloudfunctions/api</text> →「上传并部署：云端安装依赖」。首次部署会安装 wx-server-sdk，稍等片刻。</view>
+    <view class="step-text">只有一个云函数 api，负责 login / list / add / delete 四个动作；数据函数会再次校验白名单，不能只靠前端。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">5</text><text class="step-title">先运行一次，拿到自己的 openid</text></view>
+    <view class="step-text">编译打开首页。此时 ALLOWED_OPENIDS 还是空的，默认拒绝一切数据操作，页面会显示「这个微信还不在白名单」以及你的 openid。点一下即可复制。</view>
+    <view class="step-text">这是预期行为：先有 openid，才能把它配进白名单。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">6</text><text class="step-title">配置 ALLOWED_OPENIDS</text></view>
+    <view class="step-text">云开发控制台 → 云函数 → api → 版本与配置 → 环境变量 → 新增（不同工具版本菜单名可能略有差异，找到「环境变量」即可）：</view>
+    <view class="code">ALLOWED_OPENIDS = oX1a2b3c4d5e6f7g8h9i0j</view>
+    <view class="step-text">多个微信（例如家人）用英文逗号分隔。保存后回到首页点「重试」；若仍被拒，重新编译或重新进入页面再试。</view>
+    <view class="step-text">白名单只影响数据读写；login 本身仍会返回 openid，方便你随时查看并加入白名单。</view>
+  </view>
+
+  <view class="card step">
+    <view class="step-head"><text class="step-no">7</text><text class="step-title">体验版：手机上随时用</text></view>
+    <view class="step-text">开发者工具点「上传」→ 登录 mp.weixin.qq.com → 管理 → 版本管理 → 把开发版本「选为体验版」→ 在成员管理里把自己（和需要的家人）加为体验成员 → 手机微信扫体验版二维码。</view>
+    <view class="step-text">体验版不需要提交审核，适合自用；二维码和体验权限由你的小程序账号控制。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">可选：正式发布</view>
+    <view class="step-text">如果希望长期稳定、不依赖体验版名额，可在公众平台提交审核并发布。个人主体能发布多数工具类小程序，但有限制：不能接入微信支付、不能配置业务域名、部分类目需要资质；个人主体也无法使用直播等能力。本台账不涉及支付，通常够用。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">为什么不用 localhost / 本地电脑</view>
+    <view class="step-text">手机在外网访问不到你电脑的 localhost；把电脑端口映射到公网又会带来安全、休眠、IP 变化等问题。云开发把数据库和函数放在腾讯云，手机随时可用，电脑关机也不影响。</view>
+    <view class="step-text">云函数的调用走微信云开发通道，不需要配置 request 合法域名；「域名检查」那套提示适用于 wx.request，不适用于 wx.cloud.callFunction。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">隐私与安全</view>
+    <view class="step-text">· 工程里不包含 AppSecret、密钥或第三方统计 SDK。</view>
+    <view class="step-text">· 数据写入时服务端强制写入当前调用者的 _openid；列表和删除都按 _openid 过滤，不能读写别人的记录。</view>
+    <view class="step-text">· ALLOWED_OPENIDS 为空时默认拒绝；openid 只是微信给你的应用内标识，不包含手机号或实名信息。</view>
+    <view class="step-text">· 数据存放在你自己账号下的 CloudBase 环境；删除小程序或云环境会按腾讯云规则处理数据，重要账目请定期导出备份。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">常见问题</view>
+    <view class="qa first">
+      <view class="q">提示 NOT_ALLOWED</view>
+      <view class="a">当前微信的 openid 不在 ALLOWED_OPENIDS 里。复制首页显示的 openid，按第 6 步添加；多个 openid 用英文逗号分隔。</view>
+    </view>
+    <view class="qa">
+      <view class="q">提示云环境未初始化 / 环境不存在</view>
+      <view class="a">检查 config.js 的环境 ID 是否抄全、环境是否已创建、云函数是否部署到同一个环境。</view>
+    </view>
+    <view class="qa">
+      <view class="q">提示集合不存在</view>
+      <view class="a">重新部署 api 并调用一次，函数会自动创建 records 集合；也可以在云开发控制台手动新建集合 records。</view>
+    </view>
+    <view class="qa">
+      <view class="q">修改环境变量后没生效</view>
+      <view class="a">保存环境变量后，回到首页点重试；云函数新实例会读取新值。仍不生效时可重新部署一次 api。</view>
+    </view>
+    <view class="qa">
+      <view class="q">需要多设备同时用吗</view>
+      <view class="a">同一个微信在手机和开发者工具上是同一个 openid，数据会自动同步；不同微信需要各自加入白名单。</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">数据模型（备查）</view>
+    <view class="step-text">集合 records，每条记录：_openid（服务端写入）、type（income / expense / share / other）、title、amountFen（整数，单位分）、date（YYYY-MM-DD）、note、createdAt（服务端时间）。</view>
+    <view class="step-text">个人数据量较小时无需额外索引；记录变多后可在控制台为 _openid + createdAt 建组合索引。</view>
+  </view>
+
+  <button class="btn primary" hover-class="btn-hover" bindtap="goBack">回到我的台账</button>
+  <view class="footer">源码级交付 · 云环境与登录需你本人在开发者工具中完成</view>
+</view>

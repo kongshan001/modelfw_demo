@@ -1,0 +1,10 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "个人台账云函数：login / list / add / delete，openid 白名单默认拒绝",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "wx-server-sdk": "~4.0.2"
+  }
+}

@@ -1,0 +1,96 @@
+.guide .masthead {
+  padding-bottom: 24rpx;
+}
+
+.intro {
+  border-left: 6rpx solid var(--share);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.step-no {
+  flex: none;
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 16rpx;
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+  color: var(--seal);
+  text-align: center;
+  border: 2rpx solid var(--seal);
+  border-radius: 50%;
+}
+
+.step-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.step-text {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.code-inline {
+  padding: 2rpx 8rpx;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 23rpx;
+  color: var(--ink);
+  background: #f1e8d6;
+  border-radius: 6rpx;
+}
+
+.code {
+  margin: 14rpx 0;
+  padding: 20rpx 22rpx;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 23rpx;
+  line-height: 1.8;
+  color: #f6edda;
+  background: #2c3a33;
+  border-radius: 12rpx;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.qa {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+.qa.first {
+  border-top: none;
+  padding-top: 0;
+}
+
+.q {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.a {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.guide .btn.primary {
+  margin-top: 8rpx;
+}
+
+.footer {
+  margin-top: 26rpx;
+}

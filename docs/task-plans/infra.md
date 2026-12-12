@@ -2,6 +2,18 @@
 
 ## 进行中
 
+## T-20261212-001 · 自用微信小程序：个人台账 + 云开发 + openid 白名单
+- 来源: 飞书消息（2026-12-12，用户确认用本地找到的 AppID `wxd918ed02c6c0cb2d` 搭自用小程序；要在手机/外面用，后端不上本地电脑）
+- 类型: infra（微信小程序 / 云开发 / 自用工具）
+- 目标: 建可导入微信开发者工具的 native 小程序：CloudBase 登录、openid 白名单、个人台账 CRUD（收入/支出/分成/其他）+ 汇总；手机随时用，不依赖本地电脑；提供 AppID 配置、云环境占位、部署/白名单/体验版手册
+- 交付: `wechat-selfuse-app/`（miniprogram + cloudfunctions/api + project.config.json + preview HTML + README）；截图/媒体
+- 约束: 用 AppID `wxd918ed02c6c0cb2d`；不写 AppSecret；白名单在云函数强制、默认拒绝；不登录/不使用用户账号；不发布；不含第三方素材；云环境 ID 由用户填
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261212-001/result.md
+- 验证: `node cloudfunctions/api/logic.test.js` → `LOGIC_TEST_OK checks=28`；全部 JS `node --check` 通过；6 个 JSON parse 通过；WXML 标签平衡 2/2；Playwright 390×844 17 断言 / 0 console error / 0 外部请求；截图 3 张 + GIF 6.58s/2.3MB
+- 边界: **NOT RUN IN WECHAT**——未登录开发者工具、未创建云环境、未部署云函数、未真机运行、未提交审核；云环境 ID 与 ALLOWED_OPENIDS 待用户配置
+
 ## T-20261211-001 · 鸿蒙分成信息 App：政策调研 + 可导入工程 + 环境/提交指南
 - 来源: 飞书消息（2026-12-11，用户请求「部署鸿蒙 app 开发环境并提交一个简单的应用，并可以通过应用了解当前支付分成情况」）
 - 类型: infra（鸿蒙环境 / App 脚手架 / 政策调研）

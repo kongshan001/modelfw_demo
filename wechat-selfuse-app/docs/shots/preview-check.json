@@ -1,0 +1,117 @@
+{
+  "viewport": "390x844",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "externalRequests": [],
+  "assertions": [
+    {
+      "name": "初始收入汇总",
+      "ok": true,
+      "actual": "¥4,800.00",
+      "expected": "¥4,800.00"
+    },
+    {
+      "name": "初始支出汇总",
+      "ok": true,
+      "actual": "¥167.00",
+      "expected": "¥167.00"
+    },
+    {
+      "name": "初始分成汇总",
+      "ok": true,
+      "actual": "¥1,250.00",
+      "expected": "¥1,250.00"
+    },
+    {
+      "name": "初始结余",
+      "ok": true,
+      "actual": "¥5,883.00",
+      "expected": "¥5,883.00"
+    },
+    {
+      "name": "初始笔数",
+      "ok": true,
+      "actual": "共 5 笔",
+      "expected": "共 5 笔"
+    },
+    {
+      "name": "默认日期",
+      "ok": true,
+      "actual": "2026-12-12",
+      "expected": "2026-12-12"
+    },
+    {
+      "name": "无横向溢出",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "新增后首条标题",
+      "ok": true,
+      "actual": "测试收入",
+      "expected": "测试收入"
+    },
+    {
+      "name": "新增后收入汇总",
+      "ok": true,
+      "actual": "¥4,923.45",
+      "expected": "¥4,923.45"
+    },
+    {
+      "name": "新增后笔数",
+      "ok": true,
+      "actual": "共 6 笔",
+      "expected": "共 6 笔"
+    },
+    {
+      "name": "删除弹窗文案",
+      "ok": true,
+      "actual": "「测试收入」删除后不可恢复。",
+      "expected": "「测试收入」删除后不可恢复。"
+    },
+    {
+      "name": "删除后笔数",
+      "ok": true,
+      "actual": "共 5 笔",
+      "expected": "共 5 笔"
+    },
+    {
+      "name": "删除后首条标题",
+      "ok": true,
+      "actual": "项目尾款",
+      "expected": "项目尾款"
+    },
+    {
+      "name": "重置后收入",
+      "ok": true,
+      "actual": "¥4,800.00",
+      "expected": "¥4,800.00"
+    },
+    {
+      "name": "未授权卡片可见",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "未授权时隐藏台账",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "展示 openid",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "screenshots": [
+    "docs/shots/preview-ledger-390.png",
+    "docs/shots/preview-records-390.png",
+    "docs/shots/preview-auth-390.png"
+  ],
+  "video": "docs/shots/preview-demo.webm"
+}
