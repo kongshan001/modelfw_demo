@@ -1,0 +1,302 @@
+{
+  "generator": "godot-blender-fx-lab/blender/build_fx_assets.py",
+  "blender": "3.4.1",
+  "assets": [
+    {
+      "file": "assets/koi/koi_kohaku.glb",
+      "bytes": 44444,
+      "bin_bytes": 40216,
+      "nodes": 5,
+      "meshes": 1,
+      "triangles": 746,
+      "primitives": [
+        [
+          "COLOR_0",
+          "JOINTS_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0",
+          "WEIGHTS_0"
+        ]
+      ],
+      "materials": [
+        "KoiKohakuSkin"
+      ],
+      "skins": [
+        {
+          "joints": 3
+        }
+      ],
+      "animations": [
+        {
+          "name": "Animation",
+          "duration": 1.6667,
+          "channels": 9
+        }
+      ],
+      "aabb_min": [
+        -0.205,
+        -0.145,
+        -0.332
+      ],
+      "aabb_max": [
+        0.205,
+        0.17,
+        0.615
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 1,
+        "bones": 3,
+        "actions": [
+          "Animation_KoiRigKohaku"
+        ],
+        "triangles": 746
+      }
+    },
+    {
+      "file": "assets/koi/koi_showa.glb",
+      "bytes": 50816,
+      "bin_bytes": 45136,
+      "nodes": 5,
+      "meshes": 1,
+      "triangles": 746,
+      "primitives": [
+        [
+          "COLOR_0",
+          "JOINTS_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0",
+          "WEIGHTS_0"
+        ]
+      ],
+      "materials": [
+        "KoiShowaSkin"
+      ],
+      "skins": [
+        {
+          "joints": 3
+        }
+      ],
+      "animations": [
+        {
+          "name": "Animation",
+          "duration": 1.6667,
+          "channels": 9
+        }
+      ],
+      "aabb_min": [
+        -0.205,
+        -0.145,
+        -0.332
+      ],
+      "aabb_max": [
+        0.205,
+        0.17,
+        0.615
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 1,
+        "bones": 3,
+        "actions": [
+          "Animation_KoiRigShowa"
+        ],
+        "triangles": 746
+      }
+    },
+    {
+      "file": "assets/koi/koi_ogon.glb",
+      "bytes": 57188,
+      "bin_bytes": 50056,
+      "nodes": 5,
+      "meshes": 1,
+      "triangles": 746,
+      "primitives": [
+        [
+          "COLOR_0",
+          "JOINTS_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0",
+          "WEIGHTS_0"
+        ]
+      ],
+      "materials": [
+        "KoiOgonSkin"
+      ],
+      "skins": [
+        {
+          "joints": 3
+        }
+      ],
+      "animations": [
+        {
+          "name": "Animation",
+          "duration": 1.6667,
+          "channels": 9
+        }
+      ],
+      "aabb_min": [
+        -0.205,
+        -0.145,
+        -0.332
+      ],
+      "aabb_max": [
+        0.205,
+        0.17,
+        0.615
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 1,
+        "bones": 3,
+        "actions": [
+          "Animation_KoiRigOgon"
+        ],
+        "triangles": 746
+      }
+    },
+    {
+      "file": "assets/fx/ribbon.glb",
+      "bytes": 24516,
+      "bin_bytes": 18216,
+      "nodes": 8,
+      "meshes": 1,
+      "triangles": 38,
+      "primitives": [
+        [
+          "COLOR_0",
+          "JOINTS_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0",
+          "WEIGHTS_0"
+        ]
+      ],
+      "materials": [
+        "RibbonStreamer"
+      ],
+      "skins": [
+        {
+          "joints": 6
+        }
+      ],
+      "animations": [
+        {
+          "name": "Animation",
+          "duration": 2.5,
+          "channels": 18
+        }
+      ],
+      "aabb_min": [
+        -0.2064,
+        -1.58,
+        0
+      ],
+      "aabb_max": [
+        0.2863,
+        0,
+        0
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 1,
+        "bones": 6,
+        "actions": [
+          "Animation_RibbonRig"
+        ],
+        "triangles": 38
+      }
+    },
+    {
+      "file": "assets/fx/slash_arc.glb",
+      "bytes": 12184,
+      "bin_bytes": 10896,
+      "nodes": 1,
+      "meshes": 1,
+      "triangles": 256,
+      "primitives": [
+        [
+          "COLOR_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      ],
+      "materials": [
+        "SlashArc"
+      ],
+      "skins": [],
+      "animations": [],
+      "aabb_min": [
+        -1.0536,
+        -0.3123,
+        -0.1
+      ],
+      "aabb_max": [
+        1.0536,
+        0.57,
+        0.0143
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 0,
+        "bones": 0,
+        "actions": [],
+        "triangles": 256
+      }
+    },
+    {
+      "file": "assets/fx/magic_ring.glb",
+      "bytes": 51732,
+      "bin_bytes": 50496,
+      "nodes": 1,
+      "meshes": 1,
+      "triangles": 736,
+      "primitives": [
+        [
+          "COLOR_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      ],
+      "materials": [
+        "MagicRing"
+      ],
+      "skins": [],
+      "animations": [],
+      "aabb_min": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "aabb_max": [
+        1.5,
+        0,
+        1.5
+      ],
+      "images": 0,
+      "reimport": {
+        "ok": true,
+        "meshes": 1,
+        "armatures": 0,
+        "bones": 0,
+        "actions": [],
+        "triangles": 736
+      }
+    }
+  ]
+}

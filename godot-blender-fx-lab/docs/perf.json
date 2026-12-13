@@ -1,0 +1,28 @@
+{
+  "draw_calls": 136,
+  "engine": "4.6-stable (official)",
+  "loadavg": "{ 4.65 4.69 4.90 }",
+  "measure_frames": 180,
+  "modes": {
+    "blender": {
+      "fps": 68.1535499480329,
+      "mean_ms": 14.67275,
+      "min_fps": 42.4881033310673,
+      "p95_ms": 18.739,
+      "p99_ms": 20.82,
+      "samples": 180
+    },
+    "procedural": {
+      "fps": 105.302261366063,
+      "mean_ms": 9.49647222222223,
+      "min_fps": 49.8927306291473,
+      "p95_ms": 12.776,
+      "p99_ms": 17.596,
+      "samples": 180
+    }
+  },
+  "renderer": "Intel(R) HD Graphics 6000",
+  "resolution": "1280x720",
+  "vsync": "disabled",
+  "warm_frames": 30
+}

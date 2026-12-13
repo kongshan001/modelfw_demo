@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Blender x Godot FX Lab — T-20261213-001.
+; Original geometry / colors / shaders only; no third-party runtime dependencies.
+
+config_version=5
+
+[application]
+
+config/name="Blender × Godot 特效实验室"
+config/description="Koi, ribbon and slash/ring FX authored in Blender 3.4.1, rendered in Godot 4.6 GL Compatibility, with a pure-procedural comparison."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.011, 0.019, 0.035, 1)

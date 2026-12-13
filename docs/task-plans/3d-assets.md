@@ -2,6 +2,19 @@
 
 ## 进行中
 
+## T-20261213-001 · Blender FX 模型 → Godot 高质量特效管线测试（鲤鱼/飘带/拖尾）
+- 来源: 飞书消息（2026-12-13，用户要求测试用 Blender 制作特效模型，在 Godot 生成高质量特效；例子自选：鲤鱼、飘带、拖尾等）
+- 类型: 3d-asset / VFX 管线测试
+- 目标: 用 Blender 3.4.1 做原创 FX 网格（鲤鱼、飘带/拖尾、刀光/法阵）→ GLB → Godot 4.6 GL Compatibility 特效场景：UV 滚动/渐变/溶解/叠加/粒子/骨骼或顶点动画；对比 Blender 网格 vs 纯程序化；参数 UI；性能
+- 交付: `godot-blender-fx-lab/` 可运行 demo；`docs/Blender-Godot-FX-pipeline.md`（导出设置/坑/参数/对比）；README/TECH/迭代/CREDITS；截图 ≥6 + GIF/MP4；smoke + 30fps+
+- 约束: 原创资产；不复制；Blender 3.4.1（Intel）；Godot 4.6 GL；1280×720；Intel 30fps+
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261213-001/result.md
+- 验证: GLB 断言 61/61；smoke 35/35（`FX_LAB_SMOKE_OK`）；headless/GPU 600 帧 0 ERROR；1280×720 真实 GPU Blender 68.2 FPS / P95 18.74ms、程序化 105.3 FPS / P95 12.78ms、DC 136；`FX_LAB_VERIFY_OK`
+- 关键结论: Blender 负责形状/UV/顶点色/骨骼动画，Godot 用 unshaded/加色 shader + 粒子完成特效；GL Compatibility 灯光节点无效，全部用 additive/Sprite fallback；动画名统一为 `Animation` 且需手动 `LOOP_LINEAR`；程序化鱼 MultiMesh 3 dc vs Blender 鱼 12 dc，A/B 同轨道/冻结时钟对照
+- 技术复用: GT-S01（GLB 导出契约）、GT-R11（UV/极坐标/拖尾/衰减组织）、GT-R12（3D 拖尾分层）；`blender-godot-pipeline-test`（apply/Y-up/导入断言/GL 灯光）、`blender-hb7`（3.4.1）；真新做全部网格/动画/shader/场景/工具；新坑见项目 TECH §8，导出/导入契约见 `docs/Blender-Godot-FX-pipeline.md` §7（建议后续抽到 game-tech）
+
 ## T-20261210-001 · 拆解并验证 Blender→Godot 零成本 3D 资产管线（今日头条文章）
 - 来源: 飞书消息（2026-12-10，https://m.toutiao.com/is/aDjoaiPJxIw/ → 文章 7684841589188903464，作者 伯衡君）
 - 类型: 3d-asset（管线拆解 / 小样验证）
