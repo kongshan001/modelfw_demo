@@ -2,6 +2,20 @@
 
 ## 进行中 / 最近完成
 
+## T-20261215-007 · 调研 Video to Game（GitHub）能否辅助复刻《科恩 1939》等游戏
+- 来源: 飞书消息（2026-12-15，分享 B 站《3D俯视角一击必杀战术射击《科恩 1939》战场捡取敌械 英伦黑帮复仇叙事》https://b23.tv/QoZnVIo → https://www.bilibili.com/video/BV1C7bg6kEio（63s，UP 硬核玩家sevokk）并问：“你在网上搜一下，有一个 GitHub 的开源项目叫 Video to Game，然后你看一下能否去辅助你对上述的一些游戏进行一些复刻效果”）
+- 类型: docs-research（开源工具调研 / 视频→游戏管线评估 / 复刻可行性）
+- 目标: 调研 GitHub 开源项目 lovisdotio/video-to-game（MIT，约 840★，agent skill：study_video.py 抽帧/contact sheet/调色板/切镜 → 写规格 → fal 生成图/3D/音效 → Three.js 单 index.html → side_by_side / playwright 录制 playtest），对照我们现有 Godot 复刻管线，评估它能否/怎样辅助复刻**《科恩 1939》**及近期“上述”视频复刻任务；拆解其能力边界、许可、成本（fal 约 $6/游戏）、依赖（Python 3.9+/ffmpeg/Node/playwright/fal-client + FAL_KEY）、与 Godot 的差距；做本地 hands-on：clone 仓库、读 SKILL/脚本/模板、在《科恩 1939》视频上跑 study_video.py（不需要 FAL）产出帧/contact sheet/调色板/切镜；确认本机无 FAL_KEY 的阻塞；给可落地的采纳方案/试点步骤，并对照 Recreate-AAA 等同类项目
+- 交付: `docs/video-to-game-eval/README.md`（结论先行 + 项目解构/工作流/硬规则 + 许可/成本/依赖 + 对《科恩 1939》的拆解与可行性判断 + 可直接用/需改造的脚本清单 + 推荐试点/不推荐点 + 来源与访问日期）+ 可选交互 HTML + 截图 + study 输出（contact sheet/调色板等，参考帧只本地不入库）
+- 约束: 只调研 + 本地小试，不注册/不付费/不消耗 fal 额度；不复制《科恩 1939》/任何商业游戏素材/角色/Logo（只借鉴玩法机制 + 原创素材）；参考帧只本地不入库；引用来源 URL + 访问日期；区分事实/推断；不编造；不改其他项目；中文
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-007/result.md
+- 结论: video-to-game 值得引入的是「研究方法」不是「引擎与资产流水线」—— `study_video.py`（抽帧/拼图/调色板/切镜）、`side_by_side.py`（并排对比）、`best_window.py`（活跃窗）三件纯标准库脚本可直接用（在《科恩 1939》63s/720p 流上 20.58s 跑完：252 帧 + 24 格 sheet + 10 色调色板 + 1 切镜；palette 被近黑吃掉 32.2%、cuts 只抓到 1 个硬切，需按 README §5 小改 + 补测帧差/分段色相）；**不引入** fal 全资产流水线（需 FAL_KEY；31 游戏 1,013 calls/$202.01 独立核算一致，中位 $6.13，区间 $0.79–$15.48）、Three.js 单 index.html（jsDelivr CDN + 无 HUD 文本）、「复刻商业游戏」定位（SKILL.md 明写 Not for game engines (Unity, Unreal, Godot) or for copying existing commercial games）；**对《科恩 1939》**：不适合用它复刻 63s 商业游戏叙事/美术，适合借方法做 10–15s 原创单机制 Godot 小样（俯视角一击必杀 + 拾敌械 + 视野/噪音 + 雨夜青光，$0 API，【推断】30–90 min / 1 worker 轮）；本机无 FAL_KEY，未注册未付费；Recreate-AAA（Apache-2.0，107★）只借「同输入重放 + fix list」验收思路
+- 验证: Playwright Chromium 实测 index.html：console error 0 / pageerror 0 / 外部请求 0（唯一请求为本地 file:// index.html）；横向溢出 1440=0、390=0（scrollWidth==innerWidth）；交互通过：时间轴 15 段可点且详情联动、可行性筛选 全部10/可直接用4/需改造2/不引入4、成本柱状图 31 行 + hover tooltip、表格视图 31/15 行、移动端时间轴可点（截图 5 张为真实 Chromium 渲染）；study_video.py 实测输出 1280x720/30fps/62.921s → 252 帧/sheet.jpg/palette 10 色/cuts=[3.02]、wall 20.58s；best_window.py top3 = 16.77–21.77s / 10.27–15.27s / 26.27–31.27s；side_by_side.py 生成 2 张 pair 图；4 个 py 脚本 --help OK、record_play.mjs `node --check` OK
+- 已知限制: 单 worker 自测未派独立 QA/美术复评；参考视频为 720p 匿名流，时间码 ±0.25s、色相/亮度为抽样（1 fps）；`fal_asset.py` 未实跑（无 FAL_KEY，按约束不注册不付费）；`record_play.mjs` 未实跑（需 Web 游戏）；未访问演示站 fal-video-to-game.vercel.app
+- 关键 skills / 工具: dataviz（图表配色 `validate_palette.js` 校验）；curl + GitHub API + Bilibili API、study_video.py / side_by_side.py / best_window.py（video-to-game MIT）、ffmpeg/ffprobe、Python(Pillow/numpy)、Playwright Chromium、cc-connect send
+
 ## T-20261214-001 · 调研 DeepSeek 最新模型发布与整体情况
 - 来源: 飞书消息（2026-12-14，“最近 deep sick 应该有发布一个最新的模型，帮我调研一下了解一下它最新的模型的一个整体情况”）
 - 类型: docs-research（AI 模型调研 / 厂商动态）

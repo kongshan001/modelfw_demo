@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Video to Game 评估 · 能辅助复刻《科恩 1939》吗？</title>
+<meta name="description" content="T-20261215-007：评估 GitHub lovisdotio/video-to-game（MIT, 840★）能否辅助 Godot 复刻《科恩 1939》与近期视频复刻任务。含 63s 时间轴拆解、成本分布、可行性表与试点建议。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0B0D'/%3E%3Cpath d='M5 21h22v2H5z' fill='%23FF7A2F'/%3E%3Cpath d='M8 9h12v2H8zM8 13h8v2H8z' fill='%237DF3B1'/%3E%3Cpath d='M22 10l4 3-4 3z' fill='%23F5C542'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0B0D; --bg-2:#0E1013; --panel:#12151A; --panel-2:#0F1216;
+  --ink:#E9E6DD; --ink-soft:#A7A296; --ink-faint:#6D6A62;
+  --line:rgba(233,230,221,.13); --line-strong:rgba(233,230,221,.28);
+  --orange:#FF7A2F; --orange-dim:rgba(255,122,47,.12);
+  --green:#7DF3B1; --green-dim:rgba(125,243,177,.10);
+  --yellow:#F5C542; --yellow-dim:rgba(245,197,66,.12);
+  --red:#FF5D5D; --red-dim:rgba(255,93,93,.12);
+  --blue:#6FB6FF; --blue-dim:rgba(111,182,255,.12);
+  --grid:rgba(233,230,221,.035);
+  /* data-mark palette (dataviz reference dark slots, validated on #12151A) */
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
+  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Monaco,"Cascadia Mono",monospace;
+  --maxw:1180px;
+  --shadow:0 24px 60px -36px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(880px 420px at 86% -10%,var(--orange-dim),transparent 62%),
+    radial-gradient(760px 380px at 4% 6%,var(--green-dim),transparent 60%);
+}
+.wrap{position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--green));z-index:80;transition:width .1s linear}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--orange);color:#140A02;padding:8px 14px;border-radius:4px;font-weight:700}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(10,11,13,.86);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px clamp(16px,4vw,32px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.brand .sq{width:9px;height:9px;background:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;padding:5px 9px;border-radius:3px;border:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-color:var(--line-strong);outline:none}
+
+/* hero */
+header.hero{max-width:var(--maxw);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(18px,4.5vw,32px) 26px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kicker .sep{color:var(--ink-faint)}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(32px,4.6vw,56px);line-height:1.08;margin:.32em 0 .18em}
+h1 .o{color:var(--orange)} h1 .g{color:var(--green)}
+.hero-sub{max-width:80ch;color:var(--ink-soft);font-size:clamp(15px,1.7vw,18px);margin:0 0 22px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-sub .tag{color:var(--orange);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.stat{background:var(--panel);padding:15px 16px 13px;position:relative;min-width:0}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(18px,2.7vw,28px);line-height:1.05;letter-spacing:-.02em;display:block}
+.stat .n.o{color:var(--orange)} .stat .n.g{color:var(--green)} .stat .n.y{color:var(--yellow)} .stat .n.b{color:var(--blue)}
+.stat .l{font-size:12px;color:var(--ink-soft);margin-top:5px;display:block;line-height:1.45}
+.stat .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;position:absolute;top:10px;right:10px;border:1px solid var(--line-strong);color:var(--ink-faint)}
+.stat .t.fact{color:var(--green);border-color:rgba(125,243,177,.38)}
+.stat .t.off{color:var(--yellow);border-color:rgba(245,197,66,.42)}
+.hero-note{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.hero-note a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+.hero-note a:hover{color:var(--orange)}
+
+/* sections */
+section{max-width:var(--maxw);margin:0 auto;padding:clamp(30px,5vw,58px) clamp(18px,4.5vw,32px)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--orange);padding-top:4px}
+h2{font-family:var(--display);font-size:clamp(23px,3.3vw,36px);line-height:1.16;margin:0;letter-spacing:-.01em}
+.sec-desc{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+h3{font-family:var(--sans);font-size:clamp(16px,2vw,20px);margin:26px 0 10px;letter-spacing:.01em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(15.5px,1.8vw,18px);color:var(--ink-soft)}
+.lead b{color:var(--ink)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-faint)}
+.small{font-size:12.5px}
+.callout{border:1px solid rgba(255,122,47,.34);background:linear-gradient(180deg,var(--orange-dim),transparent 70%);border-left:3px solid var(--orange);border-radius:4px;padding:14px 16px;margin:16px 0;color:var(--ink);font-size:14.5px}
+.callout.green{border-color:rgba(125,243,177,.34);border-left-color:var(--green);background:linear-gradient(180deg,var(--green-dim),transparent 70%)}
+.callout.red{border-color:rgba(255,93,93,.34);border-left-color:var(--red);background:linear-gradient(180deg,var(--red-dim),transparent 70%)}
+.callout .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+.callout.green .k{color:var(--green)} .callout.red .k{color:var(--red)}
+
+/* cards grid */
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px;position:relative;overflow:hidden;min-width:0}
+.task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)}
+.task.t2::before{background:var(--green)} .task.t3::before{background:var(--yellow)} .task.t4::before{background:var(--blue)}
+.task .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint)}
+.task h4{margin:4px 0 2px;font-size:17px;letter-spacing:.01em}
+.task .en{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+.task p{font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+.task .kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.04em;border:1px solid var(--line-strong);border-radius:999px;padding:3px 8px;color:var(--ink-soft);white-space:nowrap}
+.tag.o{color:var(--orange);border-color:rgba(255,122,47,.4)}
+.tag.g{color:var(--green);border-color:rgba(125,243,177,.36)}
+.tag.y{color:var(--yellow);border-color:rgba(245,197,66,.4)}
+.tag.b{color:var(--blue);border-color:rgba(111,182,255,.4)}
+.tag.r{color:var(--red);border-color:rgba(255,93,93,.4)}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:12px 0;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--panel-2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:rgba(255,255,255,.018)}
+.t-small{font-size:11.5px;color:var(--ink-faint)}
+.badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap}
+.badge.fact{color:var(--green);border-color:rgba(125,243,177,.36)}
+.badge.off{color:var(--yellow);border-color:rgba(245,197,66,.4)}
+.badge.infer{color:var(--orange);border-color:rgba(255,122,47,.4)}
+.badge.ok{color:var(--green);border-color:rgba(125,243,177,.4)}
+.badge.mod{color:var(--yellow);border-color:rgba(245,197,66,.45)}
+.badge.no{color:var(--red);border-color:rgba(255,93,93,.45)}
+
+/* chips / filters */
+.bench-tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.cg[aria-pressed="true"]{background:var(--green);color:#04140C;border-color:var(--green)}
+.chip.cy[aria-pressed="true"]{background:var(--yellow);color:#161002;border-color:var(--yellow)}
+.chip.cr[aria-pressed="true"]{background:var(--red);color:#1a0505;border-color:var(--red)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 11px 10px;min-width:0;position:relative}
+.step .sn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--orange)}
+.step h5{margin:3px 0 4px;font-size:13.5px}
+.step p{font-size:11.5px;color:var(--ink-soft);margin:0;line-height:1.5}
+.step code{font-family:var(--mono);font-size:10px;color:var(--green)}
+.pipe-legend{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin:0 0 12px}
+
+/* palette + study */
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sw{display:flex;flex-direction:column;width:78px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
+.sw i{display:block;height:28px}
+.sw b{font-family:var(--mono);font-size:9.5px;font-weight:500;padding:3px 5px;color:var(--ink-soft);letter-spacing:.02em}
+.verdict-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 13px;min-width:0}
+.vcard .vh{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;margin-bottom:6px}
+.vcard .vh .ic{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.vcard.good .ic{background:var(--green-dim);color:var(--green);border:1px solid rgba(125,243,177,.45)}
+.vcard.warn .ic{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(245,197,66,.45)}
+.vcard.bad .ic{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,93,93,.45)}
+.vcard p{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.6}
+.vcard b{color:var(--ink)}
+
+/* timeline */
+.tl-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin:4px 0 10px}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tl-scroll{overflow-x:auto;padding-bottom:4px}
+.tl-bar{display:flex;gap:2px;min-width:680px;height:54px;align-items:stretch}
+.tl-seg{border:0;padding:0;cursor:pointer;border-radius:4px;position:relative;min-width:0;background:var(--series-1);opacity:.85;transition:opacity .15s,transform .15s;font-family:var(--mono);font-size:9.5px;color:#0b0d10;text-align:left;overflow:hidden}
+.tl-seg:hover{opacity:1}
+.tl-seg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tl-seg[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);z-index:2}
+.tl-seg .lab{position:absolute;left:5px;top:5px;right:4px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.tl-seg .tm{position:absolute;left:5px;bottom:4px;font-size:8.5px;opacity:.8;pointer-events:none;white-space:nowrap}
+.tl-seg.c-battle{background:var(--series-2)}
+.tl-seg.c-cut{background:var(--series-1)}
+.tl-seg.c-rain{background:var(--series-3)}
+.tl-seg.c-title{background:var(--series-4)}
+.tl-detail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:12px;min-height:150px}
+.tl-detail .td-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-bottom:4px}
+.tl-detail h4{margin:2px 0 8px;font-size:17px}
+.tl-detail .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tl-detail .cell{min-width:0}
+.tl-detail .cell .ck{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:3px}
+.tl-detail .cell p{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.6}
+.tl-detail .cell.avoid p{color:var(--ink-faint)}
+
+/* chart (dataviz) */
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;position:relative}
+.chart-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.chart-head h4{margin:0;font-size:16px}
+.chart-head .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
+.chart-axis{display:grid;grid-template-columns:132px 1fr 56px;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);margin-bottom:2px}
+.chart-axis .ticks{position:relative;height:14px}
+.chart-axis .ticks span{position:absolute;transform:translateX(-50%)}
+.chart-body{position:relative}
+.cbar-row{display:grid;grid-template-columns:132px 1fr 56px;gap:8px;align-items:center;padding:1.5px 4px;border-radius:3px;cursor:default}
+.cbar-row:hover,.cbar-row:focus-visible{background:rgba(255,255,255,.04);outline:none}
+.cbar-row .nm{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar-row .track{height:12px;position:relative;display:flex;align-items:center}
+.cbar-row .fill{height:10px;border-radius:0 4px 4px 0;background:var(--series-1);min-width:2px}
+.cbar-row.is-median .nm{color:var(--ink);font-weight:700}
+.cbar-row.is-median .fill{background:var(--series-2)}
+.cbar-row .val{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums}
+.median-line{position:absolute;top:0;bottom:0;width:1px;background:var(--ink-faint);opacity:.55;pointer-events:none}
+.median-tag{position:absolute;top:-14px;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:var(--ink-soft);white-space:nowrap;pointer-events:none}
+.chart-note{font-size:11.5px;color:var(--ink-faint);margin:8px 0 0;line-height:1.55}
+.tip{position:fixed;z-index:90;pointer-events:none;background:#171A20;border:1px solid var(--line-strong);border-radius:5px;padding:8px 10px;font-size:11.5px;font-family:var(--mono);color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.9);display:none;max-width:240px}
+.tip b{display:block;font-size:12px;margin-bottom:2px}
+details.tableview{margin-top:10px}
+details.tableview summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.04em;padding:5px 0}
+details.tableview summary:hover{color:var(--orange)}
+details.tableview table{min-width:560px}
+.mini2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.mini2 .task{min-width:0}
+
+/* segmented control tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tabs button{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--ink-soft);background:var(--panel);border:1px solid var(--line-strong);border-radius:4px;padding:6px 12px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--orange);color:#140A02;border-color:var(--orange);font-weight:700}
+.tabpanel[hidden]{display:none}
+pre.code{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.65;color:var(--ink-soft);margin:10px 0;max-width:100%}
+pre.code b{color:var(--green);font-weight:500}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:10px 0}
+.check li{position:relative;padding:6px 0 6px 26px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";position:absolute;left:2px;top:12px;width:11px;height:11px;border-radius:2px;border:1px solid var(--green);background:var(--green-dim)}
+.check li b{color:var(--ink)}
+
+/* sources */
+.srcs{list-style:none;padding:0;margin:8px 0 0}
+.srcs li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-soft);overflow-wrap:anywhere}
+.srcs li:last-child{border-bottom:0}
+.srcs a{color:var(--blue);text-decoration:none;border-bottom:1px dotted rgba(111,182,255,.4)}
+.srcs a:hover{color:var(--orange)}
+.srcs b{color:var(--ink)}
+
+/* footer */
+footer{max-width:var(--maxw);margin:0 auto;padding:30px clamp(18px,4.5vw,32px) 56px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:12px}
+footer a{color:var(--ink-soft)}
+footer .mono{font-size:10.5px}
+
+@media (max-width:960px){
+  .pipe{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .verdict-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini2{grid-template-columns:1fr}
+  .tl-detail .grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tasks{grid-template-columns:1fr}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav a{padding:3px 5px;font-size:10px}
+  .sec-desc{margin-left:0;width:100%}
+  .verdict-row{grid-template-columns:1fr}
+  .chart-axis,.cbar-row{grid-template-columns:96px 1fr 48px;gap:6px}
+  .tl-detail{padding:12px}
+  table{font-size:12px}
+  .brand{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="sq"></span>VIDEO → GAME · 工具评估 · T-20261215-007</div>
+    <nav class="nav" aria-label="章节导航">
+      <a href="#verdict">结论</a>
+      <a href="#anatomy">解构</a>
+      <a href="#study">实操</a>
+      <a href="#cohen">科恩 1939</a>
+      <a href="#feasibility">可行性</a>
+      <a href="#pilot">试点</a>
+      <a href="#sources">来源</a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+<header class="hero">
+  <div class="kicker"><span class="dot"></span>开源 agent skill 调研<span class="sep">/</span>《科恩 1939》视频拆解<span class="sep">/</span>访问日期 2026-12-15</div>
+  <h1>Video to Game：<span class="o">用它的方法</span>，<span class="g">别用它的引擎</span></h1>
+  <p class="hero-sub">
+    <b>lovisdotio/video-to-game（MIT · 840★）</b>把 10–15 s 玩法视频拆帧→写规格→<b>fal 生成全部资产</b>→<b>Three.js 单 index.html</b>→并排对比→键盘 playtest 录屏。
+    对《科恩 1939》与我们的 Godot 4.6 复刻管线：<span class="tag">抽帧 / 并排 / 选窗三件脚本可直接用</span>；<span class="tag">fal 资产流水线、Three.js 模板、无 HUD 硬规则不引入</span>；本机无 <span class="mono">FAL_KEY</span>，未注册未付费。
+  </p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><span class="t fact">FACT</span><span class="n o">840★</span><span class="l">GitHub stars · 112 forks · MIT<br>1 个 commit（2026-10-29）</span></div>
+    <div class="stat" role="listitem"><span class="t fact">FACT</span><span class="n g">31</span><span class="l">示例游戏 · 1,013 次 fal 调用<br>594 图 + 194 3D + 290 音效音乐</span></div>
+    <div class="stat" role="listitem"><span class="t fact">FACT</span><span class="n y">$202</span><span class="l">31 游戏合计（核算 $202.01）<br>中位 $6.13 · 区间 $0.79–$15.48</span></div>
+    <div class="stat" role="listitem"><span class="t fact">FACT</span><span class="n b">20.6s</span><span class="l">study_video.py 跑完 63 s 720p<br>→ 252 帧 + 拼图 + 调色板 + 切镜</span></div>
+    <div class="stat" role="listitem"><span class="t fact">FACT</span><span class="n o">FAL_KEY</span><span class="l">本机未设置 · fal_client 未装<br>→ fal_asset.py 未运行</span></div>
+  </div>
+  <div class="hero-note">
+    <span>来源：<a href="https://github.com/lovisdotio/video-to-game" rel="noopener">github.com/lovisdotio/video-to-game</a>（commit d1a24fd · MIT）</span>
+    <span>视频：<a href="https://www.bilibili.com/video/BV1C7bg6kEio" rel="noopener">BV1C7bg6kEio</a>（63 s · UP 硬核玩家sevokk）</span>
+    <span>完整文档：README.md（同目录）</span>
+  </div>
+</header>
+
+<!-- 01 结论 -->
+<section id="verdict" aria-labelledby="h-verdict">
+  <div class="sec-head"><span class="sec-num">01</span><h2 id="h-verdict">结论先行</h2><span class="sec-desc">值不值得引入？引入哪几件？</span></div>
+  <div class="tasks">
+    <article class="task">
+      <div class="no">✅ 直接引入</div>
+      <h4>三件纯标准库脚本 + SPEC 七问</h4>
+      <div class="en">study_video.py · side_by_side.py · best_window.py · study-the-video.md</div>
+      <p><b>study_video.py</b> 抽帧/contact sheet/调色板/切镜（只依赖 ffmpeg）；<b>side_by_side.py</b> 参考 vs 实现同高并排（正好接 playbook 的对照要求）；<b>best_window.py</b> 用 ffmpeg scene 分数挑最活跃 10 s 做 README 片段。都在《科恩 1939》63 s 视频上实测通过。</p>
+      <div class="kv"><span class="tag g">MIT</span><span class="tag">Python 3.9+ / ffmpeg</span><span class="tag">0 外部 API</span></div>
+    </article>
+    <article class="task t2">
+      <div class="no">🔧 需改造</div>
+      <h4>Playtest 契约与录屏</h4>
+      <div class="en">window.__game → Godot state_snapshot · record_play.mjs → --write-movie</div>
+      <p>「只按键 + 只读 <span class="mono">window.__game</span> + 不写状态 + <span class="mono">?autostart&amp;seed</span>」映射为 Godot 只读 <span class="mono">state_snapshot()</span> + 固定种子 + <span class="mono">autoplay_*.gd</span>（我们已有，如 <span class="mono">autoplay_extraction.gd</span> 20/20）。Godot 录屏用 <span class="mono">--write-movie</span> + ffmpeg，不用 Playwright。</p>
+      <div class="kv"><span class="tag y">契约可借</span><span class="tag">record_play 仅 Web 直接用</span></div>
+    </article>
+    <article class="task t3">
+      <div class="no">⛔ 不引入</div>
+      <h4>fal 全资产流水线 + Three.js 模板 + 无 HUD 规则</h4>
+      <div class="en">fal_asset.py · templates/game.html · prompts/gameplay-video-prompts.md</div>
+      <p><span class="mono">fal_asset.py</span> 需 <span class="mono">FAL_KEY</span> 且按量付费（$0.79–$15.48/游戏）+ 外发；<span class="mono">game.html</span> 用 three@0.160 的 <b>jsDelivr CDN</b> 单页且「屏幕上不添文字」，与 Godot 4.6 默认 + 无 CDN + 中文 UI 冲突。替代：程序化/CC0 共享库/Tripo（env key）。</p>
+      <div class="kv"><span class="tag r">无 FAL_KEY</span><span class="tag r">引擎不符</span><span class="tag r">IP 边界</span></div>
+    </article>
+    <article class="task t4">
+      <div class="no">🎯 对《科恩 1939》</div>
+      <h4>做 10–15 s 原创单机制小样 ✅，不做 63 s 商业游戏复刻 ⛔</h4>
+      <div class="en">Godot 4.6 · GL Compatibility · 原创素材 · $0 API</div>
+      <p>它适合的输入是「10–15 s 单机制、无 HUD、原创世界」；《科恩 1939》是 63 s 多机制预告片（含 3D 近景过场与 4 个角色）。<b>借方法</b>：俯视角 + 一击必杀 + 拾敌械 + 视野/噪音；<b>不借</b>：角色/场景/Logo/文案/音频。</p>
+      <div class="kv"><span class="tag b">试点：雨夜清算</span><span class="tag">1 张图</span><span class="tag">3 把枪</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- 02 项目解构 -->
+<section id="anatomy" aria-labelledby="h-anatomy">
+  <div class="sec-head"><span class="sec-num">02</span><h2 id="h-anatomy">项目解构：video-to-game</h2><span class="sec-desc">事实核验 · 工作流 · 成本 · 案例</span></div>
+  <p class="lead">它把一个 <b>agent skill</b> 写成「视频即设计文档」的七步流程，并附 <b>31 个示例游戏</b>作为证据。SKILL.md 自己写明：<b>Not for game engines (Unity, Unreal, Godot) or for copying existing commercial games.</b><span class="badge off">短引用 · SKILL.md · MIT</span></p>
+
+  <h3>七步工作流</h3>
+  <div class="pipe" role="list">
+    <div class="step" role="listitem"><span class="sn">01</span><h5>拿到视频</h5><p>10–15 s、一机制可见、可玩相机、无 HUD 文本；MiniMax H3 Max / Seedance 2.5 生成 30+1 次</p></div>
+    <div class="step" role="listitem"><span class="sn">02</span><h5>Study</h5><p><code>study_video.py</code> → 帧(0.25s)/sheet/palette/cuts → 写 SPEC 七问</p></div>
+    <div class="step" role="listitem"><span class="sn">03</span><h5>资产生成</h5><p><code>fal_asset.py</code> → 概念图→抠图→图生 3D→绑骨→音效/音乐；<code>fal_log.json</code></p></div>
+    <div class="step" role="listitem"><span class="sn">04</span><h5>写游戏</h5><p><code>templates/game.html</code> → Three.js 单 <code>index.html</code>；<code>?autostart</code> <code>?seed</code> <code>window.__game</code></p></div>
+    <div class="step" role="listitem"><span class="sn">05</span><h5>Look</h5><p>ACES + 一个 grade + fog/bloom/vignette/grain；固定 3 点并排 <code>side_by_side.py</code></p></div>
+    <div class="step" role="listitem"><span class="sn">06</span><h5>Playtest</h5><p><code>play.mjs</code> 只按键读状态 → <code>record_play.mjs</code> 真实帧率录屏 → <code>best_window.py</code></p></div>
+    <div class="step" role="listitem"><span class="sn">07</span><h5>交付</h5><p><code>index.html</code> + assets + README + side-by-side 对 + 最佳 take + 诚实差异清单</p></div>
+  </div>
+  <p class="pipe-legend">依赖：Python 3.9+ / ffmpeg / Node 18+ + playwright-core（录屏）/ fal-client + FAL_KEY（仅资产）；前 3 个 py 脚本 AST 检查只 import 标准库。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>事实项</th><th>值</th><th>来源/核验</th></tr></thead>
+      <tbody>
+        <tr><td>仓库 / 许可</td><td><span class="mono">lovisdotio/video-to-game</span> · <b>MIT</b>（© 2026 Lovis Odin）</td><td>LICENSE / GitHub API</td></tr>
+        <tr><td>互动 / 时间</td><td>840★ · 112 forks · 1 open issue；建库 2026-10-29，仅 1 个 commit <span class="mono">d1a24fd</span>，仓库 ~25 MB</td><td>GitHub API（2026-12-15）</td></tr>
+        <tr><td>规模</td><td>218 tree 条目：31 个 <span class="mono">gallery/&lt;game&gt;/</span>、5 个脚本、2 个模板、5 篇 references、2 个 play 示例、1 个静态自检</td><td>GitHub tree API</td></tr>
+        <tr><td>交付形态</td><td>单 <span class="mono">index.html</span> + <span class="mono">assets/</span>（Three.js only，无引擎/无构建）；gallery 只存代码与 poster.gif，资产在演示站（10–100 MB/游戏）</td><td>README / gallery README</td></tr>
+        <tr><td>成本（自报 → 核算）</td><td>1,013 calls / $202 / ~$6 每游戏 → <b>核算一致</b>：$202.01，中位 <b>$6.13</b>，区间 <b>$0.79–$15.48</b>，16–75 calls</td><td>31 个 gallery README 求和</td></tr>
+        <tr><td>硬规则</td><td>画面像视频（并排说话）；视频的机制就是游戏；<b>每件资产都来自 fal</b>；<b>屏幕上除标题/一行操作外无文字</b>；<b>仅原创世界</b>；后处理进规格；先自己玩再交付（0 console error / 无死秒 / 关键瞬间可见）</td><td>SKILL.md §Hard rules</td></tr>
+        <tr><td>本机阻塞</td><td><span class="mono">env</span> 无 <span class="mono">FAL_KEY</span>、<span class="mono">fal_client</span> 未安装 → <span class="mono">fal_asset.py</span> 只读源码 + <span class="mono">--help</span> 验证，未运行</td><td>本地检查</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>31 个示例游戏成本分布（gallery README 成本行，USD）</h3>
+  <div class="chart" id="costChart">
+    <div class="chart-head">
+      <h4>每个游戏的 fal 成本（按 USD 升序）</h4>
+      <span class="meta">n=31 · 合计 $202.01 · 中位 $6.13 · 均值 $6.52</span>
+    </div>
+    <div class="chart-axis" aria-hidden="true">
+      <span>游戏</span>
+      <div class="ticks" id="ticks"></div>
+      <span style="text-align:right">USD</span>
+    </div>
+    <div class="chart-body" id="chartBody">
+      <div class="median-line" id="medianLine" aria-hidden="true"></div>
+      <div class="median-tag" id="medianTag">中位 $6.13</div>
+    </div>
+    <p class="chart-note">在深色表面上使用已验证的单序列数据色（<span class="mono">#3987e5</span>；dataviz 校验器通过）；高亮行 = 中位案例 paper-moon-stairs（16 calls / $6.13）。悬停/聚焦行看 calls 与产物数。原始表见下方「表格视图」。</p>
+    <details class="tableview">
+      <summary>表格视图（31 个游戏 · calls / 图片 / 3D / 音效音乐 / USD）</summary>
+      <div class="table-wrap"><table id="costTable">
+        <thead><tr><th>#</th><th>游戏</th><th class="num">Calls</th><th class="num">图</th><th class="num">3D</th><th class="num">音效/乐</th><th class="num">USD</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <h3>它怎么写 <span class="mono">window.__game</span>、怎么拆机制、怎么录 playtest</h3>
+  <div class="mini2">
+    <article class="task t2">
+      <div class="no">契约 · 4 种实际写法</div>
+      <h4>只读 state + 世界对象</h4>
+      <p>模板：<span class="mono">window.__game = { get state() { return {phase,x,y,z,speed,grounded,t}; } }</span>；kite-rider 暴露 <span class="mono">{G, player, state:()=&gt;state, gates, turbines, …}</span>；skyhook-rescue 暴露 ships/rope/solids/deliver；clockwork-heist 直接挂 Game 实例 <span class="mono">window.__game = this</span>。</p>
+      <div class="kv"><span class="tag g">scenario 只读不写</span><span class="tag">?autostart&seed</span></div>
+    </article>
+    <article class="task t4">
+      <div class="no">playtest · 两种写法</div>
+      <h4>定时脚本 vs 状态驱动</h4>
+      <p><span class="mono">skyfarer.mjs</span> 按秒按放（<span class="mono">at(2.45)</span> 卡跳跃点）；<span class="mono">kite-rider.mjs</span> 读 <span class="mono">player.pos/yaw</span>、下一闸门、地形高度算转向，用 held Set 做按键沿。只 <span class="mono">keyboard.down/up/press</span>，不传送。</p>
+      <div class="kv"><span class="tag b">state 驱动更稳</span><span class="tag">examples/plays/</span></div>
+    </article>
+    <article class="task">
+      <div class="no">录屏与选窗</div>
+      <h4>真实帧率 + scene score</h4>
+      <p><span class="mono">record_play.mjs</span>：CDP <span class="mono">Page.startScreencast</span> 收 jpeg + 帧时间戳，按真实帧间隔 concat 编码 libx264；打印 N 帧 / 秒 / fps / console errors。<span class="mono">best_window.py</span> 用 ffmpeg scene score 的 mean+median 滑窗排序，可 <span class="mono">--cut</span>。</p>
+      <div class="kv"><span class="tag o">我们实测：16.77–21.77s 最高</span></div>
+    </article>
+  </div>
+
+  <div class="callout green">
+    <span class="k">案例读法（Skyfarer / Kite Rider / Clockwork Heist / Skyhook Rescue）</span>
+    31 个游戏全部来自 10–15 s 的 AI 生成玩法视频；案例 README 只记 prompt、操作、fal 端点数与成本。e.g. <b>Skyfarer</b> 16 图 + 8 模型 + 9 音 30 calls / $8.93；<b>Kite Rider</b> 12/9/8 34 calls / $4.09；<b>Clockwork Heist</b> 18/5/16 28 calls / $9.03；<b>Skyhook Rescue</b> 20/10/12 45 calls / $10.43。<span class="badge fact">事实：gallery README</span>
+  </div>
+
+  <h3>同类对照：Recreate-AAA（另一条路线）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>video-to-game</th><th>Recreate-AAA</th></tr></thead>
+      <tbody>
+        <tr><td>元数据（2026-12-15）</td><td>840★ · MIT · 1 commit（10-29）</td><td><b>107★</b> · <b>Apache-2.0</b> · 建库 11-30 / push 12-02（<span class="mono">a58f3a11</span>）</td></tr>
+        <tr><td>目标</td><td>10–15 s 原创 AI 视频 → Three.js 浏览器小游戏</td><td>从<b>现成商业游戏</b>录制重建可玩浏览器游戏（「Same input. Same game.」）</td></tr>
+        <tr><td>方法</td><td>抽帧→SPEC→fal 全资产→Three.js→并排→键盘 playtest→best window</td><td>原输入重放 → Video Agent 契约 → Agent Build（规则探针/Tripo/场景/调色）→ 重放 → Compare fix list 循环；可选 Gaussian splat 需 NVIDIA CUDA</td></tr>
+        <tr><td>展示</td><td>31 个原创小游戏</td><td>Elden Ring / GTA VI / NieR / 刺客信条 / 悟空 / 只狼 / SF6…</td></tr>
+        <tr><td>对我们的用法</td><td><b>借方法 + 三脚本</b></td><td><b>只借「同输入重放 + fix list 循环」验收思路</b>；其复刻商业游戏定位与 IP 边界冲突，不采纳</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 03 本地 hands-on -->
+<section id="study" aria-labelledby="h-study">
+  <div class="sec-head"><span class="sec-num">03</span><h2 id="h-study">本地 hands-on：study_video.py × 《科恩 1939》</h2><span class="sec-desc">63 s / 720p / 30 fps · 仅 /tmp</span></div>
+  <p class="lead">本机 <b>yt-dlp 直连 B 站 SSL EOF</b>（复现 playbook 记录的坑）→ 降级用公开匿名接口：<span class="mono">x/web-interface/view</span> 取 cid + <span class="mono">x/player/playurl?qn=64&amp;fnval=1&amp;platform=html5</span> 拿 720p 单流 → <span class="mono">curl -C -</span> 带 Referer 断点续传。得到 <b>1280×720 / 30 fps / H.264 / 1,887 帧 / 62.921 s / 10.13 MB</b> 的 <span class="mono">/tmp/cohen1939_ref/ref.mp4</span>（未入库）。</p>
+  <pre class="code">cd /tmp/video-to-game/skills/video-to-game
+python3 scripts/study_video.py /tmp/cohen1939_ref/ref.mp4 -o /tmp/cohen1939_ref/study/
+# → 1280x720 30.0 fps 62.921 s, 252 frames, 1 cuts
+#   palette #020202 #151717 #243939 #162627 #0b1416 #140905 #1a3437 #262626 #241b16 #574638
+# real 20.58s (纯 stdlib；只调 ffmpeg/ffprobe)</pre>
+
+  <div class="verdict-row">
+    <div class="vcard good"><div class="vh"><span class="ic">✓</span>帧 252 张</div><p>每 0.25 s、960 宽；覆盖全片，做逐段表/关键帧足够。文件名 <span class="mono">f_NNN</span> 换算时间 <span class="mono">(N−1)×0.25s</span>。<b>有用</b></p></div>
+    <div class="vcard good"><div class="vh"><span class="ic">✓</span>contact sheet</div><p>6×4=24 格 480 宽，10 秒看懂全片结构。<b>缺时间码</b>、等间隔不按镜头 → 我们自绘了 1 fps 带码 63 格时间轴（仅 /tmp）。</p></div>
+    <div class="vcard warn"><div class="vh"><span class="ic">!</span>调色板 ⚠</div><p>10 色里 <span class="mono">#020202</span> 占 <b>32.2%</b>，整片一个 palette 混掉雨夜青绿与室内暖红 → <b>需分段 + 饱和色相统计</b>（下方补测）。</p></div>
+    <div class="vcard bad"><div class="vh"><span class="ic">✗</span>切镜仅 1 个</div><p><span class="mono">cuts=[3.02]</span>（阈值 0.35）：63 s 里 15+ 处叠化/淡黑/快闪全漏 → 改<b>逐帧帧差峰</b>（补测见下）。</p></div>
+  </div>
+
+  <div class="pal" aria-label="study.json 原始调色板（10 色）">
+    <div class="sw"><i style="background:#020202"></i><b>#020202 32.2%</b></div>
+    <div class="sw"><i style="background:#151717"></i><b>#151717 6.7%</b></div>
+    <div class="sw"><i style="background:#243939"></i><b>#243939 3.7%</b></div>
+    <div class="sw"><i style="background:#162627"></i><b>#162627 3.4%</b></div>
+    <div class="sw"><i style="background:#0b1416"></i><b>#0b1416 2.8%</b></div>
+    <div class="sw"><i style="background:#140905"></i><b>#140905 2.6%</b></div>
+    <div class="sw"><i style="background:#1a3437"></i><b>#1a3437 2.5%</b></div>
+    <div class="sw"><i style="background:#262626"></i><b>#262626 2.4%</b></div>
+    <div class="sw"><i style="background:#241b16"></i><b>#241b16 1.9%</b></div>
+    <div class="sw"><i style="background:#574638"></i><b>#574638 1.7%</b></div>
+  </div>
+
+  <h3>补测：分段亮度 + 饱和色相 + 帧差峰（本地计算，1 fps 采样）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>段</th><th>时间</th><th class="num">平均亮度</th><th class="num">暗像素 L&lt;0.10</th><th>饱和像素色相 Top3</th></tr></thead>
+      <tbody>
+        <tr><td>开场过场</td><td>0–3 s</td><td class="num">0.183</td><td class="num">36%</td><td>橙/琥珀 92% · 红 7%</td></tr>
+        <tr><td>雨夜水洼/酒吧外</td><td>3–8 s</td><td class="num">0.128</td><td class="num">60%</td><td><b>青/蓝绿 80%</b> · 琥珀 18%</td></tr>
+        <tr><td>室内/街巷混战</td><td>8–30 s</td><td class="num">0.141</td><td class="num">43%</td><td><b>红 55%</b> · 琥珀 32% · 青 7%</td></tr>
+        <tr><td>仓库 + 沙发过场</td><td>30–39.5 s</td><td class="num">0.133</td><td class="num">44%</td><td>红 48% · 琥珀 42% · 蓝紫 7%</td></tr>
+        <tr><td>巷道/屠宰间/过场</td><td>40–46.5 s</td><td class="num">0.105</td><td class="num">58%</td><td>红 61% · 琥珀 23% · 蓝紫 8%</td></tr>
+        <tr><td>雨夜街巷</td><td>47.5–53 s</td><td class="num">0.072</td><td class="num">70%</td><td><b>青/蓝绿 47%</b> · 琥珀 39% · 黄 12%</td></tr>
+        <tr><td>标题卡</td><td>56–62.5 s</td><td class="num">0.046</td><td class="num">93%</td><td>红 100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">帧差峰（160×90 灰度、相邻 0.25 s 帧均值差 0–255）：<b>14.25 s = 43.5（全片最高·爆炸）</b> · 3.00 s 41.4 · 5.75 s 41.3 · 15.00/15.25 s 32.4/32.1 · 17.00/28.25 s 30.9 · 32.00/31.25/34.00/36.00 s 29.1/28.4/26.4/28.0 · 44.50/41.75/46.00 s 27.9/26.6/25.8。</p>
+  <p class="small muted">另两脚本实测：<b>best_window.py</b> <span class="mono">--length 5 --top 3 --skip 3</span> → 16.77–21.77 s（0.0324）/ 10.27–15.27 s（0.0313）/ 26.27–31.27 s（0.0301），与人工看的高动感段吻合；<b>side_by_side.py</b> 生成 2 张 pair 图 ✓；4 个 py 脚本 <span class="mono">--help</span> OK；<span class="mono">record_play.mjs</span> <span class="mono">node --check</span> OK（未实跑，需 Web 游戏）。<span class="badge fact">事实：本地命令输出</span></p>
+</section>
+
+<!-- 04 科恩 1939 -->
+<section id="cohen" aria-labelledby="h-cohen">
+  <div class="sec-head"><span class="sec-num">04</span><h2 id="h-cohen">《科恩 1939》63 s 视频拆解</h2><span class="sec-desc">时间轴 · 机制可见性 · 视觉语言 · IP 边界</span></div>
+  <p class="lead"><b>B 站 BV1C7bg6kEio</b> · aid 117233162460574 · cid 41682537229 · UP 硬核玩家sevokk · 发布 <b>2026-09-09</b> · 63 s / 1280×720 / 30 fps · 播放 5,321 · 点赞 69 · 收藏 150。<br>
+  <span class="small muted">简介（<b>厂商口径，非独立核实</b>）：中国 Cube of Cube 开发、2P Games 发行；2026-09-30 登陆 Steam，免费 Demo；1939 伯明翰；黑帮头目科恩遭内部背叛暗杀，遗孀艾莉莎复仇；敌我一击必杀 / 拾取敌遗枪械匕首 / 噪音诱饵 / 视野盲区 / 滑铲 / 近战处决 / 空枪投掷眩晕 / 多阶段 BOSS / 多类据点 / 雨夜煤气灯。</span></p>
+
+  <h3>交互时间轴（点击段落看拆解；时间码 ±0.25 s）</h3>
+  <div class="tl-legend" aria-hidden="true">
+    <span><i style="background:var(--series-2)"></i>实机·战斗</span>
+    <span><i style="background:var(--series-1)"></i>过场·叙事</span>
+    <span><i style="background:var(--series-3)"></i>雨夜·氛围</span>
+    <span><i style="background:var(--series-4)"></i>标题卡</span>
+  </div>
+  <div class="tl-scroll">
+    <div class="tl-bar" id="tlBar" role="group" aria-label="63 秒时间轴"></div>
+  </div>
+  <div class="tl-detail" id="tlDetail" aria-live="polite"></div>
+  <details class="tableview">
+    <summary>表格视图（15 段全表）</summary>
+    <div class="table-wrap"><table id="tlTable">
+      <thead><tr><th>#</th><th>时间</th><th>类型</th><th>画面</th><th>可复刻的抽象</th><th>不照搬</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </details>
+
+  <h3>机制清单：简介声称 vs 画面可见（给复刻划边界）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>机制（简介口径）</th><th>简介</th><th>63 s 视频里可见证据</th><th>复刻建议（原创抽象）</th></tr></thead>
+      <tbody>
+        <tr><td>敌我<b>一击必杀</b></td><td><span class="badge off">声称</span></td><td>无直接死亡帧；爆炸一帧清场、无血条 UI（<span class="badge infer">推断</span>）</td><td>核心规则：玩家 1 HP、敌人 1 击；击杀即时、重开 ≤1 s</td></tr>
+        <tr><td><b>拾取敌械</b></td><td><span class="badge off">声称</span></td><td><span class="badge ok">可见</span> 9.0 s / 13.5 s / 15.5 s / 40.0 s 地上<b>黄色描边</b>武器（长枪/步枪/手枪）</td><td>核心机制：击杀→掉枪→拾取，弹药有限</td></tr>
+        <tr><td><b>噪音诱饵</b></td><td><span class="badge off">声称</span></td><td>视频未直接确认（只有玻璃碎裂/爆炸声）</td><td>噪音事件（枪声/投掷瓶/爆炸）→ 圆形半径吸引巡逻</td></tr>
+        <tr><td><b>视野盲区/潜行</b></td><td><span class="badge off">声称</span></td><td><span class="badge ok">可见</span> 9.0 s 敌人头顶<b>黄色 <span class="mono">!</span></b> 警戒标记；掩体/门洞/转角处处可见</td><td>视野锥 + 遮蔽（可复用 T-20261215-004 的 SDF 软阴影视线思路）</td></tr>
+        <tr><td><b>滑铲</b></td><td><span class="badge off">声称</span></td><td>0.25 s 采样未直接确认</td><td>冲刺 + 滑铲（短位移、低姿态、短暂无敌帧）</td></tr>
+        <tr><td><b>近战处决</b></td><td><span class="badge off">声称</span></td><td>未直接确认</td><td>贴身一击处决 + 顿帧/推镜</td></tr>
+        <tr><td>空枪投掷眩晕</td><td><span class="badge off">声称</span></td><td>未直接确认</td><td>可选项（优先级低）</td></tr>
+        <tr><td>多阶段 <b>Boss 战</b></td><td><span class="badge off">声称</span></td><td>只见过场 Boss（37 s 沙发男、42 s 屠夫）；无 Boss 战画面</td><td>小样不做；最多 1 个精英敌人</td></tr>
+        <tr><td>多类型关卡</td><td><span class="badge off">声称</span></td><td><span class="badge ok">可见</span> 青绿酒吧 / 红毯舞厅 / 餐厅仓库 / 屠宰间 / 雨夜街巷</td><td>小样只做 1 张小图：雨夜街巷 ↔ 酒吧内景</td></tr>
+        <tr><td><b>雨夜 / 煤气灯</b></td><td><span class="badge off">声称</span></td><td><span class="badge ok">可见</span> 4–6 s 水洼青光；49–52 s 雨夜街（提灯青光、水洼反光、雨丝、暖窗）</td><td>氛围核心：冷青水洼反光 + 暖窗/招牌 + 雨丝粒子</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>视觉语言要点（可直接进美术 brief）</h3>
+  <div class="mini2">
+    <article class="task"><div class="no">光色</div><h4>极暗底 + 三套语义色</h4><p>黑/近黑 ≥50%（暗像素 36–70%）；<b>青绿</b> <span class="mono">#1b393a–#243939</span>（雨夜/酒吧）· <b>暖红/琥珀</b> <span class="mono">#51322b / #60514f / #574638</span>（室内战斗/头目/灯）· <b>高饱和红</b>只给血/霓虹/标题。冷段与暖段分区硬切，不同框混色。</p></article>
+    <article class="task t2"><div class="no">镜头</div><h4>俯视切顶「娃娃屋」</h4><p>近垂直俯视（≈75–90°）、<b>固定朝向</b>不随角色旋转；去屋顶看室内墙面立面，门洞/过道连通。室内广角：角色≈屏高 1/12–1/8；街巷/雨夜更近：≈1/4–1/5。</p></article>
+    <article class="task t4"><div class="no">标记与反馈</div><h4>世界化 UI</h4><p>掉落武器<b>黄描边</b>、敌人头顶 <b><span class="mono">!</span></b> 警戒、细描边；无血条/小地图堆叠（仅 1 处剧情双语字幕）。反馈密度高：枪口火光、白闪、烟、火球瓦砾、夸张血腥飞溅、玻璃/水花、雨丝涟漪、余烬。</p></article>
+  </div>
+
+  <h3>IP 边界（复刻时强制）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>✅ 可以借鉴（抽象）</th><th>⛔ 必须原创（禁止照搬）</th></tr></thead>
+      <tbody>
+        <tr><td>俯视切顶室内/雨夜街巷构图逻辑；一击必杀/拾械/噪音/视野/滑铲的规则抽象；冷暖分区色温、暗底+局部光、黄描边交互高亮、<span class="mono">!</span> 警戒标记的<b>功能</b>；63 s 预告片段落节奏；「雨夜+提灯+水洼反光」氛围语言</td><td>游戏名《科恩 1939》/「艾莉莎」/任何角色名与造型（礼帽遗孀、纹身沙发男、屠夫 Boss、军装青年）；酒吧/舞厅/屠宰间地图布局与装修；Logo/字体/刷痕/按钮/「欢迎添加愿望单」文案；双语字幕台词；任何贴图/模型/音频/UI/图标；1939 伯明翰真实背景；用参考帧图生图；参考帧入库</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 05 可行性 -->
+<section id="feasibility" aria-labelledby="h-feas">
+  <div class="sec-head"><span class="sec-num">05</span><h2 id="h-feas">可行性评估表</h2><span class="sec-desc">点筛选：可直接用 / 需改造 / 不引入</span></div>
+  <div class="bench-tabs" role="group" aria-label="按结论筛选">
+    <button class="chip" data-filter="all" aria-pressed="true">全部 10</button>
+    <button class="chip cg" data-filter="use" aria-pressed="false">✅ 可直接用</button>
+    <button class="chip cy" data-filter="mod" aria-pressed="false">🔧 需改造</button>
+    <button class="chip cr" data-filter="no" aria-pressed="false">⛔ 不引入</button>
+  </div>
+  <div class="table-wrap">
+    <table id="feasTable">
+      <thead><tr><th>能力 / 文件</th><th>结论</th><th>理由与改造</th></tr></thead>
+      <tbody>
+        <tr data-v="use"><td><span class="mono">study_video.py</span> 抽帧/拼图/调色板/切镜</td><td><span class="badge ok">可直接用</span></td><td>纯 stdlib、63 s/20.6 s 跑完。小改：sheet 加时间码；palette 排除近黑（L&lt;0.08）+ 饱和色相占比；cuts 换帧差峰 + 淡出检测</td></tr>
+        <tr data-v="use"><td><span class="mono">side_by_side.py</span> 参考 vs 实现并排</td><td><span class="badge ok">可直接用</span></td><td>接 playbook「参考 vs 实现对照」；静态截图/录屏都行；参考帧只 /tmp、pair 图只本地 QA</td></tr>
+        <tr data-v="use"><td><span class="mono">best_window.py</span> 最活跃窗口</td><td><span class="badge ok">可直接用</span></td><td>从 autoplay 录屏选 10 s 做 README 片段；参考视频实测窗口与人工判断一致</td></tr>
+        <tr data-v="use"><td>SPEC 七问 · <span class="mono">look-and-post.md</span> · <span class="mono">playtest.md</span></td><td><span class="badge ok">可直接用</span></td><td>方法论：Camera/Hero/Mechanic/Key moment/World/Look/Players；固定 3 点并排 routine；4 个坑</td></tr>
+        <tr data-v="mod"><td><span class="mono">window.__game</span> 只读状态 + <span class="mono">?autostart&amp;seed</span> + 仅按键 scenario</td><td><span class="badge mod">需改造</span></td><td>映射为 Godot <span class="mono">state_snapshot()</span>（只读）+ 固定种子 + <span class="mono">autoplay_*.gd</span>（已有 autoplay_extraction.gd 20/20）；保留「只按键、不改状态」</td></tr>
+        <tr data-v="mod"><td><span class="mono">record_play.mjs</span> Playwright/CDP 真实帧率录屏</td><td><span class="badge mod">需改造</span></td><td>Godot 端用 <span class="mono">--write-movie</span> 固定 fps + ffmpeg（<span class="mono">build_media.sh</span> 已有）；借「真实帧间隔编码 + console error 计数」；只 Web 项目直接用</td></tr>
+        <tr data-v="no"><td><span class="mono">templates/game.html</span> + Three.js 单 <span class="mono">index.html</span></td><td><span class="badge no">不引入</span></td><td>违背 Godot 4.6 默认；three@0.160 importmap 走 <b>jsDelivr CDN</b>；「无 HUD 文本」与中文 UI 验收冲突。只借 post 参数（ACES/grade/fog/bloom/vignette/grain）</td></tr>
+        <tr data-v="no"><td><span class="mono">fal_asset.py</span> + fal 全资产流水线</td><td><span class="badge no">不引入</span></td><td>需 FAL_KEY（本机无）+ 付费 $0.79–$15.48/游戏 + 数据外发；替代：程序化 / <span class="mono">game-assets/</span> 共享库（15 项，含 CC0 KayKit/原创 Tripo/OFL 字体）/ Tripo env key</td></tr>
+        <tr data-v="no"><td><span class="mono">prompts/gameplay-video-prompts.md</span></td><td><span class="badge no">不采用</span></td><td>方向相反（从 AI 视频当起点）；其「一概念一动词/无 HUD/可玩相机」可当 brief 自检</td></tr>
+        <tr data-v="no"><td>Recreate-AAA「复刻商业游戏」用法</td><td><span class="badge no">不采纳</span></td><td>只借「同输入重放 + compare→fix list」循环；其演示为 Elden Ring/GTA VI 等商业游戏复刻，与 IP 边界冲突</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>对近期「上述」视频复刻任务：可复用什么 / 冲突在哪</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>任务 / 项目</th><th>可直接复用的工具/方法</th><th>与 Godot / 无付费的冲突点</th></tr></thead>
+      <tbody>
+        <tr><td><b>T-20261215-001</b> Godot 特效<br><span class="mono">godot-astra-vfx</span>（17 特效 · 21 图 · 13 s MP4）</td><td><span class="mono">study_video.py</span> 定特效触发时间码；<span class="mono">side_by_side.py</span> 做「原视频时间点 vs 实现帧」并排；<span class="mono">best_window.py</span> 从 13 s showreel 挑高光窗</td><td>不产 Godot 特效；fal 生成的图/音效不引入</td></tr>
+        <tr><td><b>T-20261215-003</b> 2D 横版动作<br><span class="mono">godot-side-action</span>（208 smoke · 14 图 · 14.03 s MP4）</td><td><span class="mono">--every 0.1</span> 抓连招帧；<span class="mono">side_by_side.py</span> 对齐 3 个招式瞬间；<span class="mono">best_window.py</span> 选连招窗</td><td>无（它不写 Godot 代码）；高适配</td></tr>
+        <tr><td><b>T-20261215-005</b> 果冻泻湖岛<br><span class="mono">godot-jelly-lagoon</span>（running）</td><td><span class="mono">study_video.py</span> 抽帧/调色板；<span class="mono">side_by_side.py</span> 对场景构图；SPEC 七问「Look=调色板命名」</td><td>原作是 WebGPU 单 HTML，我们是 Godot 3D 程序化 → 仅用方法，<b>不要</b>套 three CDN 模板</td></tr>
+        <tr><td><b>T-20261215-006</b> 直出绘画过程<br><span class="mono">godot-paint-process</span>（running）</td><td><span class="mono">study_video.py</span> 抽帧看笔触顺序/节奏；<span class="mono">best_window.py</span> 选高光段；<span class="mono">side_by_side.py</span> 对比阶段帧</td><td>无；仅用方法</td></tr>
+        <tr><td><b>T-20261215-004</b> 潜行手电筒（follow-up T-20261214-002）<br><span class="mono">godot-extraction-raid</span>（286 smoke · 12 张 stealth 图 · 10 s MP4/GIF）</td><td><span class="mono">window.__game.state</span> 思路 → Godot <span class="mono">state_snapshot()</span>；「只按键 + 状态驱动 + 不写状态」；真实帧率 + console 计数原则</td><td><span class="mono">record_play.mjs</span> 是 Playwright/Web；我们已有 <span class="mono">autoplay_extraction.gd</span>（20/20）+ <span class="mono">--write-movie</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="k">对《科恩 1939》的三档判断</span>
+    <b>A · 用 video-to-game 原流水线复刻 63 s 商业游戏叙事/美术 → ⛔ 不适合</b>（Three.js 引擎不符；SKILL.md 明令禁止 copying existing commercial games；3D 近景过场+4 角色+5 类场景远超 10–15 s 单机制；无 FAL_KEY；IP 风险）。<br>
+    <b>B · 用它的方法 + 我们 Godot 管线做 10–15 s 原创单机制小样 → ✅ 推荐</b>（$0 fal 费用；【推断】1 worker 轮次 30–90 min；验收见 §06）。<br>
+    <b>C · 拿《科恩 1939》画面做截图对比 → ⚠️ 仅本地内部</b>（参考帧只在 /tmp，不入库/不公开/不宣传）。
+  </div>
+</section>
+
+<!-- 06 试点 -->
+<section id="pilot" aria-labelledby="h-pilot">
+  <div class="sec-head"><span class="sec-num">06</span><h2 id="h-pilot">试点建议：先试哪一个 · 怎么量化验收</h2><span class="sec-desc">【提案】· 待实测</span></div>
+  <div class="tasks">
+    <article class="task t2">
+      <div class="no">试点 0 · 零成本（立即可做）</div>
+      <h4>三件脚本进 <span class="mono">tools/video_eval/</span></h4>
+      <p>拷贝 <span class="mono">study_video.py</span> / <span class="mono">side_by_side.py</span> / <span class="mono">best_window.py</span>（保留 MIT 署名 + CREDITS），按 §05 改造（时间码/非黑调色板/帧差峰）。在下一视频复刻任务（T-20261215-006 或 T-20261215-005）跑一次「study → 3 点 pair → best_window 10 s」标准证据链。</p>
+      <div class="kv"><span class="tag g">$0</span><span class="tag">1 个任务内验证</span></div>
+    </article>
+    <article class="task">
+      <div class="no">试点 1 · 如立项</div>
+      <h4>「雨夜清算」Godot 俯视角单机制小样（原创）</h4>
+      <p><b>MVP</b>：1 张图（雨夜街巷 ↔ 小酒吧切顶内景）；主角 1；敌 3 态（巡逻/警觉 <span class="mono">!</span>/搜索）；核心动词：噪音诱敌 → 视野盲区绕后 → 一击必杀 → 拾取敌械（手枪/霰弹/步枪）→ 弹药有限；死亡 ≤1 s 重开；雨丝+水洼反光+暖窗/招牌。<b>不做</b>：Boss/多关卡/3D 过场/叙事。</p>
+      <div class="kv"><span class="tag o">Godot 4.6 GL</span><span class="tag">1280×720</span><span class="tag g">$0 API</span><span class="tag y">【推断】30–90 min / 1 worker 轮</span></div>
+    </article>
+  </div>
+
+  <h3>量化验收口径（【提案】，照 playbook §8）</h3>
+  <ul class="check">
+    <li><b>E0 逻辑</b>：<span class="mono">*_SMOKE_OK</span> 0 failures；headless 600 帧 0 ERROR；autoplay 日志命中 拾械 ≥1、一击必杀 ≥1、噪音诱敌 ≥1、视野绕后 ≥1、死亡重开 ≥1</li>
+    <li><b>E1 视觉</b>：1280×720 真实 GPU 截图 ≥8（含 <span class="mono">!</span> 警戒 / 黄描边掉落 / 雨夜水洼）；10–15 s MP4 30 fps + GIF ≤8 MB；<span class="mono">side_by_side</span> 3 点对（仅本地，不入库参考帧）</li>
+    <li><b>E2 量化</b>：720p P95 ≤33.3 ms、平均 ≥30 FPS、dc ≤300（Intel HD 6000 口径）；0 console error；<span class="mono">best_window.py</span> 选中窗口覆盖「拾械 + 击杀」</li>
+    <li><b>流程</b>：拆解 → brief（G0）→ 实现（gamedev-router 选 skill）→ 自测 → 独立 QA / 美术复评（角色分离）；完成后抽取 game-tech 条目并更新 INDEX/CREDITS</li>
+  </ul>
+
+  <div class="callout red">
+    <span class="k">明确不引入</span>
+    ❌ fal 全资产流水线 / <span class="mono">fal_asset.py</span> / FAL_KEY 注册（无 key、不付费、不外发参考帧） · ❌ <span class="mono">templates/game.html</span> 与 Three.js 单 <span class="mono">index.html</span> · ❌ <span class="mono">prompts/gameplay-video-prompts.md</span> 的 AI 视频起点 · ❌ Recreate-AAA 的「复刻商业游戏」用法 · ❌ 复制《科恩 1939》任何角色/场景/Logo/文案/音频，不做「科恩 like」命名。
+  </div>
+</section>
+
+<!-- 07 风险 -->
+<section id="risks" aria-labelledby="h-risk">
+  <div class="sec-head"><span class="sec-num">07</span><h2 id="h-risk">已知风险与边界</h2><span class="sec-desc">事实 / 推断已标注</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>风险</th><th>等级</th><th>说明 / 缓解</th></tr></thead>
+      <tbody>
+        <tr><td>IP（《科恩 1939》）</td><td><span class="badge no">高</span></td><td>只借机制抽象与视觉语言；名称原创；不复制角色/场景/UI/Logo/字幕/音频；参考帧只 /tmp；不用参考图图生图</td></tr>
+        <tr><td>无 FAL_KEY</td><td><span class="badge mod">中（已确认）</span></td><td>不注册不付费；<span class="mono">fal_asset.py</span> 未运行；替代：程序化 / 共享库 / Tripo env key；如将来启用 fal 需单独评估成本与数据外发</td></tr>
+        <tr><td>网络 / B 站下载</td><td><span class="badge mod">中</span></td><td>本机 yt-dlp B 站 SSL EOF（复现 playbook 记录）；本次走 Bilibili 公开 API view + playurl(html5) 匿名 720p + curl 断点续传；URL 有时效，不固化进脚本</td></tr>
+        <tr><td>统计口径误读</td><td><span class="badge mod">中</span></td><td>调色板/亮度/帧差来自 63 s 720p 压缩视频 + 0.25 s 采样，时间码 ±0.25 s；「可见机制」≠ 完整游戏规则；简介为厂商口径</td></tr>
+        <tr><td>许可误用</td><td><span class="badge mod">中</span></td><td>video-to-game 为 MIT（拷脚本须署名）；gallery 演示 GIF/资产不在仓库且来自 fal；Recreate-AAA（Apache-2.0）只借方法</td></tr>
+        <tr><td>工具漂移</td><td><span class="badge ok">低</span></td><td>仓库仅 1 个 commit（2026-10-29）；如采用需 pin <span class="mono">d1a24fd</span> 并自测（本次已实测 3 个 py 脚本）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 08 来源 -->
+<section id="sources" aria-labelledby="h-src">
+  <div class="sec-head"><span class="sec-num">08</span><h2 id="h-src">来源与访问日期</h2><span class="sec-desc">全部访问于 2026-12-15</span></div>
+  <ul class="srcs">
+    <li><b>GitHub 仓库</b>：<a href="https://github.com/lovisdotio/video-to-game" rel="noopener">github.com/lovisdotio/video-to-game</a>（commit <span class="mono">d1a24fd8a47576ec4b3c36388b30deda0631def9</span>，MIT，© 2026 Lovis Odin）— README / LICENSE / SKILL.md / references ×5 / scripts ×5 / templates ×2 / prompts / tests / gallery README ×31 / 4 个案例源码。</li>
+    <li><b>GitHub API</b>：<span class="mono">api.github.com/repos/lovisdotio/video-to-game</span>、<span class="mono">/git/trees/main?recursive=1</span>、<span class="mono">/commits?per_page=1</span> — stars 840 / forks 112 / license MIT / 时间 / 文件树。</li>
+    <li><b>Recreate-AAA</b>：<a href="https://github.com/Recreate-AAA/Recreate-AAA" rel="noopener">github.com/Recreate-AAA/Recreate-AAA</a>（Apache-2.0，commit <span class="mono">a58f3a115a35…</span>）— README（同类对照）。</li>
+    <li><b>B 站视频</b>：<a href="https://www.bilibili.com/video/BV1C7bg6kEio" rel="noopener">bilibili.com/video/BV1C7bg6kEio</a>（BV1C7bg6kEio / aid 117233162460574 / cid 41682537229 · UP 硬核玩家sevokk · 2026-09-09 · 63 s）— 参考视频本体仅本地 /tmp。</li>
+    <li><b>B 站 API</b>：<span class="mono">api.bilibili.com/x/web-interface/view?bvid=BV1C7bg6kEio</span>；<span class="mono">x/player/playurl?...qn=64&amp;fnval=1&amp;platform=html5</span> — 元数据/简介/统计；匿名 720p 流。</li>
+    <li><b>仓库内复用文档</b>：<span class="mono">docs/workflows/game-replication-playbook.md</span>（§2.0/§7.2/§8）· <span class="mono">game-tech/INDEX.md</span> · <span class="mono">game-assets/MANIFEST.json</span> · <span class="mono">docs/experience/2026-12-03-bilibili-caption-ocr.md</span> · 近期项目 README（godot-astra-vfx / godot-side-action / godot-extraction-raid）· <span class="mono">docs/task-plans/game-demos.md</span>。</li>
+    <li><b>本地小试产物（未入库）</b>：<span class="mono">/tmp/video-to-game/</span>（仓库关键文件 54 个 + 4 个案例源码）· <span class="mono">/tmp/cohen1939_ref/ref.mp4</span> · <span class="mono">study/</span>（252 帧 + sheet.jpg + study.json）· <span class="mono">timeline_1fps.jpg</span> · <span class="mono">pairs_test/</span>。</li>
+  </ul>
+  <p class="small muted" style="margin-top:12px">标注：【事实】= 仓库/文件/命令输出可复核；【推断】= 经验外推或未实测；【提案】= 建议目标值。本文与交互页不含任何参考画面/角色/Logo；参考帧不入库。交互页数据色经 dataviz 校验器在 <span class="mono">#12151A</span> 表面通过（<span class="mono">#3987e5</span> 单序列；<span class="mono">#3987e5/#d95926/#199e70/#c98500</span> 四类）。</p>
+</section>
+
+</main>
+
+<footer>
+  <div>T-20261215-007 · Video to Game 评估 · 完整文档：<span class="mono">docs/video-to-game-eval/README.md</span> · 交互页：<span class="mono">docs/video-to-game-eval/index.html</span></div>
+  <div class="mono" style="margin-top:6px">单文件 · 无外部 CDN / 字体 / 图片 / 脚本 · 访问日期 2026-12-15 · 引用来源：lovisdotio/video-to-game (MIT) · bilibili BV1C7bg6kEio</div>
+</footer>
+
+</div>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  // scroll progress
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    prog.style.width = p.toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ---------- cost chart (dataviz: single series, table view, hover tooltip) ----------
+  var COST = [
+    ["paper-dragon",30,14,8,11,0.79],["bubble-balloon",18,14,5,9,2.18],["glass-greenhouse",26,13,4,17,2.34],
+    ["starlight-train",25,9,7,17,2.48],["aurora-skiff",23,10,6,15,2.79],["ink-fox",22,50,1,7,3.14],
+    ["hourglass",24,54,4,7,3.22],["kite-rider",34,12,9,8,4.09],["cloud-shepherd",51,10,20,11,4.27],
+    ["storm-surfer",22,8,3,6,4.38],["deep-lights",17,10,4,4,4.66],["sunflower-silhouette",31,11,1,7,4.68],
+    ["fog-shepherd",30,31,4,9,5.04],["whale-song",40,11,3,6,5.45],["sky-library",29,11,5,8,5.75],
+    ["paper-moon-stairs",16,11,2,1,6.13],["snow-globe",23,17,2,7,6.15],["bell-tower",29,17,2,6,7.27],
+    ["dune-surfer",31,8,6,8,8.10],["space-mower",45,14,9,9,8.25],["rust-bloom",32,30,3,9,8.45],
+    ["kintsugi-mountain",47,35,4,12,8.60],["stained-glass",26,8,7,8,8.67],["skyfarer",30,16,8,9,8.93],
+    ["clockwork-heist",28,18,5,16,9.03],["mirror-sea",33,9,8,7,10.02],["ember-path",75,46,16,15,10.03],
+    ["autumn-wind",47,37,2,9,10.20],["skyhook-rescue",45,20,10,12,10.43],["tidebound",40,24,11,8,11.01],
+    ["train-painter",44,16,15,12,15.48]
+  ];
+  var MAXV = 15.48, MED = 6.13;
+  var chartBody = document.getElementById('chartBody');
+  var ticks = document.getElementById('ticks');
+  [0,5,10,15].forEach(function(v){
+    var s = document.createElement('span');
+    s.style.left = (v / MAXV * 100).toFixed(2) + '%';
+    s.textContent = '$' + v;
+    ticks.appendChild(s);
+  });
+  var tip = document.getElementById('tip');
+  function showTip(row, ev){
+    var d = row._d;
+    tip.innerHTML = '<b>' + d[0] + '</b>' + d[5].toFixed(2) + ' USD · ' + d[1] + ' calls<br>图 ' + d[2] + ' · 3D ' + d[3] + ' · 音效/乐 ' + d[4];
+    tip.style.display = 'block';
+    var x = (ev && ev.clientX) || row.getBoundingClientRect().left + 40;
+    var y = (ev && ev.clientY) || row.getBoundingClientRect().top;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - tw - 8, x + 12)) + 'px';
+    tip.style.top = Math.max(8, Math.min(window.innerHeight - th - 8, y - th - 8)) + 'px';
+  }
+  function hideTip(){ tip.style.display = 'none'; }
+  var tbody = document.querySelector('#costTable tbody');
+  COST.forEach(function(d, i){
+    var row = document.createElement('div');
+    row.className = 'cbar-row' + (Math.abs(d[5] - MED) < 0.001 ? ' is-median' : '');
+    row._d = d;
+    row.tabIndex = 0;
+    row.setAttribute('role', 'img');
+    row.setAttribute('aria-label', d[0] + ': ' + d[5].toFixed(2) + ' USD, ' + d[1] + ' calls');
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = d[0];
+    var track = document.createElement('div'); track.className = 'track';
+    var fill = document.createElement('div'); fill.className = 'fill';
+    fill.style.width = (d[5] / MAXV * 100).toFixed(2) + '%';
+    track.appendChild(fill);
+    var val = document.createElement('span'); val.className = 'val'; val.textContent = '$' + d[5].toFixed(2);
+    row.appendChild(nm); row.appendChild(track); row.appendChild(val);
+    row.addEventListener('mouseenter', function(ev){ showTip(row, ev); });
+    row.addEventListener('mousemove', function(ev){ showTip(row, ev); });
+    row.addEventListener('mouseleave', hideTip);
+    row.addEventListener('focus', function(){ showTip(row, null); });
+    row.addEventListener('blur', hideTip);
+    chartBody.appendChild(row);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="num">' + (i + 1) + '</td><td>' + d[0] + '</td><td class="num">' + d[1] + '</td><td class="num">' + d[2] + '</td><td class="num">' + d[3] + '</td><td class="num">' + d[4] + '</td><td class="num">' + d[5].toFixed(2) + '</td>';
+    tbody.appendChild(tr);
+  });
+  // median line position: align with the track column
+  function placeMedian(){
+    var t = chartBody.querySelector('.cbar-row .track');
+    if (!t) return;
+    var dl = document.getElementById('medianLine'), dt = document.getElementById('medianTag');
+    var bodyRect = chartBody.getBoundingClientRect();
+    var trRect = t.getBoundingClientRect();
+    var x = (trRect.left - bodyRect.left) + trRect.width * (MED / MAXV);
+    dl.style.left = x.toFixed(1) + 'px';
+    dt.style.left = x.toFixed(1) + 'px';
+  }
+  placeMedian();
+  window.addEventListener('resize', placeMedian);
+
+  // ---------- Cohen 1939 timeline ----------
+  var SEG = [
+    {t0:0.0,t1:3.0,c:'cut',name:'开场过场',frame:'俯拍 3D 近景：石板路/落叶上的遗孀（宽檐礼帽、绿色大衣低头），旁有吊唁者；1.5–2.75 s 双语字幕「理查德，我会找到凶手 / Richard, I will find them.」',use:'开场一句誓言立动机；近景 + 双语字幕；俯拍人物起镜',avoid:'角色造型、服装、台词、场景布局',tip:'遗孀誓言'},
+    {t0:3.0,t1:5.75,c:'rain',name:'雨夜水洼',frame:'青色光池里的雨夜水洼 + 遗孀宽檐帽/大衣俯视身影 + 碎砖，雨点涟漪',use:'冷青反光水洼做冷色锚点；水洼雨点涟漪',avoid:'构图原样、角色造型',tip:'水洼青光'},
+    {t0:5.75,t1:8.0,c:'rain',name:'店铺门口',frame:'切到店铺门口：棋盘格地砖 + 灯泡灯牌（店招文字仅占位）+ 遗孀走过',use:'灯泡灯牌/棋盘格地砖做暖色锚点，与冷青水洼冷暖呼应',avoid:'招牌文字/店名/建筑布局',tip:'暖光灯牌'},
+    {t0:8.0,t1:12.0,c:'battle',name:'酒吧内景',frame:'切顶俯视多房间酒吧（青绿调）：尸体与血迹、黄色描边武器散落（长枪/步枪/手枪）、敌人头顶黄色「!」警戒、玻璃碎片',use:'娃娃屋切顶室内；掉落物黄描边高亮拾取；敌人「!」警戒反馈',avoid:'房间家具/地毯/墙纸布局、角色',tip:'黄描边武器 + !'},
+    {t0:12.0,t1:16.5,c:'battle',name:'街巷枪战 + 爆炸',frame:'街巷俯视交火：枪口火光、红色弹道/溅血、白闪；14.25 s 起多段爆炸（火球+烟+瓦砾），战后多把黄描边武器 + 绿色发光球；帧差峰 14.25 s=43.5 全片最高',use:'枪口光 + 白闪 + 烟；爆炸连锁清场；战后掉一地武器；拾取物发光',avoid:'具体道具造型/贴图',tip:'爆炸 43.5 峰'},
+    {t0:16.5,t1:30.0,c:'battle',name:'舞厅/红毯/霓虹混战',frame:'红毯大厅（花纹+吊灯+棋盘格地板）、霓虹粉红房间、餐厅隔间：人群敌人、枪战、26.5–27.0 s 夸张血腥爆发（红/白/金大溅射）、门洞动线；帧差峰 17.0/28.25 s',use:'强饱和局部光（暖红/霓虹粉）配暗底；血腥爆发做即时正反馈；多房间门洞连通',avoid:'地毯花纹/家具/装修/角色',tip:'22 s 最长混战'},
+    {t0:30.0,t1:36.0,c:'battle',name:'仓库/后厨混战',frame:'蓝白棋盘格、木地板、货架彩色箱罐（红/绿/奶酪/酒瓶）、白描边敌人；帧差峰 31.25/32.0/34.0 s',use:'道具密度差（战斗区密/通道疏）；货架做掩体+可破坏物',avoid:'货品/标识/贴图',tip:'货架掩体'},
+    {t0:36.0,t1:39.5,c:'cut',name:'沙发男过场',frame:'3D 近景：纹身大汉沙发抽烟（橙褐马甲/白衬衫/棕外套），手下持棒在旁；台灯暖光',use:'反派/头目近景过场；暖台灯单光源',avoid:'角色/服装/沙发/房间',tip:'Boss 过场 1'},
+    {t0:39.5,t1:41.7,c:'battle',name:'巷道混战',frame:'巷道俯视：遗孀草帽+褐大衣开火（枪口火光），黄描边武器、蓝白玻璃/水花粒子、白描边敌人、窗格暖光楼体',use:'雨夜巷道宽景战斗；粒子（玻璃/水花）；窗户暖光网格',avoid:'建筑立面/窗格布局',tip:'巷道交火'},
+    {t0:41.7,t1:42.7,c:'cut',name:'屠夫 Boss 过场',frame:'3D 近景：红光里的屠夫型 Boss 举刀叉、桌上隆起肉块',use:'Boss 过场以红光定调；道具暗示身份',avoid:'角色/道具/场景',tip:'Boss 过场 2'},
+    {t0:42.7,t1:45.3,c:'battle',name:'屠宰间混战',frame:'不锈钢台面、挂肉/血渍、红光；粉红描边角色移动 + 血痕拖尾',use:'红光区与冷绿区色温切换；血痕作路径反馈',avoid:'屠宰间布局/材质',tip:'红色屠宰间'},
+    {t0:45.3,t1:46.5,c:'cut',name:'军官过场',frame:'3D 近景：棕色军装/帽青年军官挠脸奸笑，背后墙上海报',use:'反派过场（亮调紫门框 vs 暖墙）',avoid:'角色/海报/文案',tip:'反派过场'},
+    {t0:46.5,t1:53.0,c:'rain',name:'雨夜街巷',frame:'遗孀草帽+褐大衣+胸前青色提灯；湿鹅卵石水洼青色反光；斜向雨丝；瓦砾木板；53 s 起淡黑',use:'雨丝 + 水洼反光 + 单点冷光源；俯视近景跟随（角色约占屏高 1/4）',avoid:'街区布局/角色造型',tip:'提灯 + 雨丝'},
+    {t0:53.0,t1:56.0,c:'cut',name:'黑场 · 余烬',frame:'黑场淡出 + 红色余烬/白色飞溅粒子',use:'黑场过渡的粒子残留',avoid:'粒子素材原样',tip:'黑场余烬'},
+    {t0:56.0,t1:63.0,c:'title',name:'标题卡',frame:'「科恩 1939」白刷痕+红字、「2026」、红底「欢迎添加愿望单!」按钮；黑底 + 红火星/白飞溅',use:'黑底白刷痕+单红色的标题卡结构',avoid:'Logo/片名/文案/按钮样式',tip:'标题 + 愿望单'}
+  ];
+  var CNAME = {battle:'实机·战斗', cut:'过场·叙事', rain:'雨夜·氛围', title:'标题卡'};
+  var tlBar = document.getElementById('tlBar');
+  var tlDetail = document.getElementById('tlDetail');
+  var tlTbody = document.querySelector('#tlTable tbody');
+  function fmtT(x){ return x.toFixed(1) + ' s'; }
+  function selectSeg(i){
+    var s = SEG[i];
+    var btns = tlBar.querySelectorAll('.tl-seg');
+    btns.forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    tlDetail.innerHTML =
+      '<div class="td-top"><span>' + fmtT(s.t0) + ' – ' + fmtT(s.t1) + '</span><span>·</span><span>时长 ' + (s.t1 - s.t0).toFixed(1) + ' s</span><span>·</span><span>类型：' + CNAME[s.c] + '</span></div>' +
+      '<h4>' + s.name + '</h4>' +
+      '<div class="grid">' +
+      '<div class="cell"><span class="ck">画面（事实观察）</span><p>' + s.frame + '</p></div>' +
+      '<div class="cell"><span class="ck">可复刻的抽象</span><p>' + s.use + '</p></div>' +
+      '<div class="cell avoid"><span class="ck">不照搬</span><p>' + s.avoid + '</p></div>' +
+      '</div>';
+  }
+  SEG.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-seg c-' + s.c;
+    b.style.flex = (s.t1 - s.t0) + ' 1 0';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.setAttribute('aria-label', fmtT(s.t0) + '–' + fmtT(s.t1) + ' ' + s.name + '（' + CNAME[s.c] + '）');
+    var dur = s.t1 - s.t0;
+    if (dur >= 4.5) {
+      var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = s.name; b.appendChild(lab);
+    }
+    var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = s.t0.toFixed(0) + '–' + s.t1.toFixed(0) + 's'; b.appendChild(tm);
+    b.addEventListener('click', function(){ selectSeg(i); });
+    tlBar.appendChild(b);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="num">' + (i + 1) + '</td><td>' + fmtT(s.t0) + '–' + fmtT(s.t1) + '</td><td>' + CNAME[s.c] + '</td><td>' + s.frame + '</td><td>' + s.use + '</td><td>' + s.avoid + '</td>';
+    tlTbody.appendChild(tr);
+  });
+  selectSeg(4);
+
+  // ---------- feasibility filter ----------
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var frows = document.querySelectorAll('#feasTable tbody tr');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var f = chip.dataset.filter;
+      frows.forEach(function(r){ r.style.display = (f === 'all' || r.dataset.v === f) ? '' : 'none'; });
+    });
+  });
+
+  // smooth anchors
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
