@@ -1,0 +1,43 @@
+; Engine configuration file.
+; 赤绫行 · Crimson Ribbon — 原创 2D 横版动作切片（Godot 4.6 / GL Compatibility）。
+; 复刻参考视频 BV1gcC2z3Ej8 的「丝滑 2D 横版动作」语言；角色/场景/特效/UI 全部原创程序化绘制，无外部素材。
+
+config_version=5
+
+[application]
+
+config/name="赤绫行 · Crimson Ribbon"
+config/description="原创 2D 横版动作切片：四段连段、挑空、空中斩、下劈、冲刺无敌帧、受击反馈、三类敌人与自动演示。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.04, 0.045, 0.075, 1)
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_call_argument=0
+gdscript/warnings/inference_on_variant=0

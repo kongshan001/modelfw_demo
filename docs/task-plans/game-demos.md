@@ -24,8 +24,11 @@
 - 交付: `godot-side-action/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/动作清单/帧数/参数/参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
 - 约束: 视频拆解用 yt-dlp/ffmpeg 抽帧（参考帧只在本地不入库）；原创角色/场景/动画资产，不复制视频素材/角色/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不复制任何 IP
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-003/result.md
+- 验证: `SIDE_ACTION_SMOKE_OK checks=208 failures=0`；headless 600 帧 0 ERROR；editor 导入 0 ERROR；`SIDE_ACTION_SHOTS_OK count=14`；`SIDE_ACTION_MEDIA_OK`（14.03s/1280×720/30fps）；`SIDE_ACTION_PERF_OK autoplay_avg=54.7 p95=29.21ms idle_avg=64.8`（dc 27–43，loadavg 3.10；另有高负载 4.12 样次 45.4 FPS/29.47ms；优化前 7.7 FPS/645dc→SideBatch 批处理后达标）；自动演示 42s 击破 8/8
+- 结论: 完成；原创角色「绯影」/三类敌人/三主题背景/特效/UI 全部运行时程序化矢量（无外部图片/音频/字体文件/第三方库）；复用 game-feel playbook 参数与 dream-parry 验收工具结构、astra-vfx 媒体管线；无独立 QA/美术复评（单 worker 自测）
+- 已知限制: 无音频；性能受共享主机负载影响；无具象能量体形态；字体依赖系统 SystemFont
 
 ## T-20261215-001 · 复刻「用GPT6.3Astra在Godot里做特效」（B 站 BV17kyPzKETN）Godot 特效 Demo
 - 来源: 飞书消息（2026-12-15，https://b23.tv/FdCoQng → https://www.bilibili.com/video/BV17kyPzKETN，64s，UP 写点bug；简介：“GPT6.3Astra太强了，用来做特效完爆之前的模型”）
