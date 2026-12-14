@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Astra VFX Lab — T-20261215-001 (replication study of BV17kyPzKETN).
+; All shaders / meshes / particles are original and procedural; no external runtime assets.
+
+config_version=5
+
+[application]
+
+config/name="星蚀 VFX Lab · Astra VFX Lab"
+config/description="17 godot effects rebuilt from a reference VFX showreel: procedural shaders, GPU-animated MultiMesh particles and a parameter bench. Godot 4.6 GL Compatibility."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.031, 0.039, 0.055, 1)

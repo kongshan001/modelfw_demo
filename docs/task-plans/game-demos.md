@@ -31,8 +31,8 @@
 - 交付: `godot-astra-vfx/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/特效清单/分层参数表/参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + GIF/MP4 + perf
 - 约束: 拆解视频用 yt-dlp/ffmpeg + 字幕/OCR（参考帧只在本地不入库）；原创特效资产，不复制视频/他人素材/角色/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；特效数量与类型以视频实际出现为准，不确定处如实标注
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-001/result.md
 
 ## T-20261214-005 · 复刻《幻唐志》手游角色属性界面（Godot 1:1，目标相似度 ≥95%）
 - 来源: 飞书消息（2026-12-14，“再实现另外一个游戏 Demo，参考一下《幻唐志》手游的一个角色角色界面角色属性界面吧。然后用 Godot 去 1:1 复刻完整的一个效果。注意要做到相似度能够达到 95% 以上的，让我感受到这个界面打开就是在玩《幻唐志》手游”）

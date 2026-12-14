@@ -1,0 +1,203 @@
+{
+  "adapter": "Intel(R) HD Graphics 6000",
+  "effects": {
+    "burn_quake": {
+      "avg_fps": 144.5,
+      "avg_ms": 6.92,
+      "draw_calls": 142,
+      "max_ms": 11.77,
+      "min_fps": 85.0,
+      "p95_ms": 10.47,
+      "p99_ms": 11.77,
+      "process_primitives": 8956
+    },
+    "crescent_arcs": {
+      "avg_fps": 100.3,
+      "avg_ms": 9.97,
+      "draw_calls": 138,
+      "max_ms": 32.17,
+      "min_fps": 31.1,
+      "p95_ms": 22.58,
+      "p99_ms": 32.17,
+      "process_primitives": 8508
+    },
+    "eclipse_missile": {
+      "avg_fps": 164.1,
+      "avg_ms": 6.09,
+      "draw_calls": 135,
+      "max_ms": 9.69,
+      "min_fps": 103.2,
+      "p95_ms": 9.35,
+      "p99_ms": 9.69,
+      "process_primitives": 9096
+    },
+    "element_arrows": {
+      "avg_fps": 164.9,
+      "avg_ms": 6.06,
+      "draw_calls": 135,
+      "max_ms": 12.22,
+      "min_fps": 81.8,
+      "p95_ms": 8.79,
+      "p99_ms": 12.22,
+      "process_primitives": 9464
+    },
+    "fire_domes": {
+      "avg_fps": 75.9,
+      "avg_ms": 13.17,
+      "draw_calls": 141,
+      "max_ms": 46.2,
+      "min_fps": 21.6,
+      "p95_ms": 29.13,
+      "p99_ms": 46.2,
+      "process_primitives": 11482
+    },
+    "fire_ice": {
+      "avg_fps": 91.7,
+      "avg_ms": 10.91,
+      "draw_calls": 137,
+      "max_ms": 40.52,
+      "min_fps": 24.7,
+      "p95_ms": 19.35,
+      "p99_ms": 40.52,
+      "process_primitives": 8954
+    },
+    "five_shields": {
+      "avg_fps": 110.8,
+      "avg_ms": 9.03,
+      "draw_calls": 201,
+      "max_ms": 15.54,
+      "min_fps": 64.4,
+      "p95_ms": 13.13,
+      "p99_ms": 15.54,
+      "process_primitives": 14216
+    },
+    "gold_abc": {
+      "avg_fps": 133.3,
+      "avg_ms": 7.5,
+      "draw_calls": 150,
+      "max_ms": 13.03,
+      "min_fps": 76.7,
+      "p95_ms": 11.76,
+      "p99_ms": 13.03,
+      "process_primitives": 8914
+    },
+    "gold_five": {
+      "avg_fps": 159.2,
+      "avg_ms": 6.28,
+      "draw_calls": 147,
+      "max_ms": 11.05,
+      "min_fps": 90.5,
+      "p95_ms": 9.91,
+      "p99_ms": 11.05,
+      "process_primitives": 8956
+    },
+    "holy_pillars": {
+      "avg_fps": 84.6,
+      "avg_ms": 11.83,
+      "draw_calls": 158,
+      "max_ms": 43.32,
+      "min_fps": 23.1,
+      "p95_ms": 22.63,
+      "p99_ms": 43.32,
+      "process_primitives": 9446
+    },
+    "molten_body": {
+      "avg_fps": 148.3,
+      "avg_ms": 6.74,
+      "draw_calls": 140,
+      "max_ms": 11.17,
+      "min_fps": 89.5,
+      "p95_ms": 10.76,
+      "p99_ms": 11.17,
+      "process_primitives": 8358
+    },
+    "red_pillars": {
+      "avg_fps": 105.6,
+      "avg_ms": 9.47,
+      "draw_calls": 153,
+      "max_ms": 28.51,
+      "min_fps": 35.1,
+      "p95_ms": 17.14,
+      "p99_ms": 28.51,
+      "process_primitives": 9282
+    },
+    "star_fall": {
+      "avg_fps": 77.8,
+      "avg_ms": 12.85,
+      "draw_calls": 155,
+      "max_ms": 39.44,
+      "min_fps": 25.4,
+      "p95_ms": 24.92,
+      "p99_ms": 39.44,
+      "process_primitives": 9284
+    },
+    "star_quake": {
+      "avg_fps": 73.4,
+      "avg_ms": 13.63,
+      "draw_calls": 135,
+      "max_ms": 42.32,
+      "min_fps": 23.6,
+      "p95_ms": 27.01,
+      "p99_ms": 42.32,
+      "process_primitives": 9924
+    },
+    "thunder_dual": {
+      "avg_fps": 116.2,
+      "avg_ms": 8.61,
+      "draw_calls": 137,
+      "max_ms": 25.69,
+      "min_fps": 38.9,
+      "p95_ms": 17.37,
+      "p99_ms": 25.69,
+      "process_primitives": 10724
+    },
+    "tide_swirl": {
+      "avg_fps": 83.2,
+      "avg_ms": 12.01,
+      "draw_calls": 133,
+      "max_ms": 47.15,
+      "min_fps": 21.2,
+      "p95_ms": 29.04,
+      "p99_ms": 47.15,
+      "process_primitives": 8986
+    },
+    "void_beams": {
+      "avg_fps": 112.0,
+      "avg_ms": 8.93,
+      "draw_calls": 158,
+      "max_ms": 18.58,
+      "min_fps": 53.8,
+      "p95_ms": 13.91,
+      "p99_ms": 18.58,
+      "process_primitives": 9284
+    }
+  },
+  "engine": "4.6-stable (official)",
+  "engine_max_fps": 0,
+  "loadavg": "{ 9.03 8.30 7.53 }",
+  "measure_frames_per_effect": 75,
+  "os": "macOS",
+  "overall_autoplay": {
+    "avg_fps": 118.4,
+    "avg_ms": 8.45,
+    "draw_calls": 158,
+    "max_ms": 20.25,
+    "min_fps": 49.4,
+    "p95_ms": 12.14,
+    "p99_ms": 16.6
+  },
+  "overall_frames": 240,
+  "project": "godot-astra-vfx",
+  "renderer": "gl_compatibility",
+  "resolution": "1280x720",
+  "summary": {
+    "max_draw_calls": 158,
+    "min_avg_fps": 73.4,
+    "worst_p95_ms": 29.13
+  },
+  "task": "T-20261215-001",
+  "timestamp": "2026-12-15T01:31:26",
+  "vendor": "Intel Inc.",
+  "vsync": "disabled",
+  "warm_frames_per_effect": 15
+}
