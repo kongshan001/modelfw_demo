@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="800" viewBox="0 0 760 800">
+  <!-- 云璃 · 灵汐谷弟子 — original chibi character art for this demo.
+       Colours follow the blue / cyan / gold key of the attribute window. -->
+  <defs>
+    <linearGradient id="gHair" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#64b6dc"/><stop offset="0.45" stop-color="#3d7ab8"/><stop offset="1" stop-color="#274f8e"/>
+    </linearGradient>
+    <linearGradient id="gHairDark" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3a6fae"/><stop offset="0.6" stop-color="#27508f"/><stop offset="1" stop-color="#1b3a70"/>
+    </linearGradient>
+    <linearGradient id="gHairLite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#6cc4e6"/>
+    </linearGradient>
+    <linearGradient id="gSkin" x1="0.3" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff4ea"/><stop offset="0.65" stop-color="#ffe2d0"/><stop offset="1" stop-color="#f6c4b0"/>
+    </linearGradient>
+    <linearGradient id="gWhite" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#eaf4ff"/><stop offset="1" stop-color="#bcd7f2"/>
+    </linearGradient>
+    <linearGradient id="gRobe" x1="0.1" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#5b9be4"/><stop offset="0.5" stop-color="#3a6fc4"/><stop offset="1" stop-color="#274a96"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#b6fbff"/><stop offset="0.5" stop-color="#5fd2e8"/><stop offset="1" stop-color="#2c93bb"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff3c2"/><stop offset="0.45" stop-color="#efc45e"/><stop offset="1" stop-color="#a9741f"/>
+    </linearGradient>
+    <linearGradient id="gJade" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#d8fff5"/><stop offset="0.5" stop-color="#5fe0c8"/><stop offset="1" stop-color="#1f8f83"/>
+    </linearGradient>
+    <linearGradient id="gRibbon" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#a5f6ff"/><stop offset="0.5" stop-color="#48c2e6"/><stop offset="1" stop-color="#2a8cc4"/>
+    </linearGradient>
+    <linearGradient id="gEye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#143f74"/><stop offset="0.45" stop-color="#2a84c0"/><stop offset="0.8" stop-color="#67d6f0"/><stop offset="1" stop-color="#c4f6ff"/>
+    </linearGradient>
+    <linearGradient id="gBoot" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#3d5c9e"/><stop offset="1" stop-color="#1c2f62"/>
+    </linearGradient>
+    <linearGradient id="gFan" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#c9f2fb"/><stop offset="1" stop-color="#7cc9e8"/>
+    </linearGradient>
+    <radialGradient id="gCloud" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#e6f4ff"/><stop offset="1" stop-color="#b9d8f6"/>
+    </radialGradient>
+    <radialGradient id="gOrb" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#9ff4ff"/><stop offset="1" stop-color="#3fb6e6" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- soft ground shadow -->
+    <ellipse cx="370" cy="764" rx="210" ry="24" fill="#1a4a8c" opacity="0.22"/>
+
+    <!-- back hair: big volume + twin tails -->
+    <path d="M196 232 C176 320 170 430 150 520 C136 590 132 640 150 694 C176 662 196 610 206 548 C218 470 222 380 236 300 Z"
+          fill="url(#gHairDark)" stroke="#1b3568" stroke-width="5"/>
+    <path d="M548 232 C568 320 574 430 594 520 C608 590 612 640 594 694 C568 662 548 610 538 548 C526 470 522 380 508 300 Z"
+          fill="url(#gHairDark)" stroke="#1b3568" stroke-width="5"/>
+    <path d="M182 560 C176 610 166 648 156 678" fill="none" stroke="#8fd6f0" stroke-width="6" opacity="0.55"/>
+    <path d="M562 560 C568 610 578 648 588 678" fill="none" stroke="#8fd6f0" stroke-width="6" opacity="0.55"/>
+    <path d="M236 150 C300 60 460 52 536 150 C590 220 590 340 566 452 C540 548 500 600 380 606 C260 600 208 548 186 452 C160 340 178 220 236 150 Z"
+          fill="url(#gHairDark)" stroke="#1b3568" stroke-width="5"/>
+
+    <!-- ribbon streamers from the high ponytail -->
+    <path d="M430 96 C510 44 610 40 706 76 C640 78 588 96 548 128 C512 156 470 150 430 128 Z"
+          fill="url(#gRibbon)" stroke="#1f5f95" stroke-width="5"/>
+    <path d="M452 122 C530 108 612 122 690 170 C622 160 566 164 516 184 C492 172 468 152 452 122 Z"
+          fill="url(#gRibbon)" stroke="#1f5f95" stroke-width="5"/>
+    <path d="M486 68 C540 56 596 56 650 68" fill="none" stroke="#e2fdff" stroke-width="5" opacity="0.7"/>
+
+    <!-- high ponytail -->
+    <path d="M356 86 C344 40 372 12 418 16 C470 20 500 60 486 112 C468 148 420 152 386 132 Z"
+          fill="url(#gHair)" stroke="#1b3568" stroke-width="5"/>
+    <path d="M386 44 C414 30 446 38 462 62" fill="none" stroke="#a9e4f6" stroke-width="6" opacity="0.75"/>
+
+    <!-- boots + legs -->
+    <path d="M322 636 L372 636 L370 700 L324 700 Z" fill="url(#gWhite)" stroke="#28518e" stroke-width="5"/>
+    <path d="M392 636 L442 636 L438 700 L392 700 Z" fill="url(#gWhite)" stroke="#28518e" stroke-width="5"/>
+    <path d="M312 694 C310 676 332 668 352 672 C370 676 378 690 378 722 L378 744 C378 760 364 770 340 770 C316 770 300 760 298 742 C296 724 304 708 312 694 Z"
+          fill="url(#gBoot)" stroke="#152a56" stroke-width="5"/>
+    <path d="M448 694 C450 676 428 668 408 672 C390 676 382 690 382 722 L382 744 C382 760 396 770 420 770 C444 770 460 760 462 742 C464 724 456 708 448 694 Z"
+          fill="url(#gBoot)" stroke="#152a56" stroke-width="5"/>
+    <path d="M304 730 C324 742 356 742 376 730" fill="none" stroke="#f0c45c" stroke-width="6"/>
+    <path d="M456 730 C436 742 404 742 384 730" fill="none" stroke="#f0c45c" stroke-width="6"/>
+
+    <!-- inner skirt layer -->
+    <path d="M286 596 L454 596 C482 630 502 660 512 692 C472 716 420 724 370 724 C320 724 268 716 228 692 C238 660 258 630 286 596 Z"
+          fill="url(#gCyan)" stroke="#1d558f" stroke-width="5"/>
+    <!-- outer skirt -->
+    <path d="M300 520 C280 560 252 606 232 648 C262 676 312 690 370 690 C428 690 478 676 508 648 C488 606 460 560 440 520 Z"
+          fill="url(#gRobe)" stroke="#1a3d7c" stroke-width="5"/>
+    <path d="M246 642 C290 664 330 674 370 674 C410 674 450 664 494 642" fill="none" stroke="#f3cf6e" stroke-width="7"/>
+    <path d="M262 644 C300 656 336 662 370 662 C404 662 440 656 478 644" fill="none" stroke="#9ff0ff" stroke-width="4" opacity="0.85"/>
+    <path d="M330 560 C322 600 312 634 300 662" fill="none" stroke="#8fc6f4" stroke-width="5" opacity="0.6"/>
+    <path d="M410 560 C418 600 428 634 440 662" fill="none" stroke="#8fc6f4" stroke-width="5" opacity="0.6"/>
+
+    <!-- torso: white inner robe + blue outer lapels -->
+    <path d="M312 392 C300 426 300 470 306 522 L434 522 C440 470 440 426 428 392 Z"
+          fill="url(#gWhite)" stroke="#28518e" stroke-width="5"/>
+    <path d="M316 392 L370 470 L340 524 L300 512 C298 470 302 428 316 392 Z" fill="url(#gRobe)" stroke="#1a3d7c" stroke-width="5"/>
+    <path d="M424 392 L370 470 L400 524 L440 512 C442 470 438 428 424 392 Z" fill="url(#gRobe)" stroke="#1a3d7c" stroke-width="5"/>
+    <path d="M322 394 L370 462 L418 394" fill="none" stroke="#f3cf6e" stroke-width="6"/>
+    <!-- belt + jade pendant -->
+    <path d="M302 512 C336 526 404 526 438 512 L442 540 C406 554 334 554 298 540 Z"
+          fill="url(#gGold)" stroke="#7a5116" stroke-width="5"/>
+    <circle cx="370" cy="534" r="17" fill="url(#gJade)" stroke="#14655e" stroke-width="4"/>
+    <path d="M370 552 L370 612" stroke="#e9b64a" stroke-width="5"/>
+    <path d="M370 600 C360 616 358 632 370 648 C382 632 380 616 370 600 Z" fill="url(#gCyan)" stroke="#1f5f95" stroke-width="4"/>
+    <circle cx="370" cy="600" r="7" fill="#fff3c2" stroke="#7a5116" stroke-width="3"/>
+
+    <!-- left wide sleeve, hand on hip -->
+    <path d="M314 400 C262 418 214 470 196 548 C188 582 198 610 228 628 C252 642 282 634 300 612 C280 590 276 556 286 520 C296 482 310 448 326 420 Z"
+          fill="url(#gRobe)" stroke="#1a3d7c" stroke-width="5"/>
+    <path d="M204 566 C214 598 236 616 262 622 C246 632 224 628 208 612 C196 598 194 580 204 566 Z"
+          fill="url(#gWhite)" stroke="#28518e" stroke-width="4"/>
+    <path d="M232 470 C250 446 278 424 306 410" fill="none" stroke="#f3cf6e" stroke-width="6"/>
+    <circle cx="296" cy="560" r="22" fill="url(#gSkin)" stroke="#b5654e" stroke-width="4"/>
+
+    <!-- right wide sleeve + round fan -->
+    <path d="M426 400 C478 418 526 470 544 548 C552 582 542 610 512 628 C488 642 458 634 440 612 C460 590 464 556 454 520 C444 482 430 448 414 420 Z"
+          fill="url(#gRobe)" stroke="#1a3d7c" stroke-width="5"/>
+    <path d="M536 566 C526 598 504 616 478 622 C494 632 516 628 532 612 C544 598 546 580 536 566 Z"
+          fill="url(#gWhite)" stroke="#28518e" stroke-width="4"/>
+    <path d="M508 470 C490 446 462 424 434 410" fill="none" stroke="#f3cf6e" stroke-width="6"/>
+    <!-- fan handle -->
+    <path d="M520 566 L566 448" stroke="#8a5a1e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M520 566 L566 448" stroke="#f0c45c" stroke-width="4" stroke-linecap="round"/>
+    <!-- round fan -->
+    <circle cx="574" cy="410" r="58" fill="url(#gFan)" stroke="#c89436" stroke-width="7"/>
+    <circle cx="574" cy="410" r="48" fill="none" stroke="#7fcbe6" stroke-width="3" opacity="0.8"/>
+    <path d="M544 418 C552 400 568 392 584 398 C592 402 598 410 606 408 C600 424 584 432 566 430 C556 428 548 424 544 418 Z"
+          fill="#8fd8ee" opacity="0.85"/>
+    <path d="M556 404 C560 396 570 392 578 396" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <path d="M566 452 C560 474 560 492 574 508 C588 492 588 474 582 452 Z" fill="url(#gCyan)" stroke="#1f5f95" stroke-width="4"/>
+    <circle cx="574" cy="452" r="8" fill="#fff3c2" stroke="#7a5116" stroke-width="3"/>
+    <circle cx="536" cy="552" r="22" fill="url(#gSkin)" stroke="#b5654e" stroke-width="4"/>
+
+    <!-- neck -->
+    <path d="M350 340 L390 340 L392 392 C382 400 358 400 348 392 Z" fill="url(#gSkin)" stroke="#b5654e" stroke-width="4"/>
+
+    <!-- ears -->
+    <ellipse cx="232" cy="268" rx="18" ry="26" fill="url(#gSkin)" stroke="#b5654e" stroke-width="4"/>
+    <ellipse cx="508" cy="268" rx="18" ry="26" fill="url(#gSkin)" stroke="#b5654e" stroke-width="4"/>
+
+    <!-- face -->
+    <path d="M232 226 C232 142 296 92 370 92 C444 92 508 142 508 226 C508 296 478 350 424 378 C400 390 340 390 316 378 C262 350 232 296 232 226 Z"
+          fill="url(#gSkin)" stroke="#b5654e" stroke-width="5"/>
+
+    <!-- blush -->
+    <ellipse cx="278" cy="326" rx="24" ry="11" fill="#ff9db0" opacity="0.55"/>
+    <ellipse cx="462" cy="326" rx="24" ry="11" fill="#ff9db0" opacity="0.55"/>
+
+    <!-- eyes -->
+    <ellipse cx="310" cy="282" rx="35" ry="42" fill="#ffffff" stroke="#243a66" stroke-width="4"/>
+    <ellipse cx="430" cy="282" rx="35" ry="42" fill="#ffffff" stroke="#243a66" stroke-width="4"/>
+    <ellipse cx="312" cy="284" rx="27" ry="35" fill="url(#gEye)"/>
+    <ellipse cx="428" cy="284" rx="27" ry="35" fill="url(#gEye)"/>
+    <ellipse cx="312" cy="288" rx="11" ry="17" fill="#12365e"/>
+    <ellipse cx="428" cy="288" rx="11" ry="17" fill="#12365e"/>
+    <circle cx="300" cy="268" r="10" fill="#ffffff"/>
+    <circle cx="416" cy="268" r="10" fill="#ffffff"/>
+    <circle cx="324" cy="302" r="5" fill="#d9fbff"/>
+    <circle cx="440" cy="302" r="5" fill="#d9fbff"/>
+    <!-- lashes -->
+    <path d="M268 258 C282 236 314 230 342 244" fill="none" stroke="#22375f" stroke-width="9"/>
+    <path d="M388 244 C416 230 448 236 462 258" fill="none" stroke="#22375f" stroke-width="9"/>
+    <path d="M272 260 L256 250" stroke="#22375f" stroke-width="7"/>
+    <path d="M468 260 L484 250" stroke="#22375f" stroke-width="7"/>
+    <!-- brows -->
+    <path d="M280 222 C298 210 322 210 340 220" fill="none" stroke="#2f5a94" stroke-width="6"/>
+    <path d="M400 220 C418 210 442 210 460 222" fill="none" stroke="#2f5a94" stroke-width="6"/>
+    <!-- nose + mouth -->
+    <path d="M368 312 L374 312" stroke="#c07a62" stroke-width="5"/>
+    <path d="M350 340 C360 354 380 354 390 340 C378 346 362 346 350 340 Z" fill="#e0607a" stroke="#a83f58" stroke-width="4"/>
+
+    <!-- front hair: bangs + side locks -->
+    <path d="M222 262 C206 180 262 66 370 62 C478 66 534 180 518 262 C506 232 500 210 486 192 C484 226 472 252 450 268 C452 232 440 198 420 178 C414 214 396 244 366 262 C370 226 362 196 346 176 C334 212 306 244 270 262 C276 236 280 214 288 196 C272 214 252 236 222 262 Z"
+          fill="url(#gHair)" stroke="#1b3568" stroke-width="5"/>
+    <path d="M236 214 C244 150 292 100 356 88" fill="none" stroke="#b9ecfb" stroke-width="8" opacity="0.7"/>
+    <path d="M410 96 C448 108 478 138 492 178" fill="none" stroke="#b9ecfb" stroke-width="7" opacity="0.55"/>
+    <!-- side locks -->
+    <path d="M232 236 C210 300 204 380 220 452 C236 428 246 392 250 352 C252 318 250 284 252 252 Z"
+          fill="url(#gHair)" stroke="#1b3568" stroke-width="5"/>
+    <path d="M508 236 C530 300 536 380 520 452 C504 428 494 392 490 352 C488 318 490 284 488 252 Z"
+          fill="url(#gHair)" stroke="#1b3568" stroke-width="5"/>
+    <!-- ahoge -->
+    <path d="M366 64 C356 30 384 8 414 18 C396 24 386 40 390 64 Z" fill="url(#gHair)" stroke="#1b3568" stroke-width="5"/>
+
+    <!-- hair ornament: crescent + cloud + knot -->
+    <circle cx="404" cy="98" r="17" fill="url(#gCyan)" stroke="#1f5f95" stroke-width="4"/>
+    <circle cx="404" cy="98" r="7" fill="url(#gGold)" stroke="#7a5116" stroke-width="3"/>
+    <path d="M498 128 C522 112 550 118 556 140 C540 134 522 138 510 152 C506 144 502 136 498 128 Z"
+          fill="url(#gGold)" stroke="#7a5116" stroke-width="4"/>
+    <path d="M488 150 C476 132 482 112 500 106 C494 120 496 134 508 144 C500 150 494 152 488 150 Z"
+          fill="url(#gGold)" stroke="#7a5116" stroke-width="4"/>
+    <circle cx="512" cy="158" r="8" fill="url(#gJade)" stroke="#14655e" stroke-width="3"/>
+    <path d="M514 166 L520 196" stroke="#e9b64a" stroke-width="4"/>
+    <path d="M520 192 C512 204 512 216 520 228 C528 216 528 204 520 192 Z" fill="url(#gCyan)" stroke="#1f5f95" stroke-width="3"/>
+
+    <!-- cloud spirit companion -->
+    <g>
+      <ellipse cx="626" cy="322" rx="86" ry="30" fill="#1a4a8c" opacity="0.10"/>
+      <path d="M548 300 C536 268 566 246 594 262 C602 226 654 220 670 258 C704 250 728 280 712 310 C724 332 700 352 672 346 L566 346 C544 340 536 318 548 300 Z"
+            fill="url(#gCloud)" stroke="#3f78b4" stroke-width="5"/>
+      <path d="M582 288 C584 312 580 330 590 344" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.8"/>
+      <ellipse cx="606" cy="308" rx="7" ry="9" fill="#274a8c"/>
+      <ellipse cx="660" cy="308" rx="7" ry="9" fill="#274a8c"/>
+      <circle cx="604" cy="305" r="2.5" fill="#ffffff"/>
+      <circle cx="658" cy="305" r="2.5" fill="#ffffff"/>
+      <path d="M620 322 C626 332 640 332 646 322" fill="none" stroke="#3f78b4" stroke-width="5"/>
+      <ellipse cx="588" cy="322" rx="12" ry="6" fill="#ffb3c4" opacity="0.7"/>
+      <ellipse cx="678" cy="322" rx="12" ry="6" fill="#ffb3c4" opacity="0.7"/>
+    </g>
+
+    <!-- sparkles -->
+    <path d="M150 160 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 Z" fill="#fff6cf" opacity="0.95"/>
+    <path d="M640 150 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 Z" fill="#d6fbff" opacity="0.9"/>
+    <path d="M124 428 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z" fill="#d6fbff" opacity="0.85"/>
+    <circle cx="176" cy="112" r="6" fill="#fff3c2" opacity="0.9"/>
+    <circle cx="676" cy="222" r="5" fill="#fff3c2" opacity="0.85"/>
+  </g>
+</svg>

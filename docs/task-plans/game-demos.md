@@ -11,8 +11,8 @@
 - 交付: 更新 `godot-extraction-raid/`（SDF 距离场生成 + 手电筒软阴影 shader + 玩法集成 + 调试/参数开关 + 测试工具）；`docs/参考拆解.md`；更新 TECH/迭代记录/README 效果展示/复刻来源；扩展 smoke + 真实 GPU 截图 ≥8 + 10s MP4/GIF + perf
 - 约束: 只改本项目与计划文件；算法学习自公开课程/视频，Godot shader 自行实现，不整段复制外部代码/图片；参考帧只本地不入库；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不得破坏原 210 项 smoke 与全部玩法
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued
-- 产出: （待填）
+- 状态: running
+- 产出: worker running
 
 ## T-20261215-003 · 复刻「gpt6.3制作的2D横版动作演示，丝滑无比」（B 站 BV1gcC2z3Ej8）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/bGmU0YA → https://www.bilibili.com/video/BV1gcC2z3Ej8，46s，UP 秋月白开水；简介：“gpt6.3 astra纯序列帧生成的动作”）
@@ -21,8 +21,8 @@
 - 交付: `godot-side-action/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/动作清单/帧数/参数/参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
 - 约束: 视频拆解用 yt-dlp/ffmpeg 抽帧（参考帧只在本地不入库）；原创角色/场景/动画资产，不复制视频素材/角色/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不复制任何 IP
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued
-- 产出: （待填）
+- 状态: running
+- 产出: worker running
 
 ## T-20261215-001 · 复刻「用GPT6.3Astra在Godot里做特效」（B 站 BV17kyPzKETN）Godot 特效 Demo
 - 来源: 飞书消息（2026-12-15，https://b23.tv/FdCoQng → https://www.bilibili.com/video/BV17kyPzKETN，64s，UP 写点bug；简介：“GPT6.3Astra太强了，用来做特效完爆之前的模型”）
@@ -42,8 +42,8 @@
 - 交付: `godot-character-ui/` 可运行项目（1280×720 逻辑 / 1920×1080 截图，GL Compatibility）；`docs/fidelity-1to1.md`（参考归一化坐标/色值/字号/参考 vs 实现误差表）；F1 对齐检查覆盖层；原创重绘素材；截图 ≥8 + GIF/MP4；README/TECH/迭代记录/CREDITS/`docs/复刻来源与效果对照.md`；smoke
 - 约束: 参考帧只存本地（`~/Documents/private-assets/htz-char-refs/`，不入库）；**不复制**幻唐志截图/图标/Logo/UI 切图/文案，素材全部原创重绘；不用游戏名做品牌（demo 自定名）；参考来源与访问日期写清，找不到/低清如实说明；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不改其他项目
 - 指派: game-artist worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261214-005/result.md
 
 ## T-20261214-004 · 2D Roguelite 卡牌构筑 · 技能组合 + 可微调打击感调参台
 - 来源: 飞书消息（2026-12-14，“再弄一个新的一个游戏 Demo，实现一个卡牌构筑技能组合的一个 2D Local-Lite 的一个游戏。然后要有很强烈的一些打击感的效果，然后打击感效果可以让我去微调各个参数，以控制这个打击感的一个用户体验”）

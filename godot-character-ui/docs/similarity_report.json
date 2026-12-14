@@ -1,0 +1,371 @@
+{
+  "task": "T-20261214-005",
+  "definition": {
+    "geometry": "100 - max F1 deviation % (threshold <= 3% => >= 97)",
+    "color": "share of key colour swatches with dE76 <= 5 (30% weight)",
+    "coverage": "covered / (covered + approximate/inferred) reference elements (20%)",
+    "interaction": "smoke checks passed (10%)",
+    "composite": "0.40*geometry + 0.30*color + 0.20*coverage + 0.10*interaction"
+  },
+  "colour": {
+    "swatches": 22,
+    "pass_dE5": 22,
+    "mean_dE76": 2.02,
+    "max_dE76": 4.97,
+    "score": 100.0,
+    "table": [
+      {
+        "name": "panel_top",
+        "ref_hex": "#7BAAD3",
+        "impl_hex": "#84B0D8",
+        "dE76": 2.54,
+        "dE2000": 1.93,
+        "pass_dE5": true
+      },
+      {
+        "name": "panel_upper",
+        "ref_hex": "#90BBE5",
+        "impl_hex": "#8CB6DE",
+        "dE76": 2.09,
+        "dE2000": 1.43,
+        "pass_dE5": true
+      },
+      {
+        "name": "panel_mid",
+        "ref_hex": "#9CC3EC",
+        "impl_hex": "#9EC4ED",
+        "dE76": 0.51,
+        "dE2000": 0.43,
+        "pass_dE5": true
+      },
+      {
+        "name": "panel_low",
+        "ref_hex": "#8AB7E7",
+        "impl_hex": "#7CAAD9",
+        "dE76": 4.87,
+        "dE2000": 3.75,
+        "pass_dE5": true
+      },
+      {
+        "name": "panel_bottom",
+        "ref_hex": "#689BCD",
+        "impl_hex": "#6C9ECF",
+        "dE76": 1.31,
+        "dE2000": 0.98,
+        "pass_dE5": true
+      },
+      {
+        "name": "frame_navy",
+        "ref_hex": "#114169",
+        "impl_hex": "#114169",
+        "dE76": 0.0,
+        "dE2000": 0.0,
+        "pass_dE5": true
+      },
+      {
+        "name": "popup_bg",
+        "ref_hex": "#283C6A",
+        "impl_hex": "#263966",
+        "dE76": 1.4,
+        "dE2000": 1.04,
+        "pass_dE5": true
+      },
+      {
+        "name": "popup_bg_low",
+        "ref_hex": "#2D4679",
+        "impl_hex": "#2E467B",
+        "dE76": 1.37,
+        "dE2000": 0.67,
+        "pass_dE5": true
+      },
+      {
+        "name": "tab_active_cyan",
+        "ref_hex": "#41CED3",
+        "impl_hex": "#4CCECD",
+        "dE76": 3.37,
+        "dE2000": 1.89,
+        "pass_dE5": true
+      },
+      {
+        "name": "tab_idle_blue",
+        "ref_hex": "#5497CB",
+        "impl_hex": "#659CD1",
+        "dE76": 3.65,
+        "dE2000": 3.48,
+        "pass_dE5": true
+      },
+      {
+        "name": "pie_yellow",
+        "ref_hex": "#F5CC6A",
+        "impl_hex": "#F5CC6A",
+        "dE76": 0.0,
+        "dE2000": 0.0,
+        "pass_dE5": true
+      },
+      {
+        "name": "blue_btn_cancel",
+        "ref_hex": "#49A3EF",
+        "impl_hex": "#55ABF2",
+        "dE76": 4.27,
+        "dE2000": 2.58,
+        "pass_dE5": true
+      },
+      {
+        "name": "gold_btn_confirm",
+        "ref_hex": "#E4C32F",
+        "impl_hex": "#E6C436",
+        "dE76": 1.88,
+        "dE2000": 0.71,
+        "pass_dE5": true
+      },
+      {
+        "name": "green_bar",
+        "ref_hex": "#69CFAA",
+        "impl_hex": "#68D2A6",
+        "dE76": 4.11,
+        "dE2000": 1.76,
+        "pass_dE5": true
+      },
+      {
+        "name": "magenta_bar",
+        "ref_hex": "#CC7AF1",
+        "impl_hex": "#D481F1",
+        "dE76": 4.58,
+        "dE2000": 2.18,
+        "pass_dE5": true
+      },
+      {
+        "name": "bar_empty",
+        "ref_hex": "#6D94CD",
+        "impl_hex": "#6C93CD",
+        "dE76": 0.7,
+        "dE2000": 0.36,
+        "pass_dE5": true
+      },
+      {
+        "name": "label_text",
+        "ref_hex": "#4A81CA",
+        "impl_hex": "#477EC7",
+        "dE76": 1.17,
+        "dE2000": 1.13,
+        "pass_dE5": true
+      },
+      {
+        "name": "value_text",
+        "ref_hex": "#3A6BAD",
+        "impl_hex": "#3B6BAD",
+        "dE76": 0.19,
+        "dE2000": 0.22,
+        "pass_dE5": true
+      },
+      {
+        "name": "pie_teal",
+        "ref_hex": "#1BDDA6",
+        "impl_hex": "#19DCA5",
+        "dE76": 0.35,
+        "dE2000": 0.24,
+        "pass_dE5": true
+      },
+      {
+        "name": "pie_red",
+        "ref_hex": "#DE6D84",
+        "impl_hex": "#DE6C84",
+        "dE76": 0.59,
+        "dE2000": 0.29,
+        "pass_dE5": true
+      },
+      {
+        "name": "pie_orange",
+        "ref_hex": "#EEA263",
+        "impl_hex": "#EDA163",
+        "dE76": 0.58,
+        "dE2000": 0.38,
+        "pass_dE5": true
+      },
+      {
+        "name": "pct_text_teal",
+        "ref_hex": "#1DDDF4",
+        "impl_hex": "#28D1EA",
+        "dE76": 4.97,
+        "dE2000": 3.14,
+        "pass_dE5": true
+      }
+    ]
+  },
+  "geometry": {
+    "score": 98.55,
+    "max_dev_pct": 1.449,
+    "detail": {
+      "main_view": {
+        "count": 63,
+        "counted": 62,
+        "max_dev_pct": 1.186,
+        "mean_dev_pct": 0.3764,
+        "max_row": "rank_value"
+      },
+      "popup_open": {
+        "count": 74,
+        "counted": 73,
+        "max_dev_pct": 1.449,
+        "mean_dev_pct": 0.3815,
+        "max_row": "popup_title"
+      },
+      "levelup_alloc_detail": {
+        "count": 69,
+        "counted": 62,
+        "max_dev_pct": 1.186,
+        "mean_dev_pct": 0.3764,
+        "max_row": "rank_value"
+      }
+    }
+  },
+  "coverage": {
+    "score": 78.79,
+    "covered": 26,
+    "total": 33,
+    "items": [
+      {
+        "item": "窗口外框/浅蓝面板/圆角",
+        "status": "covered"
+      },
+      {
+        "item": "标题「人物属性」书法",
+        "status": "covered"
+      },
+      {
+        "item": "右上圆形关闭钮",
+        "status": "covered"
+      },
+      {
+        "item": "左侧「外观商城」竖挂牌",
+        "status": "covered"
+      },
+      {
+        "item": "红色圆形徽记",
+        "status": "covered"
+      },
+      {
+        "item": "角色名 / 编辑笔 / 等级 / 详情圆钮",
+        "status": "covered"
+      },
+      {
+        "item": "角色立绘展示区 + 底座光环",
+        "status": "covered"
+      },
+      {
+        "item": "「时装」金色徽章",
+        "status": "covered"
+      },
+      {
+        "item": "帮助圆钮 / 0-1-2 方案按钮 / 星徽",
+        "status": "covered"
+      },
+      {
+        "item": "帮派 / 称谓输入条 + 刷新钮",
+        "status": "covered"
+      },
+      {
+        "item": "「官职」按钮 + 官职值 + 名誉",
+        "status": "covered"
+      },
+      {
+        "item": "经验进度条 + 升级按钮 + 礼包圆钮",
+        "status": "covered"
+      },
+      {
+        "item": "活力进度条 + 使用按钮",
+        "status": "covered"
+      },
+      {
+        "item": "分隔线 / 水印莲花",
+        "status": "covered"
+      },
+      {
+        "item": "六项战斗属性（图标+名+值）",
+        "status": "covered"
+      },
+      {
+        "item": "五维 + 潜力（名+值）",
+        "status": "covered"
+      },
+      {
+        "item": "右侧上箭头圆钮 / 重置属性金钮",
+        "status": "covered"
+      },
+      {
+        "item": "底部左右角装饰（卷轴/阁楼）",
+        "status": "covered"
+      },
+      {
+        "item": "悬停提示（金边深蓝 tooltip）",
+        "status": "covered"
+      },
+      {
+        "item": "加点方案弹窗卡片 + X + 金色标题",
+        "status": "covered"
+      },
+      {
+        "item": "弹窗左侧页签 推荐/其他/自定义",
+        "status": "covered"
+      },
+      {
+        "item": "推荐页 3 个占比饼图 + 使用中缎带 + 百分比",
+        "status": "covered"
+      },
+      {
+        "item": "取消方案 / 确认方案 按钮",
+        "status": "covered"
+      },
+      {
+        "item": "自定义页 可分配比例 + 5 行 −/值/+ 步进器",
+        "status": "covered"
+      },
+      {
+        "item": "自定义页 预览方案按钮切换",
+        "status": "covered"
+      },
+      {
+        "item": "弹窗内角色透出（半透明底）",
+        "status": "covered"
+      }
+    ],
+    "approximate_or_added": [
+      {
+        "item": "角色立绘本体",
+        "note": "原创角色「云璃」替代参考的熊猫武士；位置/占位一致，造型为原创不可比"
+      },
+      {
+        "item": "顶部标题栏背景",
+        "note": "参考为游戏实景实时画面（像素随场景变化）；本 demo 为原创深蓝卷轴/屋檐装饰条"
+      },
+      {
+        "item": "背景场景",
+        "note": "参考为游戏实景；本 demo 为原创白天庭院场景（面板覆盖后仅露边缘）"
+      },
+      {
+        "item": "属性图标造型",
+        "note": "参考为菱形色块+白色符号；本 demo 原创 SVG 菱形（同色系/同位置）"
+      },
+      {
+        "item": "其他页签列表内容",
+        "note": "参考仅见 推荐/自定义；「其他」列表为推断内容（演示数据）"
+      },
+      {
+        "item": "恢复/重置确认、信息弹窗、提示条",
+        "note": "参考帧未出现，为交互补齐的新增浮层"
+      },
+      {
+        "item": "字体",
+        "note": "系统 CJK 字体回退（PingFang SC / 行楷回退），非参考游戏字体"
+      }
+    ]
+  },
+  "interaction": {
+    "score": 100.0,
+    "smoke_checks": 132,
+    "smoke_failures": 0
+  },
+  "composite_similarity": 95.18,
+  "target": 95.0,
+  "pass": true
+}

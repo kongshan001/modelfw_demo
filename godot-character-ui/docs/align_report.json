@@ -1,0 +1,3939 @@
+{
+  "levelup_alloc_detail": {
+    "count": 69,
+    "counted": 62,
+    "max_dev_pct": 1.186,
+    "rows": [
+      {
+        "actual": [
+          20.0,
+          50.0,
+          1237.0,
+          662.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "panel_frame",
+        "target": [
+          19.9,
+          49.5,
+          1237.4,
+          662.4
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          9.0,
+          204.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.51,
+        "name": "title",
+        "target": [
+          181.6,
+          9.2,
+          204.3,
+          39.2
+        ]
+      },
+      {
+        "actual": [
+          1238.0,
+          29.0,
+          53.0,
+          53.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.028,
+        "name": "close",
+        "target": [
+          1237.9,
+          28.8,
+          53.0,
+          53.0
+        ]
+      },
+      {
+        "actual": [
+          0.0,
+          129.0,
+          62.0,
+          148.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "left_tag",
+        "target": [
+          0.0,
+          129.0,
+          62.4,
+          147.5
+        ]
+      },
+      {
+        "actual": [
+          78.2,
+          90.2,
+          37.7,
+          37.7
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "red_emblem",
+        "target": [
+          77.8,
+          89.8,
+          37.7,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          94.0,
+          118.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.34,
+        "name": "name_text",
+        "target": [
+          181.7,
+          93.7,
+          117.6,
+          29.9
+        ]
+      },
+      {
+        "actual": [
+          313.1,
+          91.1,
+          33.8,
+          33.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.039,
+        "name": "pencil",
+        "target": [
+          312.6,
+          91.1,
+          33.8,
+          33.8
+        ]
+      },
+      {
+        "actual": [
+          388.0,
+          89.0,
+          86.0,
+          31.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "level_text",
+        "target": [
+          388.3,
+          88.5,
+          85.8,
+          31.2
+        ]
+      },
+      {
+        "actual": [
+          507.8,
+          90.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.042,
+        "name": "bang",
+        "target": [
+          508.3,
+          91.1,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          465.0,
+          185.0,
+          80.0,
+          86.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "fashion_badge",
+        "target": [
+          464.6,
+          184.6,
+          79.5,
+          85.7
+        ]
+      },
+      {
+        "actual": [
+          104.8,
+          517.8,
+          49.4,
+          49.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.083,
+        "name": "help_circle",
+        "target": [
+          104.5,
+          518.4,
+          49.4,
+          49.4
+        ]
+      },
+      {
+        "actual": [
+          220.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn0",
+        "target": [
+          219.8,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          275.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn1",
+        "target": [
+          275.4,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          331.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn2",
+        "target": [
+          331.1,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          424.9,
+          514.9,
+          57.2,
+          57.2
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "emblem_circle",
+        "target": [
+          424.8,
+          514.5,
+          57.2,
+          57.2
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          585.0,
+          80.0,
+          36.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.099,
+        "name": "clan_label",
+        "target": [
+          95.9,
+          584.7,
+          79.5,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          581.0,
+          270.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.074,
+        "name": "clan_pill",
+        "target": [
+          184.9,
+          580.8,
+          270.2,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          639.0,
+          80.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "title_label",
+        "target": [
+          95.9,
+          639.2,
+          79.5,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          638.0,
+          258.0,
+          40.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.744,
+        "name": "title_pill",
+        "target": [
+          184.9,
+          637.9,
+          257.5,
+          40.3
+        ]
+      },
+      {
+        "actual": [
+          445.8,
+          636.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.047,
+        "name": "refresh",
+        "target": [
+          446.4,
+          636.6,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          91.0,
+          94.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "rank_pill",
+        "target": [
+          615.9,
+          91.0,
+          93.7,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          748.0,
+          104.0,
+          160.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "rank_value",
+        "target": [
+          747.8,
+          103.7,
+          160.4,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          1071.0,
+          92.0,
+          155.0,
+          35.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.156,
+        "name": "fame",
+        "target": [
+          1071.4,
+          92.2,
+          154.7,
+          34.6
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          159.0,
+          57.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "exp_label",
+        "target": [
+          607.4,
+          159.0,
+          56.8,
+          30.0
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          161.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "exp_bar",
+        "target": [
+          691.1,
+          161.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          148.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "lvl_btn",
+        "target": [
+          1067.1,
+          147.5,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          1180.1,
+          149.1,
+          43.8,
+          43.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.014,
+        "name": "gift",
+        "target": [
+          1180.1,
+          149.2,
+          43.8,
+          43.8
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          211.0,
+          54.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "vigor_label",
+        "target": [
+          607.4,
+          210.8,
+          53.9,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          214.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "vigor_bar",
+        "target": [
+          691.1,
+          214.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          200.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "use_btn",
+        "target": [
+          1067.1,
+          200.4,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          292.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_1",
+        "target": [
+          615.7,
+          291.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_1",
+        "target": [
+          649.9,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          291.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_1",
+        "target": [
+          732.2,
+          291.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_1",
+        "target": [
+          984.8,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          291.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_1",
+        "target": [
+          1046.4,
+          291.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          346.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "icon_2",
+        "target": [
+          615.7,
+          345.6,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_2",
+        "target": [
+          649.9,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          345.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_2",
+        "target": [
+          732.2,
+          345.1,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_2",
+        "target": [
+          984.8,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          345.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_2",
+        "target": [
+          1046.4,
+          345.1,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          401.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_3",
+        "target": [
+          615.7,
+          400.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_3",
+        "target": [
+          649.9,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          400.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_3",
+        "target": [
+          732.2,
+          400.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_3",
+        "target": [
+          984.8,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          400.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_3",
+        "target": [
+          1046.4,
+          400.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          455.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_4",
+        "target": [
+          615.7,
+          455.1,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_4",
+        "target": [
+          649.9,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          455.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_4",
+        "target": [
+          732.2,
+          454.6,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_4",
+        "target": [
+          984.8,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          455.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_4",
+        "target": [
+          1046.4,
+          454.6,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          511.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_5",
+        "target": [
+          615.7,
+          510.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_5",
+        "target": [
+          649.9,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          510.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_5",
+        "target": [
+          732.2,
+          510.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_5",
+        "target": [
+          984.8,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          510.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_5",
+        "target": [
+          1046.4,
+          510.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          565.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_6",
+        "target": [
+          615.7,
+          564.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_6",
+        "target": [
+          649.9,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          564.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_6",
+        "target": [
+          732.2,
+          564.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_6",
+        "target": [
+          984.8,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          564.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_6",
+        "target": [
+          1046.4,
+          564.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1178.9,
+          549.0,
+          46.1,
+          46.1
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "up_arrow",
+        "target": [
+          1178.9,
+          549.5,
+          46.1,
+          46.1
+        ]
+      },
+      {
+        "actual": [
+          1008.0,
+          622.0,
+          188.0,
+          56.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.267,
+        "name": "reset_btn",
+        "target": [
+          1008.1,
+          622.3,
+          187.5,
+          55.9
+        ]
+      },
+      {
+        "actual": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "sub_line",
+        "target": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1122.0,
+          291.0,
+          24.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "alloc+_1",
+        "target": [
+          1122.0,
+          291.0,
+          24.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1122.0,
+          345.1,
+          24.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "alloc+_2",
+        "target": [
+          1122.0,
+          345.1,
+          24.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1122.0,
+          400.4,
+          24.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "alloc+_3",
+        "target": [
+          1122.0,
+          400.4,
+          24.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1122.0,
+          454.6,
+          24.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "alloc+_4",
+        "target": [
+          1122.0,
+          454.6,
+          24.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1122.0,
+          510.4,
+          24.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "alloc+_5",
+        "target": [
+          1122.0,
+          510.4,
+          24.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          606.0,
+          600.0,
+          390.0,
+          92.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "detail_card",
+        "target": [
+          606.0,
+          600.0,
+          390.0,
+          92.0
+        ]
+      }
+    ]
+  },
+  "main_view": {
+    "count": 63,
+    "counted": 62,
+    "max_dev_pct": 1.186,
+    "rows": [
+      {
+        "actual": [
+          20.0,
+          50.0,
+          1237.0,
+          662.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "panel_frame",
+        "target": [
+          19.9,
+          49.5,
+          1237.4,
+          662.4
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          9.0,
+          204.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.51,
+        "name": "title",
+        "target": [
+          181.6,
+          9.2,
+          204.3,
+          39.2
+        ]
+      },
+      {
+        "actual": [
+          1238.0,
+          29.0,
+          53.0,
+          53.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.028,
+        "name": "close",
+        "target": [
+          1237.9,
+          28.8,
+          53.0,
+          53.0
+        ]
+      },
+      {
+        "actual": [
+          0.0,
+          129.0,
+          62.0,
+          148.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "left_tag",
+        "target": [
+          0.0,
+          129.0,
+          62.4,
+          147.5
+        ]
+      },
+      {
+        "actual": [
+          78.2,
+          90.2,
+          37.7,
+          37.7
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "red_emblem",
+        "target": [
+          77.8,
+          89.8,
+          37.7,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          94.0,
+          118.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.34,
+        "name": "name_text",
+        "target": [
+          181.7,
+          93.7,
+          117.6,
+          29.9
+        ]
+      },
+      {
+        "actual": [
+          313.1,
+          91.1,
+          33.8,
+          33.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.039,
+        "name": "pencil",
+        "target": [
+          312.6,
+          91.1,
+          33.8,
+          33.8
+        ]
+      },
+      {
+        "actual": [
+          388.0,
+          89.0,
+          86.0,
+          31.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "level_text",
+        "target": [
+          388.3,
+          88.5,
+          85.8,
+          31.2
+        ]
+      },
+      {
+        "actual": [
+          507.8,
+          90.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.042,
+        "name": "bang",
+        "target": [
+          508.3,
+          91.1,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          465.0,
+          185.0,
+          80.0,
+          86.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "fashion_badge",
+        "target": [
+          464.6,
+          184.6,
+          79.5,
+          85.7
+        ]
+      },
+      {
+        "actual": [
+          104.8,
+          517.8,
+          49.4,
+          49.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.083,
+        "name": "help_circle",
+        "target": [
+          104.5,
+          518.4,
+          49.4,
+          49.4
+        ]
+      },
+      {
+        "actual": [
+          220.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn0",
+        "target": [
+          219.8,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          275.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn1",
+        "target": [
+          275.4,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          331.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn2",
+        "target": [
+          331.1,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          424.9,
+          514.9,
+          57.2,
+          57.2
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "emblem_circle",
+        "target": [
+          424.8,
+          514.5,
+          57.2,
+          57.2
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          585.0,
+          80.0,
+          36.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.099,
+        "name": "clan_label",
+        "target": [
+          95.9,
+          584.7,
+          79.5,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          581.0,
+          270.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.074,
+        "name": "clan_pill",
+        "target": [
+          184.9,
+          580.8,
+          270.2,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          639.0,
+          80.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "title_label",
+        "target": [
+          95.9,
+          639.2,
+          79.5,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          638.0,
+          258.0,
+          40.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.744,
+        "name": "title_pill",
+        "target": [
+          184.9,
+          637.9,
+          257.5,
+          40.3
+        ]
+      },
+      {
+        "actual": [
+          445.8,
+          636.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.047,
+        "name": "refresh",
+        "target": [
+          446.4,
+          636.6,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          91.0,
+          94.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "rank_pill",
+        "target": [
+          615.9,
+          91.0,
+          93.7,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          748.0,
+          104.0,
+          160.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "rank_value",
+        "target": [
+          747.8,
+          103.7,
+          160.4,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          1071.0,
+          92.0,
+          155.0,
+          35.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.156,
+        "name": "fame",
+        "target": [
+          1071.4,
+          92.2,
+          154.7,
+          34.6
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          159.0,
+          57.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "exp_label",
+        "target": [
+          607.4,
+          159.0,
+          56.8,
+          30.0
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          161.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "exp_bar",
+        "target": [
+          691.1,
+          161.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          148.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "lvl_btn",
+        "target": [
+          1067.1,
+          147.5,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          1180.1,
+          149.1,
+          43.8,
+          43.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.014,
+        "name": "gift",
+        "target": [
+          1180.1,
+          149.2,
+          43.8,
+          43.8
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          211.0,
+          54.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "vigor_label",
+        "target": [
+          607.4,
+          210.8,
+          53.9,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          214.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "vigor_bar",
+        "target": [
+          691.1,
+          214.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          200.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "use_btn",
+        "target": [
+          1067.1,
+          200.4,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          292.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_1",
+        "target": [
+          615.7,
+          291.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_1",
+        "target": [
+          649.9,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          291.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_1",
+        "target": [
+          732.2,
+          291.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_1",
+        "target": [
+          984.8,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          291.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_1",
+        "target": [
+          1046.4,
+          291.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          346.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "icon_2",
+        "target": [
+          615.7,
+          345.6,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_2",
+        "target": [
+          649.9,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          345.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_2",
+        "target": [
+          732.2,
+          345.1,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_2",
+        "target": [
+          984.8,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          345.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_2",
+        "target": [
+          1046.4,
+          345.1,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          401.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_3",
+        "target": [
+          615.7,
+          400.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_3",
+        "target": [
+          649.9,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          400.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_3",
+        "target": [
+          732.2,
+          400.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_3",
+        "target": [
+          984.8,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          400.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_3",
+        "target": [
+          1046.4,
+          400.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          455.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_4",
+        "target": [
+          615.7,
+          455.1,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_4",
+        "target": [
+          649.9,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          455.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_4",
+        "target": [
+          732.2,
+          454.6,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_4",
+        "target": [
+          984.8,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          455.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_4",
+        "target": [
+          1046.4,
+          454.6,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          511.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_5",
+        "target": [
+          615.7,
+          510.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_5",
+        "target": [
+          649.9,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          510.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_5",
+        "target": [
+          732.2,
+          510.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_5",
+        "target": [
+          984.8,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          510.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_5",
+        "target": [
+          1046.4,
+          510.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          565.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_6",
+        "target": [
+          615.7,
+          564.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_6",
+        "target": [
+          649.9,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          564.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_6",
+        "target": [
+          732.2,
+          564.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_6",
+        "target": [
+          984.8,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          564.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_6",
+        "target": [
+          1046.4,
+          564.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1178.9,
+          549.0,
+          46.1,
+          46.1
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "up_arrow",
+        "target": [
+          1178.9,
+          549.5,
+          46.1,
+          46.1
+        ]
+      },
+      {
+        "actual": [
+          1008.0,
+          622.0,
+          188.0,
+          56.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.267,
+        "name": "reset_btn",
+        "target": [
+          1008.1,
+          622.3,
+          187.5,
+          55.9
+        ]
+      },
+      {
+        "actual": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "sub_line",
+        "target": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ]
+      }
+    ]
+  },
+  "note": "target = measured reference geometry normalised to 1280x720 (UILayout); actual = live control rects (integer-snapped placement). anchor rows compare centres.",
+  "popup_open": {
+    "count": 74,
+    "counted": 73,
+    "max_dev_pct": 1.449,
+    "rows": [
+      {
+        "actual": [
+          20.0,
+          50.0,
+          1237.0,
+          662.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "panel_frame",
+        "target": [
+          19.9,
+          49.5,
+          1237.4,
+          662.4
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          9.0,
+          204.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.51,
+        "name": "title",
+        "target": [
+          181.6,
+          9.2,
+          204.3,
+          39.2
+        ]
+      },
+      {
+        "actual": [
+          1238.0,
+          29.0,
+          53.0,
+          53.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.028,
+        "name": "close",
+        "target": [
+          1237.9,
+          28.8,
+          53.0,
+          53.0
+        ]
+      },
+      {
+        "actual": [
+          0.0,
+          129.0,
+          62.0,
+          148.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "left_tag",
+        "target": [
+          0.0,
+          129.0,
+          62.4,
+          147.5
+        ]
+      },
+      {
+        "actual": [
+          78.2,
+          90.2,
+          37.7,
+          37.7
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "red_emblem",
+        "target": [
+          77.8,
+          89.8,
+          37.7,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          182.0,
+          94.0,
+          118.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.34,
+        "name": "name_text",
+        "target": [
+          181.7,
+          93.7,
+          117.6,
+          29.9
+        ]
+      },
+      {
+        "actual": [
+          313.1,
+          91.1,
+          33.8,
+          33.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.039,
+        "name": "pencil",
+        "target": [
+          312.6,
+          91.1,
+          33.8,
+          33.8
+        ]
+      },
+      {
+        "actual": [
+          388.0,
+          89.0,
+          86.0,
+          31.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.641,
+        "name": "level_text",
+        "target": [
+          388.3,
+          88.5,
+          85.8,
+          31.2
+        ]
+      },
+      {
+        "actual": [
+          507.8,
+          90.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.042,
+        "name": "bang",
+        "target": [
+          508.3,
+          91.1,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          465.0,
+          185.0,
+          80.0,
+          86.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "fashion_badge",
+        "target": [
+          464.6,
+          184.6,
+          79.5,
+          85.7
+        ]
+      },
+      {
+        "actual": [
+          104.8,
+          517.8,
+          49.4,
+          49.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.083,
+        "name": "help_circle",
+        "target": [
+          104.5,
+          518.4,
+          49.4,
+          49.4
+        ]
+      },
+      {
+        "actual": [
+          220.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn0",
+        "target": [
+          219.8,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          275.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn1",
+        "target": [
+          275.4,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          331.0,
+          530.0,
+          45.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.124,
+        "name": "btn2",
+        "target": [
+          331.1,
+          530.1,
+          44.5,
+          37.7
+        ]
+      },
+      {
+        "actual": [
+          424.9,
+          514.9,
+          57.2,
+          57.2
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "emblem_circle",
+        "target": [
+          424.8,
+          514.5,
+          57.2,
+          57.2
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          585.0,
+          80.0,
+          36.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.099,
+        "name": "clan_label",
+        "target": [
+          95.9,
+          584.7,
+          79.5,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          581.0,
+          270.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.074,
+        "name": "clan_pill",
+        "target": [
+          184.9,
+          580.8,
+          270.2,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          96.0,
+          639.0,
+          80.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.629,
+        "name": "title_label",
+        "target": [
+          95.9,
+          639.2,
+          79.5,
+          39.0
+        ]
+      },
+      {
+        "actual": [
+          185.0,
+          638.0,
+          258.0,
+          40.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.744,
+        "name": "title_pill",
+        "target": [
+          184.9,
+          637.9,
+          257.5,
+          40.3
+        ]
+      },
+      {
+        "actual": [
+          445.8,
+          636.8,
+          36.4,
+          36.4
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.047,
+        "name": "refresh",
+        "target": [
+          446.4,
+          636.6,
+          36.4,
+          36.4
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          91.0,
+          94.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "rank_pill",
+        "target": [
+          615.9,
+          91.0,
+          93.7,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          748.0,
+          104.0,
+          160.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "rank_value",
+        "target": [
+          747.8,
+          103.7,
+          160.4,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          1071.0,
+          92.0,
+          155.0,
+          35.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.156,
+        "name": "fame",
+        "target": [
+          1071.4,
+          92.2,
+          154.7,
+          34.6
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          159.0,
+          57.0,
+          30.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "exp_label",
+        "target": [
+          607.4,
+          159.0,
+          56.8,
+          30.0
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          161.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "exp_bar",
+        "target": [
+          691.1,
+          161.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          148.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "lvl_btn",
+        "target": [
+          1067.1,
+          147.5,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          1180.1,
+          149.1,
+          43.8,
+          43.8
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.014,
+        "name": "gift",
+        "target": [
+          1180.1,
+          149.2,
+          43.8,
+          43.8
+        ]
+      },
+      {
+        "actual": [
+          607.0,
+          211.0,
+          54.0,
+          25.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.186,
+        "name": "vigor_label",
+        "target": [
+          607.4,
+          210.8,
+          53.9,
+          25.3
+        ]
+      },
+      {
+        "actual": [
+          691.0,
+          214.0,
+          351.0,
+          22.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.457,
+        "name": "vigor_bar",
+        "target": [
+          691.1,
+          214.3,
+          350.5,
+          21.9
+        ]
+      },
+      {
+        "actual": [
+          1067.0,
+          200.0,
+          98.0,
+          47.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.424,
+        "name": "use_btn",
+        "target": [
+          1067.1,
+          200.4,
+          97.9,
+          47.2
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          292.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_1",
+        "target": [
+          615.7,
+          291.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_1",
+        "target": [
+          649.9,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          291.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_1",
+        "target": [
+          732.2,
+          291.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          290.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_1",
+        "target": [
+          984.8,
+          289.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          291.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_1",
+        "target": [
+          1046.4,
+          291.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          346.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "icon_2",
+        "target": [
+          615.7,
+          345.6,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_2",
+        "target": [
+          649.9,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          345.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_2",
+        "target": [
+          732.2,
+          345.1,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          344.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_2",
+        "target": [
+          984.8,
+          343.6,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          345.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_2",
+        "target": [
+          1046.4,
+          345.1,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          401.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_3",
+        "target": [
+          615.7,
+          400.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_3",
+        "target": [
+          649.9,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          400.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_3",
+        "target": [
+          732.2,
+          400.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          399.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_3",
+        "target": [
+          984.8,
+          398.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          400.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_3",
+        "target": [
+          1046.4,
+          400.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          455.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_4",
+        "target": [
+          615.7,
+          455.1,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_4",
+        "target": [
+          649.9,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          455.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_4",
+        "target": [
+          732.2,
+          454.6,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          453.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_4",
+        "target": [
+          984.8,
+          453.1,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          455.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_4",
+        "target": [
+          1046.4,
+          454.6,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          511.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.023,
+        "name": "icon_5",
+        "target": [
+          615.7,
+          510.9,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_5",
+        "target": [
+          649.9,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          510.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "val_l_5",
+        "target": [
+          732.2,
+          510.4,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          509.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_5",
+        "target": [
+          984.8,
+          508.9,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          510.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_5",
+        "target": [
+          1046.4,
+          510.4,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          616.0,
+          565.0,
+          23.0,
+          23.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "icon_6",
+        "target": [
+          615.7,
+          564.5,
+          23.0,
+          23.0
+        ]
+      },
+      {
+        "actual": [
+          650.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_l_6",
+        "target": [
+          649.9,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          732.0,
+          564.0,
+          170.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.016,
+        "name": "val_l_6",
+        "target": [
+          732.2,
+          564.0,
+          170.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          985.0,
+          563.0,
+          57.0,
+          27.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.352,
+        "name": "lbl_r_6",
+        "target": [
+          984.8,
+          562.5,
+          56.8,
+          27.0
+        ]
+      },
+      {
+        "actual": [
+          1046.0,
+          564.0,
+          58.0,
+          24.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.52,
+        "name": "val_r_6",
+        "target": [
+          1046.4,
+          564.0,
+          57.7,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          1178.9,
+          549.0,
+          46.1,
+          46.1
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.069,
+        "name": "up_arrow",
+        "target": [
+          1178.9,
+          549.5,
+          46.1,
+          46.1
+        ]
+      },
+      {
+        "actual": [
+          1008.0,
+          622.0,
+          188.0,
+          56.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.267,
+        "name": "reset_btn",
+        "target": [
+          1008.1,
+          622.3,
+          187.5,
+          55.9
+        ]
+      },
+      {
+        "actual": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ],
+        "added": true,
+        "anchor": false,
+        "counted": false,
+        "dev_pct": 0.0,
+        "name": "sub_line",
+        "target": [
+          181.7,
+          129.0,
+          300.0,
+          24.0
+        ]
+      },
+      {
+        "actual": [
+          48.0,
+          71.0,
+          546.0,
+          614.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "popup",
+        "target": [
+          48.2,
+          71.4,
+          546.3,
+          614.0
+        ]
+      },
+      {
+        "actual": [
+          596.0,
+          76.0,
+          50.0,
+          51.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.604,
+        "name": "popup_x",
+        "target": [
+          596.0,
+          76.0,
+          49.7,
+          50.7
+        ]
+      },
+      {
+        "actual": [
+          254.8,
+          94.6,
+          125.0,
+          28.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 1.449,
+        "name": "popup_title",
+        "target": [
+          255.4,
+          94.5,
+          124.9,
+          27.6
+        ]
+      },
+      {
+        "actual": [
+          71.0,
+          138.0,
+          136.0,
+          38.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.147,
+        "name": "tab_rec",
+        "target": [
+          71.0,
+          138.2,
+          136.2,
+          38.0
+        ]
+      },
+      {
+        "actual": [
+          71.0,
+          203.0,
+          136.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.51,
+        "name": "tab_oth",
+        "target": [
+          71.0,
+          202.8,
+          136.2,
+          39.2
+        ]
+      },
+      {
+        "actual": [
+          71.0,
+          268.0,
+          136.0,
+          39.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.51,
+        "name": "tab_cus",
+        "target": [
+          71.0,
+          268.4,
+          136.2,
+          39.2
+        ]
+      },
+      {
+        "actual": [
+          269.0,
+          148.0,
+          100.0,
+          100.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "pie1",
+        "target": [
+          268.5,
+          147.5,
+          100.2,
+          100.2
+        ]
+      },
+      {
+        "actual": [
+          440.0,
+          148.0,
+          100.0,
+          100.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.056,
+        "name": "pie2",
+        "target": [
+          440.2,
+          147.5,
+          100.2,
+          100.2
+        ]
+      },
+      {
+        "actual": [
+          269.0,
+          335.0,
+          100.0,
+          100.0
+        ],
+        "added": false,
+        "anchor": true,
+        "counted": true,
+        "dev_pct": 0.042,
+        "name": "pie3",
+        "target": [
+          268.5,
+          335.2,
+          100.2,
+          100.2
+        ]
+      },
+      {
+        "actual": [
+          105.0,
+          608.0,
+          183.0,
+          55.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.542,
+        "name": "btn_cancel",
+        "target": [
+          105.0,
+          608.3,
+          183.1,
+          55.3
+        ]
+      },
+      {
+        "actual": [
+          353.0,
+          608.0,
+          185.0,
+          55.0
+        ],
+        "added": false,
+        "anchor": false,
+        "counted": true,
+        "dev_pct": 0.542,
+        "name": "btn_confirm",
+        "target": [
+          353.3,
+          608.3,
+          184.5,
+          55.3
+        ]
+      }
+    ]
+  },
+  "task": "T-20261214-005"
+}
