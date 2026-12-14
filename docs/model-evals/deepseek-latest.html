@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>DeepSeek-V4.1-Flash-1214 · 最新模型一页读懂</title>
+<meta name="description" content="DeepSeek 2026-12-14 发布 DeepSeek-V4.1-Flash-1214：763B/16B MoE、1M 上下文、MIT 开源、Agent/CUA 升级。官方基准、价格、第三方评测与对我们 worker 的意义。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0B0D'/%3E%3Cpath d='M6 24h20v2H6z' fill='%23FF7A2F'/%3E%3Cpath d='M9 9h14v2H9zM9 13h9v2H9z' fill='%237DF3B1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0B0D; --bg-2:#0E1013; --panel:#12151A; --panel-2:#0F1216;
+  --ink:#E9E6DD; --ink-soft:#A7A296; --ink-faint:#6D6A62;
+  --line:rgba(233,230,221,.13); --line-strong:rgba(233,230,221,.28);
+  --orange:#FF7A2F; --orange-dim:rgba(255,122,47,.12);
+  --green:#7DF3B1; --green-dim:rgba(125,243,177,.10);
+  --yellow:#F5C542; --yellow-dim:rgba(245,197,66,.12);
+  --red:#FF5D5D; --red-dim:rgba(255,93,93,.12);
+  --blue:#6FB6FF; --blue-dim:rgba(111,182,255,.12);
+  --grid:rgba(233,230,221,.035);
+  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Monaco,"Cascadia Mono",monospace;
+  --maxw:1180px;
+  --shadow:0 24px 60px -36px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(880px 420px at 86% -10%,var(--orange-dim),transparent 62%),
+    radial-gradient(760px 380px at 4% 6%,var(--green-dim),transparent 60%);
+}
+.wrap{position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--green));z-index:80;transition:width .1s linear}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--orange);color:#140A02;padding:8px 14px;border-radius:4px;font-weight:700}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(10,11,13,.86);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px clamp(16px,4vw,32px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.brand .sq{width:9px;height:9px;background:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;padding:5px 9px;border-radius:3px;border:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-color:var(--line-strong);outline:none}
+
+/* hero */
+header.hero{max-width:var(--maxw);margin:0 auto;padding:clamp(42px,6vw,80px) clamp(18px,4.5vw,32px) 26px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.kicker .sep{color:var(--ink-faint)}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.015em;font-size:clamp(34px,6.2vw,70px);line-height:1.07;margin:.32em 0 .18em}
+h1 .o{color:var(--orange)} h1 .g{color:var(--green)}
+.hero-sub{max-width:78ch;color:var(--ink-soft);font-size:clamp(15px,1.7vw,18px);margin:0 0 22px}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-sub .tag{color:var(--orange);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.stat{background:var(--panel);padding:15px 16px 13px;position:relative}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(19px,3vw,30px);line-height:1.05;letter-spacing:-.02em;display:block}
+.stat .n.o{color:var(--orange)} .stat .n.g{color:var(--green)} .stat .n.y{color:var(--yellow)} .stat .n.b{color:var(--blue)}
+.stat .l{font-size:12px;color:var(--ink-soft);margin-top:5px;display:block}
+.stat .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;position:absolute;top:10px;right:10px;border:1px solid var(--line-strong);color:var(--ink-faint)}
+.stat .t.fact{color:var(--green);border-color:rgba(125,243,177,.38)}
+.stat .t.off{color:var(--yellow);border-color:rgba(245,197,66,.42)}
+.stat .t.third{color:var(--blue);border-color:rgba(111,182,255,.42)}
+.hero-note{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.hero-note a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+.hero-note a:hover{color:var(--orange)}
+
+/* sections */
+section{max-width:var(--maxw);margin:0 auto;padding:clamp(30px,5vw,58px) clamp(18px,4.5vw,32px)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--orange);padding-top:4px}
+h2{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.16;margin:0;letter-spacing:-.01em}
+.sec-desc{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+h3{font-family:var(--sans);font-size:clamp(16px,2vw,20px);margin:26px 0 10px;letter-spacing:.01em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(15.5px,1.8vw,18px);color:var(--ink-soft)}
+.lead b{color:var(--ink)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-faint)}
+.small{font-size:12.5px}
+.callout{border:1px solid rgba(255,122,47,.34);background:linear-gradient(180deg,var(--orange-dim),transparent 70%);border-left:3px solid var(--orange);border-radius:4px;padding:14px 16px;margin:16px 0;color:var(--ink);font-size:14.5px}
+.callout.green{border-color:rgba(125,243,177,.34);border-left-color:var(--green);background:linear-gradient(180deg,var(--green-dim),transparent 70%)}
+.callout.red{border-color:rgba(255,93,93,.34);border-left-color:var(--red);background:linear-gradient(180deg,var(--red-dim),transparent 70%)}
+.callout .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+.callout.green .k{color:var(--green)} .callout.red .k{color:var(--red)}
+
+/* cards grid */
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)}
+.task:nth-child(2)::before{background:var(--green)} .task:nth-child(3)::before{background:var(--yellow)} .task:nth-child(4)::before{background:var(--blue)}
+.task .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint)}
+.task h4{margin:4px 0 2px;font-size:17px;letter-spacing:.01em}
+.task .en{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+.task p{font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+.task .kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.04em;border:1px solid var(--line-strong);border-radius:999px;padding:3px 8px;color:var(--ink-soft);white-space:nowrap}
+.tag.o{color:var(--orange);border-color:rgba(255,122,47,.4)}
+.tag.g{color:var(--green);border-color:rgba(125,243,177,.36)}
+.tag.y{color:var(--yellow);border-color:rgba(245,197,66,.4)}
+.tag.b{color:var(--blue);border-color:rgba(111,182,255,.4)}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--panel-2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:rgba(255,255,255,.018)}
+.t-small{font-size:11.5px;color:var(--ink-faint)}
+.badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap}
+.badge.fact{color:var(--green);border-color:rgba(125,243,177,.36)}
+.badge.official{color:var(--yellow);border-color:rgba(245,197,66,.4)}
+.badge.third{color:var(--blue);border-color:rgba(111,182,255,.4)}
+.badge.infer{color:var(--orange);border-color:rgba(255,122,47,.4)}
+.badge.rumor{color:var(--red);border-color:rgba(255,93,93,.4)}
+.hl-row{background:rgba(255,122,47,.07)}
+.hl-row td{font-weight:600}
+.best{color:var(--green);font-weight:700}
+
+/* benchmark switcher */
+.bench-tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.c1[aria-pressed="true"]{background:var(--yellow);color:#161002;border-color:var(--yellow)}
+.chip.c2[aria-pressed="true"]{background:var(--green);color:#04140C;border-color:var(--green)}
+.chip.c3[aria-pressed="true"]{background:var(--blue);color:#04101C;border-color:var(--blue)}
+.chip.c4[aria-pressed="true"]{background:var(--orange);color:#140A02;border-color:var(--orange)}
+.benchbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.benchbox .bt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.benchbox .bt h4{margin:0;font-size:17px}
+.benchbox .bt .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 54px;gap:10px;align-items:center;margin:9px 0}
+.bar-row .lb{font-size:12px;color:var(--ink-soft);overflow-wrap:anywhere}
+.bar-row.is-ds .lb{color:var(--orange);font-weight:600}
+.bar-row.is-prev .lb{color:var(--ink-faint)}
+.bar{height:8px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b4658,#5f6f88);border-radius:999px}
+.bar-row.is-ds .bar i{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.bar-row.is-prev .bar i{background:linear-gradient(90deg,#30363f,#4b5361)}
+.bar-row .vl{font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right}
+.bench-note{font-size:12px;color:var(--ink-faint);margin-top:8px;line-height:1.55}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.calc label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);margin:10px 0 4px}
+.calc input[type=range]{width:100%;accent-color:var(--orange)}
+.calc .val{color:var(--ink)}
+.calc-out{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:14px}
+.calc-out .big{font-family:var(--mono);font-size:38px;font-weight:700;color:var(--green);letter-spacing:-.03em;line-height:1.1}
+.calc-out .sub{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:4px}
+.calc-out table{margin-top:10px;min-width:0;font-size:11.5px}
+.calc-out td{padding:5px 4px}
+.calc-out td:last-child{text-align:right;font-family:var(--mono)}
+.mode-tabs{display:flex;gap:6px;margin:4px 0 2px}
+
+/* two col */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.panel li{overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;word-break:break-word}
+.panel h4{margin:0 0 8px;font-size:16px}
+.panel ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+.panel li{margin:5px 0}
+.panel.good{border-top:2px solid var(--green)}
+.panel.bad{border-top:2px solid var(--red)}
+
+/* footer */
+footer{max-width:var(--maxw);margin:0 auto;padding:30px clamp(18px,4.5vw,32px) 56px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:12px}
+footer a{color:var(--ink-soft)}
+footer .mono{font-size:10.5px}
+
+/* responsive */
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .two-col{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:140px 1fr 48px}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .stats .stat:last-child{grid-column:span 2}
+  .tasks{grid-template-columns:1fr}
+  .hero-note{font-size:10px}
+  .nav{display:none}
+  .bar-row{grid-template-columns:120px 1fr 46px}
+  .bar-row .lb{font-size:11px}
+  section{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="sq"></span> MODEL EVAL / DEEPSEEK 1214</div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#release">发布</a>
+      <a href="#benchmarks">基准</a>
+      <a href="#pricing">价格</a>
+      <a href="#thirdparty">第三方</a>
+      <a href="#forus">对我们</a>
+      <a href="#evidence">证据</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="main">
+  <div class="kicker"><span class="dot"></span> DEEPSEEK-V4.1-FLASH-1214 · 2026-12-14 <span class="sep">/</span> <span>官方文档 + HF 模型卡 + 第三方报道</span></div>
+  <h1>DeepSeek <span class="o">V4.1-Flash</span><br><span class="g">1214</span> · 一页读懂</h1>
+  <p class="hero-sub">2026-12-14，DeepSeek 更新并开源了 <b>DeepSeek-V4.1-Flash-1214</b>：<b>763B 总参 / 16B 激活 / 1M 上下文 / 原生多模态 / MIT 许可</b>，由 NVIDIA GPU 与华为昇腾 950DT 联合训练。同架构检查点更新，主打 <b>并行工具调用 + Computer Use + 长程 Agent</b>；API 名仍是 <span class="tag">deepseek-flash</span>，价格不变。官方基准全面超 1017，<b>但全是自测、尚无独立复评</b>。</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><span class="t fact">官方</span><span class="n o">763B</span><span class="l">总参数（552B 主干 + Engram）</span></div>
+    <div class="stat" role="listitem"><span class="t fact">官方</span><span class="n g">1M</span><span class="l">上下文 · 最大输出 384K</span></div>
+    <div class="stat" role="listitem"><span class="t fact">官方</span><span class="n o">MIT</span><span class="l">开源权重 · HF ~510 GB · 48 分片</span></div>
+    <div class="stat" role="listitem"><span class="t off">自报</span><span class="n y">61.1</span><span class="l">Terminal-Bench 4.1（1017: 39.2）</span></div>
+    <div class="stat" role="listitem"><span class="t fact">官方</span><span class="n b">¥0.02</span><span class="l">缓存命中 / 1M（空闲；高峰 ¥0.04）</span></div>
+  </div>
+  <div class="hero-note">
+    <span>检索日 2026-12-14</span><span>·</span>
+    <a href="deepseek-latest.md">完整报告 deepseek-latest.md</a><span>·</span>
+    <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">官方变更日志</a><span>·</span>
+    <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">HF 模型卡</a>
+  </div>
+</header>
+
+<section id="release">
+  <div class="sec-head"><span class="sec-num">01</span><h2>这次发布是什么：四个升级点 + 一张规格表</h2><span class="sec-desc">官方变更日志 / HF 模型卡 · 2026-12-14</span></div>
+  <div class="tasks">
+    <article class="task">
+      <div class="no">UPDATE 01</div>
+      <h4>并行工具调用</h4>
+      <div class="en">parallel tool calls · performance–time pareto</div>
+      <p>总输出长度相近，但等待工具返回的轮次与时间大减，端到端耗时缩短。官方 Pareto 图：Terminal-Bench 4.1 约 1.02 h 达 61.1%（1017 需约 1.50 h 才 38.5%）。</p>
+      <div class="kv"><span class="tag o">TB4.1 39.2 → 61.1</span><span class="tag">SWE-sweep 4.9 → 13.1</span><span class="tag y">官方自报</span></div>
+    </article>
+    <article class="task">
+      <div class="no">UPDATE 02</div>
+      <h4>Computer Use（CUA）</h4>
+      <div class="en">autonomous computer operation</div>
+      <p>授权后可后台操作电脑、读屏、执行多步长程任务。支持 DeepSeek Harness（≥0.3.0-rc2）、Codex、Claude Code、OpenCode；后端 DSH CUA / Trycua / Codex CUA。</p>
+      <div class="kv"><span class="tag g">OSWorld V2.1 83.3</span><span class="tag">1017: 74.9</span></div>
+    </article>
+    <article class="task">
+      <div class="no">UPDATE 03</div>
+      <h4>从零建项目 + 视频→3D</h4>
+      <div class="en">project building · 3D / video reconstruction</div>
+      <p>更少提示与素材构建完整项目，官方举例 three.js + 自定义 GLSL 的金属鹈鹕骑钻石自行车、机械手还原魔方的视频→3D 场景重建。</p>
+      <div class="kv"><span class="tag y">few-shot 建项目</span><span class="tag">3D 建模</span></div>
+    </article>
+    <article class="task">
+      <div class="no">UPDATE 04</div>
+      <h4>自改进（RSI）与算力联训</h4>
+      <div class="en">self-training infra · NVIDIA + Ascend 950DT</div>
+      <p>新增 Internal-RSI-Infra-Bench（1214: 48.1%，1017: 41.5%）与 Internal-Ascend-Kernel-Bench（65.3% vs 50.0%，算子生成效率 3.57×）。官方明确：NVIDIA GPU 与昇腾 950DT 联合训练。</p>
+      <div class="kv"><span class="tag b">昇腾 950DT</span><span class="tag">内部评测 · 未独立</span></div>
+    </article>
+  </div>
+
+  <h3>规格速览</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>项</th><th>内容</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>发布 / 版本</td><td>2026-12-14 · DeepSeek-V4.1-Flash-1214（接 1017 的同架构检查点）</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>架构</td><td>Causal Encoder-Decoder：40 层 = 20 encoder + 20 decoder；CSA2 稀疏注意力；FP4 主 KV 缓存 890 B/token；Engram 196B；DSpark 投机解码</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>参数 / 激活</td><td>主干 552B；prefill 激活 8B、decode 激活 16B；HF safetensors 合计 763.2B；MoE 1 共享 + 384 路由专家、激活 6 个</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>上下文 / 输出</td><td>1M 上下文；API 最大输出 384K；推荐 max_tokens ≥ 256K；推理强度 1–100 连续可调</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>多模态</td><td>原生图像理解（DeepSeek-ViT 32 层 + 2 层 MLP）；Flash 支持，Pro 不支持</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>许可 / 权重</td><td>MIT；HF + ModelScope；48 个 safetensors ≈ 510 GB（FP8 主权重 + FP4 专家）</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>API 名 / 兼容</td><td><code>deepseek-flash</code>（旧名 deepseek-v4-flash / vision-exp 仍可用并路由到 1214）；OpenAI 与 Anthropic 双格式</td><td><span class="badge fact">官方</span></td></tr>
+        <tr><td>V4.1 Pro</td><td>未发布：定价页/变更日志/HF 均只有 deepseek-flash 与 deepseek-v4-pro（V4-Pro-0813）；12 月发布说法为传闻</td><td><span class="badge fact">事实（检索日）</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><span class="k">发布节奏</span>V3.2（2025-12-01）→ V4（2026-04-24：V4-Pro 1.6T/49B、V4-Flash 284B/13B）→ V4.1-Flash（09-10：新架构 552B、原生多模态、1M、MIT）→ V4.1-Flash-1017（10-17）→ <b>V4.1-Flash-1214（12-14）</b>。架构跨代在 9 月；1017 与 1214 都是同架构重后训练，但 1214 的提升幅度与 Agent 主题明显更强。</div>
+</section>
+
+<section id="benchmarks">
+  <div class="sec-head"><span class="sec-num">02</span><h2>官方基准：全面超 1017，但未超闭源前沿</h2><span class="sec-desc">HF 模型卡 · 厂商自报 · 无独立复评</span></div>
+  <div class="bench-tabs" role="group" aria-label="选择基准">
+    <button class="chip" data-bench="tb41" aria-pressed="true">Terminal-Bench 4.1</button>
+    <button class="chip" data-bench="tbsci" aria-pressed="false">TB Science 0.1</button>
+    <button class="chip" data-bench="sweep" aria-pressed="false">SWE-sweep</button>
+    <button class="chip" data-bench="osworld" aria-pressed="false">OSWorld V2.1</button>
+    <button class="chip" data-bench="math" aria-pressed="false">THU-ResearchMath</button>
+  </div>
+  <div class="benchbox">
+    <div class="bt"><h4 id="benchTitle">Terminal-Bench 4.1</h4><span class="meta" id="benchMeta">官方自报 · Claude Code 框架</span></div>
+    <div id="benchBars"></div>
+    <p class="bench-note" id="benchNote">1214 比 1017 高 +21.9，与 GPT-6.2 Sol 基本打平（61.5），低于 Kimi K3.1 Pro（68.2）与 Claude Opus 5.5（66.4）。</p>
+  </div>
+  <div class="table-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>Benchmark</th><th class="num">1214</th><th class="num">1017</th><th class="num">MiniMax M4</th><th class="num">Kimi K3.1 Pro</th><th class="num">GPT-6.2 Sol</th><th class="num">Claude Opus 5.5</th></tr></thead>
+      <tbody>
+        <tr><td>Terminal-Bench 4.1</td><td class="num">61.1</td><td class="num">39.2</td><td class="num">56.6</td><td class="num">68.2</td><td class="num">61.5</td><td class="num">66.4</td></tr>
+        <tr><td>Terminal-Bench Science 0.1</td><td class="num">46.5</td><td class="num">11.3</td><td class="num">42.9</td><td class="num">38.1</td><td class="num">67.1</td><td class="num">63.3</td></tr>
+        <tr><td>SWE-sweep</td><td class="num">13.1</td><td class="num">4.9</td><td class="num">3.9</td><td class="num">2.9</td><td class="num">11.6</td><td class="num">10.1</td></tr>
+        <tr><td>OSWorld V2.1</td><td class="num">83.3</td><td class="num">74.9</td><td class="num">80.0</td><td class="num">79.6</td><td class="num">75.5</td><td class="num">87.2</td></tr>
+        <tr><td>THU-ResearchMath</td><td class="num">65.7</td><td class="num">42.7</td><td class="num">44.3</td><td class="num">53.9</td><td class="num">86.2</td><td class="num">81.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout red"><span class="k">口径 warning</span>① 5 项全部是 DeepSeek 自报，Coding Agent 用 Claude Code 框架测，THU-ResearchMath 是清华 65 题私有集；② 部分转载的 1017 数字与模型卡有 ±0.3 出入（如 TB4.1 写 38.9，卡片为 39.2）；③ 对比表未列 3 天前发布的 GPT-6.3 Astra、Claude Fable 5.2、Gemini 4 Neon；④ 截至 2026-12-14 未发现 Artificial Analysis / LMArena 对 1214 的独立评分。</div>
+</section>
+
+<section id="pricing">
+  <div class="sec-head"><span class="sec-num">03</span><h2>价格与可用性：不涨价，但分忙闲</h2><span class="sec-desc">官方定价页 · 每百万 tokens · 2026-12-14</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>模型（版本）</th><th class="num">输入 · 缓存命中</th><th class="num">输入 · 未命中</th><th class="num">输出</th><th class="num">上下文 / 并发</th></tr></thead>
+      <tbody>
+        <tr class="hl-row"><td><code>deepseek-flash</code> → V4.1-Flash-1214</td><td class="num">空闲 ¥0.02 / 高峰 ¥0.04</td><td class="num">空闲 ¥1 / 高峰 ¥2</td><td class="num">空闲 ¥4 / 高峰 ¥8</td><td class="num">1M / 2500</td></tr>
+        <tr><td><code>deepseek-v4-pro</code> → V4-Pro-0813</td><td class="num">¥0.15 / ¥0.30</td><td class="num">¥4.5 / ¥9</td><td class="num">¥13.5 / ¥27</td><td class="num">1M / 500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">美元同价：$0.003/$0.006、$0.15/$0.30、$0.60/$1.20（每百万）。<b>高峰</b> = 北京时间周一至周五 9:00–12:00、14:00–18:00（法定节假日除外）；其余时段、周末、节假日全天为<b>空闲</b>（= 高峰半价）。图像理解仅 Flash 支持。</p>
+
+  <div class="calc">
+    <div>
+      <h3 style="margin-top:0">单任务 API 成本计算器</h3>
+      <div class="mode-tabs" role="group" aria-label="时段">
+        <button class="chip c2" id="modeOff" aria-pressed="true">空闲时段（半价）</button>
+        <button class="chip c1" id="modePeak" aria-pressed="false">高峰时段</button>
+      </div>
+      <label for="inTok">输入 tokens（M）<span class="val" id="inTokv">100</span></label>
+      <input id="inTok" type="range" min="10" max="300" step="1" value="100">
+      <label for="cache">缓存命中率（%）<span class="val" id="cachev">96</span></label>
+      <input id="cache" type="range" min="0" max="99" step="1" value="96">
+      <label for="outTok">输出 tokens（M）<span class="val" id="outTokv">2</span></label>
+      <input id="outTok" type="range" min="0" max="30" step="1" value="2">
+      <p class="small muted" style="margin-top:10px">按 <code>deepseek-flash</code> 现行价：缓存命中 ¥0.02/¥0.04、未命中 ¥1/¥2、输出 ¥4/¥8（空闲/高峰，每百万）。参考本仓库用量：16 天 worker 合计 ~11.1B tokens，98%+ 为缓存读取，输出 1.8–2.6M/天（<span class="mono">docs/cost-analysis/2026-12-deepseek-usage.md</span>）。</p>
+    </div>
+    <div class="calc-out">
+      <div class="big" id="cost">¥13.9</div>
+      <div class="sub" id="costSub">空闲时段估算 · 输入 100M（96% 命中）+ 输出 2M</div>
+      <table>
+        <tr><td>缓存命中输入</td><td id="c1">¥1.92</td></tr>
+        <tr><td>未命中输入</td><td id="c2">¥4.00</td></tr>
+        <tr><td>输出</td><td id="c3">¥8.00</td></tr>
+        <tr><td>对比：同任务高峰</td><td id="c4">¥27.84</td></tr>
+      </table>
+      <div class="sub">空闲 = 高峰半价；金额为估算，非账单。</div>
+    </div>
+  </div>
+  <div class="callout green"><span class="k">开源与本地</span>权重 <b>MIT</b>，HF/ModelScope 同名仓库；48 个 safetensors ≈ <b>510 GB</b>（FP8 主权重 + 专家 FP4 + I8/Engram），附参考推理代码（非生产 serving）。不是"一张消费卡能跑"的本地模型；自托管门槛远高于 API。</div>
+</section>
+
+<section id="thirdparty">
+  <div class="sec-head"><span class="sec-num">04</span><h2>第三方评测：还是 1017 的数据，1214 尚无</h2><span class="sec-desc">Artificial Analysis / Arena / 4sysops / Tom's Hardware / HN</span></div>
+  <div class="tasks">
+    <article class="task">
+      <div class="no">THIRD-PARTY · 1017</div>
+      <h4>Artificial Analysis：45 分</h4>
+      <div class="en">intelligence index · open weights #2 tied</div>
+      <p>比 9 月版 +6 分，开源权重并列第二（GLM-5.3 同分；MiMo-V2.6-Pro 46 分第一；Opus 5.5 约 58）。单任务成本 $0.26，输出 230.4 tok/s。</p>
+      <div class="kv"><span class="tag b">1017 · 非 1214</span><span class="tag">2026-10-20</span></div>
+    </article>
+    <article class="task">
+      <div class="no">THIRD-PARTY · 1017</div>
+      <h4>幻觉：应拒答 67% 会编</h4>
+      <div class="en">AA-Omniscience · non-hallucination 33%</div>
+      <p>非幻觉率 4% → 33%、准确率 43% → 46%，净得分仅 +5（前沿 42+）。Tom's Hardware：更便宜但 agentic 工作负载下更易幻觉——1214 是否改善未知。</p>
+      <div class="kv"><span class="tag o">最大短板</span><span class="tag">4sysops / Tom's</span></div>
+    </article>
+    <article class="task">
+      <div class="no">THIRD-PARTY · 1017</div>
+      <h4>Arena：开源第一</h4>
+      <div class="en">code arena webdev · agent arena</div>
+      <p>Code Arena（WebDev）1670 分、开源第一、总榜约第 12；Agent Arena 开源第一、总榜约第 11（7,500+ 真实会话、净提升 +5.1%、中位 $0.20/任务）。"净提升"基线未定义。</p>
+      <div class="kv"><span class="tag g">开源 #1</span><span class="tag">2026-10-17</span></div>
+    </article>
+    <article class="task">
+      <div class="no">COMMUNITY · 1214</div>
+      <h4>HN 54 分：肯定效率，等独立验证</h4>
+      <div class="en">hacker news · 2026-12-14</div>
+      <p>"improved token efficiency, amazing"；也有人问"真这么强？"并指出版本号只随架构变化，1214 是同架构新 checkpoint。HF 讨论区对 V4.1-Flash 系列褒贬都有（连贯性/指令遵循个案，未核验）。</p>
+      <div class="kv"><span class="tag">新闻讨论</span><span class="tag y">未实测</span></div>
+    </article>
+  </div>
+  <div class="callout red"><span class="k">结论</span>真正有方法的外部评测<b>仍停留在 1017 代</b>：<b>编程/Agent/性价比强，开放事实题幻觉重</b>。1214 的 5 项基准、Pareto、内部 RSI 数据全部来自厂商；在独立复评出现前，只把它们当作"官方口径"。</div>
+</section>
+
+<section id="forus">
+  <div class="sec-head"><span class="sec-num">05</span><h2>对我们（Claude Code + deepseek-flash worker）：不用切，已经在用</h2><span class="sec-desc">推断 + 本仓库用量数据</span></div>
+  <div class="two-col">
+    <div class="panel good">
+      <h4>建议这样做</h4>
+      <ul>
+        <li><b>不换模型、不改配置</b>：worker 走 <code>ANTHROPIC_BASE_URL=api.deepseek.com/anthropic</code> + <code>deepseek-flash</code>，官方称已自动路由到 1214、价格不变</li>
+        <li><b>下一批 1–2 个常规任务做回归</b>：记录首版可运行率 / smoke / 人工分钟 / tokens / 墙钟，对比近期同类任务</li>
+        <li><b>重活排空闲时段</b>：北京时间 12:00–14:00、18:00 后、周末 → 同 token 直接半价</li>
+        <li><b>调研任务继续强制交叉核对</b>：关键数字必须给一手链接 + 访问日期</li>
+        <li><b>CUA / 视频→3D 小范围试点</b>：单任务、限时、隔离环境，不进关键路径</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <h4>不建议 / 风险</h4>
+      <ul>
+        <li>不要因为官方表漂亮就放宽调研/事实验收——1214 无独立评测，1017 幻觉明确</li>
+        <li>不要把自托管 510 GB 权重列入近期选项</li>
+        <li>不要把 V4.1 Pro 传闻写进计划（官方无卡片/价格/权重）</li>
+        <li>注意<b>静默升级</b>：工具调用策略、输出风格可能变化，需回归盯</li>
+        <li>余额仍要盯（12-03 曾 402 Insufficient Balance）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout green" style="margin-top:14px"><span class="k">成本量级（推断）</span>单任务：输入 100M（96% 缓存命中）+ 输出 2M ≈ <b>空闲 ¥13.92 / 高峰 ¥27.84</b>；16 天 11.1B tokens 若全按缓存命中粗算 ≈ 空闲 ¥222 / 高峰 ¥444（上界感，非账单）。价差 100% 来自忙闲时段；省钱的另一杠杆仍是压未命中输入（¥1–2/M）与输出（¥4–8/M）。</div>
+</section>
+
+<section id="evidence">
+  <div class="sec-head"><span class="sec-num">06</span><h2>证据：官方事实 / 官方自报 / 第三方 / 推断分开看</h2><span class="sec-desc">检索日 2026-12-14</span></div>
+  <div class="bench-tabs" role="group" aria-label="证据类型筛选">
+    <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+    <button class="chip c2" data-filter="fact" aria-pressed="false">官方事实</button>
+    <button class="chip c1" data-filter="official" aria-pressed="false">官方自报</button>
+    <button class="chip c3" data-filter="third" aria-pressed="false">第三方</button>
+    <button class="chip c4" data-filter="infer" aria-pressed="false">推断与传闻</button>
+  </div>
+  <div class="table-wrap">
+    <table id="claims">
+      <thead><tr><th>#</th><th>说法</th><th>类型</th><th>证据</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr data-type="fact"><td>1</td><td>2026-12-14 发布 V4.1-Flash-1214，网页/App/API 同步</td><td><span class="badge fact">官方事实</span></td><td>官方变更日志</td><td>已核验</td></tr>
+        <tr data-type="fact"><td>2</td><td>API 名 deepseek-flash、价格不变、旧名仍可用</td><td><span class="badge fact">官方事实</span></td><td>官方定价页</td><td>已核验</td></tr>
+        <tr data-type="fact"><td>3</td><td>552B 主干 / 8B prefill·16B decode / 1M 上下文 / 384K 输出</td><td><span class="badge fact">官方事实</span></td><td>HF 模型卡 / 定价页</td><td>已核验</td></tr>
+        <tr data-type="fact"><td>4</td><td>HF 权重 763.2B 参数、约 510 GB、MIT</td><td><span class="badge fact">官方事实</span></td><td>HF API 元数据 + 文件树</td><td>已核验</td></tr>
+        <tr data-type="fact"><td>5</td><td>NVIDIA GPU + 昇腾 950DT 联合训练</td><td><span class="badge fact">官方事实</span></td><td>官方变更日志 / IT 之家</td><td>已核验</td></tr>
+        <tr data-type="official"><td>6</td><td>5 项基准：TB4.1 61.1 / TB Science 46.5 / SWE-sweep 13.1 / OSWorld 83.3 / 研究数学 65.7</td><td><span class="badge official">官方自报</span></td><td>HF 模型卡</td><td>未独立复评</td></tr>
+        <tr data-type="official"><td>7</td><td>内部 RSI 基准 48.1% / 65.3%，算子效率 3.57×</td><td><span class="badge official">官方口径</span></td><td>第三方转述官方公告</td><td>未独立核验</td></tr>
+        <tr data-type="official"><td>8</td><td>Pareto：TB4.1 ~1.02h vs 1017 ~1.50h；DeepSWE ~0.33h vs 0.85h</td><td><span class="badge official">官方图</span></td><td>HF 模型卡图 / 第三方读图</td><td>未独立复测</td></tr>
+        <tr data-type="third"><td>9</td><td>AA 1017 智能指数 45、单任务 $0.26、非幻觉率 33%</td><td><span class="badge third">第三方</span></td><td>智源转述 AA / 4sysops / Tom's</td><td>已核验（第三方口径）</td></tr>
+        <tr data-type="third"><td>10</td><td>Code Arena 1670 / Agent Arena 开源第一（1017）</td><td><span class="badge third">第三方</span></td><td>智源社区转述</td><td>已核验（第三方口径）</td></tr>
+        <tr data-type="fact"><td>11</td><td>1214 无独立评测；V4.1 Pro 未发布</td><td><span class="badge fact">检索事实</span></td><td>2026-12-14 检索</td><td>检索日成立，会过期</td></tr>
+        <tr data-type="infer"><td>12</td><td>我们 worker 已自动用上 1214</td><td><span class="badge infer">推断</span></td><td>deepseek-flash 路由 + 本机配置</td><td>高置信，可查日志确认</td></tr>
+        <tr data-type="infer"><td>13</td><td>100M 输入（96% 命中）+ 2M 输出 ≈ 空闲 ¥13.9 / 高峰 ¥27.8</td><td><span class="badge infer">推断</span></td><td>官方价 × 透明假设</td><td>估算，非账单</td></tr>
+        <tr data-type="infer"><td>14</td><td>V4.1 Pro "12 月发布" 等消息</td><td><span class="badge rumor">传闻</span></td><td>腾讯云 / mydrivers 等</td><td>未确认，勿作计划依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><b>来源</b>：DeepSeek API 变更日志（api-docs.deepseek.com/updates/）、官方定价页（api-docs.deepseek.com/zh-cn/quick_start/pricing/）、HF 模型卡 DeepSeek-V4.1-Flash-1214 / DeepSeek-V4.1-Flash / -1017（huggingface.co/deepseek-ai）；IT 之家、腾讯云、HN（item 50888693）、deepseekv4pro.com、llmmatchmaker、智源社区（AA 1017 首评）、4sysops、Tom's Hardware；本仓库 minimax-m4-godot.md 与 docs/cost-analysis/2026-12-deepseek-usage.md。全部访问日期 2026-12-14。</p>
+  <p class="mono">官方基准为厂商自报，未独立复评；成本为估算，非账单；完整来源与证据分级见 deepseek-latest.md §7。</p>
+  <p class="mono">DeepSeek-V4.1-Flash-1214 · model eval · 2026-12-14 · 单文件 HTML，无外部 CDN、无外部请求。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const prog = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // benchmark switcher
+  const BENCH = {
+    tb41: {title:'Terminal-Bench 4.1', meta:'官方自报 · Claude Code 框架', max:75,
+      rows:[['DS-V4.1-Flash-1214',61.1,'ds'],['DS-V4.1-Flash-1017',39.2,'prev'],['MiniMax M4',56.6,''],['Kimi K3.1 Pro',68.2,''],['GPT-6.2 Sol',61.5,''],['Claude Opus 5.5',66.4,'']],
+      note:'1214 比 1017 高 +21.9，与 GPT-6.2 Sol 基本打平（61.5），低于 Kimi K3.1 Pro（68.2）与 Claude Opus 5.5（66.4）。'},
+    tbsci: {title:'Terminal-Bench Science 0.1', meta:'官方自报 · Claude Code 框架', max:80,
+      rows:[['DS-V4.1-Flash-1214',46.5,'ds'],['DS-V4.1-Flash-1017',11.3,'prev'],['MiniMax M4',42.9,''],['Kimi K3.1 Pro',38.1,''],['GPT-6.2 Sol',67.1,''],['Claude Opus 5.5',63.3,'']],
+      note:'1214 从 11.3 跳到 46.5（+35.2），但仍是本表第二梯队：落后 GPT-6.2 Sol（67.1）与 Opus 5.5（63.3）约 17–21 分。'},
+    sweep: {title:'SWE-sweep', meta:'官方自报 · Claude Code 框架', max:16,
+      rows:[['DS-V4.1-Flash-1214',13.1,'ds'],['DS-V4.1-Flash-1017',4.9,'prev'],['MiniMax M4',3.9,''],['Kimi K3.1 Pro',2.9,''],['GPT-6.2 Sol',11.6,''],['Claude Opus 5.5',10.1,'']],
+      note:'1214 全表第一（13.1），高于 GPT-6.2 Sol（11.6）与 Opus 5.5（10.1）；但这是官方自选基准，样本与口径未公开。'},
+    osworld: {title:'OSWorld V2.1', meta:'官方自报 · Computer Use 基准', max:100,
+      rows:[['DS-V4.1-Flash-1214',83.3,'ds'],['DS-V4.1-Flash-1017',74.9,'prev'],['MiniMax M4',80.0,''],['Kimi K3.1 Pro',79.6,''],['GPT-6.2 Sol',75.5,''],['Claude Opus 5.5',87.2,'']],
+      note:'CUA 能力的主打基准：1214 83.3 超过 MiniMax M4 与 Kimi，仅低于 Claude Opus 5.5（87.2）。'},
+    math: {title:'THU-ResearchMath', meta:'官方自报 · 清华 65 题私有集', max:100,
+      rows:[['DS-V4.1-Flash-1214',65.7,'ds'],['DS-V4.1-Flash-1017',42.7,'prev'],['MiniMax M4',44.3,''],['Kimi K3.1 Pro',53.9,''],['GPT-6.2 Sol',86.2,''],['Claude Opus 5.5',81.3,'']],
+      note:'1214 比 1017 高 +23.0，但在本表明显落后 GPT-6.2 Sol（86.2）与 Opus 5.5（81.3）；私有测试集不可外部复现。'}
+  };
+  const barsEl = document.getElementById('benchBars');
+  const bTitle = document.getElementById('benchTitle');
+  const bMeta = document.getElementById('benchMeta');
+  const bNote = document.getElementById('benchNote');
+  const benchChips = document.querySelectorAll('.chip[data-bench]');
+  const renderBench = key => {
+    const b = BENCH[key];
+    bTitle.textContent = b.title;
+    bMeta.textContent = b.meta;
+    bNote.textContent = b.note;
+    barsEl.innerHTML = '';
+    b.rows.forEach(([name, val, cls]) => {
+      const row = document.createElement('div');
+      row.className = 'bar-row' + (cls ? ' is-' + cls : '');
+      const lb = document.createElement('span'); lb.className = 'lb'; lb.textContent = name;
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(2, Math.min(100, val / b.max * 100)) + '%';
+      bar.appendChild(fill);
+      const vl = document.createElement('span'); vl.className = 'vl'; vl.textContent = val.toFixed(1);
+      row.appendChild(lb); row.appendChild(bar); row.appendChild(vl);
+      barsEl.appendChild(row);
+    });
+  };
+  benchChips.forEach(chip => chip.addEventListener('click', () => {
+    benchChips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    renderBench(chip.dataset.bench);
+  }));
+  renderBench('tb41');
+
+  // calculator
+  const $ = id => document.getElementById(id);
+  const PRICE = { off:{hit:0.02, miss:1, out:4}, peak:{hit:0.04, miss:2, out:8} };
+  let mode = 'off';
+  const calc = () => {
+    const inTok = +$('inTok').value;
+    const cachePct = +$('cache').value / 100;
+    const outTok = +$('outTok').value;
+    const p = PRICE[mode];
+    const cached = inTok * cachePct, fresh = inTok - cached;
+    const c1 = cached * p.hit, c2 = fresh * p.miss, c3 = outTok * p.out;
+    const sum = c1 + c2 + c3;
+    const other = mode === 'off' ? sum * 2 : sum / 2;
+    $('inTokv').textContent = inTok;
+    $('cachev').textContent = Math.round(cachePct * 100);
+    $('outTokv').textContent = outTok;
+    $('cost').textContent = '¥' + sum.toFixed(2);
+    $('costSub').textContent = (mode === 'off' ? '空闲时段' : '高峰时段') + '估算 · 输入 ' + inTok + 'M（' + Math.round(cachePct * 100) + '% 命中）+ 输出 ' + outTok + 'M';
+    $('c1').textContent = '¥' + c1.toFixed(2);
+    $('c2').textContent = '¥' + c2.toFixed(2);
+    $('c3').textContent = '¥' + c3.toFixed(2);
+    $('c4').textContent = '¥' + other.toFixed(2) + (mode === 'off' ? '（高峰）' : '（空闲）');
+  };
+  ['inTok','cache','outTok'].forEach(id => $(id).addEventListener('input', calc));
+  $('modeOff').addEventListener('click', () => { mode = 'off'; $('modeOff').setAttribute('aria-pressed','true'); $('modePeak').setAttribute('aria-pressed','false'); calc(); });
+  $('modePeak').addEventListener('click', () => { mode = 'peak'; $('modePeak').setAttribute('aria-pressed','true'); $('modeOff').setAttribute('aria-pressed','false'); calc(); });
+  calc();
+
+  // evidence filter
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const rows = document.querySelectorAll('#claims tbody tr');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    const f = chip.dataset.filter;
+    rows.forEach(r => { r.style.display = (f === 'all' || r.dataset.type === f) ? '' : 'none'; });
+  }));
+
+  // smooth anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

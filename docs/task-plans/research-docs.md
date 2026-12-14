@@ -2,6 +2,18 @@
 
 ## 进行中 / 最近完成
 
+## T-20261214-001 · 调研 DeepSeek 最新模型发布与整体情况
+- 来源: 飞书消息（2026-12-14，“最近 deep sick 应该有发布一个最新的模型，帮我调研一下了解一下它最新的模型的一个整体情况”）
+- 类型: docs-research（AI 模型调研 / 厂商动态）
+- 目标: 调研 DeepSeek 最近（截至 2026-12）发布的最新模型及其整体情况：发布时间/版本命名/参数与架构/上下文/价格/开源许可/基准/API 可用性/评测口碑/与上代及竞品对比，以及值不值得试用、怎么接
+- 交付: `docs/model-evals/deepseek-latest.md`（结论先行 + 要点表 + 能力/成本/部署/对比/建议 + 来源链接与访问日期）+ 交互式一页 HTML + 截图；媒体
+- 约束: 只调研不写代码；优先 DeepSeek 官方发布/API 文档/技术报告/模型卡，第三方报道明确标注；区分官方事实、第三方报道与推测；查不到明确新发布就如实写“截至检索日未确认”并列最近可确认版本；不编造参数/价格/基准
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261214-001/result.md
+- 结论: 2026-12-14 DeepSeek 发布并开源 DeepSeek-V4.1-Flash-1214（MIT，HF/ModelScope；763.2B 总参/552B 主干、prefill 8B/decode 16B 激活、1M 上下文、最大输出 384K、原生多模态），由 NVIDIA GPU 与昇腾 950DT 联合训练；API 仍为 deepseek-flash、价格不变（空闲 ¥0.02/¥1/¥4、高峰 ×2，每百万）。官方自报 5 项基准全面超 1017（TB4.1 39.2→61.1、TB Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld 74.9→83.3、THU-ResearchMath 42.7→65.7），但全为厂商自测、无独立复评；第三方评测仍停留在 1017（AA 45 分、AA-Omniscience 非幻觉率 33% 即 67% 应拒答会编；Code/Agent Arena 开源第一）。V4.1 Pro 截至检索日未发布。我们 worker 用 deepseek-flash 已自动路由到 1214，无需切换；建议下一批常规任务盯回归、重活排空闲时段（省一半）、调研任务继续强制核对来源。
+- 验证: Playwright 实测 deepseek-latest.html 0 console/page error、0 外部请求、1440 与 390px 横向溢出均为 0；基准切换 5 项 × 6 行、成本计算器 空闲 ¥13.92 / 高峰 ¥27.84、证据筛选 fact 6 / official 3 / third 2 / infer 3 / all 14 均通过；截图为真实 Chromium 渲染。
+
 ## T-20261211-002 · 拆解「MiniMax M4 Godot 游戏开发能力实测」（B 站 BV1sXkSzuEP4）
 - 来源: 飞书消息（2026-12-11，https://b23.tv/cIWnBgu → https://www.bilibili.com/video/BV1sXkSzuEP4，604s，UP 盒子姬；测试源码 Quark 链接 https://pan.quark.cn/s/d3de64fb8430）
 - 类型: docs-research（模型评测 / Godot 生成能力）
