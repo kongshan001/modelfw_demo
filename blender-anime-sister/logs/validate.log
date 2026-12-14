@@ -1,0 +1,52 @@
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+PASS  glb.magic_v2  7481664 B
+PASS  glb.meshes  ['XiaolingMesh', 'XiaolingMesh.001']
+PASS  glb.primitives  26
+PASS  glb.materials  26
+PASS  glb.images_embedded  ['T_EyeIris', 'T_Hair', 'T_Haori', 'T_Obi', 'T_Hakama']
+PASS  glb.textures  5
+PASS  glb.materials_with_texture  5
+PASS  glb.skin_joints  22
+PASS  glb.animations  ['Idle']
+PASS  glb.anim_channels  66
+PASS  glb.anim_duration  2.000 s
+PASS  glb.anim_starts_at_zero  min=0.0000
+PASS  glb.triangles  213808 (char+outline)
+PASS  glb.uvs  all primitives have UV
+PASS  glb.normals  all primitives have normals
+PASS  glb.skin_attrs  all primitives skinned
+BlenderMCP addon unregistered
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.16s
+PASS  reimport.version  3.4.1
+PASS  reimport.armature  22 bones
+PASS  reimport.meshes  [('Xiaoling', 107752), ('Xiaoling_Outline', 106056)]
+PASS  reimport.triangles_match  imp=213808 glb=213808
+PASS  reimport.uv_layers  [1, 1]
+PASS  reimport.weights_cover_all  min_sum=1.0000 max_inf=2
+PASS  reimport.bounds_height  z=[0.001, 1.430] height=1.429 m
+PASS  reimport.bounds_width_depth  w=0.606 d=0.377
+PASS  reimport.images  [('T_EyeIris', (256, 256)), ('T_Hair', (256, 256)), ('T_Hakama', (256, 256)), ('T_Haori', (256, 256)), ('T_Obi', (256, 256))]
+PASS  reimport.idle_action  ['Idle_XiaolingRig']
+PASS  reimport.idle_span_frames  48.0 frames @ 24 fps
+PASS  reimport.idle_moves_bones  max delta 0.0369 m
+PASS  files.blend  21471156 B
+PASS  files.textures  ['T_Backdrop.png', 'T_EyeIris.png', 'T_Hair.png', 'T_Hakama.png', 'T_Haori.png', 'T_Obi.png', 'T_Shadow.png']
+PASS  files.renders  bad=[]
+PASS  files.turntable_frames  24
+PASS  files.turntable_gif  1325922 B size=[480, 600] frames=24
+PASS  files.turntable_mp4  339458 B duration=2.0 s
+PASS  readme.hero_media  images=10 gif=True mp4=True
+PASS  readme.links_exist  links=12 missing=[]
+PASS  readme.no_ip_name_in_title  # 小铃 / Xiaoling — Blender 原创「和风妹妹系」二次元少女
+PASS  docs.docs/TECH.md  19404 B
+PASS  docs.docs/复刻来源与效果对照.md  4297 B
+PASS  docs.docs/design.md  4775 B
+PASS  docs.CREDITS.md  3164 B
+SISTER_VALIDATE_OK checks=41 failures=0
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+
+Blender quit

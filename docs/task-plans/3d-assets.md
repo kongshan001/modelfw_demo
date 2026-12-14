@@ -2,6 +2,18 @@
 
 ## 进行中
 
+## T-20261215-002 · Blender 原创「和风妹妹系」二次元少女建模（参考妹妹系气质，原创不复制 IP）
+- 来源: 飞书消息（2026-12-15，“再弄一个新的一个任务，帮我用 Blender 去建模，然后你的建什么模型？可以考虑一下，参考一下那个鬼灭之刃的那个男主角的那个妹妹”）
+- 类型: 3d-asset（Blender 角色建模 / 二次元 toon / 绑定 / 渲染）
+- 目标: 用 Blender 3.4.1 从零建一个原创「和风妹妹系」二次元少女角色（原创名）：参考“男主角妹妹”的妹妹系气质/娇小身形/和风服饰方向，**不复制灶门祢豆子专有造型**（竹筒、标志耳饰、市松羽织等）；完整全身模型 + UV/贴图 + toon 材质/描边 + 16–24 骨骨架 + 可选眨眼 morph/idle；GLB 导出 + turnaround/脸部/线框渲染 + turntable GIF
+- 交付: `blender-anime-sister/`（.blend / GLB / 贴图 / 渲染 / turntable GIF / 构建与断言脚本）；README（效果展示 + 规格表 + 复跑）、docs/TECH.md、CREDITS.md、docs/复刻来源与效果对照.md；自动断言 `SISTER_BUILD_OK`；媒体
+- 约束: 纯原创资产与设计，不下载/使用任何第三方 IP 图片或素材，不把「鬼灭之刃」「祢豆子」用作产品名；Blender 3.4.1（本机 Intel；4.2 EEVEE 会崩）；不改其他项目；不引入付费素材
+- 指派: game-artist worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-002/result.md
+- 验证: 原创角色「小铃 / Xiaoling」5.4 头身（发顶 1.37 m，含呆毛 1.43 m）；107,752 tris 角色 + 106,056 描边壳（95.84% quads，0 退化面）；22 骨、权重 100% 覆盖（≤2 影响）；GLB 5 张嵌入贴图 + `Idle` 2.000 s 动画（66 通道，复导入骨位移 0.0369 m）；`SISTER_BUILD_OK` + `SISTER_VALIDATE_OK checks=41 failures=0`（Blender 3.4.1 复导入 + GLB JSON 契约）；渲染首帧 95.6 s（含 shader 编译）其余 6–12 s，turntable 24 帧 45.8 s；GIF 1.33 MB / MP4 2.0 s；全原创无 IP 专有元素、无第三方素材入库
+- 关键结论: 面部 decal 改用 ray_cast 贴真实头部表面（修掉青禾侧视悬浮）；自写 panel/pleated_skirt/cloth_bag/star_leaf 四边面生成器（向下推进的环面序需 (a_i,b_i,b_j,a_j)）；球面头发 UV 需交换 u/v 才竖向；刘海须贴额前不能贴发帽；袖口用短管衬里替代 torus；导出仍用 `export_nla_strips=False` + `frame_start=0`；线框用 Wireframe 修改器（不用 Freestyle）；Emission toon 材质导出 GLB 须换 Principled 变体。复用青禾探针骨架 + 截图/导出工具链（tech_refs GT-S01/GT-T01），新做全部设计/几何/贴图/动画/文档
+
 ## T-20261213-001 · Blender FX 模型 → Godot 高质量特效管线测试（鲤鱼/飘带/拖尾）
 - 来源: 飞书消息（2026-12-13，用户要求测试用 Blender 制作特效模型，在 Godot 生成高质量特效；例子自选：鲤鱼、飘带、拖尾等）
 - 类型: 3d-asset / VFX 管线测试

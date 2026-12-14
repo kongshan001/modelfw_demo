@@ -1,0 +1,834 @@
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+Read blend: /Users/ks_128/Documents/modelfw_demo/blender-anime-sister/xiaoling.blend
+帧号:0 | 内存:119.98M (峰值 121.11M) | 时间:00:04.78 | Syncing XiaolingRig
+帧号:0 | 内存:119.99M (峰值 121.11M) | 时间:00:04.78 | Syncing Xiaoling
+帧号:0 | 内存:130.27M (峰值 130.68M) | 时间:00:11.72 | Syncing Xiaoling_Outline
+帧号:0 | 内存:137.20M (峰值 137.60M) | 时间:00:13.04 | Syncing Cyclorama
+帧号:0 | 内存:137.22M (峰值 137.75M) | 时间:00:14.52 | Syncing Floor
+帧号:0 | 内存:137.25M (峰值 137.75M) | 时间:00:14.52 | Syncing stage_ring
+帧号:0 | 内存:137.29M (峰值 137.75M) | 时间:00:14.52 | Syncing stage_ring_in
+帧号:0 | 内存:137.33M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_0
+帧号:0 | 内存:137.34M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_1
+帧号:0 | 内存:137.35M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_2
+帧号:0 | 内存:137.36M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_3
+帧号:0 | 内存:137.37M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_4
+帧号:0 | 内存:137.38M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_5
+帧号:0 | 内存:137.39M (峰值 137.75M) | 时间:00:14.52 | Syncing floor_leaf_6
+帧号:0 | 内存:137.40M (峰值 137.75M) | 时间:00:14.52 | Syncing ContactShadow
+帧号:0 | 内存:137.67M (峰值 137.92M) | 时间:00:15.90 | Syncing Key
+帧号:0 | 内存:137.67M (峰值 137.92M) | 时间:00:15.90 | Syncing Fill
+帧号:0 | 内存:137.67M (峰值 137.92M) | 时间:00:15.90 | Syncing Rim
+帧号:0 | 内存:137.67M (峰值 137.92M) | 时间:00:15.90 | Syncing Top
+帧号:0 | 内存:137.67M (峰值 137.92M) | 时间:00:15.90 | Syncing Camera
+帧号:0 | 内存:137.66M (峰值 137.92M) | 时间:00:15.90 | Rendering 1 / 32 samples
+帧号:0 | 内存:125.23M (峰值 137.92M) | 时间:00:27.84 | Rendering 26 / 32 samples
+帧号:0 | 内存:125.23M (峰值 137.92M) | 时间:00:28.75 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/front.png'
+ Time: 01:35.29 (Saving: 01:05.98)
+
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.54 | Syncing XiaolingRig
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.54 | Syncing Xiaoling
+帧号:0 | 内存:130.54M (峰值 130.95M) | 时间:00:00.64 | Syncing Xiaoling_Outline
+帧号:0 | 内存:137.46M (峰值 137.87M) | 时间:00:00.68 | Syncing Cyclorama
+帧号:0 | 内存:137.49M (峰值 138.02M) | 时间:00:00.68 | Syncing Floor
+帧号:0 | 内存:137.52M (峰值 138.02M) | 时间:00:00.68 | Syncing stage_ring
+帧号:0 | 内存:137.56M (峰值 138.02M) | 时间:00:00.68 | Syncing stage_ring_in
+帧号:0 | 内存:137.60M (峰值 138.02M) | 时间:00:00.68 | Syncing floor_leaf_0
+帧号:0 | 内存:137.61M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_1
+帧号:0 | 内存:137.62M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_2
+帧号:0 | 内存:137.63M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_3
+帧号:0 | 内存:137.64M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_4
+帧号:0 | 内存:137.65M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_5
+帧号:0 | 内存:137.66M (峰值 138.02M) | 时间:00:00.70 | Syncing floor_leaf_6
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.70 | Syncing ContactShadow
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.70 | Syncing Key
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.73 | Syncing Fill
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.73 | Syncing Rim
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.73 | Syncing Top
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.73 | Syncing Camera
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.73 | Rendering 1 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:04.64 | Rendering 26 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:05.43 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/three_quarter.png'
+ Time: 00:08.29 (Saving: 00:02.32)
+
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.65 | Syncing XiaolingRig
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.65 | Syncing Xiaoling
+帧号:0 | 内存:130.54M (峰值 130.95M) | 时间:00:00.69 | Syncing Xiaoling_Outline
+帧号:0 | 内存:137.46M (峰值 137.87M) | 时间:00:00.73 | Syncing Cyclorama
+帧号:0 | 内存:137.49M (峰值 138.02M) | 时间:00:00.74 | Syncing Floor
+帧号:0 | 内存:137.52M (峰值 138.02M) | 时间:00:00.74 | Syncing stage_ring
+帧号:0 | 内存:137.56M (峰值 138.02M) | 时间:00:00.74 | Syncing stage_ring_in
+帧号:0 | 内存:137.60M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_0
+帧号:0 | 内存:137.61M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_1
+帧号:0 | 内存:137.62M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_2
+帧号:0 | 内存:137.63M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_3
+帧号:0 | 内存:137.64M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_4
+帧号:0 | 内存:137.65M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_5
+帧号:0 | 内存:137.66M (峰值 138.02M) | 时间:00:00.74 | Syncing floor_leaf_6
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing ContactShadow
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing Key
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing Fill
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing Rim
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing Top
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Syncing Camera
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.74 | Rendering 1 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:04.21 | Rendering 26 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:05.04 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/side.png'
+ Time: 00:06.56 (Saving: 00:01.20)
+
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.20 | Syncing XiaolingRig
+帧号:0 | 内存:121.57M (峰值 121.59M) | 时间:00:00.20 | Syncing Xiaoling
+帧号:0 | 内存:130.54M (峰值 130.95M) | 时间:00:00.23 | Syncing Xiaoling_Outline
+帧号:0 | 内存:137.46M (峰值 137.87M) | 时间:00:00.24 | Syncing Cyclorama
+帧号:0 | 内存:137.49M (峰值 138.02M) | 时间:00:00.25 | Syncing Floor
+帧号:0 | 内存:137.52M (峰值 138.02M) | 时间:00:00.25 | Syncing stage_ring
+帧号:0 | 内存:137.56M (峰值 138.02M) | 时间:00:00.25 | Syncing stage_ring_in
+帧号:0 | 内存:137.60M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_0
+帧号:0 | 内存:137.61M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_1
+帧号:0 | 内存:137.62M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_2
+帧号:0 | 内存:137.63M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_3
+帧号:0 | 内存:137.64M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_4
+帧号:0 | 内存:137.65M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_5
+帧号:0 | 内存:137.66M (峰值 138.02M) | 时间:00:00.25 | Syncing floor_leaf_6
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing ContactShadow
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing Key
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing Fill
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing Rim
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing Top
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Syncing Camera
+帧号:0 | 内存:137.67M (峰值 138.02M) | 时间:00:00.25 | Rendering 1 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:04.05 | Rendering 26 / 32 samples
+帧号:0 | 内存:125.23M (峰值 138.02M) | 时间:00:05.01 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/back.png'
+ Time: 00:06.59 (Saving: 00:01.22)
+
+帧号:0 | 内存:113.66M (峰值 113.68M) | 时间:00:00.17 | Syncing XiaolingRig
+帧号:0 | 内存:113.66M (峰值 113.68M) | 时间:00:00.17 | Syncing Xiaoling
+帧号:0 | 内存:122.63M (峰值 123.04M) | 时间:00:00.20 | Syncing Xiaoling_Outline
+帧号:0 | 内存:129.55M (峰值 129.96M) | 时间:00:00.21 | Syncing Cyclorama
+帧号:0 | 内存:129.58M (峰值 130.11M) | 时间:00:00.22 | Syncing Floor
+帧号:0 | 内存:129.61M (峰值 130.11M) | 时间:00:00.22 | Syncing stage_ring
+帧号:0 | 内存:129.65M (峰值 130.11M) | 时间:00:00.22 | Syncing stage_ring_in
+帧号:0 | 内存:129.69M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_0
+帧号:0 | 内存:129.70M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_1
+帧号:0 | 内存:129.71M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_2
+帧号:0 | 内存:129.72M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_3
+帧号:0 | 内存:129.73M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_4
+帧号:0 | 内存:129.74M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_5
+帧号:0 | 内存:129.75M (峰值 130.11M) | 时间:00:00.22 | Syncing floor_leaf_6
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing ContactShadow
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing Key
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing Fill
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing Rim
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing Top
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Syncing Camera
+帧号:0 | 内存:129.76M (峰值 130.11M) | 时间:00:00.22 | Rendering 1 / 32 samples
+帧号:0 | 内存:117.32M (峰值 130.11M) | 时间:00:03.80 | Rendering 26 / 32 samples
+帧号:0 | 内存:117.32M (峰值 130.11M) | 时间:00:04.64 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/face_closeup.png'
+ Time: 00:06.04 (Saving: 00:00.91)
+
+帧号:0 | 内存:78.77M (峰值 78.80M) | 时间:00:00.12 | Syncing XiaolingRig
+帧号:0 | 内存:78.78M (峰值 78.80M) | 时间:00:00.12 | Syncing Xiaoling
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.15 | Syncing Key
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.15 | Syncing Fill
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.15 | Syncing Rim
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.15 | Syncing Top
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.15 | Syncing Camera
+帧号:0 | 内存:87.75M (峰值 88.16M) | 时间:00:00.16 | Rendering 1 / 32 samples
+帧号:0 | 内存:80.70M (峰值 88.16M) | 时间:00:00.97 | Rendering 26 / 32 samples
+帧号:0 | 内存:80.70M (峰值 88.16M) | 时间:00:01.16 | Rendering 32 / 32 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/_silhouette_raw.png'
+ Time: 00:01.49 (Saving: 00:00.22)
+
+帧号:0 | 内存:263.43M (峰值 498.57M) | 时间:00:02.52 | Syncing XiaolingRig
+帧号:0 | 内存:263.43M (峰值 498.57M) | 时间:00:04.38 | Syncing Cyclorama
+帧号:0 | 内存:263.46M (峰值 498.57M) | 时间:00:04.38 | Syncing Floor
+帧号:0 | 内存:263.49M (峰值 498.57M) | 时间:00:04.38 | Syncing stage_ring
+帧号:0 | 内存:263.53M (峰值 498.57M) | 时间:00:04.38 | Syncing stage_ring_in
+帧号:0 | 内存:263.57M (峰值 498.57M) | 时间:00:04.38 | Syncing floor_leaf_0
+帧号:0 | 内存:263.58M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_1
+帧号:0 | 内存:263.60M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_2
+帧号:0 | 内存:263.61M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_3
+帧号:0 | 内存:263.62M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_4
+帧号:0 | 内存:263.63M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_5
+帧号:0 | 内存:263.64M (峰值 498.57M) | 时间:00:04.39 | Syncing floor_leaf_6
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing ContactShadow
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing Key
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing Fill
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing Rim
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing Top
+帧号:0 | 内存:263.65M (峰值 498.57M) | 时间:00:04.39 | Syncing Camera
+帧号:0 | 内存:263.66M (峰值 498.57M) | 时间:00:04.39 | Syncing Xiaoling_Wire
+帧号:0 | 内存:320.38M (峰值 498.57M) | 时间:00:04.53 | Rendering 1 / 16 samples
+帧号:0 | 内存:276.91M (峰值 498.57M) | 时间:00:06.98 | Rendering 16 / 16 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/wireframe.png'
+ Time: 00:09.35 (Saving: 00:01.49)
+
+帧号:0 | 内存:255.52M (峰值 498.57M) | 时间:00:02.43 | Syncing XiaolingRig
+帧号:0 | 内存:255.52M (峰值 498.57M) | 时间:00:02.43 | Syncing Cyclorama
+帧号:0 | 内存:255.55M (峰值 498.57M) | 时间:00:02.43 | Syncing Floor
+帧号:0 | 内存:255.58M (峰值 498.57M) | 时间:00:02.43 | Syncing stage_ring
+帧号:0 | 内存:255.62M (峰值 498.57M) | 时间:00:02.43 | Syncing stage_ring_in
+帧号:0 | 内存:255.66M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_0
+帧号:0 | 内存:255.67M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_1
+帧号:0 | 内存:255.69M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_2
+帧号:0 | 内存:255.70M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_3
+帧号:0 | 内存:255.71M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_4
+帧号:0 | 内存:255.72M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_5
+帧号:0 | 内存:255.72M (峰值 498.57M) | 时间:00:02.43 | Syncing floor_leaf_6
+帧号:0 | 内存:255.73M (峰值 498.57M) | 时间:00:02.43 | Syncing ContactShadow
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Key
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Fill
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Rim
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Top
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Camera
+帧号:0 | 内存:255.74M (峰值 498.57M) | 时间:00:02.44 | Syncing Xiaoling_Wire
+帧号:0 | 内存:312.47M (峰值 498.57M) | 时间:00:02.56 | Rendering 1 / 16 samples
+帧号:0 | 内存:269.00M (峰值 498.57M) | 时间:00:04.57 | Rendering 16 / 16 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/wireframe_face.png'
+ Time: 00:06.48 (Saving: 00:01.42)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.21 | Syncing XiaolingRig
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.21 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.27 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.30 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.30 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.30 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.30 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.30 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.30 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.05 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_00.png'
+ Time: 00:01.42 (Saving: 00:00.27)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.15 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.15 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.21 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.23 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.23 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.24 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.24 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.24 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.24 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:00.97 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_01.png'
+ Time: 00:01.68 (Saving: 00:00.60)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.14 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.14 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.19 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.21 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.21 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.21 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.21 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.21 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.21 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.21 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.21 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.21 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.21 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.21 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.21 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.01 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_02.png'
+ Time: 00:01.33 (Saving: 00:00.23)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.23 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.23 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.29 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.32 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.32 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.32 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.32 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.32 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.33 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.33 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.33 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.33 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.33 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.33 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.33 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.11 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_03.png'
+ Time: 00:01.46 (Saving: 00:00.23)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.20 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.20 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.26 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.28 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.28 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.28 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.29 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.08 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_04.png'
+ Time: 00:01.42 (Saving: 00:00.22)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.22 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.22 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.26 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.28 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.28 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.28 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.28 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.02 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_05.png'
+ Time: 00:01.38 (Saving: 00:00.25)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.23 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.23 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.28 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.30 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.30 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.30 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.30 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.30 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.30 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.30 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.30 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.14 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_06.png'
+ Time: 00:01.57 (Saving: 00:00.29)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.18 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.18 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.22 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.24 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.24 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.24 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.24 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.24 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.24 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.24 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.24 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:00.98 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_07.png'
+ Time: 00:01.29 (Saving: 00:00.22)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.16 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.16 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.19 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.21 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.21 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.21 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.21 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.22 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.22 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.22 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.22 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.22 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.22 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.22 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.22 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:00.94 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_08.png'
+ Time: 00:01.23 (Saving: 00:00.18)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.17 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.17 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.22 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.29 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.29 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.29 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.29 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.29 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.29 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.01 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_09.png'
+ Time: 00:01.32 (Saving: 00:00.21)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.18 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.18 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.25 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.27 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.27 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.27 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.27 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.27 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.27 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.27 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.27 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.27 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.27 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.27 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.01 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_10.png'
+ Time: 00:01.30 (Saving: 00:00.18)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.22 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.22 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.25 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.27 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.27 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.27 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.27 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.27 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.28 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.28 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.28 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.01 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_11.png'
+ Time: 00:01.35 (Saving: 00:00.24)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.22 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.22 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.26 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.28 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.28 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.28 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.28 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.29 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.29 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.29 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.29 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.00 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_12.png'
+ Time: 00:01.64 (Saving: 00:00.54)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.45 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.45 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.52 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.62 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.63 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.63 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.63 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.63 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.63 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.63 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.63 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.63 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.63 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.63 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.63 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.38 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_13.png'
+ Time: 00:02.02 (Saving: 00:00.54)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.38 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.38 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.47 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.50 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.52 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.52 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.52 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.52 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.52 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.52 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.52 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.52 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.53 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.53 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.53 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.94 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_14.png'
+ Time: 00:03.51 (Saving: 00:01.23)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:01.19 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:01.22 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:01.26 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:01.28 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:01.28 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:01.28 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:01.28 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:01.28 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:01.28 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:01.28 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:01.28 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:01.28 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:01.28 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:01.28 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:01.28 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:02.93 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_15.png'
+ Time: 00:03.65 (Saving: 00:00.60)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.44 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.44 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.54 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.60 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.61 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.61 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.61 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.61 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.61 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.61 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.61 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.62 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.62 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.62 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.62 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.33 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_16.png'
+ Time: 00:02.00 (Saving: 00:00.57)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.40 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.40 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.48 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.56 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.56 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.56 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.56 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.56 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.56 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.56 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.56 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.56 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.56 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.56 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.56 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.32 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_17.png'
+ Time: 00:01.91 (Saving: 00:00.50)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.36 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.36 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.43 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.45 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.46 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.46 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.46 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.46 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.46 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.46 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.46 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.46 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.46 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.46 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.46 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.37 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_18.png'
+ Time: 00:02.28 (Saving: 00:00.75)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.49 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.49 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.57 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.65 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.65 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.65 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.65 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.65 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.65 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.65 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.65 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.65 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.65 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.65 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.65 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.48 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_19.png'
+ Time: 00:01.87 (Saving: 00:00.26)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.20 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.20 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.38 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.40 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.40 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.41 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.41 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.41 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.41 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.41 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.41 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.41 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.41 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.41 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.41 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.14 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_20.png'
+ Time: 00:01.60 (Saving: 00:00.36)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.19 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.19 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.26 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.29 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.31 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.31 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.31 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.31 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.31 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.32 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.32 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.32 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.32 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.32 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.32 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.09 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_21.png'
+ Time: 00:01.62 (Saving: 00:00.44)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.45 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.45 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.55 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.59 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.59 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.60 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.60 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.60 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.60 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.60 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.60 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.60 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.60 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.60 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.60 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.40 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_22.png'
+ Time: 00:01.81 (Saving: 00:00.32)
+
+帧号:0 | 内存:98.42M (峰值 98.45M) | 时间:00:00.29 | Syncing XiaolingRig
+帧号:0 | 内存:98.43M (峰值 98.45M) | 时间:00:00.29 | Syncing Xiaoling
+帧号:0 | 内存:107.40M (峰值 107.81M) | 时间:00:00.33 | Syncing Xiaoling_Outline
+帧号:0 | 内存:114.32M (峰值 114.72M) | 时间:00:00.36 | Syncing Cyclorama
+帧号:0 | 内存:114.34M (峰值 114.87M) | 时间:00:00.36 | Syncing Floor
+帧号:0 | 内存:114.37M (峰值 114.87M) | 时间:00:00.36 | Syncing stage_ring
+帧号:0 | 内存:114.41M (峰值 114.87M) | 时间:00:00.36 | Syncing stage_ring_in
+帧号:0 | 内存:114.45M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_0
+帧号:0 | 内存:114.46M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_1
+帧号:0 | 内存:114.47M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_2
+帧号:0 | 内存:114.48M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_3
+帧号:0 | 内存:114.49M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_4
+帧号:0 | 内存:114.50M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_5
+帧号:0 | 内存:114.51M (峰值 114.87M) | 时间:00:00.36 | Syncing floor_leaf_6
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.36 | Syncing ContactShadow
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.36 | Syncing Key
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.36 | Syncing Fill
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.36 | Syncing Rim
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.36 | Syncing Top
+帧号:0 | 内存:114.53M (峰值 114.87M) | 时间:00:00.36 | Syncing Camera
+帧号:0 | 内存:114.52M (峰值 114.87M) | 时间:00:00.36 | Rendering 1 / 12 samples
+帧号:0 | 内存:102.08M (峰值 114.87M) | 时间:00:01.11 | Rendering 12 / 12 samples
+Saved: '/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/renders/turntable/frame_23.png'
+ Time: 00:01.54 (Saving: 00:00.31)
+
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+SISTER_RENDER front 95.6s 1440x1800 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER three_quarter 8.4s 1440x1800 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER side 6.6s 1440x1800 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER back 6.7s 1440x1800 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER face_closeup 6.1s 1440x1440 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER _silhouette_raw 1.6s 720x900 samples=32 engine=BLENDER_EEVEE
+SISTER_RENDER wireframe 12.2s 1440x1800 samples=16 engine=BLENDER_EEVEE
+SISTER_RENDER wireframe_face 6.8s 1440x1440 samples=16 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_00 1.7s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_01 1.8s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_02 1.5s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_03 1.6s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_04 1.5s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_05 1.5s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_06 1.7s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_07 1.4s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_08 1.3s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_09 1.4s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_10 1.4s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_11 1.4s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_12 1.8s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_13 2.1s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_14 4.0s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_15 3.8s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_16 2.2s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_17 2.2s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_18 2.4s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_19 2.0s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_20 1.7s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_21 1.8s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_22 2.0s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER turntable_23 1.6s 640x800 samples=12 engine=BLENDER_EEVEE
+SISTER_RENDER_TOTAL 189.8s
+SISTER_RENDER_OK
+BlenderMCP addon unregistered
+
+Blender quit

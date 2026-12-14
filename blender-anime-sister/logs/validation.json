@@ -1,0 +1,266 @@
+{
+ "task": "T-20261215-002",
+ "asset": "Xiaoling / 小铃",
+ "checks_total": 41,
+ "failures": 0,
+ "glb_bytes": 7481664,
+ "blend_bytes": 21471156,
+ "glb_json": {
+  "meshes": 2,
+  "primitives": 26,
+  "materials": 26,
+  "images": [
+   "T_EyeIris",
+   "T_Hair",
+   "T_Haori",
+   "T_Obi",
+   "T_Hakama"
+  ],
+  "textures": 5,
+  "skins": 1,
+  "joints": 22,
+  "animations": [
+   "Idle"
+  ],
+  "anim_duration_s": 2,
+  "anim_channels": 66
+ },
+ "reimport": {
+  "blender": "3.4.1",
+  "tris": 213808,
+  "verts": 111983,
+  "bounds_min": [
+   -0.3031,
+   -0.1479,
+   0.0009
+  ],
+  "bounds_max": [
+   0.3031,
+   0.2287,
+   1.4295
+  ],
+  "height_m": 1.4286,
+  "width_m": 0.6063,
+  "depth_m": 0.3765,
+  "min_weight_sum": 1.0,
+  "max_influences": 2,
+  "images": [
+   "T_EyeIris",
+   "T_Hair",
+   "T_Hakama",
+   "T_Haori",
+   "T_Obi"
+  ],
+  "actions": [
+   "Idle_XiaolingRig"
+  ],
+  "idle_max_bone_delta_m": 0.0369
+ },
+ "checks": [
+  {
+   "name": "glb.magic_v2",
+   "ok": true,
+   "detail": "7481664 B"
+  },
+  {
+   "name": "glb.meshes",
+   "ok": true,
+   "detail": "['XiaolingMesh', 'XiaolingMesh.001']"
+  },
+  {
+   "name": "glb.primitives",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "glb.materials",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "glb.images_embedded",
+   "ok": true,
+   "detail": "['T_EyeIris', 'T_Hair', 'T_Haori', 'T_Obi', 'T_Hakama']"
+  },
+  {
+   "name": "glb.textures",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "glb.materials_with_texture",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "glb.skin_joints",
+   "ok": true,
+   "detail": "22"
+  },
+  {
+   "name": "glb.animations",
+   "ok": true,
+   "detail": "['Idle']"
+  },
+  {
+   "name": "glb.anim_channels",
+   "ok": true,
+   "detail": "66"
+  },
+  {
+   "name": "glb.anim_duration",
+   "ok": true,
+   "detail": "2.000 s"
+  },
+  {
+   "name": "glb.anim_starts_at_zero",
+   "ok": true,
+   "detail": "min=0.0000"
+  },
+  {
+   "name": "glb.triangles",
+   "ok": true,
+   "detail": "213808 (char+outline)"
+  },
+  {
+   "name": "glb.uvs",
+   "ok": true,
+   "detail": "all primitives have UV"
+  },
+  {
+   "name": "glb.normals",
+   "ok": true,
+   "detail": "all primitives have normals"
+  },
+  {
+   "name": "glb.skin_attrs",
+   "ok": true,
+   "detail": "all primitives skinned"
+  },
+  {
+   "name": "reimport.version",
+   "ok": true,
+   "detail": "3.4.1"
+  },
+  {
+   "name": "reimport.armature",
+   "ok": true,
+   "detail": "22 bones"
+  },
+  {
+   "name": "reimport.meshes",
+   "ok": true,
+   "detail": "[('Xiaoling', 107752), ('Xiaoling_Outline', 106056)]"
+  },
+  {
+   "name": "reimport.triangles_match",
+   "ok": true,
+   "detail": "imp=213808 glb=213808"
+  },
+  {
+   "name": "reimport.uv_layers",
+   "ok": true,
+   "detail": "[1, 1]"
+  },
+  {
+   "name": "reimport.weights_cover_all",
+   "ok": true,
+   "detail": "min_sum=1.0000 max_inf=2"
+  },
+  {
+   "name": "reimport.bounds_height",
+   "ok": true,
+   "detail": "z=[0.001, 1.430] height=1.429 m"
+  },
+  {
+   "name": "reimport.bounds_width_depth",
+   "ok": true,
+   "detail": "w=0.606 d=0.377"
+  },
+  {
+   "name": "reimport.images",
+   "ok": true,
+   "detail": "[('T_EyeIris', (256, 256)), ('T_Hair', (256, 256)), ('T_Hakama', (256, 256)), ('T_Haori', (256, 256)), ('T_Obi', (256, 256))]"
+  },
+  {
+   "name": "reimport.idle_action",
+   "ok": true,
+   "detail": "['Idle_XiaolingRig']"
+  },
+  {
+   "name": "reimport.idle_span_frames",
+   "ok": true,
+   "detail": "48.0 frames @ 24 fps"
+  },
+  {
+   "name": "reimport.idle_moves_bones",
+   "ok": true,
+   "detail": "max delta 0.0369 m"
+  },
+  {
+   "name": "files.blend",
+   "ok": true,
+   "detail": "21471156 B"
+  },
+  {
+   "name": "files.textures",
+   "ok": true,
+   "detail": "['T_Backdrop.png', 'T_EyeIris.png', 'T_Hair.png', 'T_Hakama.png', 'T_Haori.png', 'T_Obi.png', 'T_Shadow.png']"
+  },
+  {
+   "name": "files.renders",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "files.turntable_frames",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "files.turntable_gif",
+   "ok": true,
+   "detail": "1325922 B size=[480, 600] frames=24"
+  },
+  {
+   "name": "files.turntable_mp4",
+   "ok": true,
+   "detail": "339458 B duration=2.0 s"
+  },
+  {
+   "name": "readme.hero_media",
+   "ok": true,
+   "detail": "images=10 gif=True mp4=True"
+  },
+  {
+   "name": "readme.links_exist",
+   "ok": true,
+   "detail": "links=12 missing=[]"
+  },
+  {
+   "name": "readme.no_ip_name_in_title",
+   "ok": true,
+   "detail": "# 小铃 / Xiaoling — Blender 原创「和风妹妹系」二次元少女"
+  },
+  {
+   "name": "docs.docs/TECH.md",
+   "ok": true,
+   "detail": "19404 B"
+  },
+  {
+   "name": "docs.docs/复刻来源与效果对照.md",
+   "ok": true,
+   "detail": "4297 B"
+  },
+  {
+   "name": "docs.docs/design.md",
+   "ok": true,
+   "detail": "4775 B"
+  },
+  {
+   "name": "docs.CREDITS.md",
+   "ok": true,
+   "detail": "3164 B"
+  }
+ ]
+}

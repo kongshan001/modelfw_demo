@@ -1,0 +1,21 @@
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+信息: 文件总数 7 | 更改 7 项 | 失败 0 项
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+信息: 已保存 "xiaoling.blend"
+17:15:14 | INFO: Draco mesh compression is available, use library at /Applications/Blender.app/Contents/Resources/3.4/python/lib/python3.10/site-packages/libextern_draco.dylib
+17:15:14 | INFO: Starting glTF 2.0 export
+17:15:14 | INFO: Extracting primitive: XiaolingMesh
+17:15:16 | INFO: Primitives created: 25
+17:15:16 | INFO: Extracting primitive: XiaolingMesh.001
+17:15:18 | INFO: Primitives created: 1
+17:15:19 | INFO: Finished glTF 2.0 export in 5.408959865570068 s
+
+SISTER_GLB_WRITTEN /Users/ks_128/Documents/modelfw_demo/blender-anime-sister/xiaoling.glb 7481664
+SISTER_METRICS {'verts': 54551, 'tris': 107752, 'quads': 52692, 'ngons': 40, 'faces': 54980, 'quad_ratio': 0.9584, 'tris_outline': 106056, 'verts_outline': 53448, 'bounds_min': [-0.3, -0.1447, 0.004], 'bounds_max': [0.3, 0.2274, 1.4273], 'dims': [0.5999, 0.3721, 1.4233], 'materials': 25, 'bones': 22, 'deform_bones': 21, 'min_weight_sum': 1.0, 'max_influences': 2, 'uncovered_verts': 0, 'uv_layers': ['UVMap'], 'action': 'Idle', 'degenerate_faces': 0, 'blend_bytes': 21471156, 'glb_bytes': 7481664, 'textures': ['T_Backdrop.png', 'T_EyeIris.png', 'T_Hair.png', 'T_Hakama.png', 'T_Haori.png', 'T_Obi.png', 'T_Shadow.png'], 'embedded_textures': ['T_EyeIris', 'T_Hair', 'T_Hakama', 'T_Haori', 'T_Obi'], 'idle_fcurves': 54, 'idle_frames': [0, 48]}
+SISTER_BUILD_OK blend=/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/xiaoling.blend glb=/Users/ks_128/Documents/modelfw_demo/blender-anime-sister/xiaoling.glb tris=107752 tris_outline=106056 verts=54551 bones=22 mats=25 textures=7 quad_ratio=0.958 height=1.427 m glb_bytes=7481664 blend_bytes=21471156
+
+Blender quit
