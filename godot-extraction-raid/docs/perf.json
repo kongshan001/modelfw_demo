@@ -1,0 +1,52 @@
+{
+	"base": {
+		"fps_1pct_low": 27.86,
+		"fps_avg": 80.16,
+		"fps_median": 128.27,
+		"fps_worst_frame": 26.74,
+		"frame_ms_avg": 12.48,
+		"frame_ms_p50": 7.8,
+		"frame_ms_p95": 32.43,
+		"frame_ms_p99": 33.97,
+		"frames": 242
+	},
+	"base_draw_calls": 402,
+	"cpu": "Intel(R) Core(TM) i7-5650U CPU @ 2.20GHz",
+	"engine": "Godot 4.6-stable (official)",
+	"gpu": "Intel(R) HD Graphics 6000",
+	"loadavg": "{ 5.24 4.97 4.62 }",
+	"max_fps": 0,
+	"measured_at": "2026-12-14T15:38:45",
+	"node_count": 116,
+	"note": "共享 macOS 主机，外部负载会显著影响 FPS；loadavg 已记录。正式口径：vsync off、fresh 进程、预热 2s、采样 10s。",
+	"objects_in_frame": 727,
+	"passed": true,
+	"project": "godot-extraction-raid",
+	"raid": {
+		"fps_1pct_low": 30.66,
+		"fps_avg": 52.88,
+		"fps_median": 54.29,
+		"fps_worst_frame": 29.47,
+		"frame_ms_avg": 18.91,
+		"frame_ms_p50": 18.42,
+		"frame_ms_p95": 27.71,
+		"frame_ms_p99": 31.75,
+		"frames": 529
+	},
+	"raid_draw_calls": {
+		"avg": 186.7,
+		"max": 217
+	},
+	"raid_scene": "行动：8 敌人（staged 交火，3 敌人警觉/前摇/弹丸）+ 预烘焙地图 + 单 pass 暮色 shader + HUD 20Hz",
+	"renderer": "GL Compatibility",
+	"sample_s": 10.0,
+	"static_memory_mb": 182.3,
+	"target": {
+		"avg_fps": 30.0,
+		"p95_ms": 33.333
+	},
+	"task": "T-20261214-002",
+	"vsync": "off",
+	"warmup_s": 2.0,
+	"window": "1280x720"
+}

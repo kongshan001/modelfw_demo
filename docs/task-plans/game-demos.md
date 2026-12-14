@@ -2,6 +2,19 @@
 
 ## 进行中
 
+## T-20261214-002 · 用 DeepSeek-V4.1-Flash-1214 生成 Godot 2D 俯视角搜打撤 Demo
+- 来源: 飞书消息（2026-12-14，“来帮我用这个最新的模型去生成，就利用 Godot 去开发一个那种 2D 俯视角的一个搜打撤游戏”）
+- 类型: game-demo（2D 俯视角 / 搜打撤 / 新模型实测）
+- 目标: 用最新 DeepSeek-V4.1-Flash-1214（`deepseek-flash` 已自动路由）从零生成可玩的 Godot 4.6 2D 俯视角搜打撤 vertical slice：潜入→搜箱→交火→背包→撤离带出→仓库/升级→再部署；死亡丢失当局物资，仓库/升级保留；原创名称/美术/UI
+- 交付: `godot-extraction-raid/` 可运行 Godot 4.6 GL Compatibility 项目（1 张原创地图、≥3 敌型、≥8 类战利品、网格背包、撤离/死亡结算、仓库 + 3 项升级、存读、HUD/小地图）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 自动演示 + 1280×720 截图 ≥6 + 10s GIF/MP4；媒体发送
+- 约束: 原创，不复制任何游戏/他人素材/品牌/UI；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；2D 俯视角平滑渲染（默认不做像素风）；复用门禁（先读 playbook/INDEX/MANIFEST/godot-fog-harbor 文档，result/TECH 写明复用/新做）；记录模型路由依据与耗时
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261214-002/result.md
+- 验证: 首次导入 0 ERROR；headless 600 帧 0 ERROR/0 WARNING；`EXTRACTION_SMOKE_OK checks=210 failures=0`；`EXTRACTION_SHOTS_OK count=9`；真 GPU autoplay `EXTRACTION_AUTOPLAY_OK`（20/20，0 ERROR）；1280×720 vsync off loadavg 5.24：行动 avg 52.88 FPS / P95 27.71ms / 1% low 30.66 / dc max 217，大厅 avg 80.16 FPS；MP4 1280×720/30fps/10.0s/300 帧
+- 结论: 完整可玩循环（大厅→部署→搜箱→交火→6×4 背包→3s 撤离→结算→回基地）通过；9 类战利品、3 类敌人 FSM+墙体遮挡+友军警觉传播、3 项升级、`user://` 存读；复用 `godot-fog-harbor` 的结构/验收思路（无素材/文案/美术复制），名称/世界观/地图/美术/数值/文案全新原创，`asset_ids=[]`，`tech_refs=[GT-T01]`；实际用 skills：gamedev-router、godot-gdscript、godot-gdscript-headless-testing、game-feel；模型路由 `deepseek-flash`→DeepSeek-V4.1-Flash-1214，墙钟约 24 分钟，6 轮返工（类型推断 4 处、smoke 首轮 19 失败含 3 个真实问题、截图目检 6 项、视频时间轴/GIF 体积、测试泄漏、巡逻点推演）
+- 已知限制: 无音频/触控；系统 CJK 字体依赖；暮色 shader 为伪光照不投影；敌人无寻路；单张手绘地图；存档非原子写；共享主机 FPS 波动；未做独立 QA/美术复评
+
 ## T-20261205-005 · 养成版视觉/UI 终审 + 整改 brief（T-20261205-003 follow-up）
 - 线程: T-20261205-002/003（河谷养成）
 - 父任务: T-20261205-003（done）；依据: T-20261205-004 场景终审（若已出）

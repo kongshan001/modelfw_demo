@@ -1,0 +1,100 @@
+残响中继站 · Afterwave Relay — 验收原始输出
+收集时间: 2026-12-14 23:40:54 CST
+Godot: 4.6.stable.official.89cea1439
+
+## 1) 首次导入: godot --headless --path godot-extraction-raid --editor --quit
+exit=0; ERROR/SCRIPT ERROR 行数=0
+（输出仅 Godot 导入进度，无错误）
+
+## 2) headless 600 帧: godot --headless --path godot-extraction-raid --quit-after 600
+exit=0; 输出行数=2; ERROR/WARNING/SCRIPT ERROR 行数=0
+--- 原始输出 ---
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+
+## 3) headless smoke: godot --headless --path godot-extraction-raid -s tools/smoke_extraction.gd
+exit=0; PASS 行数=210; FAIL/WARNING/ERROR 行数=0
+--- 末 12 行 ---
+PASS  阵亡进入结算
+PASS  阵亡结算记录 reason=阵亡
+PASS  阵亡后当局背包清空
+PASS  阵亡不动仓库与回响点
+PASS  阵亡不动升级
+PASS  阵亡遗失摘要包含随身物资
+PASS  结算页 ESC 返回基地
+PASS  升级后再次部署携带 2 支凝胶
+PASS  升级后武器伤害 20
+PASS  场景测试收尾
+checks=210 failures=0
+EXTRACTION_SMOKE_OK checks=210 failures=0
+
+## 4) 真实 GPU 截图（1280×720）: godot --path godot-extraction-raid --resolution 1280x720 -s tools/screenshot_extraction.gd
+ERROR/WARNING 行数=0
+--- 原始输出 ---
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+SHOT res://docs/shots/01_base_1280x720.png 1280x720
+SHOT res://docs/shots/02_map_1280x720.png 1280x720
+SHOT res://docs/shots/03_search_1280x720.png 1280x720
+SHOT res://docs/shots/04_combat_1280x720.png 1280x720
+SHOT res://docs/shots/04b_combat_1280x720.png 1280x720
+SHOT res://docs/shots/05_backpack_1280x720.png 1280x720
+SHOT res://docs/shots/06_extraction_1280x720.png 1280x720
+SHOT res://docs/shots/07_result_success_1280x720.png 1280x720
+SHOT res://docs/shots/08_result_death_1280x720.png 1280x720
+EXTRACTION_SHOTS_OK count=9
+
+## 5) 真实 GPU 自动演示: godot --path godot-extraction-raid --resolution 1280x720 -s tools/autoplay_extraction.gd
+ERROR/WARNING/FAIL 行数=0
+--- 原始输出 ---
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+
+PASS  autoplay: 启动进入基地
+PASS  autoplay: 点击部署进入行动
+PASS  autoplay: 靠近补给箱出现按住 E 提示
+PASS  autoplay: 按住 E 搜完第 1 个补给箱
+PASS  autoplay: 第 1 箱物资进入背包（7 件）
+PASS  autoplay: 按住 E 搜完第 2 个补给箱
+PASS  autoplay: 搜满 2 箱激活撤离点
+PASS  autoplay: 连续射击击破 2 个敌人（kills=2）
+PASS  autoplay: 射击曳光与命中飞溅粒子出现
+PASS  autoplay: 敌方弹丸在场（交火双向）
+PASS  autoplay: Tab 打开背包并暂停世界
+PASS  autoplay: Tab 关闭背包并恢复世界
+PASS  autoplay: 升降台内显示撤离倒计时
+PASS  autoplay: 站满 3 秒进入结算
+PASS  autoplay: 结算记录撤离成功
+PASS  autoplay: 物资入库 + 回响点到账（credits=66, stash=5）
+PASS  autoplay: 结算页 ESC 返回基地
+PASS  autoplay: 统计 runs/extractions = 1
+PASS  autoplay: 存档可读
+PASS  autoplay: 重开档回响点/器材柜一致
+EXTRACTION_AUTOPLAY checks=20 failures=0
+EXTRACTION_AUTOPLAY_OK
+
+## 6) 10s / 30fps 视频源帧: godot --path godot-extraction-raid --resolution 1280x720 --fixed-fps 30 -s tools/capture_extraction.gd
+--- 末 4 行 ---
+FRAME 210
+FRAME 240
+FRAME 270
+EXTRACTION_VIDEO_FRAMES_OK frames=300
+--- ffprobe docs/extraction_demo.mp4 ---
+width=1280
+height=720
+r_frame_rate=30/1
+nb_frames=300
+duration=10.000000
+size=1427041
+GIF: 6194596 bytes; MP4: 1427041 bytes
+
+## 7) 真实窗口性能（1280×720，vsync off）: godot --path godot-extraction-raid --resolution 1280x720 -s tools/perf_extraction.gd
+--- 原始输出 ---
+OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+EXTRACTION_PERF raid_avg=52.88 p95=27.71ms 1pct_low=30.66 draws_max=217 base_avg=80.16 loadavg={ 5.24 4.97 4.62 }
+EXTRACTION_PERF_OK
+--- docs/perf.json 关键字段 ---
+raid: {"fps_1pct_low": 30.66, "fps_avg": 52.88, "fps_median": 54.29, "fps_worst_frame": 29.47, "frame_ms_avg": 18.91, "frame_ms_p50": 18.42, "frame_ms_p95": 27.71, "frame_ms_p99": 31.75, "frames": 529}
+raid_draw_calls: {'avg': 186.7, 'max': 217} base_avg_fps: 80.16 base_draw_calls: 402
+loadavg: { 5.24 4.97 4.62 } passed: True
