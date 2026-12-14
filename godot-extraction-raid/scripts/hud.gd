@@ -24,6 +24,11 @@ var announce_color := UI.MINT
 var announce_time := 0.0
 var announce_max := 3.0
 var hurt_flash := 0.0
+var flash_on := true
+var stealth_exposure := 0.0
+var stealth_seen := false
+var debug_mode := 0
+var lighting_mode := "sdf"
 
 var _accum := 0.0
 
@@ -73,6 +78,21 @@ func _draw() -> void:
 	UI.draw_text(self, Vector2(42, 64), "搜刮补给箱 %d / 2 · 击杀 %d" % [chests_opened, kills], 17, UI.TEXT, true)
 	var zone_line := "当前区域：%s" % (zone_name if zone_name != "" else "站内通道")
 	UI.draw_text(self, Vector2(42, 88), zone_line, 13, UI.DIM)
+
+	# —— 左上：潜行状态（手电 / 暴露度） ——
+	UI.draw_panel(self, Rect2(24, 118, 318, 64), UI.PANEL, UI.BORDER_SOFT, 10.0, 1.5)
+	var fl_col := UI.AMBER if flash_on else UI.MINT
+	UI.draw_text(self, Vector2(42, 141), "手电 %s" % ("● 开" if flash_on else "○ 关"), 14, fl_col, true)
+	UI.draw_text(self, Vector2(136, 141), "[F] 开关", 11, UI.DIM)
+	var exp_clamped := clampf(stealth_exposure, 0.0, 1.0)
+	var st_text := "暴露" if stealth_seen else ("警戒" if exp_clamped > 0.45 else "隐蔽")
+	var st_col := UI.CORAL if stealth_seen else (UI.AMBER if exp_clamped > 0.45 else UI.MINT)
+	UI.draw_text_right(self, Rect2(190, 126, 136, 20), "潜行 · " + st_text, 12, st_col, true)
+	UI.draw_bar(self, Rect2(42, 153, 282, 10), exp_clamped, st_col)
+	if debug_mode > 0:
+		var dbg_names := ["", "SDF 距离场", "360° 软阴影可见度", "手电光锥与半影"]
+		UI.draw_panel(self, Rect2(470, 96, 376, 28), Color(0.07, 0.085, 0.1, 0.92), UI.AMBER, 8.0, 1.5)
+		UI.draw_text_center(self, Rect2(470, 96, 376, 28), "调试视图：%s [F3]" % dbg_names[clampi(debug_mode, 0, 3)], 13, UI.AMBER, true)
 
 	# —— 中上：计时 ——
 	var time_left: float = rules.time_left()

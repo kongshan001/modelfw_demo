@@ -98,3 +98,62 @@ EXTRACTION_PERF_OK
 raid: {"fps_1pct_low": 30.66, "fps_avg": 52.88, "fps_median": 54.29, "fps_worst_frame": 29.47, "frame_ms_avg": 18.91, "frame_ms_p50": 18.42, "frame_ms_p95": 27.71, "frame_ms_p99": 31.75, "frames": 529}
 raid_draw_calls: {'avg': 186.7, 'max': 217} base_avg_fps: 80.16 base_draw_calls: 402
 loadavg: { 5.24 4.97 4.62 } passed: True
+
+================================================================
+T-20261215-004 追加验收（2D SDF 手电筒 + 软阴影潜行视野）
+收集时间: 2026-12-15 01:56:26 CST
+================================================================
+
+## S1) --editor --quit 导入
+exit=0; ERROR/SCRIPT ERROR 行数=0
+
+## S2) headless 600 帧
+exit=0; ERROR/WARNING/SCRIPT ERROR 行数=0
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+## S3) smoke（原 210 项 + 新增 76 项 = 286）
+exit=0; PASS=286 FAIL=0
+PASS  SDF 障碍 = 33 墙 + 20 掩体 + 9 箱 = 62
+PASS  距离场构建耗时有记录且 <3s（321.9 ms）
+PASS  墙角擦边半影可见度 ∈ (0.05, 0.35)（0.142）
+checks=286 failures=0
+EXTRACTION_SMOKE_OK checks=286 failures=0
+PASS  demo_set_flashlight 同步 HUD/shader
+PASS  场景测试收尾
+checks=286 failures=0
+EXTRACTION_SMOKE_OK checks=286 failures=0
+
+## S4) 真实 GPU 截图：旧 9 张
+exit=0
+EXTRACTION_SHOTS_OK count=9
+
+## S5) 真实 GPU 截图：新 12 张（SDF 手电/半影/调试/A-B/潜行/交战/k 对比）
+exit=0
+EXTRACTION_STEALTH_SHOTS_OK count=12
+
+## S6) 真实 GPU autoplay 完整一局
+exit=0
+EXTRACTION_AUTOPLAY checks=20 failures=0
+EXTRACTION_AUTOPLAY_OK
+
+## S7) 10s 源帧 / 视频
+EXTRACTION_STEALTH_VIDEO_FRAMES_OK frames=300 (见 /tmp/stealth_frames)
+5870341 docs/stealth_demo.gif
+1509174 docs/stealth_demo.mp4
+width=1280
+height=720
+r_frame_rate=30/1
+nb_frames=300
+duration=10.000000
+size=1509174
+-- gif --
+width=720
+height=405
+r_frame_rate=10/1
+nb_frames=100
+duration=10.000000
+
+## S8) 真实窗口性能 -> docs/perf.json（对比父任务 52.88 FPS / P95 27.71ms）
+raid_fps_avg=51.04 (parent 52.88)  p95=28.46ms (parent 27.71)  1pct_low=25.93 (parent 30.66)
+draw_calls={'avg': 200.2, 'max': 230}  base_fps=68.09  loadavg={ 6.57 5.83 6.26 }  passed=True
+sdf= {'build_ms': 755.34, 'k': 12.0, 'resolution': '(384, 240)', 'steps': 32}

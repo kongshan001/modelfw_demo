@@ -29,6 +29,7 @@ func _key(code: Key, pressed: bool) -> void:
 	ev.keycode = code
 	ev.pressed = pressed
 	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
 
 
 func _mouse_left(pressed: bool) -> void:
@@ -38,6 +39,7 @@ func _mouse_left(pressed: bool) -> void:
 	ev.global_position = Vector2(640, 360)
 	ev.pressed = pressed
 	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
 
 
 func _await_physics(count: int) -> void:

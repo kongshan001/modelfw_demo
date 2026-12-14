@@ -11,8 +11,11 @@
 - 交付: 更新 `godot-extraction-raid/`（SDF 距离场生成 + 手电筒软阴影 shader + 玩法集成 + 调试/参数开关 + 测试工具）；`docs/参考拆解.md`；更新 TECH/迭代记录/README 效果展示/复刻来源；扩展 smoke + 真实 GPU 截图 ≥8 + 10s MP4/GIF + perf
 - 约束: 只改本项目与计划文件；算法学习自公开课程/视频，Godot shader 自行实现，不整段复制外部代码/图片；参考帧只本地不入库；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不得破坏原 210 项 smoke 与全部玩法
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-004/result.md
+- 验证: `EXTRACTION_SMOKE_OK checks=286 failures=0`（原 210 + 新 76）；`EXTRACTION_SHOTS_OK count=9`；`EXTRACTION_STEALTH_SHOTS_OK count=12`；`EXTRACTION_AUTOPLAY_OK`（20/20）；`EXTRACTION_STEALTH_VIDEO_FRAMES_OK frames=300`（1280×720/30fps/10s MP4 1.51MB + GIF 5.87MB）；`EXTRACTION_PERF_OK`：raid avg 51.04 FPS / P95 28.46ms / 1% low 25.93 / dc max 230（父任务 52.88 / 27.71ms，loadavg 6.57 vs 5.24）；headless 600 帧 0 ERROR；editor 导入 0 ERROR
+- 结论: 完成；算法参考 BV1EmCfztE8J/shader01 课程页（参考帧仅本地不入库），Godot 4.6 GL Compatibility 1280×720，Intel HD 6000 ≥30fps；旧 dusk shader 保留可 A/B；无第三方代码/素材复制
+- 已知限制: 共享主机 FPS 波动；SDF 绑定固定地图需重建；worker 自测（未派独立 QA/美术复评）
 
 ## T-20261215-003 · 复刻「gpt6.3制作的2D横版动作演示，丝滑无比」（B 站 BV1gcC2z3Ej8）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/bGmU0YA → https://www.bilibili.com/video/BV1gcC2z3Ej8，46s，UP 秋月白开水；简介：“gpt6.3 astra纯序列帧生成的动作”）

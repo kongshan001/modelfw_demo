@@ -40,6 +40,7 @@ var dash_cd := 0.0
 var dash_dir := Vector2.RIGHT
 var invuln := 0.0
 var dead := false
+var flashlight_on := true
 var control_enabled := true
 var demo_god := false
 var hit_flash := 0.0
@@ -301,6 +302,9 @@ func _draw() -> void:
 		Vector2(gun_x + 21, 1.5), Vector2(gun_x + 18, 3.2), Vector2(gun_x, 3.2),
 	]), Color("2c2d47"))
 	draw_rect(Rect2(gun_x + 14, -1.4, 5, 2.8), Color("5fe3c0"), true)
+	if flashlight_on:
+		draw_circle(Vector2(gun_x + 21.5, 0), 2.6, Color("ffe4b0"))
+		draw_arc(Vector2(gun_x + 21.5, 0), 4.2, 0, TAU, 12, Color(1.0, 0.86, 0.64, 0.35), 1.2, true)
 	# 枪口焰
 	if muzzle_flash > 0.0:
 		var mf := clampf(muzzle_flash / 0.075, 0.0, 1.0)

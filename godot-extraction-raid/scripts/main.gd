@@ -19,6 +19,7 @@ const BaseScript = preload("res://scripts/base_screen.gd")
 const ResultScript = preload("res://scripts/result_screen.gd")
 const CrosshairScript = preload("res://scripts/crosshair.gd")
 const ItemsScript = preload("res://scripts/items.gd")
+const SdfFieldScript = preload("res://scripts/sdf_field.gd")
 const UI = preload("res://scripts/ui_theme.gd")
 
 const SEARCH_DISTANCE := 68.0
@@ -32,6 +33,19 @@ var raid_active := false
 var lighting_layer: CanvasLayer
 var light_rect: ColorRect
 var light_mat: ShaderMaterial
+var sdf_rect: ColorRect
+var sdf_mat: ShaderMaterial
+var sdf_field = null
+var lighting_mode := "sdf"       # "sdf"（手电软阴影）| "dusk"（旧暮色 shader，F2 A/B）
+var debug_mode := 0              # 0 关 / 1 SDF / 2 可见度 / 3 原始光锥（F3）
+var sdf_quality := "medium"
+var sdf_steps := SdfFieldScript.DEFAULT_STEPS
+var sdf_k := SdfFieldScript.DEFAULT_K
+var sdf_cone_half := SdfFieldScript.CONE_HALF_DEFAULT
+var sdf_cone_range := SdfFieldScript.CONE_RANGE_DEFAULT
+var sdf_build_ms := 0.0
+var sdf_resolution := SdfFieldScript.DEFAULT_RES
+var stealth_exposure := 0.0
 var ui_layer: CanvasLayer
 var hud
 var backpack
@@ -74,6 +88,7 @@ func _ready() -> void:
 	state = GameStateScript.new()
 	state.load_save()
 	_build_layers()
+	_build_sdf(SdfFieldScript.DEFAULT_RES)
 	call_deferred("_bake_map_visual")
 	show_base()
 
@@ -99,7 +114,24 @@ func _build_layers() -> void:
 	light_mat.shader = load("res://shaders/dusk_overlay.gdshader")
 	light_mat.set_shader_parameter("aspect", VIEW_SIZE.x / VIEW_SIZE.y)
 	light_rect.material = light_mat
+	light_rect.visible = false
 	lighting_layer.add_child(light_rect)
+
+	sdf_rect = ColorRect.new()
+	sdf_rect.name = "SdfFlashlight"
+	sdf_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sdf_rect.position = Vector2.ZERO
+	sdf_rect.size = VIEW_SIZE
+	sdf_mat = ShaderMaterial.new()
+	sdf_mat.shader = load("res://shaders/sdf_flashlight.gdshader")
+	sdf_mat.set_shader_parameter("world_size", MapScript.WORLD_SIZE)
+	sdf_mat.set_shader_parameter("sdf_max_dist", SdfFieldScript.MAX_DIST)
+	sdf_mat.set_shader_parameter("cone_half", sdf_cone_half)
+	sdf_mat.set_shader_parameter("cone_range", sdf_cone_range)
+	sdf_mat.set_shader_parameter("penumbra_k", sdf_k)
+	sdf_mat.set_shader_parameter("march_steps", sdf_steps)
+	sdf_rect.material = sdf_mat
+	lighting_layer.add_child(sdf_rect)
 
 	ui_layer = CanvasLayer.new()
 	ui_layer.name = "UILayer"
@@ -156,6 +188,125 @@ func _bake_map_visual() -> void:
 		map_sprite.texture = map_texture
 		if map_visual != null and is_instance_valid(map_visual):
 			map_visual.visible = false
+
+
+# ─────────────────────────── SDF / 潜行光照 ───────────────────────────
+
+func _build_sdf(res := SdfFieldScript.DEFAULT_RES) -> void:
+	if sdf_field == null:
+		sdf_field = SdfFieldScript.new()
+	sdf_field.build([], res)
+	sdf_build_ms = sdf_field.build_ms
+	sdf_resolution = sdf_field.res
+	if sdf_mat != null and sdf_field.tex != null:
+		sdf_mat.set_shader_parameter("sdf_tex", sdf_field.tex)
+
+
+func _apply_lighting_mode() -> void:
+	if light_rect != null:
+		light_rect.visible = lighting_mode == "dusk"
+	if sdf_rect != null:
+		sdf_rect.visible = lighting_mode == "sdf"
+
+
+func _toggle_flashlight() -> void:
+	if player == null or not is_instance_valid(player) or not raid_active:
+		return
+	player.flashlight_on = not player.flashlight_on
+	_update_lighting()
+	if hud != null:
+		hud.flash_on = player.flashlight_on
+		if player.flashlight_on:
+			hud.announce("手电已开启 · 视野更亮，但更容易被发现", UI.AMBER, 2.0)
+		else:
+			hud.announce("手电已关闭 · 敌人侦测范围 ×%.2f" % SdfFieldScript.FLASH_OFF_DETECT_MUL, UI.MINT, 2.2)
+	if player.has_method("queue_redraw"):
+		player.queue_redraw()
+
+
+func _set_flashlight(on: bool) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	if player.flashlight_on != on:
+		_toggle_flashlight()
+
+
+func _cycle_lighting_mode() -> void:
+	lighting_mode = "dusk" if lighting_mode == "sdf" else "sdf"
+	if lighting_mode == "dusk":
+		debug_mode = 0
+	_apply_lighting_mode()
+	_update_lighting()
+	if hud != null:
+		hud.lighting_mode = lighting_mode
+		hud.debug_mode = debug_mode
+		if mode == "raid":
+			hud.announce("光照模式：经典暮色 (F2)" if lighting_mode == "dusk" else "光照模式：SDF 手电软阴影 (F2)", UI.MINT, 1.8)
+
+
+func _set_lighting_mode(m: String) -> void:
+	var norm := "dusk" if m == "dusk" else "sdf"
+	if norm == "dusk":
+		debug_mode = 0
+	if lighting_mode != norm:
+		lighting_mode = norm
+	_apply_lighting_mode()
+	_update_lighting()
+	if hud != null:
+		hud.lighting_mode = lighting_mode
+		hud.debug_mode = debug_mode
+
+
+func _cycle_debug_view() -> void:
+	debug_mode = (debug_mode + 1) % 4
+	if debug_mode != 0:
+		lighting_mode = "sdf"
+	_apply_lighting_mode()
+	_update_lighting()
+	if hud != null:
+		hud.debug_mode = debug_mode
+		hud.lighting_mode = lighting_mode
+		var names := ["关闭", "SDF 距离场", "360° 软阴影可见度", "手电光锥与半影"]
+		if mode == "raid":
+			hud.announce("调试视图：%s (F3)" % names[debug_mode], UI.AMBER if debug_mode != 0 else UI.MINT, 1.8)
+
+
+func _set_debug_mode(mode_value: int) -> void:
+	debug_mode = clampi(mode_value, 0, 3)
+	if debug_mode != 0 and lighting_mode != "sdf":
+		lighting_mode = "sdf"
+	_apply_lighting_mode()
+	_update_lighting()
+	if hud != null:
+		hud.debug_mode = debug_mode
+		hud.lighting_mode = lighting_mode
+
+
+func _update_stealth(delta: float) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	var seen := false
+	var peak := 0.0
+	for en in enemies:
+		if not is_instance_valid(en) or not en.is_alive():
+			continue
+		if bool(en.target_visible):
+			seen = true
+			peak = 1.0
+		elif en.state == "CHASE" or en.state == "ATTACK" or en.state == "ALERT":
+			peak = maxf(peak, 0.55)
+		elif en.state == "PATROL" and en.has_method("has_clear_sight"):
+			var d: float = en.global_position.distance_to(player.global_position)
+			var eff: float = en.effective_detect_range()
+			if d <= eff and en.has_clear_sight():
+				peak = maxf(peak, clampf(1.0 - d / maxf(eff, 1.0), 0.15, 0.5))
+	stealth_exposure = move_toward(stealth_exposure, peak, maxf(delta, 0.016) * 3.0)
+	if hud != null:
+		hud.flash_on = player.flashlight_on
+		hud.stealth_exposure = stealth_exposure
+		hud.stealth_seen = seen
+		hud.debug_mode = debug_mode
+		hud.lighting_mode = lighting_mode
 
 
 # ─────────────────────────── 状态切换 ───────────────────────────
@@ -241,6 +392,10 @@ func start_raid() -> void:
 		world.add_child(ch)
 		chests.append(ch)
 
+	if sdf_field == null or sdf_field.grid.is_empty():
+		_build_sdf(SdfFieldScript.DEFAULT_RES)
+	stealth_exposure = 0.0
+
 	player = PlayerScript.new()
 	player.global_position = MapScript.PLAYER_START
 	player.damage = state.weapon_damage()
@@ -255,6 +410,7 @@ func start_raid() -> void:
 	for edef in MapScript.ENEMIES:
 		var en = EnemyScript.new()
 		en.configure(str(edef["archetype"]), edef["pos"], edef["patrol"], player)
+		en.sdf_field = sdf_field
 		world.add_child(en)
 		en.shoot_requested.connect(_on_enemy_shoot)
 		en.killed.connect(_on_enemy_killed)
@@ -289,6 +445,11 @@ func start_raid() -> void:
 	hud.hurt_flash = 0.0
 	hud.announce_time = 0.0
 	hud.set_prompt("", -1.0, "")
+	hud.flash_on = true
+	hud.stealth_exposure = 0.0
+	hud.stealth_seen = false
+	hud.debug_mode = debug_mode
+	hud.lighting_mode = lighting_mode
 	hud.visible = true
 	backpack.configure(inventory)
 	backpack.visible = false
@@ -296,6 +457,7 @@ func start_raid() -> void:
 	crosshair.spread = 0.0
 	crosshair.visible = true
 	lighting_layer.visible = true
+	_apply_lighting_mode()
 	_update_camera(0.0)
 	_update_lighting()
 	hud.announce("行动开始 · 搜刮补给箱，或撑到 01:30 激活撤离点", UI.MINT, 3.2)
@@ -372,6 +534,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_R:
 				if player != null and not player.dead:
 					player.start_reload()
+			KEY_F:
+				_toggle_flashlight()
+				get_viewport().set_input_as_handled()
+			KEY_F2:
+				_cycle_lighting_mode()
+				get_viewport().set_input_as_handled()
+			KEY_F3:
+				_cycle_debug_view()
+				get_viewport().set_input_as_handled()
 			_:
 				pass
 	elif mode == "base" and base_screen != null:
@@ -476,6 +647,7 @@ func _raid_tick(delta: float) -> void:
 		hud.zone_name = ""
 	_update_camera(delta)
 	_update_lighting()
+	_update_stealth(delta)
 	_update_cull(delta)
 	if crosshair != null and player != null:
 		crosshair.spread = player.recoil
@@ -616,20 +788,41 @@ func _update_lighting() -> void:
 		var lp: Vector2 = raw
 		sorted.append({"p": lp, "d": lp.distance_squared_to(player.global_position)})
 	sorted.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
+	var lamp_world: Array = []
 	for i in range(3):
 		if i < sorted.size():
 			var lp2: Vector2 = sorted[i]["p"]
+			lamp_world.append(lp2)
 			var uv: Vector2 = (lp2 - center) / vis + Vector2(0.5, 0.5)
 			light_mat.set_shader_parameter("lamp%d_uv" % i, uv)
 		else:
+			lamp_world.append(Vector2(-9999, -9999))
 			light_mat.set_shader_parameter("lamp%d_uv" % i, Vector2(-1, -1))
-	if extraction != null and rules != null and rules.activated:
+	var extract_on: bool = extraction != null and rules != null and rules.activated
+	var extract_pos := Vector2(-9999, -9999)
+	if extract_on:
+		extract_pos = extraction.global_position
 		var euv: Vector2 = (extraction.global_position - center) / vis + Vector2(0.5, 0.5)
 		light_mat.set_shader_parameter("extract_uv", euv)
 		light_mat.set_shader_parameter("extract_power", 1.0)
 	else:
 		light_mat.set_shader_parameter("extract_uv", Vector2(-1, -1))
 		light_mat.set_shader_parameter("extract_power", 0.0)
+	if sdf_mat != null:
+		sdf_mat.set_shader_parameter("view_center", center)
+		sdf_mat.set_shader_parameter("view_span", vis)
+		sdf_mat.set_shader_parameter("player_pos", player.global_position)
+		sdf_mat.set_shader_parameter("aim_dir", player.aim_dir)
+		sdf_mat.set_shader_parameter("flash_on", 1.0 if player.flashlight_on else 0.0)
+		sdf_mat.set_shader_parameter("cone_half", sdf_cone_half)
+		sdf_mat.set_shader_parameter("cone_range", sdf_cone_range)
+		sdf_mat.set_shader_parameter("penumbra_k", sdf_k)
+		sdf_mat.set_shader_parameter("march_steps", sdf_steps)
+		sdf_mat.set_shader_parameter("debug_mode", debug_mode)
+		for i in range(3):
+			sdf_mat.set_shader_parameter("lamp%d_world" % i, lamp_world[i])
+		sdf_mat.set_shader_parameter("extract_world", extract_pos)
+		sdf_mat.set_shader_parameter("extract_power", 1.0 if extract_on else 0.0)
 
 
 func _update_cull(delta: float) -> void:
@@ -1029,3 +1222,111 @@ func demo_get_base_screen():
 
 func demo_get_result_screen():
 	return result_screen
+
+
+# —— SDF 手电 / 软阴影 / 潜行 验收 API ——
+
+func demo_toggle_flashlight() -> bool:
+	_toggle_flashlight()
+	return player.flashlight_on if player != null and is_instance_valid(player) else false
+
+
+func demo_set_flashlight(on: bool) -> void:
+	_set_flashlight(on)
+
+
+func demo_get_flashlight() -> bool:
+	return player.flashlight_on if player != null and is_instance_valid(player) else false
+
+
+func demo_toggle_lighting_mode() -> String:
+	_cycle_lighting_mode()
+	return lighting_mode
+
+
+func demo_set_lighting_mode(m: String) -> void:
+	_set_lighting_mode(m)
+
+
+func demo_get_lighting_mode() -> String:
+	return lighting_mode
+
+
+func demo_cycle_debug() -> int:
+	_cycle_debug_view()
+	return debug_mode
+
+
+func demo_set_debug(mode_value: int) -> void:
+	_set_debug_mode(mode_value)
+
+
+func demo_get_debug_mode() -> int:
+	return debug_mode
+
+
+func demo_get_sdf_field():
+	return sdf_field
+
+
+func demo_get_sdf_build_ms() -> float:
+	return sdf_build_ms
+
+
+func demo_rebuild_sdf(res := Vector2i.ZERO) -> Dictionary:
+	_build_sdf(sdf_resolution if res == Vector2i.ZERO else res)
+	if sdf_field != null:
+		return sdf_field.info()
+	return {}
+
+
+func demo_set_sdf_params(p: Dictionary) -> Dictionary:
+	if p.has("k"):
+		sdf_k = SdfFieldScript.clamp_k(float(p["k"]))
+	if p.has("steps"):
+		sdf_steps = SdfFieldScript.clamp_steps(int(p["steps"]))
+	if p.has("cone_half"):
+		sdf_cone_half = SdfFieldScript.clamp_cone_half(float(p["cone_half"]))
+	if p.has("cone_range"):
+		sdf_cone_range = SdfFieldScript.clamp_cone_range(float(p["cone_range"]))
+	if sdf_mat != null:
+		sdf_mat.set_shader_parameter("penumbra_k", sdf_k)
+		sdf_mat.set_shader_parameter("march_steps", sdf_steps)
+		sdf_mat.set_shader_parameter("cone_half", sdf_cone_half)
+		sdf_mat.set_shader_parameter("cone_range", sdf_cone_range)
+	_update_lighting()
+	return demo_get_sdf_params()
+
+
+func demo_get_sdf_params() -> Dictionary:
+	return {
+		"k": sdf_k,
+		"steps": sdf_steps,
+		"cone_half": sdf_cone_half,
+		"cone_range": sdf_cone_range,
+		"quality": sdf_quality,
+		"resolution": sdf_resolution,
+		"build_ms": snappedf(sdf_build_ms, 0.01),
+	}
+
+
+func demo_set_quality(level: String) -> Dictionary:
+	var key := level if SdfFieldScript.QUALITY.has(level) else "medium"
+	var def: Dictionary = SdfFieldScript.QUALITY[key]
+	sdf_quality = key
+	sdf_steps = int(def["steps"])
+	_build_sdf(def["res"])
+	if sdf_mat != null:
+		sdf_mat.set_shader_parameter("march_steps", sdf_steps)
+	_update_lighting()
+	return demo_get_sdf_params()
+
+
+func demo_get_stealth() -> Dictionary:
+	return {
+		"exposure": stealth_exposure,
+		"seen": bool(hud.stealth_seen) if hud != null else false,
+		"flash_on": player.flashlight_on if player != null and is_instance_valid(player) else true,
+		"lighting_mode": lighting_mode,
+		"debug_mode": debug_mode,
+	}

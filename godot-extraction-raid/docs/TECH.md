@@ -1,13 +1,14 @@
 # TECH · 残响中继站 / Afterwave Relay
 
-> 任务：T-20261214-002（game-engineer worker）
+> 任务：T-20261214-002（初版）+ T-20261215-004（follow-up：2D SDF 手电筒 + 软阴影潜行视野）
 > 引擎：Godot 4.6 stable / GDScript / GL Compatibility / 逻辑画布 1280×720
 > 说明：本文以源码为准；所有美术为程序化原创，无第三方运行时依赖。`asset_ids=[]`，`tech_refs=[GT-T01]`。
 
 ## 1. 分层与文件
 
 ```
-main.gd                 应用状态机；基地/行动/结算；HUD/背包/结算接线；光照 shader 参数；demo API
+main.gd                 应用状态机；基地/行动/结算；HUD/背包/结算接线；光照 shader 参数（SDF/暮色 A/B + F/F2/F3）；demo API
+├─ sdf_field.gd         2D SDF 距离场生成（墙/掩体/箱矩形 → 384×240 EDT 纹理）+ CPU 安全圆步进可见度（纯 RefCounted）
 ├─ game_state.gd        跨局数据：回响点、器材柜、3 项升级、统计；user:// JSON（纯 RefCounted）
 ├─ raid_rules.gd        单局规则：5:00 计时、激活、撤离进度、超时（纯 RefCounted）
 ├─ inventory.gd         6×4 背包数据（纯 RefCounted）
@@ -27,7 +28,8 @@ main.gd                 应用状态机；基地/行动/结算；HUD/背包/结�
 ├─ crosshair.gd         屏幕准星（每帧，后坐力扩散）
 ├─ ui_theme.gd          色板/系统 CJK 字体/切角面板/文本/条形
 └─ item_art.gd          9 个原创矢量物品图标
-shaders/dusk_overlay.gdshader   单 pass 暮色 + 3 灯池 + 径向光 + 瞄准锥 + 扫描带
+shaders/sdf_flashlight.gdshader 2D SDF 安全圆 Ray Marching + k·h/t 软阴影手电 + 灯池/暮色/调试视图（默认）
+shaders/dusk_overlay.gdshader   旧单 pass 暮色 + 3 灯池 + 径向光 + 瞄准锥 + 扫描带（F2 A/B 保留）
 ```
 
 `game_state.gd`、`raid_rules.gd`、`inventory.gd`、`items.gd` 不依赖场景树，可被 headless 工具直接实例化。
@@ -92,7 +94,7 @@ BOOT ──> BASE ──(部署)──> RAID ──(撤离成功 / 阵亡 / 超�
 | 命中 | hitscan 射线，mask `1|4`（世界+敌人），最远 980 px；`exclude=[self]` |
 | 瞄准 | `get_global_mouse_position()`；demo 用 `aim_override` |
 
-- 输入：`Input.is_physical_key_pressed`（WASD/方向键/Shift/E）；鼠标左键 `Input.is_mouse_button_pressed`。
+- 输入：`Input.is_physical_key_pressed`（WASD/方向键/Shift/E）；鼠标左键 `Input.is_mouse_button_pressed`；`flashlight_on` 默认 true（F 切，见 §17）。
 - 后坐力 `recoil` 0→1 后 7.5/s 衰减：枪身后移 3.5px + 准星扩散 + 相机微震。
 - 信号：`fired(from,to,hit_kind)`、`hurt(amount)`、`died`、`dashed(from,dir)`、`reload_started`、`reloaded`、`notify`。
 - 碰撞：layer 2，mask 1|4，半径 11。绘制：影子、腿摆、背包、手臂、躯干（胸口薄荷条）、头/护目镜、脉冲发射器、枪口焰、换弹进度环、无敌/受击环、冲刺残影。
@@ -123,7 +125,7 @@ PATROL ──看见玩家──> ALERT(0.38s) ──> CHASE ──(射程/冷却
 - **ATTACK**：前摇期间不移动；远程画红色瞄准线 + 枪口亮点，近战画红色扇形；前摇结束才造成伤害/发射（远程发射时仍校验距离与 LOS）。
 - **STAGGER**：被命中打断，硬直 + 击退（猎犬/哨兵 130，守夜人 60）。
 - **DEAD**：碰撞层清零、0.55 s 淡出、`queue_free()`，`killed(pos, archetype)`。
-- **视野遮挡**：`_can_see_player()` = 距离 ≤ `detect × 0.86` 且 `MapScript.has_los(space, self, player)`（mask 1 的射线被任何墙体/掩体/箱子阻挡）。
+- **视野遮挡**：`_can_see_player()` = 距离 ≤ `effective_detect_range()`（`detect × 0.86`，玩家关手电再 ×0.55）+ 物理 LOS `MapScript.has_los` + SDF 软影可见度 `≥ 0.35`（见 §17）。
 - **警觉传播**：main 收到 `alerted` 后把 260px 内仍在 PATROL 的友军置为 ALERT（1.4× 时长），不再二次广播。
 
 ### 5.3 视觉反馈
@@ -222,6 +224,8 @@ PATROL ──看见玩家──> ALERT(0.38s) ──> CHASE ──(射程/冷却
 
 ### 11.1 单 pass shader（shaders/dusk_overlay.gdshader）
 
+> T-20261215-004 起默认光照切换为 `shaders/sdf_flashlight.gdshader`（见 §17），本 shader 保留并以 F2 A/B 切换。
+
 CanvasLayer(3) 全屏 ColorRect，低于 UI 层(10)：
 
 - 3 个最近灯池（`lamp0/1/2_uv`，半径 0.34，强度 0.72）+ 玩家径向光（0.03→0.30，0.62）+ 瞄准锥（dot 0.58→0.94，0.55）+ 激活撤离点光（0.30，0.5）。
@@ -248,7 +252,7 @@ CanvasLayer(3) 全屏 ColorRect，低于 UI 层(10)：
 
 ## 12. 测试与工具
 
-### 12.1 `tools/smoke_extraction.gd`（headless，210 项，0 failures）
+### 12.1 `tools/smoke_extraction.gd`（headless，286 项，0 failures）
 
 覆盖：
 1. **物品/掉落**：9 类字段/稀有度/占格/kind、消耗品治疗、货币、多格、颜色命名；同种子一致；普通箱结构；精英箱 39 样本保底。
@@ -256,9 +260,13 @@ CanvasLayer(3) 全屏 ColorRect，低于 UI 层(10)：
 3. **补给箱**：进度、取消、完成发放、first、再搜、空箱、满背包留箱、确定性。
 4. **规则**：90s 激活、1.5s 进度、离开清零、重新累计 3s 成功、结束后不变、2 箱激活、300s 超时、force_progress。
 5. **状态/存档**：基础值、价格、扣款升级、满级、容量/凝胶/伤害、未知升级、转移/货币/入库/溢出折现、读档一致、阵亡不动仓库、回收、坏档安全。
+5b. **SDF/软阴影纯逻辑（T-20261215-004 新增 31 项）**：62 障碍（33 墙+20 掩体+9 箱）、k/步数/半角/射程 clamp、画质预设、SDF 384×240 网格/纹理/构建耗时、墙/掩体/箱内负距离与空地正距离、R8 量化步长、可见度（同点 1 / 开阔 1 / 穿墙 0 / 墙内起点 0 / 基座遮挡 0 / 擦角半影 0.142）、k=6/12/24 单调性、低画质 192×120 重建。
 6. **整场景**：启动基地；真实鼠标点击回收/升级/部署；9 箱/8 敌/3 类/4 区；地图出生点/巡逻点合法性；真实 D/W 移动；Shift 冲刺；鼠标左键射击/后坐力；R 换弹/空弹自动换弹/备弹不足；hitscan 命中/闪白/STAGGER/粒子/击破/清理；隔墙视野遮挡；ALERT→CHASE；友军警觉传播；丢失视线回巡逻；哨兵弹丸命中与 HUD 红边；猎犬近战伤害与无敌帧；精英三连发定义+前摇；Tab/I 暂停与恢复、方向键选择、U 使用凝胶、X 丢弃→地面拾取→0.6s 自动拾回；真实按住 E 搜箱与提示；demo 搜第二箱激活撤离；站入 3 秒撤离→结算成功→读档一致；Enter 再次部署→阵亡结算→ESC 回基地；升级后再次部署携带 2 凝胶、伤害 20。
+7. **SDF 手电/潜行集成（T-20261215-004 新增 45 项）**：默认 SDF 模式与 shader 绑定、旧 dusk shader 保留、默认 k/steps/cone 参数、F 键开关手电（HUD/shader/播报同步）、开灯 220px 可见 vs 关灯侦测 ×0.55 不可见、擦角半影（SDF vis<0.35）隐身且去 SDF 后可见、F2 A/B、F3 四态调试、参数上下限 clamp 与 uniform 同步、low/medium 画质重建与耗时、进入哨兵视线 seen/暴露条 ≥0.6 同步。
 
-末行：`EXTRACTION_SMOKE_OK checks=210 failures=0`。
+末行：`EXTRACTION_SMOKE_OK checks=286 failures=0`。
+
+> 说明：T-20261215-004 同时在 smoke/autoplay 的 `_key`/`_mouse_left` 辅助函数补了 `Input.flush_buffered_events()`，消除 `Input.parse_input_event` 偶发晚一帧导致的既有 flaky（3 连跑 286/286）。
 
 ### 12.2 `tools/screenshot_extraction.gd`
 
@@ -293,10 +301,10 @@ vsync off、预热 2s、采样 10s、逐帧 `Time.get_ticks_usec()` 统计 avg/P
 
 ## 14. 已知风险 / 后续
 
-- 共享主机负载会压低 FPS（同机其他时点 loadavg 7+）；本次采样 loadavg 5.24 → avg 52.88 / P95 27.71 ms。
+- 共享主机负载会压低 FPS（T-20261214-002 采样 loadavg 5.24 → avg 52.88 / P95 27.71 ms；T-20261215-004 新增 SDF 手电后 loadavg 6.57 → avg 51.04 / P95 28.46 ms）。
 - 无音频；无触控/手柄；系统字体依赖（Linux/Windows 需有 CJK 字体）。
-- 暮色 shader 为屏幕空间伪光照，不投影/不遮挡墙体；遮挡只用于敌人视野与弹道。
-- 敌人无寻路网格，凹角依赖侧向避障；只有一张手绘布局地图。
+- 默认光照为 `sdf_flashlight.gdshader`（屏幕空间 SDF 手电 + 软阴影，可遮挡；F2 可切回旧 `dusk_overlay` 伪光照）；灯池/撤离光仍不投影，只做衰减叠加。
+- 敌人无寻路网格，凹角依赖侧向避障；只有一张手绘布局地图；SDF 距离场基于固定地图矩形，换图需重建（`demo_rebuild_sdf`）。
 - 存档非原子写；坏档按空档启动（不丢文件但清数据）。
 - 基地界面 draw calls 402（文字/面板多），帧率仍充足；后续可做文字缓存。
 
@@ -316,3 +324,59 @@ vsync off、预热 2s、采样 10s、逐帧 `Time.get_ticks_usec()` 统计 avg/P
 ## 16. 变更记录
 
 见 [迭代记录.md](迭代记录.md)；验收原始输出见 [verification.txt](verification.txt)；性能见 [perf.json](perf.json)。
+
+## 17. T-20261215-004：2D SDF 手电筒 + 软阴影潜行视野
+
+> 来源拆解见 [参考拆解.md](参考拆解.md)（视频 BV1EmCfztE8J / 课程页 stealth-soft-shadows，2026-12-15 访问）。
+
+### 17.1 算法与实现
+
+1. **距离场 `scripts/sdf_field.gd`（纯 RefCounted）**
+   - 障碍 = `STRUCT_WALLS` 33 + `COVERS` 20 + `CHESTS` 9 个 28×18 矩形 = **62**；栅格中心落入矩形即标记障碍。
+   - `build(res=384×240, world=2400×1500)`：对障碍/空地各做一次二维可分欧氏距离变换（Felzenszwalb-Huttenlocher，行→列），得到障碍外正距离、障碍内负距离（世界像素）；耗时 `build_ms` 记录（smoke 322ms / 独立 357ms / perf 采样 755ms，loadavg 6.57）。
+   - 编码：RGBA8 `R = clamp(0.5 + d/(2·MAX_DIST),0,1)`（`MAX_DIST=256px`，量化步长 2.0px；G=|d|/MAX_DIST，B=墙内标记，A=255）；`ImageTexture` 线性过滤、clamp。
+   - `sample(pos)` 双线性（与 GPU 一致）；`visibility(ro, light_pos, k=12, steps=32)` 与 shader 同构：起步 8px、`h<2px→0`、`res=min(res,k·h/t)`、`t += clamp(h·0.85, 3, maxDist-t)`。
+   - 画质预设 `QUALITY`：low 192×120/16 步、medium 384×240/32 步（默认）、high 512×320/48 步；`clamp_k [2,48]`、`clamp_steps [8,64]`、`clamp_cone_half [0.15,1.2]`、`clamp_cone_range [120,900]`。
+
+2. **Shader `shaders/sdf_flashlight.gdshader`（canvas_item 全屏叠加，单 pass）**
+   - 每像素世界坐标 `p = view_center + (UV-0.5)*view_span`（`view_span=1280×720/zoom`）；墙内 `sdf_at(p)<=0` 直接无光。
+   - 光锥：`spot_cone`: `smoothstep(cos(half), cos(half*0.52), dot(dir,aim))` × `1/(1+d²·2.6/range²)`，`half=0.60 rad`、`range=500px`；`flash_on=0` 时锥消失。
+   - 软阴影：仅当 `cone>0.002 || halo>0.006` 才步进（`raymarch_vis`：`march_steps` 默认 32，上限 64；`t0=8px`、`ε=2px`、`最小步 3px`、`安全系数 0.85`；`res=min(res,k·h/t)`，默认 `k=12`，撞墙返回 0）。
+   - 合成：近身光晕 `halo=exp(-plen/100)·(0.45·flash_on+0.10)·(1-smoothstep(120,200,plen))`；`beam=cone·vis`；`illum = 3 灯池(0.72) + beam·2.6 + halo·vis·1.6 + 撤离光`；`dark = darkness(0.70)·(1-clamp(illum))`；光色 `beam_color(1.0,0.86,0.64)`，暖色混合 + `wash=0.30·warm`；保留原暗角(0.30)/扫描带(0.035)/颗粒(0.028)。旧 `dusk_overlay` 以 `F2` A/B 保留，两套材质共用 `lighting_layer`。
+   - 调试 `debug_mode`（F3 循环）：0 正常 / 1 SDF 距离场等值线（`cos(d·0.09)` 同心环 + 玩家标记）/ 2 360° 软阴影可见度（灰白=亮，暗=遮蔽，叠暖色光锥）/ 3 原始光锥与半影（`beam_color·(cone·2.15+halo)·vis`）。
+
+3. **玩法结合**
+   - `F` 开关手电（`player.flashlight_on`，默认开）；关闭后仅近身微弱光晕；`enemy.effective_detect_range() = detect×0.86×(0.55 if 关灯 else 1.0)`。
+   - `enemy._can_see_player()` = 有效射程内 + 物理 LOS + `has_clear_sight()`：CPU `sdf_field.visibility(player, enemy, 12, 32) >= HIDE_THRESHOLD(0.35)`；半影擦角（如 vis=0.142）即隐身。`main` 在 `start_raid` 给每个敌人挂 `sdf_field`。
+   - HUD 左上新增潜行面板：`手电 ● 开/○ 关 [F]`、`潜行 · 隐蔽/警戒/暴露` 与暴露条（`main._update_stealth` 每帧：`enemy.target_visible→1.0`，ALERT/CHASE/ATTACK→0.55，PATROL 在有效射程+LOS+sdf vis 内按距离 0.15–0.5；`move_toward(3.0/s)`）；debug 视图时顶部显示 `调试视图：… [F3]`。
+   - `F2` A/B 光照模式；`F3` 调试视图（自动回到 SDF 模式）。
+
+4. **demo/验收 API 新增**：`demo_toggle_flashlight/demo_set_flashlight/demo_get_flashlight`、`demo_toggle_lighting_mode/demo_set_lighting_mode/demo_get_lighting_mode`、`demo_cycle_debug/demo_set_debug/demo_get_debug_mode`、`demo_get_sdf_field/demo_get_sdf_build_ms/demo_rebuild_sdf`、`demo_set_sdf_params/demo_get_sdf_params`（clamp + uniform 同步）、`demo_set_quality`、`demo_get_stealth`。
+
+### 17.2 关键参数（实测口径）
+
+| 参数 | 值 |
+| --- | --- |
+| 距离场 | 384×240（low 192×120 / high 512×320）；`MAX_DIST=256px`；62 障碍；构建 ≈0.32–0.76s |
+| 软阴影 | `k=12`（clamp 2–48）；`steps=32`（clamp 8–64）；`t0=8px` / `ε=2px` / `min_step=3px` / `safety=0.85` |
+| 手电 | `half=0.60 rad`（34.4°，全张角 68.8°）；`range=500px`；`darkness=0.70` |
+| 潜行 | 关灯侦测 ×0.55；半影隐身阈值 `vis<0.35`；暴露条 0–1 |
+| 调试/AB | F3 四态；F2 切换 `sdf_flashlight` ↔ `dusk_overlay` |
+
+### 17.3 性能（1280×720，vsync off，Intel HD Graphics 6000）
+
+| 场景 | avg FPS | P50 ms | P95 ms | P99 ms | 1% low | draw calls | loadavg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 行动（staged 交火 + SDF 手电软阴影 32 步） | **51.04** | 18.54 | **28.46** | 36.82 | 25.93 | avg 200.2 / max 230 | 6.57 |
+| 父任务基线（旧 dusk，无纹理步进） | 52.88 | 18.42 | 27.71 | 31.75 | 30.66 | avg 186.7 / max 217 | 5.24 |
+
+- 结论：较父任务 avg −3.5%（51.04 vs 52.88），P95 +0.75ms（28.46 vs 27.71），仍满足 avg ≥30 FPS 且 P95 ≤33.33ms（loadavg 更高 6.57）；draw calls +13.5（HUD 潜行面板 + 手电镜头小圆）。
+- 优化：光晕限制在 200px 内并带渐隐窗；仅光锥/光晕区域步进（`need_ray`）；`steps` 动态循环；距离场预计算纹理代替每步解析 SDF；低画质 16 步/192×120 可再降负载。
+- 完整数据：[perf.json](perf.json)；原始日志：[verification.txt](verification.txt)。
+
+### 17.4 工具与媒体
+
+- `tools/smoke_extraction.gd`：286 项（新增 76 项）；`tools/screenshot_extraction.gd`：9 张（新光照下重拍）；`tools/autoplay_extraction.gd`：20 项。
+- `tools/screenshot_stealth.gd`：12 张 1280×720（`docs/shots/stealth_01..12_*.png`：光束/墙角半影/关灯/SDF 调试/可见度调试/原始光锥/A-B 暮色/潜行暴露/潜行隐蔽/交火/k48 vs k6）。
+- `tools/capture_stealth.gd`：300 帧 / 30fps / 10s → `docs/stealth_demo.mp4`（1.51 MB）+ `docs/stealth_demo.gif`（720 宽 / 10fps / 96 色 / 5.87 MB）。
+- 回归修正：`smoke_extraction.gd`/`autoplay_extraction.gd` 的 `_key`/`_mouse_left` 后加 `Input.flush_buffered_events()`，消除 headless 输入事件晚一帧的偶发失败（不影响断言强度）。

@@ -8,7 +8,7 @@ signal alerted(pos: Vector2)
 
 const UI = preload("res://scripts/ui_theme.gd")
 const MapScript = preload("res://scripts/station_map.gd")
-
+const SdfFieldScript = preload("res://scripts/sdf_field.gd")
 const DUSK_FACTOR := 0.86
 const ALERT_TIME := 0.38
 const LOSE_TIME := 3.2
@@ -59,6 +59,7 @@ var knock_vel := Vector2.ZERO
 var dead_t := 0.0
 var player: CharacterBody2D = null
 var radius := 11.0
+var sdf_field = null
 var _strafe_sign := 1.0
 var _strafe_t := 0.0
 var _avoid_t := 0.0
@@ -95,6 +96,27 @@ func is_alive() -> bool:
 	return state != "DEAD"
 
 
+func effective_detect_range() -> float:
+	var mul := 1.0
+	if player != null and is_instance_valid(player):
+		var fl = player.get("flashlight_on")
+		if fl != null and not bool(fl):
+			mul = SdfFieldScript.FLASH_OFF_DETECT_MUL
+	return float(def["detect"]) * DUSK_FACTOR * mul
+
+
+## 软阴影遮挡：在物理 LOS 之外，用与 shader 同构的 SDF 安全圆步进计算可见度；
+## 落在墙角半影深处（< HIDE_THRESHOLD）时即使射线擦边也不算看见。
+func has_clear_sight() -> bool:
+	if player == null or not is_instance_valid(player) or player.dead:
+		return false
+	if sdf_field != null:
+		var vis: float = sdf_field.visibility(player.global_position, global_position, SdfFieldScript.DEFAULT_K, SdfFieldScript.DEFAULT_STEPS)
+		if vis < SdfFieldScript.HIDE_THRESHOLD:
+			return false
+	return true
+
+
 func _can_see_player() -> bool:
 	if player == null or not is_instance_valid(player):
 		return false
@@ -102,12 +124,14 @@ func _can_see_player() -> bool:
 		return false
 	var to_p: Vector2 = player.global_position - global_position
 	var dist := to_p.length()
-	if dist > float(def["detect"]) * DUSK_FACTOR:
+	if dist > effective_detect_range():
 		return false
 	var space := get_world_2d().direct_space_state
 	if space == null:
 		return false
-	return MapScript.has_los(space, global_position, player.global_position)
+	if not MapScript.has_los(space, global_position, player.global_position):
+		return false
+	return has_clear_sight()
 
 
 func _face(dir: Vector2) -> void:
