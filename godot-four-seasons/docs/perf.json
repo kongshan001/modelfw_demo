@@ -1,0 +1,58 @@
+{
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "10.07 8.07 7.69",
+  "method": "gl_compatibility",
+  "note": "SubViewport 1280x720；截图工具的 fps 读数来自 fixed-fps 写盘，不是性能结论。",
+  "results": {
+    "autumn_dusk_wind": {
+      "avg_ms": 15.98,
+      "dc": 76,
+      "fps": 62.6,
+      "label": "秋·黄昏·风（落叶+石灯）",
+      "max_ms": 38.37,
+      "p50_ms": 15.8,
+      "p95_ms": 22.18,
+      "p99_ms": 31.21,
+      "tris": 34155
+    },
+    "spring_noon_clear": {
+      "avg_ms": 12.37,
+      "dc": 74,
+      "fps": 80.8,
+      "label": "春·正午·晴（花瓣）",
+      "max_ms": 27.69,
+      "p50_ms": 12.31,
+      "p95_ms": 14.91,
+      "p99_ms": 18.62,
+      "tris": 35531
+    },
+    "summer_noon_rain": {
+      "avg_ms": 13.33,
+      "dc": 74,
+      "fps": 75.0,
+      "label": "夏·正午·雨（雨丝+涟漪+闪电）",
+      "max_ms": 31.51,
+      "p50_ms": 13.13,
+      "p95_ms": 16.85,
+      "p99_ms": 20.71,
+      "tris": 35587
+    },
+    "winter_night_snow": {
+      "avg_ms": 16.74,
+      "dc": 75,
+      "fps": 59.7,
+      "label": "冬·夜晚·雪（雪粒子+星空+灯火）",
+      "max_ms": 42.73,
+      "p50_ms": 16.2,
+      "p95_ms": 23.84,
+      "p99_ms": 31.59,
+      "tris": 34197
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "state": "4 representative states, UI visible, character (CC0 KayKit Rogue fallback) at spawn, auto cycle paused",
+  "vendor": "Intel Inc.",
+  "vsync": "off",
+  "warmup_frames": 75
+}

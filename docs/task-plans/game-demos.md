@@ -2,6 +2,72 @@
 
 ## 进行中
 
+## T-20261215-004 · 引入「潜行手电筒」2D SDF 软阴影视线方案（T-20261214-002 follow-up）
+- 线程: T-20261214-002（2D 俯视角搜打撤 ·《残响中继站》）
+- 父任务: T-20261214-002（done）；依据: 用户 2026-12-15 分享 B 站《Shader 解析 20｜潜行手电筒》并建议“2D 俯视角那个游戏可以考虑引入这一套方案”
+- 来源: 飞书消息（2026-12-15，https://b23.tv/RThpEGX → https://www.bilibili.com/video/BV1EmCfztE8J，415s，UP Hankz__；简介：2D 距离场 → Ray Marching 安全圆推进单条射线 → Soft Shadows k·h/t 半影 → 俯视角潜行视野；课程代码 https://shader01.hkz404.com/lessons/stealth-soft-shadows/）
+- 类型: game-demo（2D 俯视角 / 潜行视野 / SDF 软阴影 shader）
+- 目标: 拆解该方案并在 `godot-extraction-raid/` 落地：基于墙体/掩体 2D SDF 的手电筒式潜行视野（ray marching 安全圆推进 + k·h/t 软阴影半影：近实远柔），与玩法结合（手电开关、敌人视线阴影遮挡/潜行侦测），参数可调、保留旧 shader A/B 与全量回归
+- 交付: 更新 `godot-extraction-raid/`（SDF 距离场生成 + 手电筒软阴影 shader + 玩法集成 + 调试/参数开关 + 测试工具）；`docs/参考拆解.md`；更新 TECH/迭代记录/README 效果展示/复刻来源；扩展 smoke + 真实 GPU 截图 ≥8 + 10s MP4/GIF + perf
+- 约束: 只改本项目与计划文件；算法学习自公开课程/视频，Godot shader 自行实现，不整段复制外部代码/图片；参考帧只本地不入库；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不得破坏原 210 项 smoke 与全部玩法
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+- 产出: （待填）
+
+## T-20261215-003 · 复刻「gpt6.3制作的2D横版动作演示，丝滑无比」（B 站 BV1gcC2z3Ej8）
+- 来源: 飞书消息（2026-12-15，https://b23.tv/bGmU0YA → https://www.bilibili.com/video/BV1gcC2z3Ej8，46s，UP 秋月白开水；简介：“gpt6.3 astra纯序列帧生成的动作”）
+- 类型: game-demo（2D 横版动作 / 序列帧动画 / 手感）
+- 目标: 拆解视频（动作/连招/位移/特效/镜头/节奏/帧数），用 Godot 4.6 复刻原创 2D 横版动作 vertical slice：流畅移动/奔跑、攻击连段、冲刺/闪避、跳跃、受击/击退、敌人 AI、命中反馈；动画丝滑（序列帧或程序化骨骼 + 输入缓冲/取消窗口/缓动），可交互、可录自动演示
+- 交付: `godot-side-action/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/动作清单/帧数/参数/参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
+- 约束: 视频拆解用 yt-dlp/ffmpeg 抽帧（参考帧只在本地不入库）；原创角色/场景/动画资产，不复制视频素材/角色/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不复制任何 IP
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+- 产出: （待填）
+
+## T-20261215-001 · 复刻「用GPT6.3Astra在Godot里做特效」（B 站 BV17kyPzKETN）Godot 特效 Demo
+- 来源: 飞书消息（2026-12-15，https://b23.tv/FdCoQng → https://www.bilibili.com/video/BV17kyPzKETN，64s，UP 写点bug；简介：“GPT6.3Astra太强了，用来做特效完爆之前的模型”）
+- 类型: game-demo（Godot 特效复刻 / 视频拆解）
+- 目标: 拆解视频里出现的游戏特效（类型/分层/参数/触发/画面表现），用 Godot 4.6 复刻同一批特效为可交互 VFX lab：每个特效可单独触发/循环播放、参数面板可调、可与参考帧对照；原创 shader/粒子/贴图（不复制视频素材）
+- 交付: `godot-astra-vfx/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/特效清单/分层参数表/参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + GIF/MP4 + perf
+- 约束: 拆解视频用 yt-dlp/ffmpeg + 字幕/OCR（参考帧只在本地不入库）；原创特效资产，不复制视频/他人素材/角色/品牌；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；特效数量与类型以视频实际出现为准，不确定处如实标注
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+- 产出: worker running
+
+## T-20261214-005 · 复刻《幻唐志》手游角色属性界面（Godot 1:1，目标相似度 ≥95%）
+- 来源: 飞书消息（2026-12-14，“再实现另外一个游戏 Demo，参考一下《幻唐志》手游的一个角色角色界面角色属性界面吧。然后用 Godot 去 1:1 复刻完整的一个效果。注意要做到相似度能够达到 95% 以上的，让我感受到这个界面打开就是在玩《幻唐志》手游”）
+- 类型: game-demo（Godot UI / 1:1 界面复刻）
+- 相关: T-20261121-014/015/017（幻唐志背包 UI 线程；复用其测量驱动 1:1 方法、F1 对齐覆盖层思路与原创资产管线）
+- 目标: 参考《幻唐志》手游角色/属性界面截图，用 Godot 4.6 做可交互 1:1 复刻：角色立绘/装备展示、角色名/等级/门派/战力、页签（属性/加点/抗性等，按参考实际）、属性数值面板、加点与联动、悬停/切换/关闭等交互；布局/比例/配色/字号/信息层级/动效对标
+- 交付: `godot-character-ui/` 可运行项目（1280×720 逻辑 / 1920×1080 截图，GL Compatibility）；`docs/fidelity-1to1.md`（参考归一化坐标/色值/字号/参考 vs 实现误差表）；F1 对齐检查覆盖层；原创重绘素材；截图 ≥8 + GIF/MP4；README/TECH/迭代记录/CREDITS/`docs/复刻来源与效果对照.md`；smoke
+- 约束: 参考帧只存本地（`~/Documents/private-assets/htz-char-refs/`，不入库）；**不复制**幻唐志截图/图标/Logo/UI 切图/文案，素材全部原创重绘；不用游戏名做品牌（demo 自定名）；参考来源与访问日期写清，找不到/低清如实说明；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不改其他项目
+- 指派: game-artist worker（dispatcher）
+- 状态: running
+- 产出: worker running
+
+## T-20261214-004 · 2D Roguelite 卡牌构筑 · 技能组合 + 可微调打击感调参台
+- 来源: 飞书消息（2026-12-14，“再弄一个新的一个游戏 Demo，实现一个卡牌构筑技能组合的一个 2D Local-Lite 的一个游戏。然后要有很强烈的一些打击感的效果，然后打击感效果可以让我去微调各个参数，以控制这个打击感的一个用户体验”）
+- 类型: game-demo（2D 卡牌构筑肉鸽 / 技能组合 / 打击感可调）
+- 目标: 原创 2D 卡牌构筑 roguelite vertical slice：单角色回合制卡牌战斗，抽牌/能量/弃牌、攻击/技能/能力牌、元素/标记技能组合（如灼烧+风扩散、冰+重击碎裂）、卡牌奖励/升级构筑、3–5 场遭遇+Boss、死亡重开；每击分层强打击感（顿帧/闪白/受击反应/击退/粒子/伤害数字/震屏/推拉/音效）；提供**实时打击感调参台**滑杆微调全部参数 + 预设 + A/B + 存读
+- 交付: `godot-card-roguelite/` 可运行 Godot 4.6 GL Compatibility 项目（1280×720）；打击感调参面板 + 打击训练木桩模式；README 效果展示（截图 ≥8 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU autoplay 全流程 + perf
+- 约束: 原创，不复制 Slay the Spire 等任何游戏名称/卡牌/美术/UI；2D 平滑矢量风格（非像素风）；按 `docs/game-feel-hit-impact-playbook.md` 参数范围；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；滑杆有推荐范围/安全上限；不引入外部 CDN/付费素材
+- 指派: game-engineer worker（dispatcher）
+- 状态: failed
+- 产出: /Users/ks_128/.cc-connect/tasks/failed/T-20261214-004/result.md
+
+## T-20261214-003 · 3D 场景 · 昼夜动态 + 春夏秋冬四季天气（鬼灭私有模型角色，本地私有）
+- 来源: 飞书消息（2026-12-14，“再弄一个新的一个游戏吧。实现一个 3D 的一个场景，然后模型使用之前那个鬼灭之刃的那个，我用 Tripod 去生成的那个模型资产作为一个角色。然后实现一个白天黑夜的一个场景的一些动态效果，然后再实现一个春夏秋冬的一个四季的一个天气效果吧”）
+- 类型: game-demo（Godot 3D 场景 / 昼夜 / 四季天气 / 私有角色接入）
+- 目标: 新建可交互 Godot 4.6 3D 场景 vertical slice：第三人称角色（复现之前 Tripo 生成的鬼灭 P2 模型，仅本地私有）在原创自然场景中探索；昼夜循环（日出/正午/黄昏/夜晚：日月轨迹、天色/环境光/雾/星空/灯火）+ 春夏秋冬四季与天气（花开/夏雨/落叶/冬雪 + 晴/雨/雪/风切换，树/地面/水面随季节变化）
+- 交付: `godot-four-seasons/` 可运行项目（原创 3D 场景、角色控制+动画、昼夜系统、四季天气系统、UI 面板、自动巡演）；README 效果展示（公开安全：原创/CC0 fallback 角色截图 + GIF/MP4）；TECH/迭代记录/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 自动巡演 + perf；私有角色截图/视频仅飞书私发不入库
+- 约束: 鬼灭模型/参考图/渲染**仅本地私有**：放 repo 外 `~/Documents/private-assets/demon-slayer/`，不入 commit_paths、不推送；公开 repo/README 用 CC0/原创 fallback 角色；Godot 4.6 GL Compatibility（读 GT-R17：本机 GL 直射光/阴影失效用自算光照 fallback）；1280×720；Intel 30fps+；原创场景
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261214-003/result.md
+- 验证: 首次导入 0 ERROR；headless 600 帧 0 ERROR/WARNING；`FOUR_SEASONS_SMOKE_OK checks=374 failures=0`；真实 GPU autoplay `FOUR_SEASONS_AUTOPLAY_DONE frames=650 steps=11 errors=0`；`FOUR_SEASONS_SHOTS_OK count=12 mode=public`；perf（Intel HD 6000/720p/vsync off/300帧/loadavg 10.07）：春正午 80.8 FPS/P95 14.91ms/dc 74，夏雨 75.0/16.85/74，秋风 62.6/22.18/76，冬夜雪 59.7/23.84/75；MP4 13.5s 1280×720 30fps，GIF 6.36s 5.5MB
+- 结论: 原创山谷场景 + 昼夜（180s 连续循环 + 4 时段手动/1.2s 过渡）+ 四季（1.4s 权重过渡：春花/夏绿/秋叶/冬雪结冰）+ 天气（晴/雨丝+涟漪/雪+积雪/风摆+落叶花瓣；夏雨确定性闪电）+ 第三人称角色（走/跑/斩击/起舞）+ 中文面板 + 11 步 14s 自动巡演全部完成；复用 GT-R17（unshaded 自算光照/投影条带/顶点+接触 AO/天空/ACES/调色）与 GT-T01，`asset_ids=[kaykit-rogue]`（CC0 回退角色），其余场景/shader/UI/工具新做。**私有鬼灭模型阻塞**：Tripo 任务 `4ea49267…`/`314ee067…` 返回 `files_expired=true`（2026-12-09 删除），/tmp 已清空；未花 credits 重新生成；私有加载路径（外部 GLB→AABB 1.72m/脚底 0/yaw -90°/idle-walk-run-slash-dance）已实现并单测，仓库/截图/视频无任何该 IP 内容；私有角色版截图（≥6 张）未产出
+- 已知限制: 私有角色未用真模型验证/未出图；影子为贴地条带无真实遮挡；闪电无音效；冬季球簇树无独立枝干骨架；角色自算光照不含法线贴图/透明裁切；性能受共享机负载影响（高负载运行曾现 OS 抢占尖峰，已在低负载窗口重测并通过）；未做独立 QA/美术复评；无音频/手柄/触屏/存档
+
 ## T-20261214-002 · 用 DeepSeek-V4.1-Flash-1214 生成 Godot 2D 俯视角搜打撤 Demo
 - 来源: 飞书消息（2026-12-14，“来帮我用这个最新的模型去生成，就利用 Godot 去开发一个那种 2D 俯视角的一个搜打撤游戏”）
 - 类型: game-demo（2D 俯视角 / 搜打撤 / 新模型实测）
@@ -14,6 +80,7 @@
 - 验证: 首次导入 0 ERROR；headless 600 帧 0 ERROR/0 WARNING；`EXTRACTION_SMOKE_OK checks=210 failures=0`；`EXTRACTION_SHOTS_OK count=9`；真 GPU autoplay `EXTRACTION_AUTOPLAY_OK`（20/20，0 ERROR）；1280×720 vsync off loadavg 5.24：行动 avg 52.88 FPS / P95 27.71ms / 1% low 30.66 / dc max 217，大厅 avg 80.16 FPS；MP4 1280×720/30fps/10.0s/300 帧
 - 结论: 完整可玩循环（大厅→部署→搜箱→交火→6×4 背包→3s 撤离→结算→回基地）通过；9 类战利品、3 类敌人 FSM+墙体遮挡+友军警觉传播、3 项升级、`user://` 存读；复用 `godot-fog-harbor` 的结构/验收思路（无素材/文案/美术复制），名称/世界观/地图/美术/数值/文案全新原创，`asset_ids=[]`，`tech_refs=[GT-T01]`；实际用 skills：gamedev-router、godot-gdscript、godot-gdscript-headless-testing、game-feel；模型路由 `deepseek-flash`→DeepSeek-V4.1-Flash-1214，墙钟约 24 分钟，6 轮返工（类型推断 4 处、smoke 首轮 19 失败含 3 个真实问题、截图目检 6 项、视频时间轴/GIF 体积、测试泄漏、巡逻点推演）
 - 已知限制: 无音频/触控；系统 CJK 字体依赖；暮色 shader 为伪光照不投影；敌人无寻路；单张手绘地图；存档非原子写；共享主机 FPS 波动；未做独立 QA/美术复评
+- 后续: T-20261215-004（引入「潜行手电筒」2D SDF 软阴影视线方案，follow-up）
 
 ## T-20261205-005 · 养成版视觉/UI 终审 + 整改 brief（T-20261205-003 follow-up）
 - 线程: T-20261205-002/003（河谷养成）

@@ -1,0 +1,49 @@
+; Engine configuration file.
+; 四季山谷 · 昼夜与春夏秋冬（Godot 4.6 / GL Compatibility）
+; 原创程序化 3D 场景 + 可切换角色（外部私有模型优先，缺失时 CC0 KayKit Rogue / 程序化回退）
+
+config_version=5
+
+[application]
+
+config/name="四季山谷 · 昼夜与春夏秋冬"
+config/description="原创 3D 自然场景：连续昼夜循环、四季平滑过渡、晴雨雪风天气、第三人称角色。Godot 4.6 GL Compatibility。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+window/energy_saving/keep_screen_on=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.42, 0.49, 0.52, 1)
+environment/glow/upscale_mode=0
+environment/defaults/default_environment=""
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_cast=0
+gdscript/warnings/return_value_discarded=0
+gdscript/warnings/integer_division=0
