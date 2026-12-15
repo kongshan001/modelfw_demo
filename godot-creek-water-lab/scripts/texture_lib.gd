@@ -85,37 +85,45 @@ static func make_noise_tex() -> ImageTexture:
 
 
 static func make_sheet_tex() -> ImageTexture:
-	# 4×4 帧、每帧 64×64；整数频率的正弦叠加 → 每帧与瓦片边界都可无缝平铺。
-	var fsz := 64
-	var n := 256
+	# 4×4 帧、每帧 128×128（512×512 图集）；斜向白色浪脊 8–12 条 + 蓝青底渐变；帧间沿斜向推进 ≈10px（可无缝平铺）。
+	var fsz := 128
+	var n := 512
 	var bytes := PackedByteArray()
 	bytes.resize(n * n * 4)
 	var tau := TAU
 	for frame in 16:
 		var fx := frame % 4
 		var fy := frame / 4
-		var ph := float(frame) / 16.0 * tau
+		var shift := float(frame) * 10.0
 		for py in fsz:
-			var v := float(py) / float(fsz)
+			var y := float(py) + 0.5
 			for px in fsz:
-				var u := float(px) / float(fsz)
-				var h := 0.5 * sin(tau * (2.0 * u + v) + ph)
-				h += 0.42 * sin(tau * (u - 2.0 * v) + ph * 1.25 + 1.3)
-				h += 0.26 * sin(tau * (3.0 * u + 2.0 * v) + ph * 0.75 + 2.1)
-				h += 0.20 * sin(tau * (v * 3.0 - u) + ph * 1.5 + 0.4)
-				var h01 := clampf(0.5 + h * 0.36, 0.0, 1.0)
-				# 浅青 → 深海青
-				var cr := 0.24 + 0.20 * h01
-				var cg := 0.52 + 0.22 * h01
-				var cb := 0.58 + 0.18 * h01
-				var hl := smoothstep(0.72, 0.90, h01)
-				cr += (0.70 - cr) * hl * 0.75
-				cg += (0.88 - cg) * hl * 0.75
-				cb += (0.89 - cb) * hl * 0.75
-				var hl2 := smoothstep(0.90, 0.99, h01)
-				cr += (0.93 - cr) * hl2 * 0.8
-				cg += (0.98 - cg) * hl2 * 0.8
-				cb += (0.96 - cb) * hl2 * 0.8
+				var x := float(px) + 0.5
+				# 底色：#4d8ea8 (0.302,0.557,0.659) ↔ #2e6c86 (0.180,0.424,0.525)
+				var g := 0.5 + 0.5 * sin(tau * (x / float(fsz) + y / float(fsz)) + 0.4)
+				var wv := sin(tau * (2.0 * x / float(fsz) - y / float(fsz)) + 0.9)
+				var cr := lerpf(0.302, 0.180, g) + 0.028 * wv
+				var cg := lerpf(0.557, 0.424, g) + 0.030 * wv
+				var cb := lerpf(0.659, 0.525, g) + 0.028 * wv
+				# 斜向浪脊：法向坐标 sv = x + 0.62y（+shift 推进），沿向 tv = 0.62x - y
+				var sv := fposmod(x + y * 0.62 + shift, float(fsz)) / float(fsz)
+				var tv := fposmod(x * 0.62 - y, float(fsz)) / float(fsz)
+				var a1 := 0.5 + 0.5 * sin(tau * sv * 3.0 + 0.9 * sin(tau * tv) + 1.3)
+				var s1 := smoothstep(0.80, 0.98, a1)
+				var a2 := 0.5 + 0.5 * sin(tau * sv * 5.0 + 1.7 + 0.8 * sin(tau * tv * 2.0 + 0.5))
+				var s2 := smoothstep(0.88, 0.99, a2)
+				# 浪脊浅青 → 高光白
+				cr = lerpf(cr, 0.722, s1 * 0.62)
+				cg = lerpf(cg, 0.878, s1 * 0.62)
+				cb = lerpf(cb, 0.902, s1 * 0.62)
+				cr = lerpf(cr, 0.875, s2 * 0.80)
+				cg = lerpf(cg, 0.949, s2 * 0.80)
+				cb = lerpf(cb, 0.949, s2 * 0.80)
+				# 浪谷略压暗
+				var dk := smoothstep(0.42, 0.12, a1) * 0.16
+				cr *= 1.0 - dk
+				cg *= 1.0 - dk
+				cb *= 1.0 - dk
 				var idx := ((fy * fsz + py) * n + (fx * fsz + px)) * 4
 				bytes[idx] = int(clampf(cr, 0.0, 1.0) * 255.0)
 				bytes[idx + 1] = int(clampf(cg, 0.0, 1.0) * 255.0)

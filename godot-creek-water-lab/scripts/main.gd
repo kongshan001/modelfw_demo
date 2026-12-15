@@ -5,7 +5,7 @@ extends Control
 
 const DEFAULT_TOGGLES := {
 	"refraction": true, "reflection": true, "caustics": true, "sparkle": true,
-	"rain": false, "grid": false, "flow_arrows": false,
+	"rain": false, "grid": false, "flow_arrows": false, "flow_heat": false,
 }
 const DEFAULT_PARAMS := {
 	"wave_speed": 1.0, "scale": 1.0, "strength": 1.0,
@@ -34,6 +34,7 @@ var water_nodes: Array[CanvasItem] = []
 var ribbon_node: MeshInstance2D
 var mats: Dictionary = {}
 var rain_rect: ColorRect
+var post_rect: ColorRect
 var noise_tex: ImageTexture
 var sheet_tex: ImageTexture
 var ring_img: Image
@@ -133,7 +134,7 @@ func _build_world() -> void:
 			ribbon_node = MeshInstance2D.new()
 			ribbon_node.name = "Mode4_Ribbon"
 			ribbon_node.material = mat
-			ribbon_node.mesh = model.build_ribbon_mesh(4)
+			ribbon_node.mesh = model.build_ribbon_mesh(8)
 			ribbon_node.visible = false
 			add_child(ribbon_node)
 			water_nodes.append(ribbon_node)
@@ -150,7 +151,9 @@ func _build_world() -> void:
 		if i in [1, 2, 3, 4, 5, 6, 7]:
 			m.set_shader_parameter("u_noise", noise_tex)
 	mats["m1"].set_shader_parameter("u_sheet", sheet_tex)
+	mats["m4"].set_shader_parameter("u_across_seg", 8.0)
 	mats["m5"].set_shader_parameter("u_flow", model.flow_tex)
+	mats["m6"].set_shader_parameter("u_flow", model.flow_tex)
 	mats["m6"].set_shader_parameter("u_ground", model.ground_tex)
 	mats["m6"].set_shader_parameter("u_reflection", model.refl_tex)
 	mats["m7"].set_shader_parameter("u_ground", model.ground_tex)
@@ -178,6 +181,17 @@ func _build_world() -> void:
 	rain_rect.material = rain_mat
 	rain_rect.visible = false
 	add_child(rain_rect)
+
+	# 后处理（P2-1）：暗角 + 左上暖主光 / 右下冷调的轻量调色（全屏 1 dc）
+	var post_mat := _make_water_material("res://shaders/post.gdshader")
+	mats["post"] = post_mat
+	post_rect = ColorRect.new()
+	post_rect.name = "Post"
+	post_rect.position = Vector2.ZERO
+	post_rect.size = Vector2(RiverModel.W, RiverModel.H)
+	post_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	post_rect.material = post_mat
+	add_child(post_rect)
 
 	edit_overlay = CreekEditOverlay.new()
 	edit_overlay.name = "EditOverlay"
@@ -367,7 +381,7 @@ func reset_all(initial: bool = false) -> void:
 	model.reset_river()
 	ripple.clear()
 	ripple.set_water_points(model.water_points())
-	ribbon_node.mesh = model.build_ribbon_mesh(4)
+	ribbon_node.mesh = model.build_ribbon_mesh(8)
 	mats["m4"].set_shader_parameter("u_v_step", 8.0 * (model.center_len / 64.0) / float(RiverModel.SAMPLE_N))
 	art.queue_redraw()
 	edit_overlay.queue_redraw()
@@ -375,6 +389,9 @@ func reset_all(initial: bool = false) -> void:
 	mode = 0
 	_tour_t = 0.0
 	_apply_mode_visibility()
+	hud.set_expanded(false)
+	if not initial:
+		hud.set_compact(false)
 	_push_params()
 	_push_time_uniforms()
 	river_revision += 1
@@ -403,7 +420,12 @@ func _push_params() -> void:
 	mats["m3"].set_shader_parameter("u_dir_deg", dir_v)
 	mats["m4"].set_shader_parameter("u_grid", 1.0 if bool(toggles["grid"]) else 0.0)
 	mats["m4"].set_shader_parameter("u_v_step", 8.0 * (model.center_len / 64.0) / float(RiverModel.SAMPLE_N))
-	mats["m5"].set_shader_parameter("u_show_flow", 1.0 if bool(toggles["flow_arrows"]) else 0.0)
+	var flow_show := 0.0
+	if bool(toggles.get("flow_heat", false)):
+		flow_show = 2.0
+	elif bool(toggles["flow_arrows"]):
+		flow_show = 1.0
+	mats["m5"].set_shader_parameter("u_show_flow", flow_show)
 	mats["m6"].set_shader_parameter("u_refr", 1.0 if bool(toggles["refraction"]) else 0.0)
 	mats["m6"].set_shader_parameter("u_depth_tint", 1.0)
 	mats["m6"].set_shader_parameter("u_refl", 1.0 if bool(toggles["reflection"]) else 0.0)
@@ -451,6 +473,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				reset_all(false)
 			KEY_H:
 				toggle_ui()
+			KEY_TAB:
+				hud.toggle_expand()
 			KEY_ESCAPE:
 				if show_selection:
 					show_selection = false
@@ -524,7 +548,7 @@ func _drag_to(pos: Vector2) -> void:
 func _apply_rebuild_now() -> void:
 	_rebuild_dirty = false
 	model.rebuild_all()
-	ribbon_node.mesh = model.build_ribbon_mesh(4)
+	ribbon_node.mesh = model.build_ribbon_mesh(8)
 	mats["m4"].set_shader_parameter("u_v_step", 8.0 * (model.center_len / 64.0) / float(RiverModel.SAMPLE_N))
 	wave_sim.setup(model, wave_res_index)
 	shallow_sim.setup(model, shallow_res_index)
@@ -626,6 +650,8 @@ func _start_autoplay() -> void:
 	_ap_done = {}
 	reset_all(true)
 	show_selection = false
+	hud.set_expanded(false)
+	hud.set_compact(true)
 	set_mode(0, false)
 	print("CREEK_WATER_AUTOPLAY_START")
 

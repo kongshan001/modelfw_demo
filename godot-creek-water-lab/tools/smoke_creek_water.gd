@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_interactions()
 	print("— F 性能配置 / 状态导出 —")
 	await _test_perf_config()
+	await _test_remediation()
 	_scene.reset_all(true)
 	print("checks=%d failures=%d" % [_checks, _failures.size()])
 	if _failures.is_empty():
@@ -96,7 +97,7 @@ func _test_model() -> void:
 	var m: RiverModel = _scene.model
 	_check(m.points.size() == 7, "控制点 7 个")
 	_check(m.half_widths.size() == 7, "每点半宽 7 个")
-	_check(m.rocks.size() == 5, "河中石头 5 块")
+	_check(m.rocks.size() == 11, "石头 11 块（3 主石 + 4 次石 + 4 岸石）")
 	_check(absf(m.width_scale - 1.0) < 0.001, "默认 width_scale = 1")
 	_check(m.center_len > 1200.0 and m.center_len < 1500.0, "中心线长度约 1338（实测 %.1f）" % m.center_len)
 	_check(RiverModel.FW == 256 and RiverModel.FH == 144, "场纹理 256×144")
@@ -111,9 +112,14 @@ func _test_model() -> void:
 	_check(m.is_water(Vector2(m.gate_x, mid.y)) or m.is_water(Vector2(m.gate_x, m.s_pos[m.nearest_sample_x(m.gate_x)].y)), "闸门 x 在河道内")
 	var rocks_in := true
 	for r in m.rocks:
-		if not m.is_water(r["pos"]) or m.depth_at(r["pos"]) < 0.3:
+		if str(r.get("kind", "")) != "bank" and (not m.is_water(r["pos"]) or m.depth_at(r["pos"]) < 0.3):
 			rocks_in = false
-	_check(rocks_in, "5 块石头都落在河内且水深 > 0.3")
+	_check(rocks_in, "7 块水内石头（主/次）都落在河内且水深 > 0.3")
+	var bank_near := true
+	for r in m.rocks:
+		if str(r.get("kind", "")) == "bank" and m.depth_at(r["pos"]) < 0.02:
+			bank_near = false
+	_check(bank_near, "4 块岸石位于水线附近（水深 > 0.02）")
 	# 流场：开阔河心方向 ≈ 切线
 	var open_mid := _open_center()
 	var tan_open: Vector2 = m.s_tan[m.nearest_sample_x(open_mid.x)]
@@ -178,7 +184,7 @@ func _test_modes() -> void:
 	_check(str(_scene.hud.get_state()["card_title"]).find("综合") >= 0, "HUD 卡片标题为综合渲染")
 	# ribbon 节点网格
 	_check(_scene.ribbon_node.mesh != null, "模式 4 曲线网格 mesh 存在")
-	_check(_scene.model.ribbon_vertex_count == 805, "曲线网格 161×5=805 顶点")
+	_check(_scene.model.ribbon_vertex_count == 1449, "曲线网格 161×9=1449 顶点（横段 8）")
 	_check(_scene.water_nodes[3] is MeshInstance2D, "模式 4 使用 MeshInstance2D")
 	for i in 7:
 		if i != 3:
@@ -436,7 +442,7 @@ func _test_interactions() -> void:
 	_check(absf(_scene.model.width_scale - 1.6) < 0.001, "河宽 clamp 上限 1.6")
 	_scene.set_width_scale(-5.0)
 	_check(absf(_scene.model.width_scale - 0.5) < 0.001, "河宽 clamp 下限 0.5")
-	_check(_scene.model.ribbon_vertex_count == 805, "重建后曲线网格仍 805 顶点")
+	_check(_scene.model.ribbon_vertex_count == 1449, "重建后曲线网格仍 1449 顶点（横段 8）")
 	# 编辑叠加层命中测试
 	_scene.set_width_scale(1.0)
 	_scene.toggle_edit()
@@ -494,6 +500,107 @@ func _test_interactions() -> void:
 	_check(absf(_scene.sim_time) < 0.000001, "reset_all 清空 sim_time")
 
 
+func _test_remediation() -> void:
+	print("— G 第二轮整改（T-20261215-011）—")
+	var m: RiverModel = _scene.model
+	# P0-3 河道加宽/加大弯曲
+	_check(absf(m.half_widths[0] - 128.0) < 0.01 and absf(m.half_widths[2] - 150.0) < 0.01, "默认半宽 128–150（加宽 ×1.45）")
+	var wsum := 0.0
+	for w in m.half_widths:
+		wsum += w
+	_check(wsum / float(m.half_widths.size()) > 130.0, "平均半宽 > 130px（%.1f）" % (wsum / float(m.half_widths.size())))
+	_check(absf(m.points[3].y - 452.0) < 0.01, "控制点 3 y 振幅 452（加弯）")
+	# P0-1 石头分类
+	var nmain := 0
+	var nsecond := 0
+	var nbank := 0
+	var main_r_ok := true
+	for r in m.rocks:
+		match str(r.get("kind", "")):
+			"main":
+				nmain += 1
+				if float(r["r"]) < 44.0:
+					main_r_ok = false
+			"second":
+				nsecond += 1
+			"bank":
+				nbank += 1
+	_check(nmain == 3 and nsecond == 4 and nbank == 4, "石头分类 3 主石 / 4 次石 / 4 岸石")
+	_check(main_r_ok, "主石半径 ≥ 44px")
+	_check(m.ribbon_vertex_count == 1449, "曲线网格 161×9=1449 顶点（横段 8，P2-2）")
+	# 统一水色 ramp / 模式 6 泡沫层 / 模式 7 / 模式 8
+	_check(str(_scene.get_mode_material(5).shader.code).find("cw_water_ramp") >= 0, "模式 6 使用统一水色 ramp")
+	_check(_scene.get_mode_material(5).get_shader_parameter("u_flow") != null, "模式 6 已绑定 u_flow（泡沫层）")
+	_check(str(_scene.get_mode_material(6).shader.code).find("cw_water_ramp") >= 0, "模式 7 使用统一水色 ramp")
+	var code2: String = str(_scene.get_mode_material(1).shader.code)
+	_check(code2.find("uv1 = p - dir * u_time * 0.47") >= 0, "模式 2 采样左移（画面向右流动，≈57 px/s）")
+	_check(_scene.sheet_tex.get_width() == 512 and _scene.sheet_tex.get_height() == 512, "序列帧图集 512×512（128px/帧）")
+	var code8: String = str(_scene.get_mode_material(7).shader.code)
+	_check(code8.find("c_shal") >= 0 and code8.find("edgeLine") < 0, "模式 8 专属浅青绿 ramp 且去掉白色虚线岸缘")
+	# HUD 瘦身 + 可读性
+	_scene.reset_all(true)
+	await _wait(1)
+	var hs: Dictionary = _scene.hud.get_state()
+	_check(hs["expanded"] == false, "HUD 右面板默认折叠")
+	_check(not _scene.hud.right_body.visible and _scene.hud.right_panel.visible, "折叠态仅显示右面板标题条")
+	_scene.hud.toggle_expand()
+	await _wait(1)
+	_check(_scene.hud.expanded and _scene.hud.right_body.visible, "toggle_expand 展开参数面板")
+	_scene.hud.toggle_expand()
+	await _wait(1)
+	_check(not _scene.hud.expanded and not _scene.hud.right_body.visible, "再次 toggle_expand 折叠")
+	var mb: Button = _scene.hud.mode_btns[0]
+	_check(mb.custom_minimum_size.y >= 32.0, "底章节条模式按钮高 ≥32px（%.0f）" % mb.custom_minimum_size.y)
+	_check(mb.get_theme_font_size("font_size") >= 14, "模式按钮字号 ≥14px")
+	_check(_scene.hud.action_btns["pause"].custom_minimum_size.y >= 32.0, "动作按钮高 ≥32px")
+	var hint_l: Label = _scene.hud.hint_panel.get_child(0)
+	_check(hint_l.get_theme_font_size("font_size") >= 13, "提示条字号 ≥13px")
+	var hsb: StyleBoxFlat = _scene.hud.hint_panel.get_theme_stylebox("panel")
+	_check(absf(hsb.bg_color.a - 0.55) < 0.02, "提示条暗底 α0.55（%.2f）" % hsb.bg_color.a)
+	_check(_scene.hud.chapter_bar.position.y >= 676.0 and _scene.hud.chapter_bar.custom_minimum_size.x >= 1280.0, "底部横向章节条 1280×42")
+	# 后处理 / 热图
+	_check(_scene.post_rect != null and _scene.post_rect.material != null, "后处理节点存在（暗角+暖冷调）")
+	_check(str(_scene.post_rect.material.shader.code).find("u_vignette") >= 0, "后处理 shader 含 u_vignette")
+	_scene.set_mode(4, false)
+	_scene.set_toggle("flow_heat", true)
+	_check(absf(float(_scene.get_mode_material(4).get_shader_parameter("u_show_flow")) - 2.0) < 0.001, "flow_heat → 模式 5 u_show_flow=2（速度热图）")
+	_scene.set_toggle("flow_heat", false)
+	_check(absf(float(_scene.get_mode_material(4).get_shader_parameter("u_show_flow"))) < 0.001, "关热图 → u_show_flow=0")
+	# P1-3 高度场石头挡波
+	_scene.set_mode(6, false)
+	var ws := WaveSim.new()
+	ws.setup(m, 1)
+	var rock: Dictionary = m.rocks[0]
+	var rp: Vector2 = rock["pos"]
+	var rr: float = float(rock["r"])
+	var inside_idx := int(int(rp.y / RiverModel.H * float(ws.gh)) * ws.gw + int(rp.x / RiverModel.W * float(ws.gw)))
+	_check(ws.mask[inside_idx] == 0, "WaveSim 石心格 mask=0（Dirichlet 挡波）")
+	var probe_out := rp + Vector2(rr * 1.9, 0.0)
+	_check(m.is_water(probe_out), "石外 1.9r 探针在水内")
+	ws.inject(probe_out, 52.0, 1.0)
+	ws.step_n(30, 1.0)
+	_check(absf(ws.height_at(rp)) < 0.02, "波碰石 30 步后石心 |h|≈0（%.4f）" % absf(ws.height_at(rp)))
+	_check(absf(ws.height_at(probe_out)) > 0.05, "石外 1.9r 处 |h| > 0.05（%.3f）" % absf(ws.height_at(probe_out)))
+	var in_wc := false
+	for ci in ws.water_cells:
+		if ci == inside_idx:
+			in_wc = true
+	_check(not in_wc, "WaveSim water_cells 不含石心格（雨滴不落石内）")
+	# 地表纹理：暖色占比（CPU 可测）
+	var gb: PackedByteArray = m.ground_img.get_data()
+	var warm_n := 0
+	var samples := 0
+	for i in range(0, RiverModel.GW * RiverModel.GH * 4, 16):
+		samples += 1
+		var cr := float(gb[i]) / 255.0
+		var cg := float(gb[i + 1]) / 255.0
+		var cb := float(gb[i + 2]) / 255.0
+		if cr > cg + 12.0 / 255.0 and cr > cb + 25.0 / 255.0 and cr > 0.35:
+			warm_n += 1
+	var warm_frac := float(warm_n) / float(samples)
+	_check(warm_frac > 0.08, "地表暖色占比 >8%%（实测 %.1f%%）" % (warm_frac * 100.0))
+
+
 func _test_perf_config() -> void:
 	_check(WaveSim.RES_LIST.size() == 3, "波场 3 档分辨率")
 	_check(ShallowSim.RES_LIST.size() == 3, "浅水 3 档分辨率")
@@ -532,12 +639,12 @@ func _test_perf_config() -> void:
 	for k in ["mode", "toggles", "params", "visibility", "hud", "stats", "model", "ripple_active", "wave_max", "up_eta", "down_eta", "river_revision"]:
 		_check(st.has(k), "state 包含 key: " + k)
 	_check((st["visibility"] as Array).size() == 8, "state.visibility 8 项")
-	_check((st["toggles"] as Dictionary).size() == 7, "toggles 7 项（5 分层 + 网格线 + 流场箭头）")
+	_check((st["toggles"] as Dictionary).size() == 8, "toggles 8 项（5 分层 + 网格线 + 流场箭头 + 速度热图）")
 	_check((st["params"] as Dictionary).size() == 6, "params 6 项")
 	var hs: Dictionary = _scene.hud.get_state()
 	_check(int(hs["mode_buttons"]) == 8, "HUD 8 个模式按钮")
 	_check(int(hs["sliders"]) == 6, "HUD 6 个参数滑条")
-	_check(int(hs["toggles"]) == 7, "HUD 7 个开关按钮")
+	_check(int(hs["toggles"]) == 8, "HUD 8 个开关按钮")
 	_check(str(hs["stats_text"]).find("FPS") >= 0, "HUD 统计文本含 FPS")
 	# 绑定纹理检查
 	_check(_scene.get_mode_material(6).get_shader_parameter("u_height") != null, "模式 7 u_height 已绑定")

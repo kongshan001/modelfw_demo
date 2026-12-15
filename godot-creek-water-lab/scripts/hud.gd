@@ -1,8 +1,10 @@
 class_name CreekHud
 extends CanvasLayer
-# 中文 HUD（原创样式）：
-#   左：8 种做法按钮；右：当前做法卡片 + 分层开关 + 参数滑条 + 动作按钮；
-#   下：FPS/时间统计、操作提示；模式 8 水位面板；选型表浮层；河道编辑提示。
+# 中文 HUD（第二轮 T-20261215-011 瘦身，原创样式）：
+#   左上：标题卡（26px 标题 + 12px 副标题 + 12px 统计）；
+#   右上：默认折叠的 280×36 标题条（点击 / Tab 展开全部开关/滑条/动作）；
+#   底部：1280×42 横向章节条（8 段，≥32px 高，14px 字）；
+#   章节条上方：13px 提示条（α0.55 暗底，对比 ≥7:1）；模式 8 左上水位面板；选型表浮层；编辑提示。
 
 signal mode_requested(index: int)
 signal toggle_requested(key: String, on: bool)
@@ -17,6 +19,7 @@ const TOGGLE_DEFS := [
 	{"key": "rain", "label": "雨"},
 	{"key": "grid", "label": "网格线"},
 	{"key": "flow_arrows", "label": "流场箭头"},
+	{"key": "flow_heat", "label": "速度热图"},
 ]
 const SLIDER_DEFS := [
 	{"key": "wave_speed", "label": "波速", "min": 0.2, "max": 3.0, "step": 0.05, "default": 1.0, "fmt": "%.2f"},
@@ -34,9 +37,17 @@ const ACTION_DEFS := [
 	["edit", "河道编辑", "E"],
 	["reset", "重置", "R"],
 ]
+const HINT_TEXT := "1–8 切换 · 点击水面涟漪 · 空格 暂停 · T 巡演 · G 闸门 · V 选型表 · E 编辑 · Q 雨 · R 重置 · H 隐藏 · Tab 面板"
 
 var main
 var root: Control
+var title_card: PanelContainer
+var compact_label: Label
+var chapter_bar: PanelContainer
+var hint_panel: PanelContainer
+var right_panel: PanelContainer
+var right_header: Button
+var right_body: VBoxContainer
 var mode_card_title: Label
 var mode_card_principle: Label
 var mode_card_cost: Label
@@ -65,6 +76,8 @@ var _mode_normal_sb: StyleBoxFlat
 var _mode_sel_sb: StyleBoxFlat
 
 var ui_visible := true
+var expanded := false
+var compact_mode := false
 
 
 func setup(main_ref) -> void:
@@ -81,18 +94,19 @@ func setup(main_ref) -> void:
 	font.allow_system_fallback = true
 	var theme := Theme.new()
 	theme.default_font = font
-	theme.default_font_size = 12
+	theme.default_font_size = 13
 	root.theme = theme
 
 	_build_title()
-	_build_mode_panel()
+	_build_compact_title()
+	_build_chapter_bar()
+	_build_hint()
 	_build_right_panel()
-	_build_stats()
 	_build_level_panel()
-	_build_hints()
 	_build_toast()
 	_build_edit_tip()
 	_build_selection()
+	_apply_compact()
 	_refresh(true)
 
 
@@ -117,8 +131,8 @@ func _panel_sb(alpha: float = 0.84) -> StyleBoxFlat:
 	s.set_corner_radius_all(9)
 	s.content_margin_left = 12
 	s.content_margin_right = 12
-	s.content_margin_top = 9
-	s.content_margin_bottom = 9
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
 	return s
 
 
@@ -130,10 +144,10 @@ func _label(text: String, size: int, color: Color) -> Label:
 	return l
 
 
-func _style_button(b: Button, font_size: int = 11, accent: Color = Color(0.56, 0.96, 0.9)) -> void:
+func _style_button(b: Button, font_size: int = 12, accent: Color = Color(0.56, 0.96, 0.9)) -> void:
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", font_size)
-	b.add_theme_color_override("font_color", Color(0.86, 0.94, 0.92))
+	b.add_theme_color_override("font_color", Color(0.88, 0.96, 0.94))
 	b.add_theme_color_override("font_hover_color", Color(1, 1, 1))
 	b.add_theme_color_override("font_pressed_color", Color(1.0, 1.0, 0.94))
 	b.add_theme_stylebox_override("normal", _sb(Color(0.06, 0.16, 0.18, 0.88), Color(0.34, 0.58, 0.58, 0.6)))
@@ -143,43 +157,66 @@ func _style_button(b: Button, font_size: int = 11, accent: Color = Color(0.56, 0
 
 
 func _build_title() -> void:
+	title_card = PanelContainer.new()
+	title_card.name = "TitleCard"
+	title_card.position = Vector2(14, 10)
+	title_card.custom_minimum_size = Vector2(380, 0)
+	title_card.add_theme_stylebox_override("panel", _panel_sb(0.80))
+	title_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(title_card)
 	var box := VBoxContainer.new()
-	box.name = "TitleBox"
-	box.position = Vector2(18, 10)
-	box.add_theme_constant_override("separation", -2)
+	box.add_theme_constant_override("separation", -4)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(box)
-	var t := _label("同一条河 · 8 种 2D 水面做法", 28, Color(0.98, 0.96, 0.88))
-	t.add_theme_constant_override("outline_size", 6)
-	t.add_theme_color_override("font_outline_color", Color(0.02, 0.12, 0.14, 0.6))
+	title_card.add_child(box)
+	var t := _label("同一条河 · 8 种 2D 水面做法", 26, Color(0.98, 0.96, 0.88))
+	t.add_theme_constant_override("outline_size", 5)
+	t.add_theme_color_override("font_outline_color", Color(0.02, 0.12, 0.14, 0.5))
 	box.add_child(t)
-	var sub := _label("Godot 4.6 · GL Compatibility · 1280×720 · 原创程序化复刻（机制研究：B 站 BV16zCRzjEaP）", 11, Color(0.83, 0.95, 0.93))
-	sub.add_theme_constant_override("outline_size", 4)
-	sub.add_theme_color_override("font_outline_color", Color(0.02, 0.12, 0.14, 0.55))
+	var sub := _label("Godot 4.6 · GL 1280×720 · 原创程序化 · 机制研究 BV16zCRzjEaP", 12, Color(0.83, 0.95, 0.93))
 	box.add_child(sub)
+	stats_label = _label("FPS -- · dc -- · t 0.0 s", 12, Color(0.88, 0.96, 0.94))
+	box.add_child(stats_label)
 
 
-func _build_mode_panel() -> void:
-	var p := PanelContainer.new()
-	p.name = "ModePanel"
-	p.position = Vector2(14, 92)
-	p.custom_minimum_size = Vector2(208, 0)
-	p.add_theme_stylebox_override("panel", _panel_sb(0.82))
-	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(p)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
-	p.add_child(vb)
-	vb.add_child(_label("选择做法（1–8）", 12, Color(0.65, 0.92, 0.88)))
+func _build_compact_title() -> void:
+	compact_label = _label("01 · 序列帧平铺", 26, Color(0.98, 0.96, 0.88))
+	compact_label.position = Vector2(18, 12)
+	compact_label.add_theme_constant_override("outline_size", 6)
+	compact_label.add_theme_color_override("font_outline_color", Color(0.02, 0.10, 0.12, 0.75))
+	compact_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	compact_label.visible = false
+	root.add_child(compact_label)
+
+
+func _build_chapter_bar() -> void:
+	chapter_bar = PanelContainer.new()
+	chapter_bar.name = "ChapterBar"
+	chapter_bar.position = Vector2(0, 678)
+	chapter_bar.custom_minimum_size = Vector2(1280, 42)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.020, 0.070, 0.085, 0.86)
+	sb.border_color = Color(0.42, 0.78, 0.76, 0.35)
+	sb.border_width_top = 1
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 3
+	sb.content_margin_bottom = 3
+	chapter_bar.add_theme_stylebox_override("panel", sb)
+	chapter_bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(chapter_bar)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 4)
+	chapter_bar.add_child(hb)
 	_mode_normal_sb = _sb(Color(0.07, 0.17, 0.19, 0.88), Color(0.30, 0.52, 0.52, 0.5), 1, 5)
 	_mode_sel_sb = _sb(Color(0.16, 0.42, 0.43, 0.97), Color(0.72, 1.0, 0.92, 0.95), 2, 5)
 	for i in ModeInfo.COUNT:
 		var b := Button.new()
 		b.text = "%d  %s" % [i + 1, str(ModeInfo.LIST[i]["short"])]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(180, 31)
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.custom_minimum_size = Vector2(150, 34)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_color_override("font_color", Color(0.86, 0.95, 0.93))
 		b.add_theme_color_override("font_hover_color", Color(1, 1, 1))
 		b.add_theme_stylebox_override("normal", _mode_normal_sb)
@@ -188,50 +225,91 @@ func _build_mode_panel() -> void:
 		b.add_theme_stylebox_override("focus", _sb(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0))
 		var idx := i
 		b.pressed.connect(func() -> void: mode_requested.emit(idx))
-		vb.add_child(b)
+		hb.add_child(b)
 		mode_btns.append(b)
 
 
+func _build_hint() -> void:
+	hint_panel = PanelContainer.new()
+	hint_panel.name = "HintBar"
+	hint_panel.position = Vector2(300, 648)
+	hint_panel.custom_minimum_size = Vector2(680, 22)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.020, 0.055, 0.070, 0.55)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 1
+	sb.content_margin_bottom = 1
+	hint_panel.add_theme_stylebox_override("panel", sb)
+	hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(hint_panel)
+	var l := _label(HINT_TEXT, 13, Color(0.95, 0.99, 0.97))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_panel.add_child(l)
+
+
 func _build_right_panel() -> void:
-	var p := PanelContainer.new()
-	p.name = "RightPanel"
-	p.position = Vector2(986, 8)
-	p.custom_minimum_size = Vector2(280, 0)
-	p.add_theme_stylebox_override("panel", _panel_sb(0.84))
-	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(p)
+	right_panel = PanelContainer.new()
+	right_panel.name = "RightPanel"
+	right_panel.position = Vector2(986, 8)
+	right_panel.custom_minimum_size = Vector2(280, 0)
+	right_panel.add_theme_stylebox_override("panel", _panel_sb(0.84))
+	right_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(right_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
-	p.add_child(vb)
+	right_panel.add_child(vb)
+
+	right_header = Button.new()
+	right_header.text = "01 · 序列帧平铺 ▾"
+	right_header.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	right_header.custom_minimum_size = Vector2(256, 36)
+	right_header.focus_mode = Control.FOCUS_NONE
+	right_header.add_theme_font_size_override("font_size", 14)
+	right_header.add_theme_color_override("font_color", Color(0.98, 0.95, 0.80))
+	right_header.add_theme_stylebox_override("normal", _sb(Color(0.08, 0.20, 0.22, 0.90), Color(0.42, 0.78, 0.76, 0.5), 1, 6))
+	right_header.add_theme_stylebox_override("hover", _sb(Color(0.12, 0.30, 0.32, 0.95), Color(0.62, 0.92, 0.88, 0.9), 1, 6))
+	right_header.add_theme_stylebox_override("pressed", _sb(Color(0.16, 0.40, 0.42, 0.97), Color(0.72, 1.0, 0.92, 0.95), 2, 6))
+	right_header.add_theme_stylebox_override("focus", _sb(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0))
+	right_header.pressed.connect(func() -> void: toggle_expand())
+	vb.add_child(right_header)
+
+	right_body = VBoxContainer.new()
+	right_body.add_theme_constant_override("separation", 4)
+	right_body.visible = false
+	vb.add_child(right_body)
+	var body := right_body
 
 	mode_card_title = _label("01 · 序列帧动画与平铺", 18, Color(0.98, 0.95, 0.80))
-	vb.add_child(mode_card_title)
-	mode_card_principle = _label("", 11, Color(0.86, 0.95, 0.93))
+	body.add_child(mode_card_title)
+	mode_card_principle = _label("", 13, Color(0.86, 0.95, 0.93))
 	mode_card_principle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	mode_card_principle.custom_minimum_size = Vector2(254, 0)
-	vb.add_child(mode_card_principle)
-	mode_card_cost = _label("", 11, Color(0.98, 0.86, 0.52))
-	vb.add_child(mode_card_cost)
-	mode_card_use = _label("", 11, Color(0.72, 0.90, 0.92))
+	body.add_child(mode_card_principle)
+	mode_card_cost = _label("", 13, Color(0.98, 0.86, 0.52))
+	body.add_child(mode_card_cost)
+	mode_card_use = _label("", 13, Color(0.72, 0.90, 0.92))
 	mode_card_use.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	mode_card_use.custom_minimum_size = Vector2(254, 0)
-	vb.add_child(mode_card_use)
+	body.add_child(mode_card_use)
 
 	var sep := HSeparator.new()
-	vb.add_child(sep)
-	vb.add_child(_label("分层开关", 12, Color(0.65, 0.92, 0.88)))
+	body.add_child(sep)
+	body.add_child(_label("分层开关", 13, Color(0.65, 0.92, 0.88)))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 5)
 	grid.add_theme_constant_override("v_separation", 5)
-	vb.add_child(grid)
+	body.add_child(grid)
 	for def in TOGGLE_DEFS:
 		var key: String = str(def["key"])
 		var b := Button.new()
 		b.text = str(def["label"])
 		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(78, 26)
-		_style_button(b, 11)
+		b.custom_minimum_size = Vector2(78, 28)
+		_style_button(b, 12)
 		b.toggled.connect(func(on: bool) -> void:
 			if _syncing:
 				return
@@ -239,54 +317,54 @@ func _build_right_panel() -> void:
 		)
 		grid.add_child(b)
 		toggle_btns[key] = b
-		if key == "grid" or key == "flow_arrows":
+		if key == "grid" or key == "flow_arrows" or key == "flow_heat":
 			b.visible = false
 
 	var res_row := HBoxContainer.new()
 	res_row.add_theme_constant_override("separation", 6)
-	vb.add_child(res_row)
+	body.add_child(res_row)
 	res_button = Button.new()
 	res_button.focus_mode = Control.FOCUS_NONE
-	res_button.custom_minimum_size = Vector2(254, 26)
+	res_button.custom_minimum_size = Vector2(254, 30)
 	res_button.text = "模拟分辨率：中 128×72"
 	res_button.visible = false
-	_style_button(res_button, 11, Color(0.98, 0.86, 0.52))
+	_style_button(res_button, 12, Color(0.98, 0.86, 0.52))
 	res_button.pressed.connect(func() -> void: action_requested.emit("cycle_res"))
 	res_row.add_child(res_button)
 
-	vb.add_child(_label("参数", 12, Color(0.65, 0.92, 0.88)))
+	body.add_child(_label("参数", 13, Color(0.65, 0.92, 0.88)))
 	for def in SLIDER_DEFS:
-		_build_slider_row(def, vb)
+		_build_slider_row(def, body)
 
 	var grid2 := GridContainer.new()
 	grid2.columns = 3
 	grid2.add_theme_constant_override("h_separation", 5)
 	grid2.add_theme_constant_override("v_separation", 5)
-	vb.add_child(grid2)
+	body.add_child(grid2)
 	for ad in ACTION_DEFS:
 		var key2: String = str(ad[0])
 		var b2 := Button.new()
 		b2.text = "%s %s" % [str(ad[1]), str(ad[2])]
 		b2.toggle_mode = (key2 != "reset")
-		b2.custom_minimum_size = Vector2(80, 27)
+		b2.custom_minimum_size = Vector2(82, 32)
 		b2.focus_mode = Control.FOCUS_NONE
-		_style_button(b2, 10)
+		_style_button(b2, 12)
 		b2.pressed.connect(func() -> void: action_requested.emit(key2))
 		grid2.add_child(b2)
 		action_btns[key2] = b2
 
-	var note := _label("分层开关在模式 6 全部生效、模式 7 部分生效；雨层全模式生效。", 10, Color(0.62, 0.80, 0.80))
+	var note := _label("分层开关在模式 6 全部生效、模式 7 部分生效；雨层全模式生效。", 12, Color(0.66, 0.84, 0.84))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(254, 0)
-	vb.add_child(note)
+	body.add_child(note)
 
 
 func _build_slider_row(def: Dictionary, parent: Control) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
-	row.custom_minimum_size = Vector2(0, 21)
-	var name_l := _label(str(def["label"]), 11, Color(0.80, 0.92, 0.90))
-	name_l.custom_minimum_size = Vector2(54, 0)
+	row.custom_minimum_size = Vector2(0, 22)
+	var name_l := _label(str(def["label"]), 13, Color(0.80, 0.92, 0.90))
+	name_l.custom_minimum_size = Vector2(56, 0)
 	row.add_child(name_l)
 	var sl := HSlider.new()
 	sl.min_value = float(def["min"])
@@ -294,10 +372,10 @@ func _build_slider_row(def: Dictionary, parent: Control) -> void:
 	sl.step = float(def["step"])
 	sl.value = float(def["default"])
 	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sl.custom_minimum_size = Vector2(120, 16)
+	sl.custom_minimum_size = Vector2(116, 18)
 	sl.focus_mode = Control.FOCUS_NONE
 	row.add_child(sl)
-	var val_l := _label("", 11, Color(0.96, 0.98, 0.88))
+	var val_l := _label("", 13, Color(0.96, 0.98, 0.88))
 	val_l.custom_minimum_size = Vector2(42, 0)
 	val_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(val_l)
@@ -319,19 +397,9 @@ func _build_slider_row(def: Dictionary, parent: Control) -> void:
 	sl.drag_ended.connect(func(_changed: bool) -> void: _slider_dragging[key] = false)
 
 
-func _build_stats() -> void:
-	var p := PanelContainer.new()
-	p.position = Vector2(14, 678)
-	p.add_theme_stylebox_override("panel", _panel_sb(0.78))
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(p)
-	stats_label = _label("FPS -- · dc -- · t 0.0 s", 12, Color(0.88, 0.96, 0.94))
-	p.add_child(stats_label)
-
-
 func _build_level_panel() -> void:
 	level_panel = PanelContainer.new()
-	level_panel.position = Vector2(14, 566)
+	level_panel.position = Vector2(14, 532)
 	level_panel.custom_minimum_size = Vector2(208, 0)
 	level_panel.add_theme_stylebox_override("panel", _panel_sb(0.84))
 	level_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -340,32 +408,21 @@ func _build_level_panel() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 2)
 	level_panel.add_child(vb)
-	vb.add_child(_label("闸门水位（相对初始）", 12, Color(0.65, 0.92, 0.88)))
-	level_up_label = _label("上游水位  +0.0 cm", 12, Color(0.98, 0.90, 0.62))
+	vb.add_child(_label("闸门水位（相对初始）", 13, Color(0.65, 0.92, 0.88)))
+	level_up_label = _label("上游水位  +0.0 cm", 13, Color(0.98, 0.90, 0.62))
 	vb.add_child(level_up_label)
-	level_dn_label = _label("下游水位  +0.0 cm", 12, Color(0.70, 0.90, 0.95))
+	level_dn_label = _label("下游水位  +0.0 cm", 13, Color(0.70, 0.90, 0.95))
 	vb.add_child(level_dn_label)
-	level_gate_label = _label("闸门：开启", 12, Color(0.88, 0.96, 0.94))
+	level_gate_label = _label("闸门：开启", 13, Color(0.88, 0.96, 0.94))
 	vb.add_child(level_gate_label)
 
 
-func _build_hints() -> void:
-	var l := _label("1–8 切换做法 · 点击水面起涟漪 · 空格 暂停/继续 · T 自动巡演 · G 闸门 · V 选型表 · E 河道编辑 · Q 下雨 · R 重置 · H 隐藏 UI", 12, Color(0.90, 0.97, 0.95))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.position = Vector2(0, 696)
-	l.size = Vector2(1280, 20)
-	l.add_theme_constant_override("outline_size", 4)
-	l.add_theme_color_override("font_outline_color", Color(0.02, 0.10, 0.12, 0.75))
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(l)
-
-
 func _build_toast() -> void:
-	toast_label = _label("", 26, Color(1.0, 0.97, 0.82))
+	toast_label = _label("", 24, Color(1.0, 0.97, 0.82))
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	toast_label.position = Vector2(240, 62)
-	toast_label.size = Vector2(800, 36)
-	toast_label.add_theme_constant_override("outline_size", 7)
+	toast_label.position = Vector2(440, 18)
+	toast_label.size = Vector2(520, 36)
+	toast_label.add_theme_constant_override("outline_size", 6)
 	toast_label.add_theme_color_override("font_outline_color", Color(0.02, 0.10, 0.12, 0.8))
 	toast_label.modulate.a = 0.0
 	toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -374,7 +431,7 @@ func _build_toast() -> void:
 
 func _build_edit_tip() -> void:
 	edit_tip = PanelContainer.new()
-	edit_tip.position = Vector2(320, 92)
+	edit_tip.position = Vector2(300, 92)
 	edit_tip.add_theme_stylebox_override("panel", _panel_sb(0.86))
 	edit_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	edit_tip.visible = false
@@ -403,7 +460,7 @@ func _build_selection() -> void:
 	vb.add_theme_constant_override("separation", 8)
 	p.add_child(vb)
 	vb.add_child(_label("09:35 · 如何选择？8 种 2D 水面做法选型表", 24, Color(0.98, 0.95, 0.82)))
-	vb.add_child(_label("按「观察距离 + 交互需求」挑做法（对应视频第 10 章）", 12, Color(0.75, 0.92, 0.92)))
+	vb.add_child(_label("按「观察距离 + 交互需求」挑做法（对应视频第 10 章）", 13, Color(0.75, 0.92, 0.92)))
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 14)
@@ -412,22 +469,49 @@ func _build_selection() -> void:
 	var widths := [176, 330, 76, 380]
 	var heads := ["做法", "核心 / 原理", "成本", "适用场景"]
 	for c in 4:
-		var hl := _label(heads[c], 13, Color(0.98, 0.86, 0.52))
+		var hl := _label(heads[c], 14, Color(0.98, 0.86, 0.52))
 		hl.custom_minimum_size = Vector2(widths[c], 0)
 		grid.add_child(hl)
 	for ri in ModeInfo.SELECTION.size():
 		var row: Array = ModeInfo.SELECTION[ri]
 		for c in 4:
-			var cell := _label(str(row[c]), 12, Color(0.90, 0.97, 0.95) if c != 2 else Color(0.98, 0.88, 0.58))
+			var cell := _label(str(row[c]), 13, Color(0.90, 0.97, 0.95) if c != 2 else Color(0.98, 0.88, 0.58))
 			cell.custom_minimum_size = Vector2(widths[c], 0)
 			if c == 1 or c == 3:
 				cell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			grid.add_child(cell)
-	var note := _label(ModeInfo.SELECTION_NOTE, 12, Color(0.84, 0.95, 0.90))
+	var note := _label(ModeInfo.SELECTION_NOTE, 13, Color(0.84, 0.95, 0.90))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(980, 0)
 	vb.add_child(note)
-	vb.add_child(_label("按 V 或点「选型表」关闭", 11, Color(0.65, 0.82, 0.82)))
+	vb.add_child(_label("按 V 或点「选型表」关闭", 12, Color(0.70, 0.86, 0.86)))
+
+
+func set_expanded(on: bool) -> void:
+	expanded = on
+	if right_body != null:
+		right_body.visible = expanded
+	if right_header != null and main != null:
+		_update_header(int(main.mode))
+
+
+func toggle_expand() -> void:
+	set_expanded(not expanded)
+
+
+func set_compact(on: bool) -> void:
+	compact_mode = on
+	_apply_compact()
+
+
+func _apply_compact() -> void:
+	if title_card == null:
+		return
+	title_card.visible = not compact_mode and ui_visible
+	compact_label.visible = compact_mode and ui_visible
+	right_panel.visible = not compact_mode and ui_visible
+	hint_panel.visible = not compact_mode and ui_visible
+	chapter_bar.visible = ui_visible
 
 
 func show_toast(text: String) -> void:
@@ -440,7 +524,7 @@ func set_stats(fps: float, dc: int, time_s: float, paused: bool) -> void:
 
 
 func set_levels(up_cm: float, down_cm: float, gate_closed: bool, vis: bool) -> void:
-	level_panel.visible = vis and ui_visible
+	level_panel.visible = vis and ui_visible and not compact_mode
 	if not vis:
 		return
 	level_up_label.text = "上游水位  %+.1f cm" % up_cm
@@ -451,6 +535,8 @@ func set_levels(up_cm: float, down_cm: float, gate_closed: bool, vis: bool) -> v
 func get_state() -> Dictionary:
 	return {
 		"ui_visible": ui_visible,
+		"expanded": expanded,
+		"compact": compact_mode,
 		"mode_buttons": mode_btns.size(),
 		"sliders": slider_nodes.size(),
 		"toggles": toggle_btns.size(),
@@ -484,6 +570,7 @@ func _refresh(force: bool) -> void:
 		_last_ui = main.ui_visible
 		ui_visible = main.ui_visible
 		root.visible = main.ui_visible
+		_apply_compact()
 	_syncing = true
 	for def in TOGGLE_DEFS:
 		var key: String = str(def["key"])
@@ -505,7 +592,7 @@ func _refresh(force: bool) -> void:
 	mi_set_pressed("edit", bool(main.edit_mode))
 	_syncing = false
 	selection_root.visible = bool(main.show_selection)
-	edit_tip.visible = bool(main.edit_mode) and bool(main.ui_visible)
+	edit_tip.visible = bool(main.edit_mode) and bool(main.ui_visible) and not compact_mode
 	# 分辨率按钮文字
 	if res_button.visible:
 		var is_shallow: bool = m == 7
@@ -519,6 +606,12 @@ func mi_set_pressed(key: String, on: bool) -> void:
 		b.set_pressed_no_signal(on)
 
 
+func _update_header(m: int) -> void:
+	var info: Dictionary = ModeInfo.LIST[m]
+	right_header.text = "%02d · %s  %s" % [m + 1, str(info["short"]), "▴" if expanded else "▾"]
+	compact_label.text = "%02d · %s" % [m + 1, str(info["short"])]
+
+
 func _apply_mode_ui(m: int) -> void:
 	for i in mode_btns.size():
 		var b: Button = mode_btns[i]
@@ -530,8 +623,9 @@ func _apply_mode_ui(m: int) -> void:
 	mode_card_principle.text = str(info["principle"])
 	mode_card_cost.text = "成本：" + str(info["cost"])
 	mode_card_use.text = "适用：" + str(info["use"])
+	_update_header(m)
 	toggle_btns["grid"].visible = (m == 3)
 	toggle_btns["flow_arrows"].visible = (m == 4 or m == 7)
+	toggle_btns["flow_heat"].visible = (m == 4)
 	res_button.visible = (m == 6 or m == 7)
-	# 让网格按钮留在原来的网格里不占位：隐藏时容器会自动收缩
-	level_panel.visible = (m == 7) and bool(main.ui_visible) if main else false
+	level_panel.visible = (m == 7) and bool(main.ui_visible) and not compact_mode if main else false

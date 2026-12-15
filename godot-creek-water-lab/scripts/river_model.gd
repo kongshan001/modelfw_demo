@@ -15,18 +15,25 @@ const GW := 640
 const GH := 360
 const SAMPLE_N := 160
 
+# 第二轮（T-20261215-011）：河道加宽 ×1.45 并加大弯曲（P0-3）；11 块石头（3 主石 / 4 次石 / 4 岸石，P0-1）。
 var points: Array[Vector2] = [
-	Vector2(0, 350), Vector2(210, 296), Vector2(430, 372), Vector2(660, 436),
-	Vector2(860, 356), Vector2(1080, 312), Vector2(1280, 352),
+	Vector2(0, 352), Vector2(210, 282), Vector2(430, 384), Vector2(660, 452),
+	Vector2(860, 340), Vector2(1080, 292), Vector2(1280, 348),
 ]
-var half_widths: Array[float] = [86.0, 94.0, 106.0, 100.0, 92.0, 86.0, 92.0]
+var half_widths: Array[float] = [128.0, 140.0, 150.0, 144.0, 132.0, 126.0, 134.0]
 var width_scale := 1.0
 var rocks: Array[Dictionary] = [
-	{"pos": Vector2(366, 352), "r": 25.0},
-	{"pos": Vector2(508, 398), "r": 16.0},
-	{"pos": Vector2(648, 432), "r": 27.0},
-	{"pos": Vector2(806, 388), "r": 18.0},
-	{"pos": Vector2(944, 340), "r": 22.0},
+	{"pos": Vector2(350, 330), "r": 56.0, "kind": "main"},
+	{"pos": Vector2(700, 470), "r": 60.0, "kind": "main"},
+	{"pos": Vector2(1010, 330), "r": 48.0, "kind": "main"},
+	{"pos": Vector2(170, 300), "r": 26.0, "kind": "second"},
+	{"pos": Vector2(520, 420), "r": 30.0, "kind": "second"},
+	{"pos": Vector2(790, 330), "r": 28.0, "kind": "second"},
+	{"pos": Vector2(1160, 320), "r": 24.0, "kind": "second"},
+	{"pos": Vector2(250, 152), "r": 26.0, "kind": "bank"},
+	{"pos": Vector2(400, 512), "r": 30.0, "kind": "bank"},
+	{"pos": Vector2(760, 276), "r": 22.0, "kind": "bank"},
+	{"pos": Vector2(1100, 414), "r": 26.0, "kind": "bank"},
 ]
 var gate_x := 892.0
 
@@ -62,6 +69,12 @@ var ribbon_vertex_count := 0
 
 var _best_d := PackedFloat32Array()
 var _best_i := PackedInt32Array()
+var _gbuf := PackedByteArray()
+
+const GROUND_POOLS := [
+	Vector3(150, 70, 250), Vector3(520, 690, 310), Vector3(1140, 655, 280),
+	Vector3(430, 50, 230), Vector3(900, 96, 220),
+]
 
 
 func setup() -> void:
@@ -71,10 +84,10 @@ func setup() -> void:
 
 func reset_river() -> void:
 	points = [
-		Vector2(0, 350), Vector2(210, 296), Vector2(430, 372), Vector2(660, 436),
-		Vector2(860, 356), Vector2(1080, 312), Vector2(1280, 352),
+		Vector2(0, 352), Vector2(210, 282), Vector2(430, 384), Vector2(660, 452),
+		Vector2(860, 340), Vector2(1080, 292), Vector2(1280, 348),
 	]
-	half_widths = [86.0, 94.0, 106.0, 100.0, 92.0, 86.0, 92.0]
+	half_widths = [128.0, 140.0, 150.0, 144.0, 132.0, 126.0, 134.0]
 	width_scale = 1.0
 	rebuild_all()
 
@@ -252,6 +265,9 @@ static func _hash01(a: int, b: int) -> float:
 
 
 func build_ground() -> void:
+	# 第二轮美术整改（T-20261215-011）：
+	#   陆地：阴地苔绿 + 大光斑 + 橄榄苔 + 深土 + 暖落叶层；湿沙三段渐变 + 接触暗线 + 岸后 AO
+	#   河床：浅水沙青 → 深水青；第二遍盖章河床卵石 / 岸边卵石 / 断续白水线 / 落叶 / 草丛
 	var bytes := PackedByteArray()
 	bytes.resize(GW * GH * 4)
 	var bi := 0
@@ -276,84 +292,109 @@ func build_ground() -> void:
 			var d1 := lerpf(g_depth[i01], g_depth[i11], ax)
 			var depth := clampf(lerpf(d0, d1, ay), 0.0, 1.0)
 
+			# 岸线扰动（2 层低频噪声 ±4px，打破光滑椭圆）
+			var sn1 := sin(wx * 0.031 + wy * 0.017 + sin(wx * 0.009 + 1.3) * 2.1)
+			var sn2 := sin(wx * 0.079 - wy * 0.061 + 1.7 + sin(wy * 0.037) * 1.4)
+			var edge_n := edge + sn1 * 2.5 + sn2 * 1.4
+			var grain := _hash01(px * 3 + 1, py * 5 + 2) - 0.5
+
 			var cr := 0.0
 			var cg := 0.0
 			var cb := 0.0
-			if edge > 0.0:
-				# 河床：沙 + 深水青绿 + 卵石
-				var n3 := 0.5 + 0.5 * sin(wx * 0.065 + wy * 0.049 + sin(wx * 0.021) * 1.6)
-				cr = 0.78 + 0.09 * (n3 - 0.5)
-				cg = 0.72 + 0.08 * (n3 - 0.5)
-				cb = 0.53 + 0.06 * (n3 - 0.5)
-				var dt := smoothstep(0.10, 0.84, depth) * 0.80
-				cr += (0.30 - cr) * dt
-				cg += (0.50 - cg) * dt
-				cb += (0.47 - cb) * dt
-				var cx := int(floor(wx / 24.0))
-				var cy := int(floor(wy / 24.0))
-				if _hash01(cx * 3 + 11, cy * 5 + 7) > 0.30:
-					var ox := _hash01(cx * 7 + 1, cy * 3 + 5)
-					var oy := _hash01(cx * 13 + 3, cy * 11 + 2)
-					var prh := _hash01(cx * 17 + 9, cy * 19 + 4)
-					var pcx := (float(cx) + 0.2 + 0.6 * ox) * 24.0
-					var pcy := (float(cy) + 0.2 + 0.6 * oy) * 24.0
-					var pr := 2.2 + 3.6 * prh
-					var ddx := wx - pcx
-					var ddy := wy - pcy
-					var pd2 := ddx * ddx + ddy * ddy
-					var rim := (pr + 1.3) * (pr + 1.3)
-					if pd2 < rim:
-						var pmix := 1.0 - 0.55 * dt
-						if pd2 < pr * pr:
-							var shade := clampf(0.62 - (ddx + ddy) / (pr * 2.2), 0.25, 1.0)
-							var prr := 0.54 + 0.20 * shade
-							var prg := 0.50 + 0.19 * shade
-							var prb := 0.41 + 0.15 * shade
-							cr += (prr - cr) * 0.78 * pmix
-							cg += (prg - cg) * 0.78 * pmix
-							cb += (prb - cb) * 0.78 * pmix
-						else:
-							cr += (0.30 - cr) * 0.40 * pmix
-							cg += (0.30 - cg) * 0.40 * pmix
-							cb += (0.26 - cb) * 0.40 * pmix
-				# 岸沿浅滩压暗一点
-				if depth < 0.14:
-					var tk := (1.0 - depth / 0.14) * 0.28
-					cr += (0.36 - cr) * tk
-					cg += (0.38 - cg) * tk
-					cb += (0.30 - cb) * tk
+			if edge_n > 0.0:
+				# 河床：浅水青蓝 → 深水青蓝（供折射透底；与统一水色同色相，避免岸带发绿）
+				var n1 := sin(wx * 0.048 + wy * 0.036 + sin(wx * 0.013) * 1.6)
+				cr = 0.44 + 0.040 * n1
+				cg = 0.59 + 0.045 * n1
+				cb = 0.64 + 0.040 * n1
+				var dt := smoothstep(0.05, 0.82, depth)
+				cr += (0.18 - cr) * dt * 0.82
+				cg += (0.33 - cg) * dt * 0.82
+				cb += (0.39 - cb) * dt * 0.82
+				cr += 0.028 * grain
+				cg += 0.028 * grain
+				cb += 0.028 * grain
 			else:
-				# 草地（低对比 + 颗粒，避免大条纹）
-				var n1 := 0.5 + 0.5 * sin(wx * 0.013 + wy * 0.009 + sin(wy * 0.021 + 0.7) * 2.2)
-				var n2 := 0.5 + 0.5 * sin(wx * 0.031 - wy * 0.027 + 2.0 + sin(wx * 0.011 + 1.3) * 1.7)
-				var n3 := 0.5 + 0.5 * sin(wx * 0.055 + wy * 0.043 + sin(wx * 0.019 + wy * 0.017) * 1.5 + 0.8)
-				var grain := _hash01(px * 3 + 1, py * 5 + 2)
-				cr = 0.26 + 0.10 * n1 + 0.045 * (grain - 0.5)
-				cg = 0.42 + 0.12 * n1 + 0.055 * (grain - 0.5)
-				cb = 0.21 + 0.08 * n1 + 0.035 * (grain - 0.5)
-				var n2b := n2 * 0.62 + n3 * 0.38
-				var lp := smoothstep(0.52, 0.84, n2b) * 0.52
-				cr += (0.47 - cr) * lp
-				cg += (0.61 - cg) * lp
-				cb += (0.33 - cb) * lp
-				var dp := smoothstep(0.66, 0.94, 1.0 - n2b) * 0.36
-				cr += (0.17 - cr) * dp
-				cg += (0.30 - cg) * dp
-				cb += (0.17 - cb) * dp
-				if edge > -13.0:
-					var t := clampf((edge + 13.0) / 13.0, 0.0, 1.0)
-					var mr := 0.50 + 0.08 * n2
-					var mg := 0.40 + 0.06 * n2
-					var mb := 0.27 + 0.04 * n2
-					var k := smoothstep(0.30, 0.92, t)
-					cr += (mr - cr) * k
-					cg += (mg - cg) * k
-					cb += (mb - cb) * k
-					if edge > -2.5:
-						var k2 := smoothstep(-2.5, 0.0, edge) * 0.62
-						cr += (0.22 - cr) * k2
-						cg += (0.28 - cg) * k2
-						cb += (0.22 - cb) * k2
+				# 陆地：阴地苔绿 + 大光斑 + 橄榄苔 + 深土 + 暖落叶层
+				var g1 := 0.5 + 0.5 * sin(wx * 0.0082 + wy * 0.0064 + sin(wy * 0.016 + 0.7) * 2.2)
+				var g2 := 0.5 + 0.5 * sin(wx * 0.021 - wy * 0.017 + 2.0 + sin(wx * 0.008 + 1.3) * 1.7)
+				var g3 := 0.5 + 0.5 * sin(wx * 0.043 + wy * 0.035 + sin(wx * 0.014 + wy * 0.012) * 1.5 + 0.8)
+				cr = 0.185 + 0.085 * g1
+				cg = 0.270 + 0.115 * g1
+				cb = 0.155 + 0.060 * g1
+				cr += 0.035 * (g3 - 0.5) + 0.045 * grain
+				cg += 0.045 * (g3 - 0.5) + 0.055 * grain
+				cb += 0.025 * (g3 - 0.5) + 0.030 * grain
+				# 大光斑（3–4 个 400–700px 软光池）
+				var pool := 0.0
+				for pl: Vector3 in GROUND_POOLS:
+					var pdx: float = wx - pl.x
+					var pdy: float = wy - pl.y
+					var pd: float = sqrt(pdx * pdx + pdy * pdy) / (pl.z * 1.15)
+					pool = maxf(pool, clampf(1.0 - pd * pd, 0.0, 1.0))
+				pool *= 0.80 + 0.20 * g2
+				cr += (0.75 - cr) * pool * 0.96
+				cg += (0.80 - cg) * pool * 0.96
+				cb += (0.44 - cb) * pool * 0.96
+				# 橄榄苔 / 干草片（非纯绿基调，压低 green_share）
+				var olive := smoothstep(0.52, 0.78, g2) * 0.55
+				cr += (0.44 - cr) * olive
+				cg += (0.40 - cg) * olive
+				cb += (0.21 - cb) * olive
+				# 深土 / 树影（略提亮避免整幅过暗）
+				var soil := smoothstep(0.60, 0.84, 1.0 - g2) * 0.50
+				cr += (0.20 - cr) * soil
+				cg += (0.17 - cg) * soil
+				cb += (0.12 - cb) * soil
+				# 暖落叶层（斑块，更暖更亮）
+				var lit_n := 0.5 + 0.5 * sin(wx * 0.015 + 2.3 + sin(wy * 0.011 + 0.4) * 2.0) * sin(wy * 0.013 - wx * 0.004 + 0.6)
+				var litter := smoothstep(0.52, 0.76, lit_n + 0.35 * (g3 - 0.5))
+				cr += (0.60 - cr) * litter * 0.70
+				cg += (0.31 - cg) * litter * 0.70
+				cb += (0.13 - cb) * litter * 0.70
+				# 金黄色落叶漂积（靠岸更密；提亮暖色占比与 p90）
+				var lit2 := 0.5 + 0.5 * sin(wx * 0.027 - wy * 0.021 + 1.1 + sin(wx * 0.009 + wy * 0.013) * 1.8)
+				var drift := smoothstep(0.48, 0.75, lit2) * clampf(1.0 - (-edge_n - 30.0) / 150.0, 0.0, 1.0)
+				cr += (0.98 - cr) * drift * 0.92
+				cg += (0.84 - cg) * drift * 0.92
+				cb += (0.46 - cb) * drift * 0.92
+
+				# 岸带：湿沙 14–20px 三段渐变（#b7a47c → #7d6a4c → #4f4636）
+				var dout := -edge_n
+				var bw := 17.0 + 3.5 * sin(wx * 0.017 + wy * 0.013 + 0.8)
+				if dout < bw:
+					var t := dout / bw
+					var sr := 0.82
+					var sg := 0.745
+					var sb := 0.59
+					if t > 0.5:
+						var k1 := smoothstep(0.5, 0.84, t)
+						sr = lerpf(sr, 0.540, k1)
+						sg = lerpf(sg, 0.455, k1)
+						sb = lerpf(sb, 0.320, k1)
+					if t > 0.80:
+						var k2 := smoothstep(0.80, 1.0, t)
+						sr = lerpf(sr, 0.345, k2)
+						sg = lerpf(sg, 0.300, k2)
+						sb = lerpf(sb, 0.230, k2)
+					sr *= 1.0 + grain * 0.12
+					sg *= 1.0 + grain * 0.12
+					sb *= 1.0 + grain * 0.12
+					cr = sr
+					cg = sg
+					cb = sb
+				elif dout < bw + 2.0:
+					# 沙/草接触暗线 ~1.5px
+					var k3 := (1.0 - smoothstep(0.0, 2.0, dout - bw)) * 0.35
+					cr += (0.12 - cr) * k3
+					cg += (0.15 - cg) * k3
+					cb += (0.12 - cb) * k3
+				# 岸后 60–120px：AO ×0.78
+				if dout > 50.0:
+					var ao := 1.0 - 0.16 * smoothstep(55.0, 120.0, dout)
+					cr *= ao
+					cg *= ao
+					cb *= ao
 
 			bytes[bi] = int(clampf(cr, 0.0, 1.0) * 255.0)
 			bytes[bi + 1] = int(clampf(cg, 0.0, 1.0) * 255.0)
@@ -361,13 +402,196 @@ func build_ground() -> void:
 			bytes[bi + 3] = 255
 			bi += 4
 
-	ground_img = Image.create_from_data(GW, GH, false, Image.FORMAT_RGBA8, bytes)
+	# 第二遍：程序化盖章（河床卵石 / 岸边卵石 / 断续白水线 / 落叶 / 草丛）
+	_gbuf = bytes
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261215
+	_stamp_bed_pebbles(rng)
+	_stamp_bank_pebbles(rng)
+	_stamp_waterline(rng)
+	_stamp_leaves(rng)
+	_stamp_tufts(rng)
+
+	ground_img = Image.create_from_data(GW, GH, false, Image.FORMAT_RGBA8, _gbuf)
 	ground_bytes = ground_img.get_data()
 	if ground_tex == null:
 		ground_tex = ImageTexture.create_from_image(ground_img)
 	else:
 		ground_tex.update(ground_img)
 
+
+# ---- 盖章小工具（世界坐标，写入 _gbuf）----
+
+func _mix_px(gx: int, gy: int, cr: float, cg: float, cb: float, a: float) -> void:
+	if gx < 0 or gy < 0 or gx >= GW or gy >= GH or a <= 0.0:
+		return
+	var i := (gy * GW + gx) * 4
+	_gbuf[i] = int(clampf(lerpf(float(_gbuf[i]) / 255.0, cr, a), 0.0, 1.0) * 255.0)
+	_gbuf[i + 1] = int(clampf(lerpf(float(_gbuf[i + 1]) / 255.0, cg, a), 0.0, 1.0) * 255.0)
+	_gbuf[i + 2] = int(clampf(lerpf(float(_gbuf[i + 2]) / 255.0, cb, a), 0.0, 1.0) * 255.0)
+
+
+func _stamp_disc(cx: float, cy: float, r: float, cr: float, cg: float, cb: float, a: float, hi: float = 0.0) -> void:
+	# 圆片；hi>0 时按左上受光方向给亮暗（sh = 0.5-(dx+dy)/(r·2.4)）
+	var x0 := maxi(0, int(floor((cx - r - 1.0) * 0.5)))
+	var x1 := mini(GW - 1, int(ceil((cx + r + 1.0) * 0.5)))
+	var y0 := maxi(0, int(floor((cy - r - 1.0) * 0.5)))
+	var y1 := mini(GH - 1, int(ceil((cy + r + 1.0) * 0.5)))
+	for gy in range(y0, y1 + 1):
+		var wy := float(gy) * 2.0 + 1.0
+		for gx in range(x0, x1 + 1):
+			var wx := float(gx) * 2.0 + 1.0
+			var dx := wx - cx
+			var dy := wy - cy
+			var d := sqrt(dx * dx + dy * dy)
+			var cov := clampf(r - d + 0.6, 0.0, 1.4) / 1.4
+			if cov <= 0.0:
+				continue
+			var rc := cr
+			var gc := cg
+			var bc := cb
+			if hi > 0.0:
+				var sh := clampf(0.5 - (dx + dy) / (r * 2.4), 0.0, 1.0) - 0.35
+				rc += hi * sh
+				gc += hi * sh
+				bc += hi * sh
+			_mix_px(gx, gy, rc, gc, bc, cov * a)
+
+
+func _stamp_seg(ax: float, ay: float, bx: float, by: float, w: float, cr: float, cg: float, cb: float, a: float) -> void:
+	var x0 := maxi(0, int(floor((minf(ax, bx) - w - 1.0) * 0.5)))
+	var x1 := mini(GW - 1, int(ceil((maxf(ax, bx) + w + 1.0) * 0.5)))
+	var y0 := maxi(0, int(floor((minf(ay, by) - w - 1.0) * 0.5)))
+	var y1 := mini(GH - 1, int(ceil((maxf(ay, by) + w + 1.0) * 0.5)))
+	var abx := bx - ax
+	var aby := by - ay
+	var l2 := abx * abx + aby * aby
+	if l2 < 0.0001:
+		_stamp_disc(ax, ay, w * 0.5, cr, cg, cb, a)
+		return
+	for gy in range(y0, y1 + 1):
+		var wy := float(gy) * 2.0 + 1.0
+		for gx in range(x0, x1 + 1):
+			var wx := float(gx) * 2.0 + 1.0
+			var u := clampf(((wx - ax) * abx + (wy - ay) * aby) / l2, 0.0, 1.0)
+			var dx := wx - (ax + abx * u)
+			var dy := wy - (ay + aby * u)
+			var d := sqrt(dx * dx + dy * dy)
+			var cov := clampf(w * 0.5 - d + 0.6, 0.0, 1.4) / 1.4
+			if cov > 0.0:
+				_mix_px(gx, gy, cr, cg, cb, cov * a)
+
+
+func _bank_point(k: int, side: float, dout: float) -> Vector2:
+	var c: Vector2 = s_pos[clampi(k, 0, SAMPLE_N)]
+	var tan: Vector2 = s_tan[clampi(k, 0, SAMPLE_N)]
+	var nrm := Vector2(-tan.y, tan.x)
+	return c + nrm * side * (s_w[clampi(k, 0, SAMPLE_N)] + dout)
+
+
+func _stamp_bed_pebbles(rng: RandomNumberGenerator) -> void:
+	# 河床卵石：24px 网格 hash，每格 0–1 颗（r 3–7px），浅水青调 + 左上亮面 / 右下暗边
+	for cy in 16:
+		for cx in 54:
+			var h := _hash01(cx * 7 + 1, cy * 11 + 5)
+			if h < 0.34:
+				continue
+			var wx := float(cx) * 24.0 + 4.0 + 16.0 * _hash01(cx * 13 + 3, cy * 17 + 9)
+			var wy := float(cy) * 24.0 + 4.0 + 16.0 * _hash01(cx * 5 + 7, cy * 3 + 2)
+			var dep := _bilinear(g_depth, Vector2(wx, wy))
+			if dep < 0.035:
+				continue
+			var pr := 3.0 + 4.0 * _hash01(cx * 19 + 4, cy * 23 + 6)
+			var t := smoothstep(0.05, 0.80, dep)
+			var br := lerpf(0.58, 0.25, t)
+			var bg := lerpf(0.66, 0.38, t)
+			var bb := lerpf(0.68, 0.42, t)
+			var pick := _hash01(cx * 29 + 1, cy * 31 + 3)
+			if pick < 0.33:
+				br *= 1.22
+				bg *= 1.16
+				bb *= 1.10
+			elif pick > 0.72:
+				br *= 0.80
+				bg *= 0.84
+				bb *= 0.88
+			_stamp_disc(wx + 1.0, wy + 1.4, pr + 1.2, lerpf(0.14, 0.08, t), lerpf(0.22, 0.15, t), lerpf(0.26, 0.18, t), 0.45)
+			_stamp_disc(wx, wy, pr, br, bg, bb, 0.88, 0.24)
+
+
+func _stamp_bank_pebbles(rng: RandomNumberGenerator) -> void:
+	# 沿两岸水线外侧 0–24px 撒卵石（约 11 颗 / 100px 岸线），三色
+	var pal := [Color(0.78, 0.73, 0.62), Color(0.60, 0.57, 0.51), Color(0.40, 0.39, 0.37)]
+	for k in range(0, SAMPLE_N, 2):
+		for side: float in [-1.0, 1.0]:
+			for j in 2:
+				if rng.randf() < 0.18:
+					continue
+				var kk := clampi(k + (1 if rng.randf() < 0.5 else -1), 0, SAMPLE_N)
+				var dout := rng.randf_range(0.5, 24.0)
+				var p := _bank_point(kk, side, dout)
+				if p.x < 2.0 or p.x > W - 2.0 or p.y < 2.0 or p.y > H - 2.0:
+					continue
+				var r := rng.randf_range(2.0, 5.5)
+				var pc: Color = pal[rng.randi_range(0, 2)]
+				_stamp_disc(p.x + 0.8, p.y + 1.2, r + 0.9, 0.13, 0.14, 0.13, 0.40)
+				_stamp_disc(p.x, p.y, r, pc.r, pc.g, pc.b, 0.90, 0.22)
+
+
+func _stamp_waterline(rng: RandomNumberGenerator) -> void:
+	# 岸内侧 0–5px 断续白水线（60–140px 段 + 断口，α 0.55–0.75）
+	for side in [-1.0, 1.0]:
+		var acc := 0.0
+		var seg_on := rng.randf() < 0.75
+		var seg_left := rng.randf_range(80.0, 140.0) if seg_on else rng.randf_range(24.0, 60.0)
+		for k in SAMPLE_N + 1:
+			if k > 0:
+				acc += s_pos[k].distance_to(s_pos[k - 1])
+			if acc >= seg_left:
+				acc = 0.0
+				seg_on = not seg_on
+				seg_left = rng.randf_range(70.0, 140.0) if seg_on else rng.randf_range(20.0, 60.0)
+			if not seg_on:
+				continue
+			var dout := 1.2 + 1.6 * (0.5 + 0.5 * sin(acc * 0.21 + 1.3))
+			var p := _bank_point(k, side, dout)
+			var w := 2.2 + 1.0 * sin(acc * 0.13 + 0.4)
+			_stamp_disc(p.x, p.y, w, 0.945, 0.975, 0.965, 0.82)
+
+
+func _stamp_leaves(rng: RandomNumberGenerator) -> void:
+	# 岸边暖色落叶 ~110 片（3–6px，4 色）
+	var cols := [Color(0.788, 0.376, 0.165), Color(0.878, 0.604, 0.220), Color(0.612, 0.235, 0.133), Color(0.847, 0.690, 0.290)]
+	for i in 130:
+		var k := rng.randi_range(0, SAMPLE_N)
+		var side := -1.0 if rng.randf() < 0.5 else 1.0
+		var dout := rng.randf_range(14.0, 150.0)
+		var p := _bank_point(k, side, dout)
+		if p.x < 3.0 or p.x > W - 3.0 or p.y < 3.0 or p.y > H - 3.0:
+			continue
+		var c: Color = cols[rng.randi_range(0, 3)]
+		var r := rng.randf_range(1.8, 3.2)
+		_stamp_disc(p.x + 0.5, p.y + 0.7, r + 0.8, 0.12, 0.09, 0.06, 0.35)
+		_stamp_disc(p.x, p.y, r, c.r, c.g, c.b, 0.88)
+		_stamp_seg(p.x - r * 0.5, p.y, p.x + r * 0.5, p.y - 0.6, 0.8, minf(c.r + 0.12, 1.0), minf(c.g + 0.12, 1.0), minf(c.b + 0.08, 1.0), 0.6)
+
+
+func _stamp_tufts(rng: RandomNumberGenerator) -> void:
+	# 草丛短线 55 簇（每簇 3–5 根短叶）
+	for i in 55:
+		var k := rng.randi_range(0, SAMPLE_N)
+		var side := -1.0 if rng.randf() < 0.5 else 1.0
+		var dout := rng.randf_range(22.0, 170.0)
+		var p := _bank_point(k, side, dout)
+		if p.x < 6.0 or p.x > W - 6.0 or p.y < 6.0 or p.y > H - 6.0:
+			continue
+		var blades := rng.randi_range(3, 5)
+		for b in blades:
+			var ang := rng.randf_range(-0.8, 0.8) - PI * 0.5
+			var ln := rng.randf_range(5.0, 10.0)
+			var tip := p + Vector2(cos(ang), sin(ang)) * ln + Vector2(rng.randf_range(-1.5, 1.5), 0.0)
+			var col := Color(0.30, 0.46, 0.22) if rng.randf() < 0.6 else Color(0.48, 0.52, 0.28)
+			_stamp_seg(p.x, p.y, tip.x, tip.y, 1.5, col.r, col.g, col.b, 0.85)
 
 # ------------------------------------------------------------------ 离线倒影（256×144：镜像对岸颜色）
 
@@ -408,11 +632,11 @@ func build_reflection() -> void:
 			var r := float(ground_bytes[gi]) / 255.0
 			var g := float(ground_bytes[gi + 1]) / 255.0
 			var bl := float(ground_bytes[gi + 2]) / 255.0
-			# 冷绿+略提亮的倒影色
-			r = clampf(r * 0.82 + 0.04, 0.0, 1.0)
-			g = clampf(g * 0.98 + 0.05, 0.0, 1.0)
-			bl = clampf(bl * 0.80 + 0.04, 0.0, 1.0)
-			var alpha := (1.0 - smoothstep(0.04, 0.55, depth)) * 0.88
+			# 倒影色：保留对岸暖叶/苔藓/湿沙的色相，略提亮（第二轮：更容易“看见倒影”）
+			r = clampf(r * 0.94 + 0.05, 0.0, 1.0)
+			g = clampf(g * 1.00 + 0.05, 0.0, 1.0)
+			bl = clampf(bl * 0.88 + 0.04, 0.0, 1.0)
+			var alpha := (1.0 - smoothstep(0.03, 0.68, depth)) * 0.86
 			bytes[b] = int(r * 255.0)
 			bytes[b + 1] = int(g * 255.0)
 			bytes[b + 2] = int(bl * 255.0)
@@ -597,7 +821,7 @@ func nearest_sample_x(x: float) -> int:
 
 # ------------------------------------------------------------------ 曲线网格（模式 4）
 
-func build_ribbon_mesh(across_seg: int = 4) -> ArrayMesh:
+func build_ribbon_mesh(across_seg: int = 8) -> ArrayMesh:
 	var cols := across_seg + 1
 	var verts := PackedVector2Array()
 	var uvs := PackedVector2Array()

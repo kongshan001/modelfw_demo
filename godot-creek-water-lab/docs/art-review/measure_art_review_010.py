@@ -216,18 +216,21 @@ def unique_colors(rgb: np.ndarray, mask: np.ndarray, bits: int = 5) -> int:
 
 # ----------------------------------------------------------------------------- 河道带 mask（按 river_model.gd 的默认控制点/半宽）
 
-CTRL = [(0, 350), (210, 296), (430, 372), (660, 436), (860, 356), (1080, 312), (1280, 352)]
-HALF_W = [86.0, 94.0, 106.0, 100.0, 92.0, 86.0, 92.0]
-ROCKS = [(366, 352, 25.0), (508, 398, 16.0), (648, 432, 27.0), (806, 388, 18.0), (944, 340, 22.0)]
+# 第二轮（T-20261215-011）同步：河道加宽 ×1.45 + 11 石 + HUD 瘦身（默认折叠/底章节条）
+CTRL = [(0, 352), (210, 282), (430, 384), (660, 452), (860, 340), (1080, 292), (1280, 348)]
+HALF_W = [128.0, 140.0, 150.0, 144.0, 132.0, 126.0, 134.0]
+ROCKS = [
+    (350, 330, 56.0), (700, 470, 60.0), (1010, 330, 48.0),
+    (170, 300, 26.0), (520, 420, 30.0), (790, 330, 28.0), (1160, 320, 24.0),
+    (250, 152, 26.0), (400, 512, 30.0), (760, 276, 22.0), (1100, 414, 26.0),
+]
 
-# 我们截图上的 HUD 面板矩形（来自 scripts/hud.gd 的 position/custom_minimum_size）
+# 我们截图上的 HUD 面板矩形（来自 scripts/hud.gd 的新布局：标题卡 / 折叠右面板 / 底章节条 / 提示条）
 UI_RECTS = [
-    (14, 8, 500, 68),      # 标题 + 副标题
-    (14, 92, 222, 398),    # 左：8 模式按钮
-    (986, 8, 1266, 522),   # 右：模式卡 + 开关 + 滑条 + 动作
-    (14, 678, 222, 704),   # 左下：FPS 统计
-    (270, 690, 1010, 716), # 底部提示条
-    (14, 566, 222, 662),   # 左下：闸门水位面板（模式 8）
+    (14, 10, 394, 86),      # 左上标题卡（26px 标题 + 12px 副标题 + 12px 统计）
+    (986, 8, 1266, 44),     # 右上折叠标题条（280×36）
+    (300, 648, 980, 670),   # 提示条（680×22，α0.55 暗底）
+    (0, 678, 1280, 720),    # 底部横向章节条（1280×42，8 段）
 ]
 
 
@@ -414,6 +417,44 @@ def analyze_ours(path, band, depth01, ui, rock):
                 "sat_mean": round(float(np.mean(sat[m])), 3),
                 "n_px": int(m.sum()),
             }
+    # 岸线内侧 0–8px 带（depth01 0.015–0.065）
+    m8 = wmask & (depth01 >= 0.015) & (depth01 <= 0.065)
+    if m8.sum() > 50:
+        seg8 = lab[m8]
+        med8 = np.median(seg8, axis=0)
+        stats["shore_0_8"] = {
+            "hex": lab_to_hex(med8),
+            "L_median": round(float(np.median(seg8[:, 0])), 1),
+            "hue_median": round(float(np.median(hue[m8])), 1),
+            "n_px": int(m8.sum()),
+        }
+    else:
+        stats["shore_0_8"] = None
+    # 石头水线 0–12px 环带白像素覆盖（L>86, S<0.3）；只统计水内石头
+    ring_out = []
+    Lall = lab[..., 0]
+    rows = np.arange(lab.shape[0])[:, None]
+    cols = np.arange(lab.shape[1])[None, :]
+    for ri, (rx, ry, rr) in enumerate(ROCKS):
+        cy, cx = int(round(ry)), int(round(rx))
+        if not (0 <= cy < lab.shape[0] and 0 <= cx < lab.shape[1]):
+            continue
+        if depth01[cy, cx] < 0.12:
+            continue
+        d = np.hypot(cols - rx, rows - ry)
+        rm = band & (~ui) & (d > rr + 1) & (d <= rr + 12)
+        other = np.zeros_like(rm)
+        for rj, (ox, oy, orr) in enumerate(ROCKS):
+            if rj == ri:
+                continue
+            other |= ((cols - ox) ** 2 + (rows - oy) ** 2) <= (orr + 1) ** 2
+        rm &= ~other
+        if rm.sum() < 20:
+            continue
+        cov = float(np.mean((Lall[rm] > 86) & (sat[rm] < 0.30)))
+        ring_out.append({"rock": ri, "coverage": round(cov, 3), "n_px": int(rm.sum())})
+    stats["rock_foam_ring"] = ring_out
+    stats["rock_foam_ok"] = sum(1 for r in ring_out if 0.15 <= r["coverage"] <= 0.45)
     return stats
 
 
@@ -684,25 +725,30 @@ def main():
                 continue
             res["animation"][f"ref_{key}"] = analyze_anim_window(files, _ref_anim_mask)
 
-    # ---- UI：覆盖率 + 文字对比度（用 hud.gd 的颜色）
+    # ---- UI：覆盖率 + 文字对比度（用 hud.gd 第二轮的新颜色/尺寸）
     # 面板 bg (0.025,0.095,0.11,α=0.84) 叠加在草地上（用 06 截图草地中位色近似）
     lawn = np.array([0.30, 0.45, 0.24])
     panel_bg = 0.84 * np.array([0.025, 0.095, 0.11]) + 0.16 * lawn
     btn_bg = 0.88 * np.array([0.06, 0.16, 0.18]) + 0.12 * lawn
+    # 提示条：13px 浅色文字 @ (0.020,0.055,0.070) α0.55 暗底条，叠加在草地上
+    hint_bar_bg = 0.55 * np.array([0.020, 0.055, 0.070]) + 0.45 * lawn
+    chapter_bg = 0.86 * np.array([0.020, 0.070, 0.085]) + 0.14 * lawn
     res["ui"] = {
         "hud_rect_area_share": round(float(UI_TOTAL), 4),
         "hud_rects_px": UI_RECTS,
         "hud_rects_detail": {
-            "left_mode_panel": round((222 - 14) * (398 - 92) / (1280 * 720), 4),
-            "right_panel": round((1266 - 986) * (522 - 8) / (1280 * 720), 4),
-            "bottom_hint_bar": round((1010 - 270) * (716 - 690) / (1280 * 720), 4),
-            "title": round((500 - 14) * (68 - 8) / (1280 * 720), 4),
+            "title_card": round((394 - 14) * (86 - 10) / (1280 * 720), 4),
+            "right_collapsed": round((1266 - 986) * (44 - 8) / (1280 * 720), 4),
+            "hint_bar": round((980 - 300) * (670 - 648) / (1280 * 720), 4),
+            "chapter_bar": round(1280 * 42 / (1280 * 720), 4),
         },
-        "font_sizes_px": {"button": 11, "mode_button": 13, "hint": 12, "panel_default": 12, "title": 28},
+        "font_sizes_px": {"button": 12, "mode_button": 14, "hint": 13, "panel_default": 13, "title": 26},
         "contrast": {
-            "hint_text_over_lawn": round(wcag_contrast([0.90, 0.97, 0.95], lawn), 2),
+            "hint_text_over_bar_bg": round(wcag_contrast([0.95, 0.99, 0.97], hint_bar_bg), 2),
+            "hint_text_over_lawn": round(wcag_contrast([0.95, 0.99, 0.97], hint_bar_bg), 2),
+            "chapter_text_over_chapter_bg": round(wcag_contrast([0.86, 0.95, 0.93], chapter_bg), 2),
             "panel_text_over_panel_bg": round(wcag_contrast([0.86, 0.94, 0.92], panel_bg), 2),
-            "button_text_over_btn_bg": round(wcag_contrast([0.86, 0.94, 0.92], btn_bg), 2),
+            "button_text_over_btn_bg": round(wcag_contrast([0.88, 0.96, 0.94], btn_bg), 2),
             "level_up_text_over_panel_bg": round(wcag_contrast([0.98, 0.90, 0.62], panel_bg), 2),
         },
         "ref_ui": {

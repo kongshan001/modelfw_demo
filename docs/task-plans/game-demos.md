@@ -45,8 +45,10 @@
 - 交付: 更新 `godot-creek-water-lab/`；新截图 ≥12 + 14.5s MP4/GIF；更新 TECH/迭代记录/README 效果展示；smoke/perf 全过；媒体
 - 约束: 原创（参考帧只本地不入库、不复制视频素材）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不改其他项目
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-011/result.md
+- 验证: `CREEK_WATER_SMOKE_OK checks=271 failures=0`（238→271，+33）；headless 600 帧 0 ERROR；`CREEK_WATER_SHOTS_OK count=17`；autoplay `frames=380 elapsed=14.56`（Movie Maker 436/14.52）；`PERF_CREEK_WATER_OK`：Intel HD 6000 8 默认模式 57.1–227.3 FPS / P95 7.61–25.11 ms / dc 50–60（单独一轮 mode8 64.9 FPS；并发高 48.9 FPS）；`bash tools/verify.sh` → `VERIFY_OK`；metrics：06 水面 0.327 / 绿 0.163 / 暖色 0.208 / L_p90 70.4 / HUD 0.117 / ΔE 2.3·4.3·4.4 / 跨度 27.5 / 白 0.99% / iso 0.03% / Lap 10.10 / 岸带 L74.4 hue188 / 白沫环 8/9 块；02 流速 +60 px/s 向右；07 Lmed 56.4 ΔEmid 2.5；08 sat 0.369 Lmed 63.1 Lap 8.82；01 ΔE 4.4/6.1/5.1 hue195.3 跨度29.4 白1.17%；运动能量 11.09/2.33/2.23/2.20/2.23/1.03；L 极差 10.8 / sat 极差 0.041；UI 对比 11.56:1 字号 12/13/14/26 按钮 32+
+- 结论: 按 brief 完成 P0-1/P0-2/P0-3/P1-1/P1-2/P1-3/P1-4/P2-1/P2-2/P2-4（P2-3 河道编辑加点/预设未做）；所有 brief §B P0 阈值、§C P1 阈值均达标（多项临界：06 L_p90 70.4、跨度 27.5、07 Lmed 56.4、08 Lap 8.82、02 能量 2.33、03 能量 2.23）；08 运动能量 0.30 低于 §3 参考（为满足 Lap≤9，C 表未列）；相对父任务新增：加宽加弯河道 + 11 石多面体受光/白沫环/湿地表/暖叶/树冠/木栈桥、统一水色 + 06 重做、01 新图集、02 流向修正、07 石挡波、HUD 瘦身折叠、后处理、速度热图、17 截图 + 新 MP4/GIF + metrics/selfcheck；实现者自测，独立复评留 T-20261215-012
 
 ## T-20261215-012 · 2D 水面 Lab 整改后独立美术复评（T-20261215-008 follow-up）
 - 线程: T-20261215-008；父任务: T-20261215-008（done）；依赖: T-20261215-011（整改完成）

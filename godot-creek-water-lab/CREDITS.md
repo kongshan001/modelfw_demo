@@ -1,6 +1,6 @@
 # CREDITS · 同一条河 · 8 种 2D 水面做法
 
-- 任务：T-20261215-008（2026-12-15，game-engineer）
+- 任务：T-20261215-008（2026-12-15，game-engineer）→ 第二轮视觉整改 T-20261215-011（2026-12-15）
 - 引擎：Godot Engine 4.6 stable（MIT）· GL Compatibility
 - 类型：原创程序化复刻 / 机制研究 Demo
 
@@ -16,11 +16,11 @@
 
 | 资产 | 生成方式 | 位置 |
 | --- | --- | --- |
-| 河床美术（草地/湿岸/河床/卵石） | GDScript 逐像素程序化（固定公式，无随机种子依赖） | `scripts/river_model.gd::build_ground` |
+| 河床/岸景美术（苔绿地表/光斑/暖落叶/湿沙/岸石/断水线/河床卵石） | GDScript 逐像素程序化 + 固定种子（20261215）盖章（固定公式，全部原创） | `scripts/river_model.gd::build_ground` + `_stamp_*` |
 | 场纹理 / 流场 / 离线倒影 | GDScript 程序化（控制点 Catmull-Rom + 距离场 + 石绕流 + 镜像对岸） | `scripts/river_model.gd` |
-| 噪声 / 4×4 序列帧图集 / 双环涟漪贴图 | GDScript 程序化（周期晶格 FBM、整数频率正弦、双环） | `scripts/texture_lib.gd` |
-| 前景美术（岩石/芦苇/睡莲/花/木闸门） | 单个带顶点色 ArrayMesh 程序化几何 | `scripts/river_art.gd` |
-| 10 个 shader | 原创编写（`shaders/`） | `mode1..8`、`rain`、`ripple`、`common.gdshaderinc` |
+| 噪声 / 4×4 序列帧图集（512×512，128px/帧斜向白浪脊）/ 双环涟漪贴图 | GDScript 程序化（周期晶格 FBM、周期正弦波脊、双环） | `scripts/texture_lib.gd` |
+| 前景美术（11 石多面体受光/苔藓/暖叶/石基白沫环+尾迹/灌木/蕨/芦苇/睡莲/花/木栈桥/树冠剪影/木闸门） | 单个带顶点色 ArrayMesh 程序化几何（原创） | `scripts/river_art.gd` |
+| 11 个 shader（+1 include） | 原创编写（`shaders/`） | `mode1..8`、`rain`、`ripple`、`post`、`common.gdshaderinc` |
 | UI / 选型表 / 选型文案 / 模式说明 | 原创中文文案与布局 | `scripts/hud.gd`、`scripts/mode_info.gd` |
 | 中文 UI 字体 | 运行时 `SystemFont`（PingFang SC / Hiragino Sans GB / Microsoft YaHei / Noto Sans CJK SC 回退），**不分发字体文件** | `scripts/hud.gd` |
 

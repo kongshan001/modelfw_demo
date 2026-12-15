@@ -74,7 +74,8 @@ func _run() -> void:
 	await _wait(26)
 	await _shot("07_mode7_height_interference", names)
 
-	# 8 浅水闸门（关闸后推进模拟 2.75 s）
+	# 8 浅水闸门（关闸后推进模拟 2.75 s；先清掉上一模式点击留下的涟漪环）
+	_scene.ripple.clear()
 	_scene.set_mode(7, false)
 	_scene.set_gate(true)
 	_scene.shallow_sim.step_n(330)
@@ -118,6 +119,37 @@ func _run() -> void:
 	_scene.set_toggle("sparkle", false)
 	await _wait(24)
 	await _shot("12_composite_layers_off", names)
+
+	# 13–16 无 HUD hero 图（H 隐藏 UI；P2-4 效果展示首图）
+	_scene.reset_all(true)
+	_scene.toggle_ui()
+	_scene.set_mode(5, false)
+	await _wait(30)
+	await _shot("13_hero_composite", names)
+	_scene.set_mode(2, false)
+	await _wait(24)
+	await _shot("14_hero_noise", names)
+	_scene.set_mode(6, false)
+	_scene.wave_sim.reset()
+	_scene.click_at(_scene._nearest_water(Vector2(470, 372)))
+	await _wait(12)
+	_scene.click_at(_scene._nearest_water(Vector2(590, 418)))
+	await _wait(26)
+	await _shot("15_hero_height", names)
+	_scene.ripple.clear()
+	_scene.set_mode(7, false)
+	_scene.set_gate(true)
+	_scene.shallow_sim.step_n(330)
+	await _wait(8)
+	await _shot("16_hero_shallow_gate", names)
+
+	# 17 模式 5 速度热图（教学视图：蓝慢 → 红快）
+	_scene.toggle_ui()
+	_scene.reset_all(true)
+	_scene.set_mode(4, false)
+	_scene.set_toggle("flow_heat", true)
+	await _wait(24)
+	await _shot("17_mode5_flow_heatmap", names)
 
 	var ok := true
 	for n in names:

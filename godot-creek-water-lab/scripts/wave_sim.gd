@@ -54,11 +54,22 @@ func setup(model: RiverModel, res_i: int = 1) -> void:
 			var i := y * gw + x
 			var dep := model.depth_at(Vector2(wx, wy))
 			if dep > 0.05:
-				mask[i] = 1
-				if x > 0 and x < gw - 1 and y > 0 and y < gh - 1:
-					inner_cells.append(i)
-				if dep > 0.22:
-					water_cells.append(i)
+				# 第二轮（P1-3）：石头格视为 Dirichlet 边界（h=0），波碰到石头会被挡住/绕射；雨滴也不落在石内
+				var blocked := false
+				for rock in model.rocks:
+					var rp: Vector2 = rock["pos"]
+					var rr: float = float(rock["r"]) + 4.0
+					var ddx := wx - rp.x
+					var ddy := wy - rp.y
+					if ddx * ddx + ddy * ddy <= rr * rr:
+						blocked = true
+						break
+				if not blocked:
+					mask[i] = 1
+					if x > 0 and x < gw - 1 and y > 0 and y < gh - 1:
+						inner_cells.append(i)
+					if dep > 0.22:
+						water_cells.append(i)
 	_accum = 0.0
 	_rain_accum = 0.0
 	steps_done = 0
