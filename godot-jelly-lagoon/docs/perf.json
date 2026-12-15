@@ -1,0 +1,72 @@
+{
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "{ 5.61 7.27 8.06 }",
+  "method": "gl_compatibility",
+  "note": "SubViewport 1280×720，own_world_3d，GL Compatibility；UI 开/关、果冻特写、夜晚 4 档。",
+  "results": {
+    "day_jelly_closeup_no_ui": {
+      "avg_ms": 14.88,
+      "dc": 14,
+      "fps": 67.2,
+      "max_ms": 58.19,
+      "p95_ms": 20.54,
+      "p99_ms": 29.54,
+      "tris": 51608
+    },
+    "day_overview_no_ui": {
+      "avg_ms": 13.06,
+      "dc": 14,
+      "fps": 76.6,
+      "max_ms": 42.28,
+      "p95_ms": 19.97,
+      "p99_ms": 41.0,
+      "tris": 50904
+    },
+    "day_overview_ui": {
+      "avg_ms": 12.06,
+      "dc": 114,
+      "fps": 83.0,
+      "max_ms": 34.54,
+      "p95_ms": 19.98,
+      "p99_ms": 32.69,
+      "tris": 55222
+    },
+    "night_overview_no_ui": {
+      "avg_ms": 13.14,
+      "dc": 16,
+      "fps": 76.1,
+      "max_ms": 30.88,
+      "p95_ms": 19.09,
+      "p99_ms": 24.99,
+      "tris": 51708
+    }
+  },
+  "sample_frames": 300,
+  "scene_stats": {
+    "boardwalk_planks": 40,
+    "brain_corals": 16,
+    "branch_corals": 16,
+    "fish": 46,
+    "loungers": 4,
+    "palms": 8,
+    "props_verts": 17534,
+    "rays": 2,
+    "reefs": 8,
+    "rocks": 16,
+    "sea_fans": 12,
+    "shadow_blobs": 33,
+    "shells": 8,
+    "starfish": 7,
+    "strata_layers": 4,
+    "terrain_verts": 11025,
+    "towels": 2,
+    "umbrellas": 3,
+    "villas_big": 1,
+    "villas_small": 5,
+    "water_verts": 7225
+  },
+  "size": "1280x720",
+  "vendor": "Intel Inc.",
+  "vsync": "off",
+  "warmup_frames": 75
+}

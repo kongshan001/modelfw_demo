@@ -2,6 +2,29 @@
 
 ## 进行中
 
+## T-20261215-006 · 复刻「deepseek1214 直出绘画过程 vs GPT6.3Astra」（B 站 BV1fNUczBELn）
+- 来源: 飞书消息（2026-12-15，https://b23.tv/TqRSLIh → https://www.bilibili.com/video/BV1fNUczBELn，91s，UP 雨林霖木木；简介“deep了个seek”）
+- 类型: game-demo（2D 绘画过程动画 / 程序化笔触 / 视频复刻）
+- 目标: 拆解视频里 deepseek1214 与 GPT6.3Astra 的“直出绘画过程”效果（画了什么/笔触顺序/节奏/风格/UI/对比形式），用 Godot 4.6 复刻原创可交互 2D「绘画过程」演示：画面逐笔/逐层绘制完成，可播放/暂停/重播/调速/阶段跳转/参数调节，双方案风格可切换对比（以视频实际形式为准）
+- 交付: `godot-paint-process/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/画面拆解/笔触与阶段表；参考帧只在本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 10–15s MP4/GIF + perf
+- 约束: 原创画面/笔触（Godot 程序化绘制，不复制视频素材/角色/品牌/文案）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；参考帧不入库；不引入外部 CDN/付费素材
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+- 产出: worker running
+
+## T-20261215-005 · 复刻「DeepseekV4.1Flash 1214 生成的果冻泻湖岛」（B 站 BV1DvC9zcETc）
+- 来源: 飞书消息（2026-12-15，https://b23.tv/F9CDMTT → https://www.bilibili.com/video/BV1DvC9zcETc，77s，UP 豆沙Paste；简介含原提示词：“构建 Atoll Jelly —— 单个自包含 HTML，原生 WebGPU + WGSL…马尔代夫绿松石色果冻泻湖微缩场景：方块边长 5.2、海平面 1.3、白沙泻湖深约 0.3 并向蓝洞倾斜、八座珊瑚礁隆起（脑珊瑚/枝状珊瑚/海扇）、后左角沙岛（沙滩环/茅草伞/躺椅）+8 棵椰子树、木板栈桥斜穿泻湖两侧交错五间别墅+末端一间较大别墅、切面糖果色分层（沙/贝壳层/焦糖/巧克力）、按日程运行的水上飞机、果冻下珊瑚礁生物”）
+- 类型: game-demo（Godot 3D 场景复刻 / 程序化微缩场景 / 果冻水体 shader）
+- 目标: 用 Godot 4.6 复刻视频里的「果冻泻湖岛」3D 微缩场景：方形切割马尔代夫绿松石果冻泻湖 + 白沙底/蓝洞 + 8 座珊瑚礁（脑珊瑚/枝状/海扇）+ 后左沙岛（沙滩环/茅草伞/躺椅）+ 8 棵椰子树 + 木板栈桥（5 间悬空别墅 + 末端大别墅）+ 按日程运行的水上飞机 + 果冻下水生物 + 切面糖果色分层（沙/贝壳/焦糖/巧克力）；可交互/自动巡演/参数开关
+- 交付: `godot-jelly-lagoon/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（视频时间码/提示词规格/画面观察，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 10–15s MP4/GIF + perf
+- 约束: 原创程序化资产（不复制视频素材/贴图/模型）；Godot 4.6 GL Compatibility（默认引擎；原作为 Web GPU 单 HTML，TECH 写明引擎选择理由）；1280×720；Intel 30fps+；参考帧不入库；水/果冻用 GT-R03/GT-R17 或自写 shader；按提示词具体数字复刻（5.2/1.3/0.3/8 礁/8 椰树/5+1 别墅/四层切面）
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-005/result.md
+- 验证: `JELLY_LAGOON_SMOKE_OK checks=179 failures=0`；`JELLY_LAGOON_SHOTS_OK count=14`；`PERF_JELLY_LAGOON_OK`：day overview UI 开 83.0 FPS / P95 19.98ms / dc 114，UI 关 76.6 FPS / P95 19.97ms / dc 14，果冻特写 67.2 FPS / P95 20.54ms，夜晚 76.1 FPS / P95 19.09ms（Intel HD 6000, GL Compatibility, 1280×720；另次采样 70.7–81.3 FPS）；headless 600 帧 0 ERROR；真实 GPU autoplay 0 ERROR（frames=461, 12.42s）；12 s MP4 8.8 MB + GIF 6.4 MB；果冻晃动 A/B Δ>4 像素 8.78%
+- 结论: 完成；Godot 4.6 GL Compatibility 程序化复刻（原作为 WebGPU 单 HTML，TECH 写明引擎理由）；asset_ids=[]，tech_refs=GT-R03/GT-R17/GT-R02/GT-T01；参考帧仅存本地 /tmp 不入库；无第三方素材/代码复制
+- 已知限制: worker 自测（未派独立 QA/美术复评）；珊瑚/椰树为低模程序化造型；未做水母/海鸥/竖屏画面；参考视频全片仅 640×360 + 720p 前 ~64s
+
 ## T-20261215-004 · 引入「潜行手电筒」2D SDF 软阴影视线方案（T-20261214-002 follow-up）
 - 线程: T-20261214-002（2D 俯视角搜打撤 ·《残响中继站》）
 - 父任务: T-20261214-002（done）；依据: 用户 2026-12-15 分享 B 站《Shader 解析 20｜潜行手电筒》并建议“2D 俯视角那个游戏可以考虑引入这一套方案”
