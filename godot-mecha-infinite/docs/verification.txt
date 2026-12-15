@@ -1,0 +1,35 @@
+T-20261215-013 · godot-mecha-infinite · 自测记录（2026-12-15，Intel HD Graphics 6000 / OpenGL 4.1）
+
+== 1. import ==
+godot --headless --path godot-mecha-infinite --editor --quit    → rc=0，0 ERROR
+
+== 2. headless 600 ==
+godot --headless --path godot-mecha-infinite --quit-after 600   → rc=0，ERROR 计数 0
+日志：Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+== 3. smoke ==
+godot --headless --path godot-mecha-infinite -s tools/smoke_mecha_infinite.gd
+MECHA_INFINITE_SMOKE_OK checks=184 failures=0
+
+== 4. perf（真实 GPU，SubViewport 1280×720，vsync off，预热 90 帧 + 480 帧采样，loadavg 4.16 4.98 4.49）
+godot --path godot-mecha-infinite --resolution 1280x720 -s tools/perf_mecha_infinite.gd
+title_idle      fps=109.0 avg=9.17ms p95=14.65ms p99=18.09ms max=26.23ms dc_avg=88.5 dc_max=89 tris=58283 nodes=85 enemies_max=0 chunks=25
+autoplay_combat fps=79.1 avg=12.64ms p95=22.52ms p99=26.55ms max=162.04ms dc_avg=125.0 dc_max=134 tris=59996 nodes=85 enemies_max=3 wave=1 kills=5 chunks=30
+PERF_MECHA_INFINITE_OK
+（另一次采样：autoplay 86.6 FPS / P95 17.50ms / P99 22.35ms / max 108.49ms）
+原始 JSON：docs/perf.json
+分项：tools/perf_breakdown.gd（baseline 9.94ms / hud_off 7.99 / glow_off 7.75 / glow_off+hud_off 5.25 / +world_off 4.40）
+
+== 5. 截图（真实 GPU，SubViewport 1280×720）
+godot --path godot-mecha-infinite --resolution 1280x720 -s tools/screenshot_mecha_infinite.gd
+MECHA_INFINITE_SHOTS_OK n=12
+shots/01_title.png 02_mecha_closeup.png 03_vista_infinite.png 04_ring_gate.png 05_combat_hud.png
+shots/06_explosion.png 07_enemies_lineup.png 08_mecha_boost.png 09_params_debug.png 10_gameover.png
+shots/11_pause.png 12_vista_clean.png
+
+== 6. 视频（真实 GPU，Movie Maker，--fixed-fps 30）
+godot --path godot-mecha-infinite --resolution 1280x720 --fixed-fps 30 --write-movie /tmp/mecha_demo.avi --quit-after 450 -- --autoplay
+→ 0 ERROR；bash tools/build_media.sh /tmp/mecha_demo.avi → media/mecha-infinite-demo.mp4 (15.0s, 13MB) + .gif (6.9MB, 640px, 8fps, 96 色)
+
+== 7. 一键验收 ==
+bash godot-mecha-infinite/tools/verify.sh → ALL_PASS

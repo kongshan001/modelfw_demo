@@ -21,8 +21,10 @@
 - 交付: `godot-mecha-infinite/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/拆解，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
 - 约束: 原创程序化资产（无外部模型/贴图/Blender；参考帧不入库、不复制视频素材/品牌）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；无限地图须真正流式生成/回收（可量化：长时间移动 chunk 无限、内存有界）
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-013/result.md
+- 验证: headless 600 帧 0 ERROR；`MECHA_INFINITE_SMOKE_OK checks=184 failures=0`；真实 GPU Intel HD 6000 1280×720：标题 109.0 FPS/P95 14.65ms，autoplay 战斗 79.1 FPS/P95 22.52ms/P99 26.55ms/dc 125/节点 85；12 张截图（`MECHA_INFINITE_SHOTS_OK n=12`）；15s MP4+GIF；`verify.sh` ALL_PASS
+- 结论: 纯代码程序化原创 3D 无限地图机甲 vertical slice；复用 GT-G01（MultiMesh/扁平数组/对象池）+ GT-R17（GL 自算光照 fallback），asset_ids=[]；参考视频为纯飞行探索，保留其视觉语言/HUD 版式并新增原创战斗/敌机/波次/计分/雷达/autoplay；已知：无独立 QA/美术复评、相机无遮挡避让、偶发单帧 162ms、无音频
 
 ## T-20261215-010 · 独立美术复评 + 整改 brief：2D 水面 Lab「效果没有视频那么好」（T-20261215-008 follow-up）
 - 线程: T-20261215-008（同一条河 8 种 2D 水面做法 · godot-creek-water-lab）
@@ -43,8 +45,8 @@
 - 交付: 更新 `godot-creek-water-lab/`；新截图 ≥12 + 14.5s MP4/GIF；更新 TECH/迭代记录/README 效果展示；smoke/perf 全过；媒体
 - 约束: 原创（参考帧只本地不入库、不复制视频素材）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不改其他项目
 - 指派: game-engineer worker（dispatcher）
-- 状态: queued
-- 产出: （待填）
+- 状态: running
+- 产出: worker running
 
 ## T-20261215-012 · 2D 水面 Lab 整改后独立美术复评（T-20261215-008 follow-up）
 - 线程: T-20261215-008；父任务: T-20261215-008（done）；依赖: T-20261215-011（整改完成）

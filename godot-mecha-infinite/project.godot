@@ -1,0 +1,51 @@
+; Engine configuration file.
+; 铁穹无垠 · 无限地图机甲巡弋 — original procedural infinite-map mecha vertical slice.
+; Godot 4.6 / GL Compatibility / 1280x720 logical canvas / procedural assets only.
+
+config_version=5
+
+[application]
+
+config/name="铁穹无垠 · 无限地图机甲巡弋"
+config/description="原创程序化 3D 无限地图机甲游戏：分块流式地形、白红青翼刃机甲、过热机炮/导弹、三种敌机波次、HUD/雷达、autoplay。Godot 4.6 GL Compatibility。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+window/energy_saving/keep_screen_on=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.72, 0.83, 0.93, 1)
+environment/defaults/default_environment=""
+lights_and_shadows/directional_shadow/size=1024
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_cast=0
+gdscript/warnings/return_value_discarded=0
+gdscript/warnings/integer_division=0
+gdscript/warnings/unused_parameter=0
+gdscript/warnings/unused_variable=0
+gdscript/warnings/shadowed_variable=0
+gdscript/warnings/shadowed_variable_base_class=0
