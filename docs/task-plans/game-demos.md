@@ -2,6 +2,16 @@
 
 ## 进行中
 
+## T-20261215-008 · 复刻「同一条河，8 种做法！Godot 4 的 2D 水面是怎么动起来的？」（B 站 BV16zCRzjEaP）
+- 来源: 飞书消息（2026-12-15，https://b23.tv/5WsIur0 → https://www.bilibili.com/video/BV16zCRzjEaP，601s，UP 左右互搏猫；简介含章节：00:30 序列帧/01:19 UV 滚动/02:04 多层噪声/02:43 曲线网格与河道转弯/03:40 流场贴图与绕流/04:54 折射水深倒影焦散波光/06:44 高度场波纹干涉反射/07:56 浅水模拟与开关闸门/08:59 River2D 插件编辑河道/09:35 选型建议；插件地址 https://github.com/waitingfy/godot-creeklight-2d.git）
+- 类型: game-demo（Godot 2D 水面 shader / 浅水模拟 / 视频复刻）
+- 目标: 用 Godot 4.6 复刻视频「同一条河 8 种 2D 水面做法」为可交互对比 Demo：同河床下逐一切换/叠加 8 种做法（序列帧平铺、UV 滚动、多层噪声、曲线网格+河道转弯、流场贴图绕流、折射/水深/倒影/焦散/波光、高度场波纹+干涉、浅水模拟+开关闸门水位），带分层开关、参数面板、点水涟漪/下雨/闸门/河道编辑交互与选型建议表
+- 交付: `godot-creek-water-lab/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/8 种做法原理与参数/选型表，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
+- 约束: 原创实现（不复制视频素材；River2D 插件仓库无 license → 只学思路/不复制代码或按许可处理）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；参考帧不入库；复用 GT-R01/R07/R04 既有 2D 水面方案
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+- 产出: worker running
+
 ## T-20261215-006 · 复刻「deepseek1214 直出绘画过程 vs GPT6.3Astra」（B 站 BV1fNUczBELn）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/TqRSLIh → https://www.bilibili.com/video/BV1fNUczBELn，91s，UP 雨林霖木木；简介“deep了个seek”）
 - 类型: game-demo（2D 绘画过程动画 / 程序化笔触 / 视频复刻）
@@ -9,8 +19,8 @@
 - 交付: `godot-paint-process/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/画面拆解/笔触与阶段表；参考帧只在本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 10–15s MP4/GIF + perf
 - 约束: 原创画面/笔触（Godot 程序化绘制，不复制视频素材/角色/品牌/文案）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；参考帧不入库；不引入外部 CDN/付费素材
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-006/result.md
 
 ## T-20261215-005 · 复刻「DeepseekV4.1Flash 1214 生成的果冻泻湖岛」（B 站 BV1DvC9zcETc）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/F9CDMTT → https://www.bilibili.com/video/BV1DvC9zcETc，77s，UP 豆沙Paste；简介含原提示词：“构建 Atoll Jelly —— 单个自包含 HTML，原生 WebGPU + WGSL…马尔代夫绿松石色果冻泻湖微缩场景：方块边长 5.2、海平面 1.3、白沙泻湖深约 0.3 并向蓝洞倾斜、八座珊瑚礁隆起（脑珊瑚/枝状珊瑚/海扇）、后左角沙岛（沙滩环/茅草伞/躺椅）+8 棵椰子树、木板栈桥斜穿泻湖两侧交错五间别墅+末端一间较大别墅、切面糖果色分层（沙/贝壳层/焦糖/巧克力）、按日程运行的水上飞机、果冻下珊瑚礁生物”）

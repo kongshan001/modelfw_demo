@@ -1,0 +1,28 @@
+; Engine configuration file.
+; Paint Process Lab — T-20261215-006 (replication study of BV1fNUczBELn).
+; All artwork / strokes / UI are original and procedural; no external runtime assets.
+
+config_version=5
+
+[application]
+
+config/name="直出绘画过程 · Paint Process Lab"
+config/description="Dual-scheme stroke-by-stroke painting process: original procedural artwork (云端星鲸), 5 stages, interactive transport, parameters and A/B compare. Godot 4.6 GL Compatibility."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+environment/defaults/default_clear_color=Color(0.945, 0.933, 0.902, 1)
