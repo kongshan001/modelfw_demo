@@ -2,6 +2,20 @@
 
 ## 进行中 / 最近完成
 
+## T-20261216-001 · 调研拆解《不到2MB，我们给AI重做Blender》开源项目（今日头条视频 7719499566390723115）
+- 来源: 飞书消息（2026-12-16，用户转发今日头条分享卡片 https://m.toutiao.com/is/pS3p5d5jZjU/ → https://m.toutiao.com/video/7719499566390723115/，2m50s，作者：Linux运维实训营；标题“不到2MB，我们给AI重做Blender #blender #开源…”；用户选 A：调研拆解）；前序: inbox T-20261215-015
+- 类型: docs-research（开源项目调研 / 视频拆解 / AI+3D 工具评估）
+- 目标: 看视频→识别并找到这个 <2MB 开源「给 AI 重做的 Blender」项目（GitHub/官网），拆解：是什么、为什么<2MB、怎么实现（架构/数据格式/渲染/脚本或 API/与 LLM·Agent 的配合方式）、能力边界、许可、上手方式；尽量 clone 到本地跑一下验证；评估对我们（Godot 3D 资产/建模/特效管线）的价值与可借鉴点
+- 交付: `docs/ai-blender-2mb/README.md`（结论先行 + 项目拆解 + 技术原理 + 上手实测 + 与 Blender/我们管线的对比 + 建议 + 来源 URL 与访问日期）+ 可选交互 HTML + 截图；媒体
+- 约束: 只调研，不付费/不绕过注册登录；引用代码/仓库需标注许可，不整段搬入仓库；视频参考帧/OCR 只本地不入库；区分事实/推断/未验证；中文
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261216-001/result.md
+- 结论: 视频项目 = GitHub **wrong-nebula/sculta**（原 Forma；GPL-3.0-or-later；纯 Rust 无头 3D 多面体建模内核 + Sculta-Pipe 声明式语言 + CLI/WASM(npm)/MCP/HTTP）。视频「不到 2MB」口径混用：实测 npm WASM 1.70 MB（gzip 0.70 MB）、macOS x86_64 native 3.70 MB（gzip 1.81 MB）；仓库 27,787 stars / 2,148 forks / 46 contributors（2026-12-16 API）。本地 16 项实测全通过：WASM CLI、Node API（warm eval 中位 21.8 ms）、native（flange eval 8.34 ms、100 孔板 0.34 s WT=ok NM=0 g=100）、MCP 4 tools（schema 3,455 字符≈864 token）、strict 回滚 rc=3 不写文件、导出 glb/stl/obj/3mf/step/svg/png、**Godot 4.6 导入 4/4 GLB 0 error**、Blender 3.4.1 `.blend` 桥 5.41 s。评估：**值得试用（限定参数化硬表面零件/低模道具 + AI-agent 建模），不替代 Blender/Tripo**；设计模式（语义选择器+面标签、strict 门禁+自动回滚+O(1) CoW 快照、~100 token observation、MCP 渐进披露）可借鉴；GPL 不要 vendor。
+- 验证: 交互 HTML Playwright 实测 console error 0 / pageerror 0 / 外部请求 0（仅 file:// 自身 + 3 张本地图）/ 1440 与 390px scrollWidth=innerWidth 无横向溢出；交互通过：时间线筛选 all 16 / v1 4 / v2 8 / v3 4，展开 16 / 收起 0，主题 dark→light→dark；README/index 相对链接 0 缺失；`demo.gif` 880×550 10s 4.54MB（≤8MB）。
+- 已知限制: 口播由画面烧录字幕 OCR 重建（±1 s，个别字按上下文校正，无音频转写）；视频内推文「3 秒大雄的家」、作者自报 benchmark（89×/1/36/pass-rate）未复现；Linux musl / Windows / sculta-server / Edge / sandbox / Cargo 源码构建未测；单 worker 自测未派独立 QA；参考帧、OCR、clone、下载产物只在 `/tmp/`，未入库。
+- 关键 skills / 工具: opensource-project-learning（对话式 skill，worker 模式仅取「先跑后读」原则）；general-purpose worker；yt-dlp + ffmpeg 抽帧 + macOS Vision OCR、GitHub API / npm registry、sculta 0.4.7 本地实测（WASM CLI / Node API / native / MCP）、Godot 4.6 headless 导入、Blender 3.4.1 .blend 桥、Playwright
+
 ## T-20261215-009 · 总结播客《硅谷101》E257｜对话 Vitalik：AI 安全背后的哲学思想，有效利他主义如何影响硅谷？
 - 来源: 飞书消息（2026-12-15，https://www.xiaoyuzhoufm.com/episode/6ae27fabe9f449d465057f00，“总结”）
 - 类型: docs-research（播客总结 / 内容整理）
