@@ -57,8 +57,11 @@
 - 交付: `godot-creek-water-lab/docs/art-review/T-20261215-012-rereview.md` + metrics/对比（参考帧不入库）；媒体
 - 约束: 独立评审不改代码/资产；参考帧只本地不入库；中文
 - 指派: game-art-director worker（dispatcher）
-- 状态: queued
-- 产出: （待填）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-012/result.md
+- 验证: 独立重抽 720p 参考帧（12 帧 + 7 段连续帧）与 435 帧录屏帧 → `measure_art_review_010.py` → `docs/art-review/T-20261215-012-metrics.json`（逐值复现 T-011 selfcheck）；新增 `docs/art-review/check_rereview_012.py` → `T-20261215-012-checks.json` → `CHECKS_OK`（B 18/18、C 20/20、perf 2/2）；复评本人复跑 smoke `checks=271 failures=0`、headless 600 帧 0 ERROR；真实 GPU 临时取证展开面板（06/08）正常；17 截图 1280×720 / MP4 14.5 s 435 帧 / GIF 145 帧；含参考帧的并排/缩略图/4× 局部只存本地 `/tmp/creek_art_review_012/extra/` 不入库
+- 结论: **PASS（复评通过），加权 6.84/10（T-010 4.1 → 6.84）**；三条 P0 全关（06 水面 32.7% / 绿 16.3% / 暖色 20.8% / L_p90 70.4 / HUD 11.7% / ΔE 2.3·4.3·4.4 / 跨度 27.5 / 白 0.99% / 孤点 0.03% / Lap 10.10 / 岸带 74.4·188° / 白沫环 8/9）；画面进入“同一完成度层级的风格化作品”，达到“接近视频观感”的量化判据，但还不是“像视频”，且低于外放线 7.0（差 0.2）。残留：P1-1 01 拼砖接缝+3.6× 闪烁（能量 11.09、corr 0.42、tile 120 vs 帧 128）、P1-2 08 近乎静止（能量 0.30 vs 2.79）、P1-3 02/03/04 白浪脊成团；P2×6（白沫环圆规感、07 点击暗斑、石头暗面过重、`10_param_panel_rain.png` 实为折叠面板、开关按钮 28px、焦散偏弱）。流程债：25% 缩略图盲测 1/2（复评人本人 1/1 通过，第 2 人未执行）。相对父任务新增：独立复测 metrics + 自动阈值判定脚本/JSON + 25% 盲测 + 01/08 动画证据 + 展开面板 GPU 取证（本地）
+- 后续: 若冲外放线 7.0 → 新建整改 follow-up（P1-1 → P1-2 → P1-3 → P2）
 
 ## T-20261215-008 · 复刻「同一条河，8 种做法！Godot 4 的 2D 水面是怎么动起来的？」（B 站 BV16zCRzjEaP）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/5WsIur0 → https://www.bilibili.com/video/BV16zCRzjEaP，601s，UP 左右互搏猫；简介含章节：00:30 序列帧/01:19 UV 滚动/02:04 多层噪声/02:43 曲线网格与河道转弯/03:40 流场贴图与绕流/04:54 折射水深倒影焦散波光/06:44 高度场波纹干涉反射/07:56 浅水模拟与开关闸门/08:59 River2D 插件编辑河道/09:35 选型建议；插件地址 https://github.com/waitingfy/godot-creeklight-2d.git）

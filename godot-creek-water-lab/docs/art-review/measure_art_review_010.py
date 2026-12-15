@@ -565,12 +565,13 @@ def main():
     UI_TOTAL = ui.mean()
     res = {
         "meta": {
-            "task": "T-20261215-010",
+            "task": "T-20261215-012",
+            "reviewed_build": "T-20261215-011 第二轮整改后（shots 17 张 / media 14.5 s）",
             "date": "2026-12-15",
             "resolution": "1280x720",
             "ours_source": "godot-creek-water-lab/shots/*.png（真实 GPU 截图）",
             "ref_source": "B 站 BV16zCRzjEaP 本地 720p 抽帧（/tmp，仅本地；未入库）",
-            "mask_ours": "河道带（river_model.gd 默认 7 控制点/半宽 86–106px Catmull-Rom）+ 去 HUD 矩形 + 去石头 + B>R+8",
+            "mask_ours": "河道带（river_model.gd 第二轮：7 控制点 / 半宽 128–150px Catmull-Rom）+ 去 HUD 矩形（标题卡/右折叠条/提示条/底章节条）+ 去 11 石 + B>R+8",
             "mask_ref": "B>R+14, G>R+4, B>70，去底部章节条(y>=678)",
             "deltaE": "CIEDE2000 (kL=kC=kH=1)",
             "ui_share_nominal": round(float(UI_TOTAL), 4),

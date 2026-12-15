@@ -1,0 +1,341 @@
+{
+  "task": "T-20261215-012",
+  "metrics": "docs/art-review/T-20261215-012-metrics.json",
+  "summary": {
+    "B_passed": 18,
+    "B_total": 18,
+    "C_passed": 20,
+    "C_total": 20,
+    "C_pass_rate": 1.0,
+    "A_passed": 2,
+    "A_total": 2,
+    "failed": [],
+    "note": "不含人工项：4× 放大 facet 目检、25% 缩略图盲测（2 人）、功能回归点测、日志类工程回归（见 rereview.md）。"
+  },
+  "checks": [
+    {
+      "section": "B/P0-1",
+      "id": "water_share",
+      "label": "06 可见水面占比",
+      "value": 0.3272,
+      "rule": ">= 0.30",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "green_share",
+      "label": "06 绿色占比",
+      "value": 0.1629,
+      "rule": "<= 0.35",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "warm_accent_share",
+      "label": "06 暖色点缀占比",
+      "value": 0.2078,
+      "rule": ">= 0.08",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "scene_L_p90",
+      "label": "06 场景 L* p90（含 UI 全幅，去 UI 更高）",
+      "value": 70.4,
+      "rule": ">= 70",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "shore_L",
+      "label": "06 岸线内侧 0–8px L* 中位",
+      "value": 74.4,
+      "rule": ">= 45",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "shore_hue",
+      "label": "06 岸线内侧 0–8px 色相中位",
+      "value": 188.0,
+      "rule": "185–200°",
+      "pass": true
+    },
+    {
+      "section": "B/P0-1",
+      "id": "rock_foam_ok",
+      "label": "06 石头水线环带白像素 15–45% 的石头数",
+      "value": 8,
+      "rule": ">= 5",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "dE_deep",
+      "label": "06 深水锚点 ΔE2000 vs t345",
+      "value": 2.3,
+      "rule": "<= 6",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "dE_mid",
+      "label": "06 中水锚点 ΔE2000 vs t345",
+      "value": 4.3,
+      "rule": "<= 5",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "dE_shallow",
+      "label": "06 浅水锚点 ΔE2000 vs t345",
+      "value": 4.4,
+      "rule": "<= 6",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "L_median",
+      "label": "06 水 L* 中位",
+      "value": 54.7,
+      "rule": "52–56",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "L_span",
+      "label": "06 水 L* p10–p90 跨度",
+      "value": 27.5,
+      "rule": "26–38",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "L_p10",
+      "label": "06 水 L* p10",
+      "value": 44.6,
+      "rule": ">= 42",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "L_p90",
+      "label": "06 水 L* p90",
+      "value": 72.1,
+      "rule": "<= 76",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "foam_high",
+      "label": "06 白/高光占比（L>86,S<0.3）",
+      "value": 0.0099,
+      "rule": "<= 0.035",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "isolated_1px",
+      "label": "06 孤立 1px 亮点（L>88,S<0.28）",
+      "value": 0.0003,
+      "rule": "<= 0.0010",
+      "pass": true
+    },
+    {
+      "section": "B/P0-2",
+      "id": "laplacian_rms",
+      "label": "06 Laplacian RMS",
+      "value": 10.1,
+      "rule": "<= 10.5",
+      "pass": true
+    },
+    {
+      "section": "B/P0-3",
+      "id": "hud_rect_area_share",
+      "label": "默认 HUD 矩形覆盖",
+      "value": 0.1168,
+      "rule": "<= 0.12",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m2_dx",
+      "label": "02 块匹配 dx（向右>0）",
+      "value": 24,
+      "rule": "> 0",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m2_speed",
+      "label": "02 流速 px/s",
+      "value": 60.0,
+      "rule": "45–65",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m1",
+      "label": "01 运动能量 mean|ΔL|/0.1s",
+      "value": 11.09,
+      "rule": ">= 2.2",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m2",
+      "label": "02 运动能量",
+      "value": 2.33,
+      "rule": "2.2–3.5",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m3",
+      "label": "03 运动能量",
+      "value": 2.23,
+      "rule": "2.2–3.5",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m4",
+      "label": "04 运动能量",
+      "value": 2.2,
+      "rule": ">= 1.8",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m5",
+      "label": "05 运动能量",
+      "value": 2.23,
+      "rule": ">= 2.0",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "E_m6",
+      "label": "06 运动能量",
+      "value": 1.03,
+      "rule": "1.0–1.9",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m7_L",
+      "label": "07 水 L* 中位",
+      "value": 56.4,
+      "rule": "56–62",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m7_dE_mid",
+      "label": "07 ΔE mid vs t412",
+      "value": 2.5,
+      "rule": "<= 6",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m8_sat",
+      "label": "08 饱和均值",
+      "value": 0.369,
+      "rule": "0.34–0.40",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m8_L",
+      "label": "08 L* 中位",
+      "value": 63.1,
+      "rule": "62–66",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m8_lap",
+      "label": "08 Laplacian RMS",
+      "value": 8.82,
+      "rule": "<= 9",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m1_dE",
+      "label": "01 ΔE 深/中/浅",
+      "value": [
+        4.4,
+        6.1,
+        5.1
+      ],
+      "rule": "各 <= 8",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m1_hue",
+      "label": "01 色相中位",
+      "value": 195.3,
+      "rule": "190–200",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "m1_span",
+      "label": "01 L* p10–p90 跨度",
+      "value": 29.4,
+      "rule": ">= 24",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "cross_L_range",
+      "label": "7 可比模式 L* 中位极差",
+      "value": 10.8,
+      "rule": "<= 12",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "cross_sat_range",
+      "label": "7 可比模式 sat 均值极差",
+      "value": 0.041,
+      "rule": "<= 0.08",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "hint_contrast",
+      "label": "提示条文字对比",
+      "value": 11.56,
+      "rule": ">= 7.0",
+      "pass": true
+    },
+    {
+      "section": "C/P1",
+      "id": "font_min",
+      "label": "UI 字号下限",
+      "value": 12,
+      "rule": ">= 12",
+      "pass": true
+    },
+    {
+      "section": "A/perf",
+      "id": "min_fps",
+      "label": "默认模式（含 6+雨）最低平均 FPS",
+      "value": 57.1,
+      "rule": ">= 30",
+      "pass": true
+    },
+    {
+      "section": "A/perf",
+      "id": "max_p95",
+      "label": "默认模式（含 6+雨）最高 P95 ms",
+      "value": 25.11,
+      "rule": "<= 33.3",
+      "pass": true
+    }
+  ]
+}

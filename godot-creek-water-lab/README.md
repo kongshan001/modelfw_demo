@@ -4,7 +4,7 @@
 
 > 来源：B 站 **BV16zCRzjEaP**《同一条河，8 种做法！Godot 4 的 2D 水面是怎么动起来的？》（UP 左右互搏猫，601 s）· 任务 **T-20261215-008** → 第二轮视觉整改 **T-20261215-011**（按 [T-20261215-010 brief](docs/art-review/T-20261215-010-brief.md) 的 P0→P1→P2）
 > Godot **4.6 / GL Compatibility / 1280×720**；全部几何/纹理/shader/UI/文案**程序化原创**，无外部模型/贴图/字体/音频文件，无 CDN，无第三方运行库。参考帧只存本地 `/tmp`，未入库；插件仓库无 license，**未复制其代码/资产**。
-> 相关文档：[参考拆解](docs/参考拆解.md) · [TECH](docs/TECH.md) · [复刻来源与效果对照](docs/复刻来源与效果对照.md) · [迭代记录](docs/迭代记录.md) · [美术复评与整改 brief（T-20261215-010）](docs/art-review/T-20261215-010-brief.md) · [整改自测对照（T-20261215-011）](docs/art-review/T-20261215-011-selfcheck.md) · [CREDITS](CREDITS.md) · [perf.json](docs/perf.json)
+> 相关文档：[参考拆解](docs/参考拆解.md) · [TECH](docs/TECH.md) · [复刻来源与效果对照](docs/复刻来源与效果对照.md) · [迭代记录](docs/迭代记录.md) · [美术复评与整改 brief（T-20261215-010）](docs/art-review/T-20261215-010-brief.md) · [整改自测对照（T-20261215-011）](docs/art-review/T-20261215-011-selfcheck.md) · [整改后独立复评（T-20261215-012，PASS 6.84/10）](docs/art-review/T-20261215-012-rereview.md) · [CREDITS](CREDITS.md) · [perf.json](docs/perf.json)
 
 ## 效果展示
 
