@@ -2,6 +2,20 @@
 
 ## 进行中 / 最近完成
 
+## T-20261215-009 · 总结播客《硅谷101》E257｜对话 Vitalik：AI 安全背后的哲学思想，有效利他主义如何影响硅谷？
+- 来源: 飞书消息（2026-12-15，https://www.xiaoyuzhoufm.com/episode/6ae27fabe9f449d465057f00，“总结”）
+- 类型: docs-research（播客总结 / 内容整理）
+- 目标: 获取并总结该期播客（《硅谷101》E257，2026-10-28 发布，约 112 分钟，中文录制；主播 Yiwen/泓君，嘉宾 Vitalik Buterin、Afra；主题：有效利他主义 EA、理性主义、AI 安全、e/acc vs d/acc、Vitalik 的捐赠经历与反思）：一句话结论 + 核心要点 + 按章节时间码的结构化摘要 + 关键概念/人物 + 主要分歧与争议 + Vitalik 关键观点（短引用+时间码）+ 延伸阅读；区分节目原话 / 页面 show notes / 推断
+- 交付: `docs/podcast-summaries/sv101-e257-vitalik-ea.md`（结构化中文总结 + 章节时间码 + 来源 URL/访问日期）+ 可选交互式 HTML + 截图；媒体
+- 约束: 不编造内容；无逐字稿时注明依据（页面 show notes/章节，或自转写）；不整段转录版权原文（短引用）；中文；不做简单搬运，给可读的梳理
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-009/result.md
+- 结论: 已获取完整 show notes（小宇宙 `__NEXT_DATA__`：`duration=6754`、`pubDate=2026-10-28T23:00:00Z`、`isTranscriptEnabled=true`、`transcript.mediaId`）与**逐字稿**——小宇宙逐字稿接口需登录（`web-api.../v1/episode-transcript/get` 未登录 404、CDN 常见后缀全 404、本机无 whisper 且 Intel CPU 不适合本地转写）→ 改用 **YouTube 同集视频 `XcastAK9pDM`（同标题、同 6754 s）的 `zh-Hans` 自动字幕**（3,115 段 / 35,152 字 / 190KB / 覆盖 00:01–01:52:24），逐段通读并与 show notes 交叉核对。主题结构：「EA 是什么→Vitalik 怎么捐→机构/政策/权力→除了加速与暂停还能怎么办」；EA 四次转向（蚊帐→长期主义→SBF 信任危机→AI 安全时代）；Vitalik 捐赠轨迹（2016 年 2.5 万美元狗狗币→Shiba Inu 50% 供应量→约 7000 万美元 ETH 捐 AMF；剩余 SHIB 给 CryptoRelief 约 4.7 亿、FLI 约 4–6 亿→FLI 转向 AI 政策与 Vitalik 分歧）；P(doom)=0.1；瓶颈是 AI 公司激励而非研究；policy 比慈善难判（man vs man）；对 Anthropic 的 2 类批评（加速竞赛/安全哲学/利益相关性 >90%）；OpenAI「Sacrificed openness for safety…safety for acceleration」；d/acc（defensive/decentralized/democratizing acceleration）+ AI 安全制衡（political design, checks and balances）。已诚实记录 1 处不一致：show notes 44:19「哲学僵尸与意识」章节标题与逐字稿实际内容（Yudkowsky 理性主义/对齐/正交性论题/Scott Alexander）不对应。
+- 验证: 结构完整：TL;DR 5 条 + 基本信息 + 31 段章节摘要（28 show-notes 章节 + 开场/转场/尾声）+ 25 概念表 + 捐赠轨迹 6 行 + 五条反思 + 10 条短引用 + 6 阵营 + 8 争议点 + show notes 名词表 43 条 + 三档证据/未证实清单/版权边界。Playwright Chromium 147 实测 `sv101-e257-vitalik-ea.html`：console error 0 / pageerror 0 / 外部请求 0（仅 file:// 自身）/ requestfailed 0；横向溢出 1440=0（scrollWidth 1440）、390=0（各 section scrollWidth 390）；交互通过：主题切换 dark→light→dark、章节筛选 all 31 / s1 10 / s2 8 / s3 7 / s4 6、展开全部 31 / 收起 0、概念搜索 `d/acc`→1 条 / `主义`→7 条、TOC 高亮随滚动切换（#concepts / #camps）、移动端筛选 s3=7 条、搜索 `acc` 显示 2/25；截图 5 张（1440×1000 ×4、390×844 ×1）+ demo.gif（960×667，9 帧，约 1.0MB）；md/README/html 相对链接 0 缺失。
+- 已知限制: 逐字稿为 YouTube 自动字幕（机器转写，可能错字；英文专名按 show notes 校正，时间码约 ±2 秒）；单 worker 自测、无独立 QA；小宇宙官方逐字稿需登录未取；未独立核实节目中的招股书数字/媒体报道/资金指控（已单列「未证实」清单）；「哲学僵尸与意识」标题与内容不一致已记录；音频/字幕/HTML 中间文件仅在 `/tmp/sv101-e257/` 未入库。
+- 关键 skills / 工具: 未调用 Skill；agent 角色 general-purpose worker；curl + 页面 `__NEXT_DATA__` 解析、yt-dlp（YouTube 同集 zh-Hans 自动字幕）、VTT 解析脚本、Playwright Chromium（自检 + 截图 + GIF 帧）、PIL（demo.gif 合成）、cc-connect send（发图）
+
 ## T-20261215-007 · 调研 Video to Game（GitHub）能否辅助复刻《科恩 1939》等游戏
 - 来源: 飞书消息（2026-12-15，分享 B 站《3D俯视角一击必杀战术射击《科恩 1939》战场捡取敌械 英伦黑帮复仇叙事》https://b23.tv/QoZnVIo → https://www.bilibili.com/video/BV1C7bg6kEio（63s，UP 硬核玩家sevokk）并问：“你在网上搜一下，有一个 GitHub 的开源项目叫 Video to Game，然后你看一下能否去辅助你对上述的一些游戏进行一些复刻效果”）
 - 类型: docs-research（开源工具调研 / 视频→游戏管线评估 / 复刻可行性）
