@@ -2,6 +2,60 @@
 
 ## 进行中
 
+## T-20261215-014 · 独立美术复评 + 整改 brief：2D 水面 Lab（T-20261215-010 重试，T-20261215-008 follow-up）
+- 线程: T-20261215-008；父任务: T-20261215-008（done）；重试: T-20261215-010（failed：worker API ECONNRESET，无产出）
+- 类型: game-demo（独立美术复评 / 参考对比 / 整改 brief）
+- 目标: 同 T-20261215-010——对照原视频（B 站 BV16zCRzjEaP）参考帧与 `godot-creek-water-lab/` 当前截图/GIF，量化诊断视觉差距，输出 P0–P2 整改 brief + fail-closed 验收阈值；不改代码/资产
+- 交付: `godot-creek-water-lab/docs/art-review/T-20261215-010-brief.md`（文件名沿用，供 T-20261215-011 引用）+ metrics JSON + 对比图（含参考帧的图只存本地不入库）；媒体
+- 约束: 参考帧用本地 `/tmp/creek_water_ref/`（不入库）；不复制视频素材；只评审不改代码；中文
+- 指派: game-art-director worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-014/result.md
+- 验证: 参考升级 1280×720（`/tmp/creek_water_ref/ref720.mp4`，本地）重抽 50 帧 + 6 段 0.8 s 连续帧；`METRICS_OK`：ours 8 模式 / ref 11 帧 / 7 组 ΔE2000 / 跨模式一致性 / 构图占比 / 15 段动画窗口 / UI 覆盖率与对比度；未改任何项目代码/资产
+- 结论: **REJECT（加权 4.1/10）**——机制/工程/性能全过（smoke 238、91.5–228.7 FPS），观感停在程序化原型；3 条 P0：P0-1 场景美术重做（66% 平草地 / 平涂石头 / 13px 棕岸线 / 无白沫环）、P0-2 06 综合水体（白·高光 13.9% vs 1.6%，L* 跨度 56 vs 28，浅水 ΔE 17.2）、P0-3 构图 + 默认 HUD 瘦身（可见水面 9.7% vs 44–58%，HUD 30.5% vs ≈8%）；P1：02 流向反且慢 2.9×、07 暗 18 L*、08 过饱和、01 图集重画、07 石挡波、UI 字号/对比；复评门槛（T-012）：加权 ≥6.5 + P0 全关 + P1 ≥80% + smoke/perf ≥30fps；相对父任务新增：720p 参考、metrics JSON、测量脚本
+
+## T-20261215-013 · 复刻「GPT-6.3 Astra 6 小时做的无限地图机甲游戏」（今日头条视频 7719016281650790962）
+- 来源: 飞书消息（2026-12-15，https://m.toutiao.com/video/7719016281650790962/，“复刻”；标题：“GPT-6.3 Astra 6 小时做的无限地图机甲游戏，纯代码，没有外部资源，没有使用Blender，优化非常好，Mac book air 都能流畅运行”，约 40s）
+- 类型: game-demo（Godot 3D 无限地图机甲游戏复刻 / 程序化 / 性能）
+- 目标: 拆解视频（机甲外形/移动/战斗/无限地图/敌机/UI/镜头/画面氛围），用 Godot 4.6 复刻原创 3D「无限地图机甲游戏」vertical slice：分块程序化无限地形（流式生成/回收、内存有界）、可驾驶机甲（移动/转向/冲刺/跳跃或喷射）、射击/锁定/武器切换、敌机 AI/波次、HUD/小地图/计分、纯代码程序化资产、优化（MultiMesh/对象池）
+- 交付: `godot-mecha-infinite/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/拆解，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
+- 约束: 原创程序化资产（无外部模型/贴图/Blender；参考帧不入库、不复制视频素材/品牌）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；无限地图须真正流式生成/回收（可量化：长时间移动 chunk 无限、内存有界）
+- 指派: game-engineer worker（dispatcher）
+- 状态: running
+- 产出: worker running
+
+## T-20261215-010 · 独立美术复评 + 整改 brief：2D 水面 Lab「效果没有视频那么好」（T-20261215-008 follow-up）
+- 线程: T-20261215-008（同一条河 8 种 2D 水面做法 · godot-creek-water-lab）
+- 父任务: T-20261215-008（done）；依据: 用户 2026-12-15 反馈“效果没有视频那么好”
+- 类型: game-demo（独立美术复评 / 参考对比 / 整改 brief）
+- 目标: 对照原视频（B 站 BV16zCRzjEaP）参考帧与 `godot-creek-water-lab/` 当前真实 GPU 截图/GIF，逐项诊断视觉差距（水面配色/明暗/层次/纹理、河岸与场景美术、折射/倒影/焦散/波光、高度场/浅水可读性、动画节奏、镜头构图、UI 等），输出 P0–P2 整改 brief（问题→参考依据/时间码→根因→可执行改法→可测验收阈值）与 fail-closed 复评门槛；不改代码/资产
+- 交付: `godot-creek-water-lab/docs/art-review/T-20261215-010-brief.md` + metrics JSON + 对比图（含参考帧的图只存本地不入库）；媒体
+- 约束: 参考帧用本地 `/tmp/creek_water_ref/`（360p 匿名流，可自行拉高清源存本地）且不入库；不复制视频素材；给可测参数；只评审不改代码；中文
+- 指派: game-art-director worker（dispatcher）
+- 状态: failed
+- 产出: /Users/ks_128/.cc-connect/tasks/failed/T-20261215-010/result.md
+- 备注: worker API ECONNRESET（14:31 启动，14:47 失败，无产出）→ 重试 T-20261215-014
+
+## T-20261215-011 · 2D 水面 Lab 视觉整改（按 T-20261215-010 brief，T-20261215-008 follow-up）
+- 线程: T-20261215-008；父任务: T-20261215-008（done）；依赖: T-20261215-014（T-20261215-010 重试）美术复评 brief
+- 类型: game-demo（视觉整改 / shader 美术 / 性能回归）
+- 目标: 按 T-20261215-010 的 P0–P2 brief 整改 `godot-creek-water-lab/` 8 种水面视觉与观感（配色/层次/水纹细节/河岸/石头/倒影/折射/焦散/波光/高度场/浅水/动画节奏/镜头/UI），尽量接近原视频观感；保留全部既有功能、smoke 全过、性能 30fps+
+- 交付: 更新 `godot-creek-water-lab/`；新截图 ≥12 + 14.5s MP4/GIF；更新 TECH/迭代记录/README 效果展示；smoke/perf 全过；媒体
+- 约束: 原创（参考帧只本地不入库、不复制视频素材）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；不改其他项目
+- 指派: game-engineer worker（dispatcher）
+- 状态: queued
+- 产出: （待填）
+
+## T-20261215-012 · 2D 水面 Lab 整改后独立美术复评（T-20261215-008 follow-up）
+- 线程: T-20261215-008；父任务: T-20261215-008（done）；依赖: T-20261215-011（整改完成）
+- 类型: game-demo（独立美术复评 / 放行门禁）
+- 目标: 按 T-20261215-010 brief 的验收阈值复评整改后的 `godot-creek-water-lab/`（对照参考帧/原视频），逐项判定 PASS/REJECT、列残留 P0–P2、判断是否达到“接近视频观感”，给放行结论
+- 交付: `godot-creek-water-lab/docs/art-review/T-20261215-012-rereview.md` + metrics/对比（参考帧不入库）；媒体
+- 约束: 独立评审不改代码/资产；参考帧只本地不入库；中文
+- 指派: game-art-director worker（dispatcher）
+- 状态: queued
+- 产出: （待填）
+
 ## T-20261215-008 · 复刻「同一条河，8 种做法！Godot 4 的 2D 水面是怎么动起来的？」（B 站 BV16zCRzjEaP）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/5WsIur0 → https://www.bilibili.com/video/BV16zCRzjEaP，601s，UP 左右互搏猫；简介含章节：00:30 序列帧/01:19 UV 滚动/02:04 多层噪声/02:43 曲线网格与河道转弯/03:40 流场贴图与绕流/04:54 折射水深倒影焦散波光/06:44 高度场波纹干涉反射/07:56 浅水模拟与开关闸门/08:59 River2D 插件编辑河道/09:35 选型建议；插件地址 https://github.com/waitingfy/godot-creeklight-2d.git）
 - 类型: game-demo（Godot 2D 水面 shader / 浅水模拟 / 视频复刻）
@@ -14,6 +68,7 @@
 - 验证: `CREEK_WATER_SMOKE_OK checks=238 failures=0`；`CREEK_WATER_SHOTS_OK count=12`；`PERF_CREEK_WATER_OK`：8 默认模式 91.5–228.7 FPS / P95 7.18–15.60 ms / dc 88–146（Intel HD 6000, GL Compatibility, 1280×720, vsync off；综合雨 180.3 FPS；可选高档浅水 128×72 47.5 FPS，并发高时 27.7）；headless 600 帧 0 ERROR；真实 GPU autoplay 0 ERROR（frames=479, elapsed=14.51）；14.5 s MP4 3.9 MB + GIF 3.8 MB；`bash tools/verify.sh` → VERIFY_OK；水位差实测关闸 330 步 上游 +5.0 cm / 下游 −15.8 cm；双波源干涉 Δ=0.1
 - 结论: 完成；Godot 4.6 GL Compatibility 原创程序化复刻 `godot-creek-water-lab/`：同一原创河床上 1–8 切换 8 种 2D 水面做法（序列帧平铺 / UV 滚动 / 多层噪声 / 曲线网格 / 流场绕流 / 综合渲染五层 / 高度场波纹+干涉 / 浅水模拟+闸门），带分层开关、6 参数、雨、点水涟漪、闸门、暂停、自动巡演、09:35 选型表、自写河道编辑（控制点改道+宽度手柄）；asset_ids=[]，tech_refs=GT-R01/GT-R04/GT-R07 + godot-water-shader TECH（思路复用，代码重写）；参考帧仅存本地 /tmp 不入库；未复制插件/视频代码或素材（插件无 license → 只学交互思路）
 - 已知限制: worker 自测（未派独立 QA/美术复评）；倒影为离线镜像图；浅水省非线性平流、高分辨率 128×72 在 HD 6000 <30fps（可选档）；河道编辑无加点/删点/预设/配色；曲线网格极窄弯可能自交；系统字体回退；参考视频 360p 匿名流，小字可能个别误差
+- 后续: 用户反馈“效果没有视频那么好” → T-20261215-010（独立美术复评 brief）→ T-20261215-011（视觉整改）→ T-20261215-012（复评）
 
 ## T-20261215-006 · 复刻「deepseek1214 直出绘画过程 vs GPT6.3Astra」（B 站 BV1fNUczBELn）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/TqRSLIh → https://www.bilibili.com/video/BV1fNUczBELn，91s，UP 雨林霖木木；简介“deep了个seek”）
