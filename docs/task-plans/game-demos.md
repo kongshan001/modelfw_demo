@@ -9,8 +9,11 @@
 - 交付: `godot-creek-water-lab/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/8 种做法原理与参数/选型表，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
 - 约束: 原创实现（不复制视频素材；River2D 插件仓库无 license → 只学思路/不复制代码或按许可处理）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；参考帧不入库；复用 GT-R01/R07/R04 既有 2D 水面方案
 - 指派: game-engineer worker（dispatcher）
-- 状态: running
-- 产出: worker running
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261215-008/result.md
+- 验证: `CREEK_WATER_SMOKE_OK checks=238 failures=0`；`CREEK_WATER_SHOTS_OK count=12`；`PERF_CREEK_WATER_OK`：8 默认模式 91.5–228.7 FPS / P95 7.18–15.60 ms / dc 88–146（Intel HD 6000, GL Compatibility, 1280×720, vsync off；综合雨 180.3 FPS；可选高档浅水 128×72 47.5 FPS，并发高时 27.7）；headless 600 帧 0 ERROR；真实 GPU autoplay 0 ERROR（frames=479, elapsed=14.51）；14.5 s MP4 3.9 MB + GIF 3.8 MB；`bash tools/verify.sh` → VERIFY_OK；水位差实测关闸 330 步 上游 +5.0 cm / 下游 −15.8 cm；双波源干涉 Δ=0.1
+- 结论: 完成；Godot 4.6 GL Compatibility 原创程序化复刻 `godot-creek-water-lab/`：同一原创河床上 1–8 切换 8 种 2D 水面做法（序列帧平铺 / UV 滚动 / 多层噪声 / 曲线网格 / 流场绕流 / 综合渲染五层 / 高度场波纹+干涉 / 浅水模拟+闸门），带分层开关、6 参数、雨、点水涟漪、闸门、暂停、自动巡演、09:35 选型表、自写河道编辑（控制点改道+宽度手柄）；asset_ids=[]，tech_refs=GT-R01/GT-R04/GT-R07 + godot-water-shader TECH（思路复用，代码重写）；参考帧仅存本地 /tmp 不入库；未复制插件/视频代码或素材（插件无 license → 只学交互思路）
+- 已知限制: worker 自测（未派独立 QA/美术复评）；倒影为离线镜像图；浅水省非线性平流、高分辨率 128×72 在 HD 6000 <30fps（可选档）；河道编辑无加点/删点/预设/配色；曲线网格极窄弯可能自交；系统字体回退；参考视频 360p 匿名流，小字可能个别误差
 
 ## T-20261215-006 · 复刻「deepseek1214 直出绘画过程 vs GPT6.3Astra」（B 站 BV1fNUczBELn）
 - 来源: 飞书消息（2026-12-15，https://b23.tv/TqRSLIh → https://www.bilibili.com/video/BV1fNUczBELn，91s，UP 雨林霖木木；简介“deep了个seek”）

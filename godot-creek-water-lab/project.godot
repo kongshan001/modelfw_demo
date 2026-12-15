@@ -1,0 +1,46 @@
+; Engine configuration file.
+; 同一条河 · 8 种 2D 水面做法（Godot 4.6 / GL Compatibility / 1280x720）
+; 原创程序化河道 + 8 种水面做法可切换对比 + 交互/分层/参数/河道编辑/选型表。
+
+config_version=5
+
+[application]
+
+config/name="同一条河 · 8 种 2D 水面做法"
+config/description="Godot 4.6 原创程序化复刻：同一条河床上对比 8 种 2D 水面做法（序列帧平铺 / UV 滚动 / 多层噪声 / 曲线网格 / 流场绕流 / 综合渲染 / 高度场波纹 / 浅水模拟与闸门）。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+window/energy_saving/keep_screen_on=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.11, 0.17, 0.12, 1)
+environment/defaults/default_environment=""
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_cast=0
+gdscript/warnings/return_value_discarded=0
+gdscript/warnings/integer_division=0

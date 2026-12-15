@@ -1,0 +1,119 @@
+{
+  "config": {
+    "ribbon_vertices": 805,
+    "ripple_pool": 64,
+    "shallow_grid_default": "96x54",
+    "wave_grid_default": "128x72"
+  },
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "{ 4.71 4.82 5.11 }",
+  "method": "gl_compatibility",
+  "note": "SubViewport 1280×720，GL Compatibility，vsync off；HUD 开启。通过线：8 种默认模式 + 综合雨 ≥30 FPS；mode8_shallow_high（可选高分辨率 128×72）单列参考、不计入通过线。mode7/mode8 的模拟在 _process 内按实时 delta 推进（60fps 时分别 1 步 / 2 子步每帧）；mode8_shallow_high 用 128×72 网格（set_sim_res(2)）。截图里的 FPS 是瞬时读数，不作为性能依据。",
+  "results": {
+    "mode1_sheet": {
+      "avg_ms": 4.37,
+      "dc": 88,
+      "fps": 228.7,
+      "max_ms": 8.53,
+      "optional": false,
+      "p95_ms": 7.18,
+      "p99_ms": 8.26,
+      "tris": 14496
+    },
+    "mode2_scroll": {
+      "avg_ms": 4.43,
+      "dc": 88,
+      "fps": 225.7,
+      "max_ms": 9.14,
+      "optional": false,
+      "p95_ms": 7.26,
+      "p99_ms": 7.7,
+      "tris": 14484
+    },
+    "mode3_noise": {
+      "avg_ms": 5.04,
+      "dc": 92,
+      "fps": 198.6,
+      "max_ms": 23.57,
+      "optional": false,
+      "p95_ms": 8.07,
+      "p99_ms": 15.86,
+      "tris": 14480
+    },
+    "mode4_ribbon": {
+      "avg_ms": 4.91,
+      "dc": 108,
+      "fps": 203.7,
+      "max_ms": 8.81,
+      "optional": false,
+      "p95_ms": 7.86,
+      "p99_ms": 8.66,
+      "tris": 16120
+    },
+    "mode5_flow": {
+      "avg_ms": 5.12,
+      "dc": 118,
+      "fps": 195.5,
+      "max_ms": 11.42,
+      "optional": false,
+      "p95_ms": 8.32,
+      "p99_ms": 9.14,
+      "tris": 14852
+    },
+    "mode6_composite": {
+      "avg_ms": 5.35,
+      "dc": 121,
+      "fps": 187.0,
+      "max_ms": 17.94,
+      "optional": false,
+      "p95_ms": 8.69,
+      "p99_ms": 9.93,
+      "tris": 14516
+    },
+    "mode6_composite_rain": {
+      "avg_ms": 5.55,
+      "dc": 122,
+      "fps": 180.3,
+      "max_ms": 10.79,
+      "optional": false,
+      "p95_ms": 8.01,
+      "p99_ms": 10.01,
+      "tris": 14518
+    },
+    "mode7_height": {
+      "avg_ms": 5.46,
+      "dc": 130,
+      "fps": 183.3,
+      "max_ms": 9.57,
+      "optional": false,
+      "p95_ms": 8.37,
+      "p99_ms": 9.19,
+      "tris": 14920
+    },
+    "mode8_shallow": {
+      "avg_ms": 10.93,
+      "dc": 146,
+      "fps": 91.5,
+      "max_ms": 22.53,
+      "optional": false,
+      "p95_ms": 15.6,
+      "p99_ms": 17.2,
+      "tris": 15638
+    },
+    "mode8_shallow_high": {
+      "avg_ms": 21.05,
+      "dc": 137,
+      "fps": 47.5,
+      "max_ms": 41.27,
+      "optional": true,
+      "p95_ms": 34.14,
+      "p99_ms": 36.82,
+      "tris": 15640
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "vendor": "Intel Inc.",
+  "vsync": "off",
+  "warmup_frames": 75
+}
