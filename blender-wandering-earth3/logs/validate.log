@@ -1,0 +1,13 @@
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.82s
+WE3_VALIDATE blender=3.4.1 tris=155023 glb_tris=143721 stills=12
+WE3_VALIDATE_OK checks=102 failures=0
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+Read blend: /Users/ks_128/Documents/modelfw_demo/blender-wandering-earth3/wandering_earth3.blend
+
+Blender quit

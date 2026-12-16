@@ -1,0 +1,263 @@
+{
+ "blender": "3.4.1",
+ "build_seconds": 16.05,
+ "objects": 62,
+ "meshes": 48,
+ "materials": 33,
+ "images": 0,
+ "total_tris": 155023,
+ "per_obj": {
+  "Aircraft_1": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Aircraft_2": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Aircraft_3": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Aircraft_4": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Aircraft_5": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Aircraft_6": {
+   "verts": 56,
+   "polys": 40,
+   "tris": 88
+  },
+  "Crane_AFrame": {
+   "verts": 430,
+   "polys": 321,
+   "tris": 648
+  },
+  "Crane_Lights": {
+   "verts": 48,
+   "polys": 36,
+   "tris": 72
+  },
+  "Crater_Core": {
+   "verts": 384,
+   "polys": 192,
+   "tris": 384
+  },
+  "Crawlers": {
+   "verts": 176,
+   "polys": 128,
+   "tris": 272
+  },
+  "Dome_Core": {
+   "verts": 162,
+   "polys": 320,
+   "tris": 320
+  },
+  "Dome_Panels": {
+   "verts": 3840,
+   "polys": 1280,
+   "tris": 1280
+  },
+  "Dome_Platform": {
+   "verts": 388,
+   "polys": 290,
+   "tris": 584
+  },
+  "Dome_Text": {
+   "verts": 3039,
+   "polys": 1013,
+   "tris": 1013
+  },
+  "Mist_A1": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A2": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A3": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A4": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A5": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A6": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_A7": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B1": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B2": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B3": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B4": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B5": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Mist_B6": {
+   "verts": 4,
+   "polys": 1,
+   "tris": 2
+  },
+  "Ring_Crown": {
+   "verts": 2880,
+   "polys": 2448,
+   "tris": 4896
+  },
+  "Ring_Lights": {
+   "verts": 8320,
+   "polys": 2080,
+   "tris": 4160
+  },
+  "Ring_OuterWall": {
+   "verts": 3264,
+   "polys": 3024,
+   "tris": 6048
+  },
+  "Ring_Ribs": {
+   "verts": 6336,
+   "polys": 6096,
+   "tris": 12192
+  },
+  "Ring_TowerLights": {
+   "verts": 688,
+   "polys": 516,
+   "tris": 1032
+  },
+  "Ring_Towers": {
+   "verts": 1104,
+   "polys": 828,
+   "tris": 1656
+  },
+  "Ring_Wall": {
+   "verts": 768,
+   "polys": 768,
+   "tris": 1536
+  },
+  "Roads": {
+   "verts": 716,
+   "polys": 179,
+   "tris": 358
+  },
+  "SnowField_1": {
+   "verts": 1720,
+   "polys": 430,
+   "tris": 860
+  },
+  "SnowField_2": {
+   "verts": 1720,
+   "polys": 430,
+   "tris": 860
+  },
+  "SnowField_3": {
+   "verts": 1720,
+   "polys": 430,
+   "tris": 860
+  },
+  "SnowField_4": {
+   "verts": 1200,
+   "polys": 300,
+   "tris": 600
+  },
+  "SnowField_5": {
+   "verts": 1920,
+   "polys": 480,
+   "tris": 960
+  },
+  "SnowField_6": {
+   "verts": 1920,
+   "polys": 480,
+   "tris": 960
+  },
+  "Terrain_Far": {
+   "verts": 22185,
+   "polys": 20808,
+   "tris": 41616
+  },
+  "Terrain_Near": {
+   "verts": 33040,
+   "polys": 32665,
+   "tris": 65330
+  },
+  "Tower_Lights": {
+   "verts": 256,
+   "polys": 192,
+   "tris": 384
+  },
+  "Tower_Truss": {
+   "verts": 1610,
+   "polys": 1205,
+   "tris": 2420
+  },
+  "Vehicles": {
+   "verts": 2112,
+   "polys": 1584,
+   "tris": 3168
+  }
+ },
+ "dome_panel_tris": 1280,
+ "dome_03_text_width_m": 9.71,
+ "fps": 12,
+ "frame_start": 0,
+ "frame_end": 143,
+ "resolution": [
+  1280,
+  720
+ ],
+ "glb_objects": 17,
+ "glb_bytes": 4004988,
+ "blend_bytes": 2730146,
+ "cameras": [
+  "CamA",
+  "CamB",
+  "CamCrater",
+  "CamDome",
+  "CamOblique",
+  "CamTop",
+  "CamTower"
+ ],
+ "snow_flakes_quads": 6
+}

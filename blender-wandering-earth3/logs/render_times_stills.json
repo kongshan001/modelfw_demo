@@ -1,0 +1,14 @@
+{
+ "01_dome_wide": 82.69,
+ "02_dome_tower": 4.3,
+ "03_tower_crane_ring": 4.46,
+ "04_tower_ring_pan": 4.49,
+ "05_ring_wall": 3.38,
+ "06_crater_wall_towers": 3.47,
+ "07_crater_push_in": 3.6,
+ "08_crater_oblique": 4.18,
+ "09_ring_topdown": 4.62,
+ "10_dome_detail": 3.62,
+ "11_tower_detail": 3.28,
+ "12_crater_low": 4.54
+}

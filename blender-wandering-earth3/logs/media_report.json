@@ -1,0 +1,24 @@
+{
+ "mp4": {
+  "bytes": 5603505,
+  "duration": 12.0
+ },
+ "gif": {
+  "bytes": 6509386,
+  "width": 480,
+  "fps": 10,
+  "colors": 96,
+  "duration": 12.0
+ },
+ "contact_sheet": {
+  "bytes": 2950390,
+  "size": [
+   2560,
+   1080
+  ]
+ },
+ "compare_local": {
+  "path": "/tmp/wandering_earth3_ref/compare_local.jpg",
+  "bytes": 463901
+ }
+}

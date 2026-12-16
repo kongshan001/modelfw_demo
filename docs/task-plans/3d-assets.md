@@ -2,6 +2,18 @@
 
 ## 进行中
 
+## T-20261216-002 · 复刻「GPT6.3 Astra 建模复刻《流浪地球3》」（B 站 BV1HRC9z7ERo）Blender 3D 场景
+- 来源: 飞书消息（2026-12-16，https://b23.tv/NmiV6Ln → https://www.bilibili.com/video/BV1HRC9z7ERo，180s，UP CG快报；简介：UP 把《流浪地球3》预告片剪一段作参考，让 ChatGPT（GPT6.3）生成了一段 Blender 建模复刻版；含开头+渲染约 4 小时，消耗 Pro 100X 13% 周额度；预告片版权归原作者，学习目的非商用）
+- 类型: 3d-asset（Blender 程序化建模 / 场景复刻 / 渲染）
+- 目标: 拆解视频里被复刻的《流浪地球3》预告片镜头与 Blender 复刻版（资产/场景/构图/灯光/相机/镜头运动/时长），用 Blender 3.4.1 程序化复刻该镜头的 3D 场景与动画：可辨识的原创重建模型 + 材质/灯光/渲染，尽量还原镜头观感
+- 交付: `blender-wandering-earth3/`（.blend / 构建脚本 / 程序化材质 / 渲染帧 / MP4/GIF / 对比图 / 断言）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；自动断言 + 渲染耗时；媒体
+- 约束: 参考预告片帧只存本地不入库；不复制/下载原片素材/模型；模型/场景全部自建原创；学习非商用，CREDITS 写清来源与版权边界；Blender 3.4.1（本机 Intel；4.2 会崩）；不改其他项目；不引入付费素材
+- 指派: game-artist worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261216-002/result.md
+- 验证: 参考拆解（scene cut 7.10/64.70/122.10 s；原片 S1–S3 开场 0–11.9 s → 主镜头 12.0 s 两段式）；62 objects / 155,023 tris / 33 materials / 0 images；`WE3_REPLICA_OK checks=22 failures=0` + `WE3_VALIDATE_OK checks=102 failures=0`（GLB 复导入 17 mesh / 143,721 tris）；静帧 3.28–4.62 s/张（首帧 15.99 s）、动画 144 帧 342.6 s（均 2.38 s/帧）；MP4 5.60 MB / 12.0 s、GIF 6.51 MB（480px/10fps/96c）
+- 关键结论: 纯 `bpy` 程序化（无贴图/无第三方资产，唯一内置 Bfont 生 `03` 字）；EEVEE Legacy 无距离雾 → 用 `CameraData.View Z Depth` 在材质里混雾色（Mist pass 会被 BLEND 透明物体破坏）；雾片须抬高 ≥13 m 且径向渐变 0.22→0.88 才可见；时间线标记绑相机会覆盖 `scene.camera`（额外机位渲染需临时解绑）；环外壁做竖直带肋 + 齿冠齿肋高出环沿 + 内 6 排/外 4 排灯点（2080 quad）；Shot A 环外看壁 + f84 硬切 Shot B 环内（相机不低空越齿肋）；Depth fog、曝光斜坡 0→−0.60 EV 对齐原片压暗；未做 S4–S6 下坠动画与 S7–S10（地球/青球/标题）；独立 QA/美术复评待另派
+
 ## T-20261215-002 · Blender 原创「和风妹妹系」二次元少女建模（参考妹妹系气质，原创不复制 IP）
 - 来源: 飞书消息（2026-12-15，“再弄一个新的一个任务，帮我用 Blender 去建模，然后你的建什么模型？可以考虑一下，参考一下那个鬼灭之刃的那个男主角的那个妹妹”）
 - 类型: 3d-asset（Blender 角色建模 / 二次元 toon / 绑定 / 渲染）

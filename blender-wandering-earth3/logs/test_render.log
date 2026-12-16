@@ -1,0 +1,1317 @@
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+Read blend: /Users/ks_128/Documents/modelfw_demo/blender-wandering-earth3/wandering_earth3.blend
+帧号:0 | 内存:49.55M (峰值 50.67M) | 时间:00:03.76 | Syncing Terrain_Near
+帧号:0 | 内存:53.93M (峰值 54.18M) | 时间:00:06.91 | Syncing Terrain_Far
+帧号:0 | 内存:56.73M (峰值 56.90M) | 时间:00:06.91 | Syncing Sun_Key
+帧号:0 | 内存:56.73M (峰值 56.90M) | 时间:00:06.91 | Syncing Sun_Fill
+帧号:0 | 内存:56.73M (峰值 56.90M) | 时间:00:06.91 | Syncing Sun_Rim
+帧号:0 | 内存:56.73M (峰值 56.90M) | 时间:00:06.91 | Syncing Dome_Panels
+帧号:0 | 内存:56.85M (峰值 56.90M) | 时间:00:06.91 | Syncing Dome_Core
+帧号:0 | 内存:56.89M (峰值 56.95M) | 时间:00:06.91 | Syncing Dome_Text
+帧号:0 | 内存:56.98M (峰值 57.00M) | 时间:00:06.91 | Syncing Dome_Platform
+帧号:0 | 内存:57.04M (峰值 57.09M) | 时间:00:06.92 | Syncing Tower_Truss
+帧号:0 | 内存:57.21M (峰值 57.21M) | 时间:00:06.92 | Syncing Tower_Lights
+帧号:0 | 内存:57.24M (峰值 57.55M) | 时间:00:07.79 | Syncing Crane_AFrame
+帧号:0 | 内存:57.29M (峰值 57.55M) | 时间:00:07.79 | Syncing Crane_Lights
+帧号:0 | 内存:57.30M (峰值 57.55M) | 时间:00:07.79 | Syncing Ring_Wall
+帧号:0 | 内存:57.41M (峰值 57.55M) | 时间:00:07.79 | Syncing Ring_Ribs
+帧号:0 | 内存:58.23M (峰值 58.28M) | 时间:00:07.79 | Syncing Ring_Crown
+帧号:0 | 内存:58.57M (峰值 58.58M) | 时间:00:07.79 | Syncing Ring_OuterWall
+帧号:0 | 内存:58.98M (峰值 59.00M) | 时间:00:07.79 | Syncing Ring_Lights
+帧号:0 | 内存:59.26M (峰值 59.32M) | 时间:00:07.79 | Syncing Ring_Towers
+帧号:0 | 内存:59.38M (峰值 59.39M) | 时间:00:07.79 | Syncing Ring_TowerLights
+帧号:0 | 内存:59.46M (峰值 59.46M) | 时间:00:07.79 | Syncing Vehicles
+帧号:0 | 内存:59.68M (峰值 59.70M) | 时间:00:07.80 | Syncing Roads
+帧号:0 | 内存:59.71M (峰值 59.71M) | 时间:00:07.80 | Syncing Crawlers
+帧号:0 | 内存:59.74M (峰值 59.74M) | 时间:00:07.80 | Syncing Aircraft_1
+帧号:0 | 内存:59.75M (峰值 59.76M) | 时间:00:07.80 | Syncing Aircraft_2
+帧号:0 | 内存:59.76M (峰值 59.77M) | 时间:00:07.80 | Syncing Aircraft_3
+帧号:0 | 内存:59.78M (峰值 59.78M) | 时间:00:07.80 | Syncing Aircraft_4
+帧号:0 | 内存:59.79M (峰值 59.80M) | 时间:00:07.80 | Syncing Aircraft_5
+帧号:0 | 内存:59.80M (峰值 59.81M) | 时间:00:07.80 | Syncing Aircraft_6
+帧号:0 | 内存:59.82M (峰值 59.82M) | 时间:00:07.80 | Syncing SnowField_1
+帧号:0 | 内存:59.88M (峰值 59.89M) | 时间:00:07.80 | Syncing SnowField_2
+帧号:0 | 内存:59.94M (峰值 59.95M) | 时间:00:07.80 | Syncing SnowField_3
+帧号:0 | 内存:60.01M (峰值 60.01M) | 时间:00:07.80 | Syncing SnowField_4
+帧号:0 | 内存:60.05M (峰值 60.06M) | 时间:00:07.80 | Syncing SnowField_5
+帧号:0 | 内存:60.12M (峰值 60.13M) | 时间:00:07.80 | Syncing SnowField_6
+帧号:0 | 内存:60.19M (峰值 60.20M) | 时间:00:07.80 | Syncing Mist_A1
+帧号:0 | 内存:60.21M (峰值 60.65M) | 时间:00:10.03 | Syncing Mist_A2
+帧号:0 | 内存:60.22M (峰值 60.65M) | 时间:00:10.03 | Syncing Mist_A3
+帧号:0 | 内存:60.23M (峰值 60.65M) | 时间:00:10.03 | Syncing Mist_A4
+帧号:0 | 内存:60.24M (峰值 60.65M) | 时间:00:10.03 | Syncing Mist_A5
+帧号:0 | 内存:60.25M (峰值 60.65M) | 时间:00:10.04 | Syncing Mist_A6
+帧号:0 | 内存:60.26M (峰值 60.65M) | 时间:00:10.04 | Syncing Mist_A7
+帧号:0 | 内存:60.28M (峰值 60.65M) | 时间:00:10.04 | Syncing Mist_B1
+帧号:0 | 内存:60.29M (峰值 60.65M) | 时间:00:10.04 | Syncing Mist_B2
+帧号:0 | 内存:60.30M (峰值 60.65M) | 时间:00:10.04 | Syncing Mist_B3
+帧号:0 | 内存:60.31M (峰值 60.65M) | 时间:00:10.05 | Syncing Mist_B4
+帧号:0 | 内存:60.32M (峰值 60.65M) | 时间:00:10.05 | Syncing Mist_B5
+帧号:0 | 内存:60.34M (峰值 60.65M) | 时间:00:10.05 | Syncing Mist_B6
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamA
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamA_Target
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamB
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamB_Target
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamOblique
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamOblique_Target
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamTop
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamDome
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamDome_Target
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamTower
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamTower_Target
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamCrater
+帧号:0 | 内存:60.37M (峰值 60.65M) | 时间:00:10.05 | Syncing CamCrater_Target
+帧号:0 | 内存:60.35M (峰值 60.65M) | 时间:00:10.05 | Rendering 1 / 8 samples
+帧号:0 | 内存:52.62M (峰值 60.65M) | 时间:00:19.65 | Rendering 8 / 8 samples
+帧号:0 | 内存:52.09M (峰值 60.65M) | 时间:00:19.74 | 合成处理
+帧号:0 | 内存:52.09M (峰值 60.65M) | 时间:00:19.75 | 合成中 | 确定分辨率
+帧号:0 | 内存:52.09M (峰值 60.65M) | 时间:00:19.75 | 合成中 | 执行初始化
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.76 | Compositing | Tile 1-6
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.76 | Compositing | Tile 2-6
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.76 | Compositing | Tile 3-6
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.76 | Compositing | Tile 4-6
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.76 | Compositing | Tile 5-6
+Fra:0 Mem:56.55M (Peak 60.65M) | Time:00:19.77 | Compositing | Tile 6-6
+帧号:0 | 内存:56.48M (峰值 60.65M) | 时间:00:19.77 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_000.jpg'
+ Time: 00:20.93 (Saving: 00:01.16)
+
+帧号:14 | 内存:49.57M (峰值 50.13M) | 时间:00:00.15 | Syncing Terrain_Near
+帧号:14 | 内存:53.94M (峰值 54.19M) | 时间:00:00.18 | Syncing Terrain_Far
+帧号:14 | 内存:56.74M (峰值 56.91M) | 时间:00:00.20 | Syncing Sun_Key
+帧号:14 | 内存:56.74M (峰值 56.91M) | 时间:00:00.20 | Syncing Sun_Fill
+帧号:14 | 内存:56.74M (峰值 56.91M) | 时间:00:00.20 | Syncing Sun_Rim
+帧号:14 | 内存:56.74M (峰值 56.91M) | 时间:00:00.20 | Syncing Dome_Panels
+帧号:14 | 内存:56.86M (峰值 56.91M) | 时间:00:00.20 | Syncing Dome_Core
+帧号:14 | 内存:56.90M (峰值 56.96M) | 时间:00:00.20 | Syncing Dome_Text
+帧号:14 | 内存:56.99M (峰值 57.01M) | 时间:00:00.20 | Syncing Dome_Platform
+帧号:14 | 内存:57.05M (峰值 57.10M) | 时间:00:00.20 | Syncing Tower_Truss
+帧号:14 | 内存:57.22M (峰值 57.22M) | 时间:00:00.20 | Syncing Tower_Lights
+帧号:14 | 内存:57.25M (峰值 57.25M) | 时间:00:00.21 | Syncing Crane_AFrame
+帧号:14 | 内存:57.30M (峰值 57.30M) | 时间:00:00.21 | Syncing Crane_Lights
+帧号:14 | 内存:57.31M (峰值 57.31M) | 时间:00:00.21 | Syncing Ring_Wall
+帧号:14 | 内存:57.42M (峰值 57.42M) | 时间:00:00.21 | Syncing Ring_Ribs
+帧号:14 | 内存:58.24M (峰值 58.29M) | 时间:00:00.21 | Syncing Ring_Crown
+帧号:14 | 内存:58.58M (峰值 58.59M) | 时间:00:00.22 | Syncing Ring_OuterWall
+帧号:14 | 内存:58.99M (峰值 59.01M) | 时间:00:00.22 | Syncing Ring_Lights
+帧号:14 | 内存:59.27M (峰值 59.33M) | 时间:00:00.22 | Syncing Ring_Towers
+帧号:14 | 内存:59.39M (峰值 59.40M) | 时间:00:00.23 | Syncing Ring_TowerLights
+帧号:14 | 内存:59.47M (峰值 59.47M) | 时间:00:00.23 | Syncing Vehicles
+帧号:14 | 内存:59.69M (峰值 59.70M) | 时间:00:00.23 | Syncing Roads
+帧号:14 | 内存:59.72M (峰值 59.72M) | 时间:00:00.23 | Syncing Crawlers
+帧号:14 | 内存:59.75M (峰值 59.75M) | 时间:00:00.23 | Syncing Aircraft_1
+帧号:14 | 内存:59.76M (峰值 59.77M) | 时间:00:00.23 | Syncing Aircraft_2
+帧号:14 | 内存:59.77M (峰值 59.78M) | 时间:00:00.23 | Syncing Aircraft_3
+帧号:14 | 内存:59.79M (峰值 59.79M) | 时间:00:00.23 | Syncing Aircraft_4
+帧号:14 | 内存:59.80M (峰值 59.81M) | 时间:00:00.23 | Syncing Aircraft_5
+帧号:14 | 内存:59.81M (峰值 59.82M) | 时间:00:00.23 | Syncing Aircraft_6
+帧号:14 | 内存:59.83M (峰值 59.83M) | 时间:00:00.23 | Syncing SnowField_1
+帧号:14 | 内存:59.89M (峰值 59.90M) | 时间:00:00.23 | Syncing SnowField_2
+帧号:14 | 内存:59.95M (峰值 59.96M) | 时间:00:00.23 | Syncing SnowField_3
+帧号:14 | 内存:60.02M (峰值 60.02M) | 时间:00:00.23 | Syncing SnowField_4
+帧号:14 | 内存:60.06M (峰值 60.07M) | 时间:00:00.23 | Syncing SnowField_5
+帧号:14 | 内存:60.13M (峰值 60.14M) | 时间:00:00.23 | Syncing SnowField_6
+帧号:14 | 内存:60.20M (峰值 60.21M) | 时间:00:00.23 | Syncing Mist_A1
+帧号:14 | 内存:60.21M (峰值 60.35M) | 时间:00:00.24 | Syncing Mist_A2
+帧号:14 | 内存:60.22M (峰值 60.36M) | 时间:00:00.24 | Syncing Mist_A3
+帧号:14 | 内存:60.24M (峰值 60.37M) | 时间:00:00.24 | Syncing Mist_A4
+帧号:14 | 内存:60.25M (峰值 60.39M) | 时间:00:00.25 | Syncing Mist_A5
+帧号:14 | 内存:60.26M (峰值 60.40M) | 时间:00:00.25 | Syncing Mist_A6
+帧号:14 | 内存:60.27M (峰值 60.41M) | 时间:00:00.25 | Syncing Mist_A7
+帧号:14 | 内存:60.28M (峰值 60.42M) | 时间:00:00.26 | Syncing Mist_B1
+帧号:14 | 内存:60.29M (峰值 60.43M) | 时间:00:00.26 | Syncing Mist_B2
+帧号:14 | 内存:60.31M (峰值 60.44M) | 时间:00:00.27 | Syncing Mist_B3
+帧号:14 | 内存:60.32M (峰值 60.46M) | 时间:00:00.27 | Syncing Mist_B4
+帧号:14 | 内存:60.33M (峰值 60.47M) | 时间:00:00.27 | Syncing Mist_B5
+帧号:14 | 内存:60.34M (峰值 60.48M) | 时间:00:00.28 | Syncing Mist_B6
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamA
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamA_Target
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamB
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamB_Target
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamOblique
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamOblique_Target
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamTop
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamDome
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamDome_Target
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamTower
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamTower_Target
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamCrater
+帧号:14 | 内存:60.38M (峰值 60.52M) | 时间:00:00.28 | Syncing CamCrater_Target
+帧号:14 | 内存:60.36M (峰值 60.52M) | 时间:00:00.28 | Rendering 1 / 8 samples
+帧号:14 | 内存:52.62M (峰值 60.52M) | 时间:00:00.82 | Rendering 8 / 8 samples
+帧号:14 | 内存:52.09M (峰值 60.52M) | 时间:00:00.89 | 合成处理
+帧号:14 | 内存:52.09M (峰值 60.52M) | 时间:00:00.89 | 合成中 | 确定分辨率
+帧号:14 | 内存:52.09M (峰值 60.52M) | 时间:00:00.89 | 合成中 | 执行初始化
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 1-6
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 2-6
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 3-6
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 4-6
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 5-6
+Fra:14 Mem:56.55M (Peak 60.52M) | Time:00:00.90 | Compositing | Tile 6-6
+帧号:14 | 内存:56.49M (峰值 60.52M) | 时间:00:00.90 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_014.jpg'
+ Time: 00:00.94 (Saving: 00:00.04)
+
+帧号:24 | 内存:49.57M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:24 | 内存:53.94M (峰值 54.19M) | 时间:00:00.08 | Syncing Terrain_Far
+帧号:24 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:24 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:24 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:24 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:24 | 内存:56.86M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:24 | 内存:56.90M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:24 | 内存:56.99M (峰值 57.01M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:24 | 内存:57.05M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:24 | 内存:57.22M (峰值 57.22M) | 时间:00:00.09 | Syncing Tower_Lights
+帧号:24 | 内存:57.25M (峰值 57.25M) | 时间:00:00.09 | Syncing Crane_AFrame
+帧号:24 | 内存:57.30M (峰值 57.30M) | 时间:00:00.09 | Syncing Crane_Lights
+帧号:24 | 内存:57.31M (峰值 57.31M) | 时间:00:00.09 | Syncing Ring_Wall
+帧号:24 | 内存:57.42M (峰值 57.42M) | 时间:00:00.09 | Syncing Ring_Ribs
+帧号:24 | 内存:58.24M (峰值 58.29M) | 时间:00:00.09 | Syncing Ring_Crown
+帧号:24 | 内存:58.58M (峰值 58.59M) | 时间:00:00.09 | Syncing Ring_OuterWall
+帧号:24 | 内存:58.99M (峰值 59.01M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:24 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:24 | 内存:59.39M (峰值 59.40M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:24 | 内存:59.47M (峰值 59.47M) | 时间:00:00.09 | Syncing Vehicles
+帧号:24 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:24 | 内存:59.72M (峰值 59.72M) | 时间:00:00.10 | Syncing Crawlers
+帧号:24 | 内存:59.75M (峰值 59.75M) | 时间:00:00.10 | Syncing Aircraft_1
+帧号:24 | 内存:59.76M (峰值 59.77M) | 时间:00:00.10 | Syncing Aircraft_2
+帧号:24 | 内存:59.77M (峰值 59.78M) | 时间:00:00.10 | Syncing Aircraft_3
+帧号:24 | 内存:59.79M (峰值 59.79M) | 时间:00:00.10 | Syncing Aircraft_4
+帧号:24 | 内存:59.80M (峰值 59.81M) | 时间:00:00.10 | Syncing Aircraft_5
+帧号:24 | 内存:59.81M (峰值 59.82M) | 时间:00:00.10 | Syncing Aircraft_6
+帧号:24 | 内存:59.83M (峰值 59.83M) | 时间:00:00.10 | Syncing SnowField_1
+帧号:24 | 内存:59.89M (峰值 59.90M) | 时间:00:00.10 | Syncing SnowField_2
+帧号:24 | 内存:59.95M (峰值 59.96M) | 时间:00:00.10 | Syncing SnowField_3
+帧号:24 | 内存:60.02M (峰值 60.02M) | 时间:00:00.10 | Syncing SnowField_4
+帧号:24 | 内存:60.06M (峰值 60.07M) | 时间:00:00.10 | Syncing SnowField_5
+帧号:24 | 内存:60.13M (峰值 60.14M) | 时间:00:00.10 | Syncing SnowField_6
+帧号:24 | 内存:60.20M (峰值 60.21M) | 时间:00:00.10 | Syncing Mist_A1
+帧号:24 | 内存:60.21M (峰值 60.35M) | 时间:00:00.10 | Syncing Mist_A2
+帧号:24 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:24 | 内存:60.24M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:24 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:24 | 内存:60.26M (峰值 60.40M) | 时间:00:00.11 | Syncing Mist_A6
+帧号:24 | 内存:60.27M (峰值 60.41M) | 时间:00:00.11 | Syncing Mist_A7
+帧号:24 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:24 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:24 | 内存:60.31M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:24 | 内存:60.32M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:24 | 内存:60.33M (峰值 60.47M) | 时间:00:00.12 | Syncing Mist_B5
+帧号:24 | 内存:60.34M (峰值 60.48M) | 时间:00:00.12 | Syncing Mist_B6
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:24 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:24 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:24 | 内存:52.63M (峰值 60.52M) | 时间:00:00.56 | Rendering 8 / 8 samples
+帧号:24 | 内存:52.10M (峰值 60.52M) | 时间:00:00.63 | 合成处理
+帧号:24 | 内存:52.10M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 确定分辨率
+帧号:24 | 内存:52.10M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 执行初始化
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 1-6
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 2-6
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 3-6
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 4-6
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.65 | Compositing | Tile 5-6
+Fra:24 Mem:56.56M (Peak 60.52M) | Time:00:00.65 | Compositing | Tile 6-6
+帧号:24 | 内存:56.50M (峰值 60.52M) | 时间:00:00.65 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_024.jpg'
+ Time: 00:00.69 (Saving: 00:00.04)
+
+帧号:34 | 内存:49.57M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:34 | 内存:53.94M (峰值 54.19M) | 时间:00:00.08 | Syncing Terrain_Far
+帧号:34 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Key
+帧号:34 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Fill
+帧号:34 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Rim
+帧号:34 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Dome_Panels
+帧号:34 | 内存:56.86M (峰值 56.91M) | 时间:00:00.09 | Syncing Dome_Core
+帧号:34 | 内存:56.90M (峰值 56.96M) | 时间:00:00.09 | Syncing Dome_Text
+帧号:34 | 内存:56.99M (峰值 57.01M) | 时间:00:00.09 | Syncing Dome_Platform
+帧号:34 | 内存:57.05M (峰值 57.10M) | 时间:00:00.10 | Syncing Tower_Truss
+帧号:34 | 内存:57.22M (峰值 57.22M) | 时间:00:00.10 | Syncing Tower_Lights
+帧号:34 | 内存:57.25M (峰值 57.25M) | 时间:00:00.10 | Syncing Crane_AFrame
+帧号:34 | 内存:57.30M (峰值 57.30M) | 时间:00:00.10 | Syncing Crane_Lights
+帧号:34 | 内存:57.31M (峰值 57.31M) | 时间:00:00.10 | Syncing Ring_Wall
+帧号:34 | 内存:57.42M (峰值 57.42M) | 时间:00:00.10 | Syncing Ring_Ribs
+帧号:34 | 内存:58.24M (峰值 58.29M) | 时间:00:00.10 | Syncing Ring_Crown
+帧号:34 | 内存:58.58M (峰值 58.59M) | 时间:00:00.10 | Syncing Ring_OuterWall
+帧号:34 | 内存:58.99M (峰值 59.01M) | 时间:00:00.11 | Syncing Ring_Lights
+帧号:34 | 内存:59.27M (峰值 59.33M) | 时间:00:00.11 | Syncing Ring_Towers
+帧号:34 | 内存:59.39M (峰值 59.40M) | 时间:00:00.11 | Syncing Ring_TowerLights
+帧号:34 | 内存:59.47M (峰值 59.47M) | 时间:00:00.11 | Syncing Vehicles
+帧号:34 | 内存:59.69M (峰值 59.70M) | 时间:00:00.11 | Syncing Roads
+帧号:34 | 内存:59.72M (峰值 59.72M) | 时间:00:00.11 | Syncing Crawlers
+帧号:34 | 内存:59.75M (峰值 59.75M) | 时间:00:00.11 | Syncing Aircraft_1
+帧号:34 | 内存:59.76M (峰值 59.77M) | 时间:00:00.11 | Syncing Aircraft_2
+帧号:34 | 内存:59.77M (峰值 59.78M) | 时间:00:00.11 | Syncing Aircraft_3
+帧号:34 | 内存:59.79M (峰值 59.79M) | 时间:00:00.11 | Syncing Aircraft_4
+帧号:34 | 内存:59.80M (峰值 59.81M) | 时间:00:00.11 | Syncing Aircraft_5
+帧号:34 | 内存:59.81M (峰值 59.82M) | 时间:00:00.11 | Syncing Aircraft_6
+帧号:34 | 内存:59.83M (峰值 59.83M) | 时间:00:00.11 | Syncing SnowField_1
+帧号:34 | 内存:59.89M (峰值 59.90M) | 时间:00:00.11 | Syncing SnowField_2
+帧号:34 | 内存:59.95M (峰值 59.96M) | 时间:00:00.12 | Syncing SnowField_3
+帧号:34 | 内存:60.02M (峰值 60.02M) | 时间:00:00.12 | Syncing SnowField_4
+帧号:34 | 内存:60.06M (峰值 60.07M) | 时间:00:00.12 | Syncing SnowField_5
+帧号:34 | 内存:60.13M (峰值 60.14M) | 时间:00:00.12 | Syncing SnowField_6
+帧号:34 | 内存:60.20M (峰值 60.21M) | 时间:00:00.12 | Syncing Mist_A1
+帧号:34 | 内存:60.21M (峰值 60.35M) | 时间:00:00.12 | Syncing Mist_A2
+帧号:34 | 内存:60.22M (峰值 60.36M) | 时间:00:00.12 | Syncing Mist_A3
+帧号:34 | 内存:60.24M (峰值 60.37M) | 时间:00:00.12 | Syncing Mist_A4
+帧号:34 | 内存:60.25M (峰值 60.39M) | 时间:00:00.13 | Syncing Mist_A5
+帧号:34 | 内存:60.26M (峰值 60.40M) | 时间:00:00.13 | Syncing Mist_A6
+帧号:34 | 内存:60.27M (峰值 60.41M) | 时间:00:00.13 | Syncing Mist_A7
+帧号:34 | 内存:60.28M (峰值 60.42M) | 时间:00:00.13 | Syncing Mist_B1
+帧号:34 | 内存:60.29M (峰值 60.43M) | 时间:00:00.14 | Syncing Mist_B2
+帧号:34 | 内存:60.31M (峰值 60.44M) | 时间:00:00.14 | Syncing Mist_B3
+帧号:34 | 内存:60.32M (峰值 60.46M) | 时间:00:00.14 | Syncing Mist_B4
+帧号:34 | 内存:60.33M (峰值 60.47M) | 时间:00:00.14 | Syncing Mist_B5
+帧号:34 | 内存:60.34M (峰值 60.48M) | 时间:00:00.15 | Syncing Mist_B6
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamA
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamA_Target
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB_Target
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique_Target
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTop
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome_Target
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower_Target
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater
+帧号:34 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater_Target
+帧号:34 | 内存:60.36M (峰值 60.52M) | 时间:00:00.15 | Rendering 1 / 8 samples
+帧号:34 | 内存:52.63M (峰值 60.52M) | 时间:00:00.59 | Rendering 8 / 8 samples
+帧号:34 | 内存:52.10M (峰值 60.52M) | 时间:00:00.65 | 合成处理
+帧号:34 | 内存:52.10M (峰值 60.52M) | 时间:00:00.65 | 合成中 | 确定分辨率
+帧号:34 | 内存:52.10M (峰值 60.52M) | 时间:00:00.65 | 合成中 | 执行初始化
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.65 | Compositing | Tile 1-6
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.65 | Compositing | Tile 2-6
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.66 | Compositing | Tile 3-6
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.66 | Compositing | Tile 4-6
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.66 | Compositing | Tile 5-6
+Fra:34 Mem:56.56M (Peak 60.52M) | Time:00:00.66 | Compositing | Tile 6-6
+帧号:34 | 内存:56.50M (峰值 60.52M) | 时间:00:00.66 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_034.jpg'
+ Time: 00:00.72 (Saving: 00:00.05)
+
+帧号:44 | 内存:49.57M (峰值 50.13M) | 时间:00:00.08 | Syncing Terrain_Near
+帧号:44 | 内存:53.94M (峰值 54.19M) | 时间:00:00.09 | Syncing Terrain_Far
+帧号:44 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Key
+帧号:44 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Fill
+帧号:44 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Sun_Rim
+帧号:44 | 内存:56.74M (峰值 56.91M) | 时间:00:00.09 | Syncing Dome_Panels
+帧号:44 | 内存:56.86M (峰值 56.91M) | 时间:00:00.09 | Syncing Dome_Core
+帧号:44 | 内存:56.90M (峰值 56.96M) | 时间:00:00.09 | Syncing Dome_Text
+帧号:44 | 内存:56.99M (峰值 57.01M) | 时间:00:00.09 | Syncing Dome_Platform
+帧号:44 | 内存:57.05M (峰值 57.10M) | 时间:00:00.10 | Syncing Tower_Truss
+帧号:44 | 内存:57.21M (峰值 57.22M) | 时间:00:00.10 | Syncing Tower_Lights
+帧号:44 | 内存:57.25M (峰值 57.25M) | 时间:00:00.10 | Syncing Crane_AFrame
+帧号:44 | 内存:57.30M (峰值 57.30M) | 时间:00:00.10 | Syncing Crane_Lights
+帧号:44 | 内存:57.31M (峰值 57.31M) | 时间:00:00.10 | Syncing Ring_Wall
+帧号:44 | 内存:57.42M (峰值 57.42M) | 时间:00:00.10 | Syncing Ring_Ribs
+帧号:44 | 内存:58.24M (峰值 58.28M) | 时间:00:00.10 | Syncing Ring_Crown
+帧号:44 | 内存:58.58M (峰值 58.59M) | 时间:00:00.10 | Syncing Ring_OuterWall
+帧号:44 | 内存:58.99M (峰值 59.01M) | 时间:00:00.10 | Syncing Ring_Lights
+帧号:44 | 内存:59.27M (峰值 59.33M) | 时间:00:00.10 | Syncing Ring_Towers
+帧号:44 | 内存:59.39M (峰值 59.39M) | 时间:00:00.10 | Syncing Ring_TowerLights
+帧号:44 | 内存:59.47M (峰值 59.47M) | 时间:00:00.10 | Syncing Vehicles
+帧号:44 | 内存:59.69M (峰值 59.70M) | 时间:00:00.11 | Syncing Roads
+帧号:44 | 内存:59.72M (峰值 59.72M) | 时间:00:00.11 | Syncing Crawlers
+帧号:44 | 内存:59.75M (峰值 59.75M) | 时间:00:00.11 | Syncing Aircraft_1
+帧号:44 | 内存:59.76M (峰值 59.77M) | 时间:00:00.11 | Syncing Aircraft_2
+帧号:44 | 内存:59.77M (峰值 59.78M) | 时间:00:00.11 | Syncing Aircraft_3
+帧号:44 | 内存:59.79M (峰值 59.79M) | 时间:00:00.11 | Syncing Aircraft_4
+帧号:44 | 内存:59.80M (峰值 59.81M) | 时间:00:00.11 | Syncing Aircraft_5
+帧号:44 | 内存:59.81M (峰值 59.82M) | 时间:00:00.11 | Syncing Aircraft_6
+帧号:44 | 内存:59.82M (峰值 59.83M) | 时间:00:00.11 | Syncing SnowField_1
+帧号:44 | 内存:59.89M (峰值 59.90M) | 时间:00:00.11 | Syncing SnowField_2
+帧号:44 | 内存:59.95M (峰值 59.96M) | 时间:00:00.11 | Syncing SnowField_3
+帧号:44 | 内存:60.01M (峰值 60.02M) | 时间:00:00.11 | Syncing SnowField_4
+帧号:44 | 内存:60.06M (峰值 60.06M) | 时间:00:00.11 | Syncing SnowField_5
+帧号:44 | 内存:60.13M (峰值 60.14M) | 时间:00:00.11 | Syncing SnowField_6
+帧号:44 | 内存:60.20M (峰值 60.21M) | 时间:00:00.11 | Syncing Mist_A1
+帧号:44 | 内存:60.21M (峰值 60.35M) | 时间:00:00.11 | Syncing Mist_A2
+帧号:44 | 内存:60.22M (峰值 60.36M) | 时间:00:00.11 | Syncing Mist_A3
+帧号:44 | 内存:60.23M (峰值 60.37M) | 时间:00:00.12 | Syncing Mist_A4
+帧号:44 | 内存:60.25M (峰值 60.38M) | 时间:00:00.12 | Syncing Mist_A5
+帧号:44 | 内存:60.26M (峰值 60.40M) | 时间:00:00.12 | Syncing Mist_A6
+帧号:44 | 内存:60.27M (峰值 60.41M) | 时间:00:00.12 | Syncing Mist_A7
+帧号:44 | 内存:60.28M (峰值 60.42M) | 时间:00:00.12 | Syncing Mist_B1
+帧号:44 | 内存:60.29M (峰值 60.43M) | 时间:00:00.13 | Syncing Mist_B2
+帧号:44 | 内存:60.30M (峰值 60.44M) | 时间:00:00.13 | Syncing Mist_B3
+帧号:44 | 内存:60.32M (峰值 60.46M) | 时间:00:00.13 | Syncing Mist_B4
+帧号:44 | 内存:60.33M (峰值 60.47M) | 时间:00:00.13 | Syncing Mist_B5
+帧号:44 | 内存:60.34M (峰值 60.48M) | 时间:00:00.14 | Syncing Mist_B6
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamA
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamA_Target
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamB
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamB_Target
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamOblique
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamOblique_Target
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamTop
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamDome
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamDome_Target
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamTower
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamTower_Target
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamCrater
+帧号:44 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamCrater_Target
+帧号:44 | 内存:60.36M (峰值 60.52M) | 时间:00:00.14 | Rendering 1 / 8 samples
+帧号:44 | 内存:52.63M (峰值 60.52M) | 时间:00:00.65 | Rendering 8 / 8 samples
+帧号:44 | 内存:52.10M (峰值 60.52M) | 时间:00:00.72 | 合成处理
+帧号:44 | 内存:52.10M (峰值 60.52M) | 时间:00:00.72 | 合成中 | 确定分辨率
+帧号:44 | 内存:52.10M (峰值 60.52M) | 时间:00:00.72 | 合成中 | 执行初始化
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 1-6
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 2-6
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 3-6
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 4-6
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 5-6
+Fra:44 Mem:56.56M (Peak 60.52M) | Time:00:00.73 | Compositing | Tile 6-6
+帧号:44 | 内存:56.50M (峰值 60.52M) | 时间:00:00.73 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_044.jpg'
+ Time: 00:00.78 (Saving: 00:00.04)
+
+帧号:54 | 内存:49.57M (峰值 50.13M) | 时间:00:00.06 | Syncing Terrain_Near
+帧号:54 | 内存:53.94M (峰值 54.19M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:54 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Key
+帧号:54 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Fill
+帧号:54 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Rim
+帧号:54 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Dome_Panels
+帧号:54 | 内存:56.86M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:54 | 内存:56.90M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:54 | 内存:56.99M (峰值 57.01M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:54 | 内存:57.05M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:54 | 内存:57.22M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:54 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:54 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:54 | 内存:57.31M (峰值 57.31M) | 时间:00:00.08 | Syncing Ring_Wall
+帧号:54 | 内存:57.42M (峰值 57.42M) | 时间:00:00.08 | Syncing Ring_Ribs
+帧号:54 | 内存:58.24M (峰值 58.29M) | 时间:00:00.08 | Syncing Ring_Crown
+帧号:54 | 内存:58.58M (峰值 58.59M) | 时间:00:00.08 | Syncing Ring_OuterWall
+帧号:54 | 内存:58.99M (峰值 59.01M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:54 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:54 | 内存:59.39M (峰值 59.40M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:54 | 内存:59.47M (峰值 59.47M) | 时间:00:00.09 | Syncing Vehicles
+帧号:54 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:54 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:54 | 内存:59.75M (峰值 59.75M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:54 | 内存:59.76M (峰值 59.77M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:54 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:54 | 内存:59.79M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:54 | 内存:59.80M (峰值 59.81M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:54 | 内存:59.81M (峰值 59.82M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:54 | 内存:59.83M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:54 | 内存:59.89M (峰值 59.90M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:54 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:54 | 内存:60.02M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:54 | 内存:60.06M (峰值 60.07M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:54 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:54 | 内存:60.20M (峰值 60.21M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:54 | 内存:60.21M (峰值 60.35M) | 时间:00:00.09 | Syncing Mist_A2
+帧号:54 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:54 | 内存:60.24M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:54 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:54 | 内存:60.26M (峰值 60.40M) | 时间:00:00.10 | Syncing Mist_A6
+帧号:54 | 内存:60.27M (峰值 60.41M) | 时间:00:00.10 | Syncing Mist_A7
+帧号:54 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:54 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:54 | 内存:60.31M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:54 | 内存:60.32M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:54 | 内存:60.33M (峰值 60.47M) | 时间:00:00.11 | Syncing Mist_B5
+帧号:54 | 内存:60.34M (峰值 60.48M) | 时间:00:00.12 | Syncing Mist_B6
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:54 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:54 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:54 | 内存:52.62M (峰值 60.52M) | 时间:00:00.61 | Rendering 8 / 8 samples
+帧号:54 | 内存:52.09M (峰值 60.52M) | 时间:00:00.68 | 合成处理
+帧号:54 | 内存:52.09M (峰值 60.52M) | 时间:00:00.68 | 合成中 | 确定分辨率
+帧号:54 | 内存:52.09M (峰值 60.52M) | 时间:00:00.68 | 合成中 | 执行初始化
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 1-6
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 2-6
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 3-6
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 5-6
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 6-6
+Fra:54 Mem:56.55M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 4-6
+帧号:54 | 内存:56.49M (峰值 60.52M) | 时间:00:00.69 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_054.jpg'
+ Time: 00:00.73 (Saving: 00:00.03)
+
+帧号:64 | 内存:49.57M (峰值 50.13M) | 时间:00:00.08 | Syncing Terrain_Near
+帧号:64 | 内存:53.94M (峰值 54.19M) | 时间:00:00.09 | Syncing Terrain_Far
+帧号:64 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Key
+帧号:64 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Fill
+帧号:64 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Rim
+帧号:64 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Dome_Panels
+帧号:64 | 内存:56.86M (峰值 56.91M) | 时间:00:00.10 | Syncing Dome_Core
+帧号:64 | 内存:56.90M (峰值 56.96M) | 时间:00:00.10 | Syncing Dome_Text
+帧号:64 | 内存:56.99M (峰值 57.01M) | 时间:00:00.10 | Syncing Dome_Platform
+帧号:64 | 内存:57.05M (峰值 57.10M) | 时间:00:00.10 | Syncing Tower_Truss
+帧号:64 | 内存:57.22M (峰值 57.22M) | 时间:00:00.10 | Syncing Tower_Lights
+帧号:64 | 内存:57.25M (峰值 57.25M) | 时间:00:00.10 | Syncing Crane_AFrame
+帧号:64 | 内存:57.30M (峰值 57.30M) | 时间:00:00.10 | Syncing Crane_Lights
+帧号:64 | 内存:57.31M (峰值 57.31M) | 时间:00:00.10 | Syncing Ring_Wall
+帧号:64 | 内存:57.42M (峰值 57.42M) | 时间:00:00.10 | Syncing Ring_Ribs
+帧号:64 | 内存:58.24M (峰值 58.29M) | 时间:00:00.10 | Syncing Ring_Crown
+帧号:64 | 内存:58.58M (峰值 58.59M) | 时间:00:00.11 | Syncing Ring_OuterWall
+帧号:64 | 内存:58.99M (峰值 59.01M) | 时间:00:00.11 | Syncing Ring_Lights
+帧号:64 | 内存:59.27M (峰值 59.33M) | 时间:00:00.11 | Syncing Ring_Towers
+帧号:64 | 内存:59.39M (峰值 59.40M) | 时间:00:00.11 | Syncing Ring_TowerLights
+帧号:64 | 内存:59.47M (峰值 59.47M) | 时间:00:00.11 | Syncing Vehicles
+帧号:64 | 内存:59.69M (峰值 59.70M) | 时间:00:00.11 | Syncing Roads
+帧号:64 | 内存:59.72M (峰值 59.72M) | 时间:00:00.11 | Syncing Crawlers
+帧号:64 | 内存:59.75M (峰值 59.75M) | 时间:00:00.11 | Syncing Aircraft_1
+帧号:64 | 内存:59.76M (峰值 59.77M) | 时间:00:00.11 | Syncing Aircraft_2
+帧号:64 | 内存:59.77M (峰值 59.78M) | 时间:00:00.11 | Syncing Aircraft_3
+帧号:64 | 内存:59.79M (峰值 59.79M) | 时间:00:00.11 | Syncing Aircraft_4
+帧号:64 | 内存:59.80M (峰值 59.81M) | 时间:00:00.11 | Syncing Aircraft_5
+帧号:64 | 内存:59.81M (峰值 59.82M) | 时间:00:00.11 | Syncing Aircraft_6
+帧号:64 | 内存:59.83M (峰值 59.83M) | 时间:00:00.11 | Syncing SnowField_1
+帧号:64 | 内存:59.89M (峰值 59.90M) | 时间:00:00.11 | Syncing SnowField_2
+帧号:64 | 内存:59.95M (峰值 59.96M) | 时间:00:00.11 | Syncing SnowField_3
+帧号:64 | 内存:60.02M (峰值 60.02M) | 时间:00:00.11 | Syncing SnowField_4
+帧号:64 | 内存:60.06M (峰值 60.07M) | 时间:00:00.11 | Syncing SnowField_5
+帧号:64 | 内存:60.13M (峰值 60.14M) | 时间:00:00.12 | Syncing SnowField_6
+帧号:64 | 内存:60.20M (峰值 60.21M) | 时间:00:00.12 | Syncing Mist_A1
+帧号:64 | 内存:60.21M (峰值 60.35M) | 时间:00:00.12 | Syncing Mist_A2
+帧号:64 | 内存:60.22M (峰值 60.36M) | 时间:00:00.12 | Syncing Mist_A3
+帧号:64 | 内存:60.24M (峰值 60.37M) | 时间:00:00.12 | Syncing Mist_A4
+帧号:64 | 内存:60.25M (峰值 60.39M) | 时间:00:00.12 | Syncing Mist_A5
+帧号:64 | 内存:60.26M (峰值 60.40M) | 时间:00:00.13 | Syncing Mist_A6
+帧号:64 | 内存:60.27M (峰值 60.41M) | 时间:00:00.13 | Syncing Mist_A7
+帧号:64 | 内存:60.28M (峰值 60.42M) | 时间:00:00.13 | Syncing Mist_B1
+帧号:64 | 内存:60.29M (峰值 60.43M) | 时间:00:00.13 | Syncing Mist_B2
+帧号:64 | 内存:60.31M (峰值 60.44M) | 时间:00:00.14 | Syncing Mist_B3
+帧号:64 | 内存:60.32M (峰值 60.46M) | 时间:00:00.14 | Syncing Mist_B4
+帧号:64 | 内存:60.33M (峰值 60.47M) | 时间:00:00.14 | Syncing Mist_B5
+帧号:64 | 内存:60.34M (峰值 60.48M) | 时间:00:00.14 | Syncing Mist_B6
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamA
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamA_Target
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB_Target
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique_Target
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTop
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome_Target
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower_Target
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater
+帧号:64 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater_Target
+帧号:64 | 内存:60.36M (峰值 60.52M) | 时间:00:00.15 | Rendering 1 / 8 samples
+帧号:64 | 内存:52.69M (峰值 60.52M) | 时间:00:00.62 | Rendering 8 / 8 samples
+帧号:64 | 内存:52.16M (峰值 60.52M) | 时间:00:00.69 | 合成处理
+帧号:64 | 内存:52.16M (峰值 60.52M) | 时间:00:00.69 | 合成中 | 确定分辨率
+帧号:64 | 内存:52.16M (峰值 60.52M) | 时间:00:00.69 | 合成中 | 执行初始化
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 1-6
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 2-6
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 3-6
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 4-6
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 5-6
+Fra:64 Mem:56.62M (Peak 60.52M) | Time:00:00.70 | Compositing | Tile 6-6
+帧号:64 | 内存:56.56M (峰值 60.52M) | 时间:00:00.70 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_064.jpg'
+ Time: 00:00.75 (Saving: 00:00.04)
+
+帧号:74 | 内存:49.57M (峰值 50.13M) | 时间:00:00.08 | Syncing Terrain_Near
+帧号:74 | 内存:53.94M (峰值 54.19M) | 时间:00:00.09 | Syncing Terrain_Far
+帧号:74 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Key
+帧号:74 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Fill
+帧号:74 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Rim
+帧号:74 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Dome_Panels
+帧号:74 | 内存:56.86M (峰值 56.91M) | 时间:00:00.10 | Syncing Dome_Core
+帧号:74 | 内存:56.90M (峰值 56.96M) | 时间:00:00.10 | Syncing Dome_Text
+帧号:74 | 内存:56.99M (峰值 57.01M) | 时间:00:00.10 | Syncing Dome_Platform
+帧号:74 | 内存:57.05M (峰值 57.10M) | 时间:00:00.10 | Syncing Tower_Truss
+帧号:74 | 内存:57.22M (峰值 57.22M) | 时间:00:00.10 | Syncing Tower_Lights
+帧号:74 | 内存:57.25M (峰值 57.25M) | 时间:00:00.10 | Syncing Crane_AFrame
+帧号:74 | 内存:57.30M (峰值 57.30M) | 时间:00:00.10 | Syncing Crane_Lights
+帧号:74 | 内存:57.31M (峰值 57.31M) | 时间:00:00.10 | Syncing Ring_Wall
+帧号:74 | 内存:57.42M (峰值 57.42M) | 时间:00:00.11 | Syncing Ring_Ribs
+帧号:74 | 内存:58.24M (峰值 58.29M) | 时间:00:00.11 | Syncing Ring_Crown
+帧号:74 | 内存:58.58M (峰值 58.59M) | 时间:00:00.11 | Syncing Ring_OuterWall
+帧号:74 | 内存:58.99M (峰值 59.01M) | 时间:00:00.11 | Syncing Ring_Lights
+帧号:74 | 内存:59.27M (峰值 59.33M) | 时间:00:00.11 | Syncing Ring_Towers
+帧号:74 | 内存:59.39M (峰值 59.40M) | 时间:00:00.11 | Syncing Ring_TowerLights
+帧号:74 | 内存:59.47M (峰值 59.47M) | 时间:00:00.11 | Syncing Vehicles
+帧号:74 | 内存:59.69M (峰值 59.70M) | 时间:00:00.11 | Syncing Roads
+帧号:74 | 内存:59.72M (峰值 59.72M) | 时间:00:00.11 | Syncing Crawlers
+帧号:74 | 内存:59.75M (峰值 59.75M) | 时间:00:00.11 | Syncing Aircraft_1
+帧号:74 | 内存:59.76M (峰值 59.77M) | 时间:00:00.11 | Syncing Aircraft_2
+帧号:74 | 内存:59.77M (峰值 59.78M) | 时间:00:00.11 | Syncing Aircraft_3
+帧号:74 | 内存:59.79M (峰值 59.79M) | 时间:00:00.11 | Syncing Aircraft_4
+帧号:74 | 内存:59.80M (峰值 59.81M) | 时间:00:00.11 | Syncing Aircraft_5
+帧号:74 | 内存:59.81M (峰值 59.82M) | 时间:00:00.12 | Syncing Aircraft_6
+帧号:74 | 内存:59.83M (峰值 59.83M) | 时间:00:00.12 | Syncing SnowField_1
+帧号:74 | 内存:59.89M (峰值 59.90M) | 时间:00:00.12 | Syncing SnowField_2
+帧号:74 | 内存:59.95M (峰值 59.96M) | 时间:00:00.12 | Syncing SnowField_3
+帧号:74 | 内存:60.02M (峰值 60.02M) | 时间:00:00.12 | Syncing SnowField_4
+帧号:74 | 内存:60.06M (峰值 60.07M) | 时间:00:00.12 | Syncing SnowField_5
+帧号:74 | 内存:60.13M (峰值 60.14M) | 时间:00:00.12 | Syncing SnowField_6
+帧号:74 | 内存:60.20M (峰值 60.21M) | 时间:00:00.12 | Syncing Mist_A1
+帧号:74 | 内存:60.21M (峰值 60.35M) | 时间:00:00.12 | Syncing Mist_A2
+帧号:74 | 内存:60.22M (峰值 60.36M) | 时间:00:00.12 | Syncing Mist_A3
+帧号:74 | 内存:60.24M (峰值 60.37M) | 时间:00:00.12 | Syncing Mist_A4
+帧号:74 | 内存:60.25M (峰值 60.39M) | 时间:00:00.13 | Syncing Mist_A5
+帧号:74 | 内存:60.26M (峰值 60.40M) | 时间:00:00.13 | Syncing Mist_A6
+帧号:74 | 内存:60.27M (峰值 60.41M) | 时间:00:00.13 | Syncing Mist_A7
+帧号:74 | 内存:60.28M (峰值 60.42M) | 时间:00:00.13 | Syncing Mist_B1
+帧号:74 | 内存:60.29M (峰值 60.43M) | 时间:00:00.13 | Syncing Mist_B2
+帧号:74 | 内存:60.31M (峰值 60.44M) | 时间:00:00.13 | Syncing Mist_B3
+帧号:74 | 内存:60.32M (峰值 60.46M) | 时间:00:00.14 | Syncing Mist_B4
+帧号:74 | 内存:60.33M (峰值 60.47M) | 时间:00:00.14 | Syncing Mist_B5
+帧号:74 | 内存:60.34M (峰值 60.48M) | 时间:00:00.14 | Syncing Mist_B6
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.14 | Syncing CamA
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamA_Target
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamB_Target
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamOblique_Target
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTop
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamDome_Target
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamTower_Target
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater
+帧号:74 | 内存:60.38M (峰值 60.52M) | 时间:00:00.15 | Syncing CamCrater_Target
+帧号:74 | 内存:60.36M (峰值 60.52M) | 时间:00:00.15 | Rendering 1 / 8 samples
+帧号:74 | 内存:52.69M (峰值 60.52M) | 时间:00:00.60 | Rendering 8 / 8 samples
+帧号:74 | 内存:52.16M (峰值 60.52M) | 时间:00:00.66 | 合成处理
+帧号:74 | 内存:52.16M (峰值 60.52M) | 时间:00:00.66 | 合成中 | 确定分辨率
+帧号:74 | 内存:52.16M (峰值 60.52M) | 时间:00:00.66 | 合成中 | 执行初始化
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.67 | Compositing | Tile 1-6
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.67 | Compositing | Tile 2-6
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.67 | Compositing | Tile 3-6
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.67 | Compositing | Tile 4-6
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.68 | Compositing | Tile 5-6
+Fra:74 Mem:56.62M (Peak 60.52M) | Time:00:00.68 | Compositing | Tile 6-6
+帧号:74 | 内存:56.56M (峰值 60.52M) | 时间:00:00.68 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_074.jpg'
+ Time: 00:00.73 (Saving: 00:00.04)
+
+帧号:83 | 内存:49.57M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:83 | 内存:53.94M (峰值 54.19M) | 时间:00:00.08 | Syncing Terrain_Far
+帧号:83 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:83 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:83 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:83 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:83 | 内存:56.86M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:83 | 内存:56.90M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:83 | 内存:56.99M (峰值 57.01M) | 时间:00:00.09 | Syncing Dome_Platform
+帧号:83 | 内存:57.05M (峰值 57.10M) | 时间:00:00.09 | Syncing Tower_Truss
+帧号:83 | 内存:57.22M (峰值 57.22M) | 时间:00:00.09 | Syncing Tower_Lights
+帧号:83 | 内存:57.25M (峰值 57.25M) | 时间:00:00.09 | Syncing Crane_AFrame
+帧号:83 | 内存:57.30M (峰值 57.30M) | 时间:00:00.09 | Syncing Crane_Lights
+帧号:83 | 内存:57.31M (峰值 57.31M) | 时间:00:00.09 | Syncing Ring_Wall
+帧号:83 | 内存:57.42M (峰值 57.42M) | 时间:00:00.09 | Syncing Ring_Ribs
+帧号:83 | 内存:58.24M (峰值 58.29M) | 时间:00:00.09 | Syncing Ring_Crown
+帧号:83 | 内存:58.58M (峰值 58.59M) | 时间:00:00.09 | Syncing Ring_OuterWall
+帧号:83 | 内存:58.99M (峰值 59.01M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:83 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:83 | 内存:59.39M (峰值 59.40M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:83 | 内存:59.47M (峰值 59.47M) | 时间:00:00.09 | Syncing Vehicles
+帧号:83 | 内存:59.69M (峰值 59.70M) | 时间:00:00.10 | Syncing Roads
+帧号:83 | 内存:59.72M (峰值 59.72M) | 时间:00:00.10 | Syncing Crawlers
+帧号:83 | 内存:59.75M (峰值 59.75M) | 时间:00:00.10 | Syncing Aircraft_1
+帧号:83 | 内存:59.76M (峰值 59.77M) | 时间:00:00.10 | Syncing Aircraft_2
+帧号:83 | 内存:59.77M (峰值 59.78M) | 时间:00:00.10 | Syncing Aircraft_3
+帧号:83 | 内存:59.79M (峰值 59.79M) | 时间:00:00.10 | Syncing Aircraft_4
+帧号:83 | 内存:59.80M (峰值 59.81M) | 时间:00:00.10 | Syncing Aircraft_5
+帧号:83 | 内存:59.81M (峰值 59.82M) | 时间:00:00.10 | Syncing Aircraft_6
+帧号:83 | 内存:59.83M (峰值 59.83M) | 时间:00:00.10 | Syncing SnowField_1
+帧号:83 | 内存:59.89M (峰值 59.90M) | 时间:00:00.10 | Syncing SnowField_2
+帧号:83 | 内存:59.95M (峰值 59.96M) | 时间:00:00.10 | Syncing SnowField_3
+帧号:83 | 内存:60.02M (峰值 60.02M) | 时间:00:00.10 | Syncing SnowField_4
+帧号:83 | 内存:60.06M (峰值 60.07M) | 时间:00:00.10 | Syncing SnowField_5
+帧号:83 | 内存:60.13M (峰值 60.14M) | 时间:00:00.10 | Syncing SnowField_6
+帧号:83 | 内存:60.20M (峰值 60.21M) | 时间:00:00.10 | Syncing Mist_A1
+帧号:83 | 内存:60.21M (峰值 60.35M) | 时间:00:00.10 | Syncing Mist_A2
+帧号:83 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:83 | 内存:60.24M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:83 | 内存:60.25M (峰值 60.39M) | 时间:00:00.11 | Syncing Mist_A5
+帧号:83 | 内存:60.26M (峰值 60.40M) | 时间:00:00.11 | Syncing Mist_A6
+帧号:83 | 内存:60.27M (峰值 60.41M) | 时间:00:00.11 | Syncing Mist_A7
+帧号:83 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:83 | 内存:60.29M (峰值 60.43M) | 时间:00:00.12 | Syncing Mist_B2
+帧号:83 | 内存:60.31M (峰值 60.44M) | 时间:00:00.12 | Syncing Mist_B3
+帧号:83 | 内存:60.32M (峰值 60.46M) | 时间:00:00.12 | Syncing Mist_B4
+帧号:83 | 内存:60.33M (峰值 60.47M) | 时间:00:00.13 | Syncing Mist_B5
+帧号:83 | 内存:60.34M (峰值 60.48M) | 时间:00:00.13 | Syncing Mist_B6
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamA
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamA_Target
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamB
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamB_Target
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamOblique
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamOblique_Target
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamTop
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamDome
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamDome_Target
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamTower
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamTower_Target
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamCrater
+帧号:83 | 内存:60.38M (峰值 60.52M) | 时间:00:00.13 | Syncing CamCrater_Target
+帧号:83 | 内存:60.36M (峰值 60.52M) | 时间:00:00.13 | Rendering 1 / 8 samples
+帧号:83 | 内存:52.70M (峰值 60.52M) | 时间:00:00.55 | Rendering 8 / 8 samples
+帧号:83 | 内存:52.17M (峰值 60.52M) | 时间:00:00.63 | 合成处理
+帧号:83 | 内存:52.17M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 确定分辨率
+帧号:83 | 内存:52.17M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 执行初始化
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 1-6
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 2-6
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 3-6
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 4-6
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 5-6
+Fra:83 Mem:56.63M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 6-6
+帧号:83 | 内存:56.56M (峰值 60.52M) | 时间:00:00.64 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_083.jpg'
+ Time: 00:00.71 (Saving: 00:00.06)
+
+帧号:84 | 内存:49.56M (峰值 50.13M) | 时间:00:00.09 | Syncing Terrain_Near
+帧号:84 | 内存:53.94M (峰值 54.18M) | 时间:00:00.10 | Syncing Terrain_Far
+帧号:84 | 内存:56.74M (峰值 56.91M) | 时间:00:00.10 | Syncing Sun_Key
+帧号:84 | 内存:56.74M (峰值 56.91M) | 时间:00:00.11 | Syncing Sun_Fill
+帧号:84 | 内存:56.74M (峰值 56.91M) | 时间:00:00.11 | Syncing Sun_Rim
+帧号:84 | 内存:56.74M (峰值 56.91M) | 时间:00:00.11 | Syncing Dome_Panels
+帧号:84 | 内存:56.86M (峰值 56.91M) | 时间:00:00.11 | Syncing Dome_Core
+帧号:84 | 内存:56.89M (峰值 56.96M) | 时间:00:00.11 | Syncing Dome_Text
+帧号:84 | 内存:56.99M (峰值 57.01M) | 时间:00:00.11 | Syncing Dome_Platform
+帧号:84 | 内存:57.04M (峰值 57.10M) | 时间:00:00.11 | Syncing Tower_Truss
+帧号:84 | 内存:57.21M (峰值 57.22M) | 时间:00:00.11 | Syncing Tower_Lights
+帧号:84 | 内存:57.25M (峰值 57.25M) | 时间:00:00.11 | Syncing Crane_AFrame
+帧号:84 | 内存:57.30M (峰值 57.30M) | 时间:00:00.11 | Syncing Crane_Lights
+帧号:84 | 内存:57.31M (峰值 57.31M) | 时间:00:00.11 | Syncing Ring_Wall
+帧号:84 | 内存:57.42M (峰值 57.42M) | 时间:00:00.11 | Syncing Ring_Ribs
+帧号:84 | 内存:58.24M (峰值 58.28M) | 时间:00:00.12 | Syncing Ring_Crown
+帧号:84 | 内存:58.57M (峰值 58.59M) | 时间:00:00.12 | Syncing Ring_OuterWall
+帧号:84 | 内存:58.98M (峰值 59.00M) | 时间:00:00.13 | Syncing Ring_Lights
+帧号:84 | 内存:59.27M (峰值 59.33M) | 时间:00:00.13 | Syncing Ring_Towers
+帧号:84 | 内存:59.39M (峰值 59.39M) | 时间:00:00.13 | Syncing Ring_TowerLights
+帧号:84 | 内存:59.46M (峰值 59.47M) | 时间:00:00.13 | Syncing Vehicles
+帧号:84 | 内存:59.69M (峰值 59.70M) | 时间:00:00.13 | Syncing Roads
+帧号:84 | 内存:59.72M (峰值 59.72M) | 时间:00:00.13 | Syncing Crawlers
+帧号:84 | 内存:59.75M (峰值 59.75M) | 时间:00:00.13 | Syncing Aircraft_1
+帧号:84 | 内存:59.76M (峰值 59.76M) | 时间:00:00.13 | Syncing Aircraft_2
+帧号:84 | 内存:59.77M (峰值 59.78M) | 时间:00:00.13 | Syncing Aircraft_3
+帧号:84 | 内存:59.78M (峰值 59.79M) | 时间:00:00.13 | Syncing Aircraft_4
+帧号:84 | 内存:59.80M (峰值 59.80M) | 时间:00:00.13 | Syncing Aircraft_5
+帧号:84 | 内存:59.81M (峰值 59.82M) | 时间:00:00.13 | Syncing Aircraft_6
+帧号:84 | 内存:59.82M (峰值 59.83M) | 时间:00:00.13 | Syncing SnowField_1
+帧号:84 | 内存:59.89M (峰值 59.90M) | 时间:00:00.13 | Syncing SnowField_2
+帧号:84 | 内存:59.95M (峰值 59.96M) | 时间:00:00.13 | Syncing SnowField_3
+帧号:84 | 内存:60.01M (峰值 60.02M) | 时间:00:00.13 | Syncing SnowField_4
+帧号:84 | 内存:60.06M (峰值 60.06M) | 时间:00:00.14 | Syncing SnowField_5
+帧号:84 | 内存:60.13M (峰值 60.14M) | 时间:00:00.14 | Syncing SnowField_6
+帧号:84 | 内存:60.20M (峰值 60.21M) | 时间:00:00.14 | Syncing Mist_A1
+帧号:84 | 内存:60.21M (峰值 60.35M) | 时间:00:00.14 | Syncing Mist_A2
+帧号:84 | 内存:60.22M (峰值 60.36M) | 时间:00:00.14 | Syncing Mist_A3
+帧号:84 | 内存:60.23M (峰值 60.37M) | 时间:00:00.14 | Syncing Mist_A4
+帧号:84 | 内存:60.24M (峰值 60.38M) | 时间:00:00.14 | Syncing Mist_A5
+帧号:84 | 内存:60.26M (峰值 60.39M) | 时间:00:00.15 | Syncing Mist_A6
+帧号:84 | 内存:60.27M (峰值 60.41M) | 时间:00:00.15 | Syncing Mist_A7
+帧号:84 | 内存:60.28M (峰值 60.42M) | 时间:00:00.15 | Syncing Mist_B1
+帧号:84 | 内存:60.29M (峰值 60.43M) | 时间:00:00.15 | Syncing Mist_B2
+帧号:84 | 内存:60.30M (峰值 60.44M) | 时间:00:00.15 | Syncing Mist_B3
+帧号:84 | 内存:60.31M (峰值 60.45M) | 时间:00:00.16 | Syncing Mist_B4
+帧号:84 | 内存:60.33M (峰值 60.47M) | 时间:00:00.16 | Syncing Mist_B5
+帧号:84 | 内存:60.34M (峰值 60.48M) | 时间:00:00.16 | Syncing Mist_B6
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamA
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamA_Target
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamB
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamB_Target
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamOblique
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamOblique_Target
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamTop
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamDome
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamDome_Target
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamTower
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamTower_Target
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamCrater
+帧号:84 | 内存:60.38M (峰值 60.52M) | 时间:00:00.16 | Syncing CamCrater_Target
+帧号:84 | 内存:60.36M (峰值 60.52M) | 时间:00:00.16 | Rendering 1 / 8 samples
+帧号:84 | 内存:53.19M (峰值 60.52M) | 时间:00:00.66 | Rendering 8 / 8 samples
+帧号:84 | 内存:52.66M (峰值 60.52M) | 时间:00:00.73 | 合成处理
+帧号:84 | 内存:52.66M (峰值 60.52M) | 时间:00:00.73 | 合成中 | 确定分辨率
+帧号:84 | 内存:52.66M (峰值 60.52M) | 时间:00:00.73 | 合成中 | 执行初始化
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 1-6
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 2-6
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 3-6
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 4-6
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 5-6
+Fra:84 Mem:57.12M (Peak 60.52M) | Time:00:00.74 | Compositing | Tile 6-6
+帧号:84 | 内存:57.05M (峰值 60.52M) | 时间:00:00.74 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_084.jpg'
+ Time: 00:00.78 (Saving: 00:00.03)
+
+帧号:110 | 内存:49.56M (峰值 50.13M) | 时间:00:00.06 | Syncing Terrain_Near
+帧号:110 | 内存:53.94M (峰值 54.18M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:110 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Key
+帧号:110 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Fill
+帧号:110 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Sun_Rim
+帧号:110 | 内存:56.74M (峰值 56.91M) | 时间:00:00.07 | Syncing Dome_Panels
+帧号:110 | 内存:56.86M (峰值 56.91M) | 时间:00:00.07 | Syncing Dome_Core
+帧号:110 | 内存:56.89M (峰值 56.96M) | 时间:00:00.07 | Syncing Dome_Text
+帧号:110 | 内存:56.99M (峰值 57.00M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:110 | 内存:57.04M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:110 | 内存:57.21M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:110 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:110 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:110 | 内存:57.31M (峰值 57.31M) | 时间:00:00.08 | Syncing Ring_Wall
+帧号:110 | 内存:57.42M (峰值 57.42M) | 时间:00:00.08 | Syncing Ring_Ribs
+帧号:110 | 内存:58.24M (峰值 58.28M) | 时间:00:00.08 | Syncing Ring_Crown
+帧号:110 | 内存:58.57M (峰值 58.59M) | 时间:00:00.08 | Syncing Ring_OuterWall
+帧号:110 | 内存:58.98M (峰值 59.00M) | 时间:00:00.08 | Syncing Ring_Lights
+帧号:110 | 内存:59.27M (峰值 59.33M) | 时间:00:00.08 | Syncing Ring_Towers
+帧号:110 | 内存:59.39M (峰值 59.39M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:110 | 内存:59.46M (峰值 59.46M) | 时间:00:00.09 | Syncing Vehicles
+帧号:110 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:110 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:110 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:110 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:110 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:110 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:110 | 内存:59.80M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:110 | 内存:59.81M (峰值 59.82M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:110 | 内存:59.82M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:110 | 内存:59.89M (峰值 59.89M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:110 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:110 | 内存:60.01M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:110 | 内存:60.06M (峰值 60.06M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:110 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:110 | 内存:60.20M (峰值 60.21M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:110 | 内存:60.21M (峰值 60.35M) | 时间:00:00.09 | Syncing Mist_A2
+帧号:110 | 内存:60.22M (峰值 60.36M) | 时间:00:00.09 | Syncing Mist_A3
+帧号:110 | 内存:60.23M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:110 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:110 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A6
+帧号:110 | 内存:60.27M (峰值 60.41M) | 时间:00:00.10 | Syncing Mist_A7
+帧号:110 | 内存:60.28M (峰值 60.42M) | 时间:00:00.10 | Syncing Mist_B1
+帧号:110 | 内存:60.29M (峰值 60.43M) | 时间:00:00.10 | Syncing Mist_B2
+帧号:110 | 内存:60.30M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:110 | 内存:60.31M (峰值 60.45M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:110 | 内存:60.33M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B5
+帧号:110 | 内存:60.34M (峰值 60.48M) | 时间:00:00.11 | Syncing Mist_B6
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:110 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:110 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:110 | 内存:53.19M (峰值 60.52M) | 时间:00:00.57 | Rendering 8 / 8 samples
+帧号:110 | 内存:52.66M (峰值 60.52M) | 时间:00:00.63 | 合成处理
+帧号:110 | 内存:52.66M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 确定分辨率
+帧号:110 | 内存:52.66M (峰值 60.52M) | 时间:00:00.63 | 合成中 | 执行初始化
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 1-6
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 2-6
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 3-6
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 4-6
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 5-6
+Fra:110 Mem:57.12M (Peak 60.52M) | Time:00:00.64 | Compositing | Tile 6-6
+帧号:110 | 内存:57.05M (峰值 60.52M) | 时间:00:00.64 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_110.jpg'
+ Time: 00:00.68 (Saving: 00:00.03)
+
+帧号:143 | 内存:49.56M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:143 | 内存:53.94M (峰值 54.18M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:143 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:143 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:143 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:143 | 内存:56.74M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:143 | 内存:56.86M (峰值 56.91M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:143 | 内存:56.89M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:143 | 内存:56.99M (峰值 57.00M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:143 | 内存:57.04M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:143 | 内存:57.21M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:143 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:143 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:143 | 内存:57.31M (峰值 57.31M) | 时间:00:00.08 | Syncing Ring_Wall
+帧号:143 | 内存:57.42M (峰值 57.42M) | 时间:00:00.08 | Syncing Ring_Ribs
+帧号:143 | 内存:58.24M (峰值 58.28M) | 时间:00:00.08 | Syncing Ring_Crown
+帧号:143 | 内存:58.57M (峰值 58.59M) | 时间:00:00.08 | Syncing Ring_OuterWall
+帧号:143 | 内存:58.98M (峰值 59.00M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:143 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:143 | 内存:59.39M (峰值 59.39M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:143 | 内存:59.46M (峰值 59.46M) | 时间:00:00.09 | Syncing Vehicles
+帧号:143 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:143 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:143 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:143 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:143 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:143 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:143 | 内存:59.80M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:143 | 内存:59.81M (峰值 59.82M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:143 | 内存:59.82M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:143 | 内存:59.89M (峰值 59.89M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:143 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:143 | 内存:60.01M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:143 | 内存:60.06M (峰值 60.06M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:143 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:143 | 内存:60.20M (峰值 60.21M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:143 | 内存:60.21M (峰值 60.35M) | 时间:00:00.09 | Syncing Mist_A2
+帧号:143 | 内存:60.22M (峰值 60.36M) | 时间:00:00.09 | Syncing Mist_A3
+帧号:143 | 内存:60.23M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:143 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:143 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A6
+帧号:143 | 内存:60.27M (峰值 60.41M) | 时间:00:00.10 | Syncing Mist_A7
+帧号:143 | 内存:60.28M (峰值 60.42M) | 时间:00:00.10 | Syncing Mist_B1
+帧号:143 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:143 | 内存:60.30M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:143 | 内存:60.31M (峰值 60.45M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:143 | 内存:60.33M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B5
+帧号:143 | 内存:60.34M (峰值 60.48M) | 时间:00:00.11 | Syncing Mist_B6
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA_Target
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:143 | 内存:60.38M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:143 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:143 | 内存:53.19M (峰值 60.52M) | 时间:00:00.55 | Rendering 8 / 8 samples
+帧号:143 | 内存:52.66M (峰值 60.52M) | 时间:00:00.61 | 合成处理
+帧号:143 | 内存:52.66M (峰值 60.52M) | 时间:00:00.61 | 合成中 | 确定分辨率
+帧号:143 | 内存:52.66M (峰值 60.52M) | 时间:00:00.61 | 合成中 | 执行初始化
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 1-6
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 2-6
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 3-6
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 4-6
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 5-6
+Fra:143 Mem:57.12M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 6-6
+帧号:143 | 内存:57.06M (峰值 60.52M) | 时间:00:00.62 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_143.jpg'
+ Time: 00:00.67 (Saving: 00:00.04)
+
+帧号:84 | 内存:49.56M (峰值 50.13M) | 时间:00:00.06 | Syncing Terrain_Near
+帧号:84 | 内存:53.94M (峰值 54.18M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Key
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Fill
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Rim
+帧号:84 | 内存:56.74M (峰值 56.90M) | 时间:00:00.07 | Syncing Dome_Panels
+帧号:84 | 内存:56.86M (峰值 56.90M) | 时间:00:00.07 | Syncing Dome_Core
+帧号:84 | 内存:56.89M (峰值 56.96M) | 时间:00:00.07 | Syncing Dome_Text
+帧号:84 | 内存:56.99M (峰值 57.00M) | 时间:00:00.07 | Syncing Dome_Platform
+帧号:84 | 内存:57.04M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:84 | 内存:57.21M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:84 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:84 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:84 | 内存:57.31M (峰值 57.31M) | 时间:00:00.08 | Syncing Ring_Wall
+帧号:84 | 内存:57.42M (峰值 57.42M) | 时间:00:00.08 | Syncing Ring_Ribs
+帧号:84 | 内存:58.24M (峰值 58.28M) | 时间:00:00.08 | Syncing Ring_Crown
+帧号:84 | 内存:58.57M (峰值 58.59M) | 时间:00:00.08 | Syncing Ring_OuterWall
+帧号:84 | 内存:58.98M (峰值 59.00M) | 时间:00:00.08 | Syncing Ring_Lights
+帧号:84 | 内存:59.27M (峰值 59.33M) | 时间:00:00.08 | Syncing Ring_Towers
+帧号:84 | 内存:59.39M (峰值 59.39M) | 时间:00:00.08 | Syncing Ring_TowerLights
+帧号:84 | 内存:59.46M (峰值 59.46M) | 时间:00:00.08 | Syncing Vehicles
+帧号:84 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:84 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:84 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:84 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:84 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:84 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:84 | 内存:59.79M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:84 | 内存:59.81M (峰值 59.81M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:84 | 内存:59.82M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:84 | 内存:59.89M (峰值 59.89M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:84 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:84 | 内存:60.01M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:84 | 内存:60.06M (峰值 60.06M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:84 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:84 | 内存:60.19M (峰值 60.20M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:84 | 内存:60.21M (峰值 60.35M) | 时间:00:00.09 | Syncing Mist_A2
+帧号:84 | 内存:60.22M (峰值 60.36M) | 时间:00:00.09 | Syncing Mist_A3
+帧号:84 | 内存:60.23M (峰值 60.37M) | 时间:00:00.09 | Syncing Mist_A4
+帧号:84 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:84 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A6
+帧号:84 | 内存:60.27M (峰值 60.40M) | 时间:00:00.10 | Syncing Mist_A7
+帧号:84 | 内存:60.28M (峰值 60.42M) | 时间:00:00.10 | Syncing Mist_B1
+帧号:84 | 内存:60.29M (峰值 60.43M) | 时间:00:00.10 | Syncing Mist_B2
+帧号:84 | 内存:60.30M (峰值 60.44M) | 时间:00:00.10 | Syncing Mist_B3
+帧号:84 | 内存:60.31M (峰值 60.45M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:84 | 内存:60.32M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B5
+帧号:84 | 内存:60.34M (峰值 60.48M) | 时间:00:00.11 | Syncing Mist_B6
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamB
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamB_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamOblique
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamOblique_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTop
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamDome
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamDome_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTower
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTower_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamCrater
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamCrater_Target
+帧号:84 | 内存:60.36M (峰值 60.52M) | 时间:00:00.11 | Rendering 1 / 8 samples
+帧号:84 | 内存:53.15M (峰值 60.52M) | 时间:00:00.74 | Rendering 8 / 8 samples
+帧号:84 | 内存:52.62M (峰值 60.52M) | 时间:00:00.83 | 合成处理
+帧号:84 | 内存:52.62M (峰值 60.52M) | 时间:00:00.83 | 合成中 | 确定分辨率
+帧号:84 | 内存:52.62M (峰值 60.52M) | 时间:00:00.83 | 合成中 | 执行初始化
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.83 | Compositing | Tile 1-6
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.83 | Compositing | Tile 2-6
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.84 | Compositing | Tile 3-6
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.84 | Compositing | Tile 4-6
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.84 | Compositing | Tile 5-6
+Fra:84 Mem:57.08M (Peak 60.52M) | Time:00:00.84 | Compositing | Tile 6-6
+帧号:84 | 内存:57.01M (峰值 60.52M) | 时间:00:00.84 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_CamOblique.jpg'
+ Time: 00:00.88 (Saving: 00:00.04)
+
+帧号:84 | 内存:49.54M (峰值 50.11M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:84 | 内存:53.91M (峰值 54.16M) | 时间:00:00.08 | Syncing Terrain_Far
+帧号:84 | 内存:56.71M (峰值 56.88M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:84 | 内存:56.71M (峰值 56.88M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:84 | 内存:56.71M (峰值 56.88M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:84 | 内存:56.72M (峰值 56.88M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:84 | 内存:56.83M (峰值 56.88M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:84 | 内存:56.87M (峰值 56.94M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:84 | 内存:56.96M (峰值 56.98M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:84 | 内存:57.02M (峰值 57.07M) | 时间:00:00.09 | Syncing Tower_Truss
+帧号:84 | 内存:57.19M (峰值 57.20M) | 时间:00:00.09 | Syncing Tower_Lights
+帧号:84 | 内存:57.22M (峰值 57.22M) | 时间:00:00.09 | Syncing Crane_AFrame
+帧号:84 | 内存:57.27M (峰值 57.27M) | 时间:00:00.09 | Syncing Crane_Lights
+帧号:84 | 内存:57.29M (峰值 57.29M) | 时间:00:00.09 | Syncing Ring_Wall
+帧号:84 | 内存:57.39M (峰值 57.39M) | 时间:00:00.09 | Syncing Ring_Ribs
+帧号:84 | 内存:58.22M (峰值 58.26M) | 时间:00:00.09 | Syncing Ring_Crown
+帧号:84 | 内存:58.55M (峰值 58.57M) | 时间:00:00.09 | Syncing Ring_OuterWall
+帧号:84 | 内存:58.96M (峰值 58.98M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:84 | 内存:59.25M (峰值 59.31M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:84 | 内存:59.36M (峰值 59.37M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:84 | 内存:59.44M (峰值 59.44M) | 时间:00:00.09 | Syncing Vehicles
+帧号:84 | 内存:59.67M (峰值 59.68M) | 时间:00:00.09 | Syncing Roads
+帧号:84 | 内存:59.70M (峰值 59.70M) | 时间:00:00.10 | Syncing Crawlers
+帧号:84 | 内存:59.72M (峰值 59.72M) | 时间:00:00.10 | Syncing Aircraft_1
+帧号:84 | 内存:59.73M (峰值 59.74M) | 时间:00:00.10 | Syncing Aircraft_2
+帧号:84 | 内存:59.75M (峰值 59.75M) | 时间:00:00.10 | Syncing Aircraft_3
+帧号:84 | 内存:59.76M (峰值 59.77M) | 时间:00:00.10 | Syncing Aircraft_4
+帧号:84 | 内存:59.77M (峰值 59.78M) | 时间:00:00.10 | Syncing Aircraft_5
+帧号:84 | 内存:59.79M (峰值 59.79M) | 时间:00:00.10 | Syncing Aircraft_6
+帧号:84 | 内存:59.80M (峰值 59.81M) | 时间:00:00.10 | Syncing SnowField_1
+帧号:84 | 内存:59.86M (峰值 59.87M) | 时间:00:00.10 | Syncing SnowField_2
+帧号:84 | 内存:59.93M (峰值 59.93M) | 时间:00:00.10 | Syncing SnowField_3
+帧号:84 | 内存:59.99M (峰值 60.00M) | 时间:00:00.10 | Syncing SnowField_4
+帧号:84 | 内存:60.03M (峰值 60.04M) | 时间:00:00.10 | Syncing SnowField_5
+帧号:84 | 内存:60.10M (峰值 60.11M) | 时间:00:00.10 | Syncing SnowField_6
+帧号:84 | 内存:60.17M (峰值 60.18M) | 时间:00:00.10 | Syncing Mist_A1
+帧号:84 | 内存:60.18M (峰值 60.32M) | 时间:00:00.10 | Syncing Mist_A2
+帧号:84 | 内存:60.20M (峰值 60.34M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:84 | 内存:60.21M (峰值 60.35M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:84 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:84 | 内存:60.23M (峰值 60.37M) | 时间:00:00.11 | Syncing Mist_A6
+帧号:84 | 内存:60.24M (峰值 60.38M) | 时间:00:00.11 | Syncing Mist_A7
+帧号:84 | 内存:60.26M (峰值 60.39M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:84 | 内存:60.27M (峰值 60.41M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:84 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:84 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:84 | 内存:60.30M (峰值 60.44M) | 时间:00:00.12 | Syncing Mist_B5
+帧号:84 | 内存:60.31M (峰值 60.45M) | 时间:00:00.12 | Syncing Mist_B6
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamA
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamB
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamOblique
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamTop
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamDome
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamTower
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamCrater
+帧号:84 | 内存:60.35M (峰值 60.50M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:84 | 内存:60.33M (峰值 60.50M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:84 | 内存:53.13M (峰值 60.50M) | 时间:00:00.80 | Rendering 8 / 8 samples
+帧号:84 | 内存:52.60M (峰值 60.50M) | 时间:00:00.89 | 合成处理
+帧号:84 | 内存:52.60M (峰值 60.50M) | 时间:00:00.89 | 合成中 | 确定分辨率
+帧号:84 | 内存:52.60M (峰值 60.50M) | 时间:00:00.89 | 合成中 | 执行初始化
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.89 | Compositing | Tile 1-6
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.89 | Compositing | Tile 2-6
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.89 | Compositing | Tile 3-6
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.89 | Compositing | Tile 4-6
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.90 | Compositing | Tile 5-6
+Fra:84 Mem:57.06M (Peak 60.50M) | Time:00:00.90 | Compositing | Tile 6-6
+帧号:84 | 内存:57.00M (峰值 60.50M) | 时间:00:00.90 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_CamTop.jpg'
+ Time: 00:00.94 (Saving: 00:00.04)
+
+帧号:24 | 内存:49.56M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:24 | 内存:53.94M (峰值 54.18M) | 时间:00:00.08 | Syncing Terrain_Far
+帧号:24 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:24 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:24 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:24 | 内存:56.74M (峰值 56.90M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:24 | 内存:56.86M (峰值 56.90M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:24 | 内存:56.89M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:24 | 内存:56.99M (峰值 57.00M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:24 | 内存:57.04M (峰值 57.10M) | 时间:00:00.09 | Syncing Tower_Truss
+帧号:24 | 内存:57.21M (峰值 57.22M) | 时间:00:00.09 | Syncing Tower_Lights
+帧号:24 | 内存:57.25M (峰值 57.25M) | 时间:00:00.09 | Syncing Crane_AFrame
+帧号:24 | 内存:57.30M (峰值 57.30M) | 时间:00:00.09 | Syncing Crane_Lights
+帧号:24 | 内存:57.31M (峰值 57.31M) | 时间:00:00.09 | Syncing Ring_Wall
+帧号:24 | 内存:57.42M (峰值 57.42M) | 时间:00:00.09 | Syncing Ring_Ribs
+帧号:24 | 内存:58.24M (峰值 58.28M) | 时间:00:00.09 | Syncing Ring_Crown
+帧号:24 | 内存:58.57M (峰值 58.59M) | 时间:00:00.09 | Syncing Ring_OuterWall
+帧号:24 | 内存:58.98M (峰值 59.00M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:24 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:24 | 内存:59.39M (峰值 59.39M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:24 | 内存:59.46M (峰值 59.46M) | 时间:00:00.09 | Syncing Vehicles
+帧号:24 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:24 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:24 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:24 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:24 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:24 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:24 | 内存:59.79M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:24 | 内存:59.81M (峰值 59.81M) | 时间:00:00.10 | Syncing Aircraft_6
+帧号:24 | 内存:59.82M (峰值 59.83M) | 时间:00:00.10 | Syncing SnowField_1
+帧号:24 | 内存:59.89M (峰值 59.89M) | 时间:00:00.10 | Syncing SnowField_2
+帧号:24 | 内存:59.95M (峰值 59.96M) | 时间:00:00.10 | Syncing SnowField_3
+帧号:24 | 内存:60.01M (峰值 60.02M) | 时间:00:00.10 | Syncing SnowField_4
+帧号:24 | 内存:60.06M (峰值 60.06M) | 时间:00:00.10 | Syncing SnowField_5
+帧号:24 | 内存:60.13M (峰值 60.14M) | 时间:00:00.10 | Syncing SnowField_6
+帧号:24 | 内存:60.19M (峰值 60.20M) | 时间:00:00.10 | Syncing Mist_A1
+帧号:24 | 内存:60.21M (峰值 60.35M) | 时间:00:00.10 | Syncing Mist_A2
+帧号:24 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:24 | 内存:60.23M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:24 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:24 | 内存:60.25M (峰值 60.39M) | 时间:00:00.11 | Syncing Mist_A6
+帧号:24 | 内存:60.27M (峰值 60.40M) | 时间:00:00.11 | Syncing Mist_A7
+帧号:24 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:24 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:24 | 内存:60.30M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:24 | 内存:60.31M (峰值 60.45M) | 时间:00:00.12 | Syncing Mist_B4
+帧号:24 | 内存:60.32M (峰值 60.46M) | 时间:00:00.12 | Syncing Mist_B5
+帧号:24 | 内存:60.34M (峰值 60.48M) | 时间:00:00.12 | Syncing Mist_B6
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:24 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:24 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:24 | 内存:52.76M (峰值 60.52M) | 时间:00:00.59 | Rendering 8 / 8 samples
+帧号:24 | 内存:52.23M (峰值 60.52M) | 时间:00:00.68 | 合成处理
+帧号:24 | 内存:52.23M (峰值 60.52M) | 时间:00:00.68 | 合成中 | 确定分辨率
+帧号:24 | 内存:52.23M (峰值 60.52M) | 时间:00:00.68 | 合成中 | 执行初始化
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.68 | Compositing | Tile 1-6
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.68 | Compositing | Tile 2-6
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.68 | Compositing | Tile 3-6
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 4-6
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 5-6
+Fra:24 Mem:56.69M (Peak 60.52M) | Time:00:00.69 | Compositing | Tile 6-6
+帧号:24 | 内存:56.62M (峰值 60.52M) | 时间:00:00.69 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_CamDome.jpg'
+ Time: 00:00.73 (Saving: 00:00.04)
+
+帧号:44 | 内存:49.56M (峰值 50.13M) | 时间:00:00.06 | Syncing Terrain_Near
+帧号:44 | 内存:53.94M (峰值 54.18M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:44 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Key
+帧号:44 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Fill
+帧号:44 | 内存:56.73M (峰值 56.90M) | 时间:00:00.07 | Syncing Sun_Rim
+帧号:44 | 内存:56.74M (峰值 56.90M) | 时间:00:00.07 | Syncing Dome_Panels
+帧号:44 | 内存:56.86M (峰值 56.90M) | 时间:00:00.07 | Syncing Dome_Core
+帧号:44 | 内存:56.89M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:44 | 内存:56.99M (峰值 57.00M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:44 | 内存:57.04M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:44 | 内存:57.21M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:44 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:44 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:44 | 内存:57.31M (峰值 57.31M) | 时间:00:00.08 | Syncing Ring_Wall
+帧号:44 | 内存:57.42M (峰值 57.42M) | 时间:00:00.08 | Syncing Ring_Ribs
+帧号:44 | 内存:58.24M (峰值 58.28M) | 时间:00:00.08 | Syncing Ring_Crown
+帧号:44 | 内存:58.57M (峰值 58.59M) | 时间:00:00.08 | Syncing Ring_OuterWall
+帧号:44 | 内存:58.98M (峰值 59.00M) | 时间:00:00.08 | Syncing Ring_Lights
+帧号:44 | 内存:59.27M (峰值 59.33M) | 时间:00:00.08 | Syncing Ring_Towers
+帧号:44 | 内存:59.39M (峰值 59.39M) | 时间:00:00.08 | Syncing Ring_TowerLights
+帧号:44 | 内存:59.46M (峰值 59.46M) | 时间:00:00.08 | Syncing Vehicles
+帧号:44 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:44 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:44 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:44 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:44 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:44 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:44 | 内存:59.79M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:44 | 内存:59.81M (峰值 59.81M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:44 | 内存:59.82M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:44 | 内存:59.89M (峰值 59.89M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:44 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:44 | 内存:60.01M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:44 | 内存:60.06M (峰值 60.06M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:44 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:44 | 内存:60.19M (峰值 60.20M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:44 | 内存:60.21M (峰值 60.35M) | 时间:00:00.09 | Syncing Mist_A2
+帧号:44 | 内存:60.22M (峰值 60.36M) | 时间:00:00.09 | Syncing Mist_A3
+帧号:44 | 内存:60.23M (峰值 60.37M) | 时间:00:00.09 | Syncing Mist_A4
+帧号:44 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:44 | 内存:60.25M (峰值 60.39M) | 时间:00:00.10 | Syncing Mist_A6
+帧号:44 | 内存:60.27M (峰值 60.40M) | 时间:00:00.10 | Syncing Mist_A7
+帧号:44 | 内存:60.28M (峰值 60.42M) | 时间:00:00.10 | Syncing Mist_B1
+帧号:44 | 内存:60.29M (峰值 60.43M) | 时间:00:00.10 | Syncing Mist_B2
+帧号:44 | 内存:60.30M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:44 | 内存:60.31M (峰值 60.45M) | 时间:00:00.11 | Syncing Mist_B4
+帧号:44 | 内存:60.32M (峰值 60.46M) | 时间:00:00.11 | Syncing Mist_B5
+帧号:44 | 内存:60.34M (峰值 60.48M) | 时间:00:00.11 | Syncing Mist_B6
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamA_Target
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamB
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamB_Target
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamOblique
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamOblique_Target
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTop
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamDome
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamDome_Target
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTower
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamTower_Target
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamCrater
+帧号:44 | 内存:60.37M (峰值 60.52M) | 时间:00:00.11 | Syncing CamCrater_Target
+帧号:44 | 内存:60.36M (峰值 60.52M) | 时间:00:00.11 | Rendering 1 / 8 samples
+帧号:44 | 内存:52.73M (峰值 60.52M) | 时间:00:00.55 | Rendering 8 / 8 samples
+帧号:44 | 内存:52.20M (峰值 60.52M) | 时间:00:00.61 | 合成处理
+帧号:44 | 内存:52.20M (峰值 60.52M) | 时间:00:00.61 | 合成中 | 确定分辨率
+帧号:44 | 内存:52.20M (峰值 60.52M) | 时间:00:00.61 | 合成中 | 执行初始化
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 1-6
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 2-6
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 3-6
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 4-6
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 5-6
+Fra:44 Mem:56.66M (Peak 60.52M) | Time:00:00.62 | Compositing | Tile 6-6
+帧号:44 | 内存:56.59M (峰值 60.52M) | 时间:00:00.62 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_CamTower.jpg'
+ Time: 00:00.67 (Saving: 00:00.04)
+
+帧号:84 | 内存:49.56M (峰值 50.13M) | 时间:00:00.07 | Syncing Terrain_Near
+帧号:84 | 内存:53.94M (峰值 54.18M) | 时间:00:00.07 | Syncing Terrain_Far
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Key
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Fill
+帧号:84 | 内存:56.73M (峰值 56.90M) | 时间:00:00.08 | Syncing Sun_Rim
+帧号:84 | 内存:56.74M (峰值 56.90M) | 时间:00:00.08 | Syncing Dome_Panels
+帧号:84 | 内存:56.86M (峰值 56.90M) | 时间:00:00.08 | Syncing Dome_Core
+帧号:84 | 内存:56.89M (峰值 56.96M) | 时间:00:00.08 | Syncing Dome_Text
+帧号:84 | 内存:56.99M (峰值 57.00M) | 时间:00:00.08 | Syncing Dome_Platform
+帧号:84 | 内存:57.04M (峰值 57.10M) | 时间:00:00.08 | Syncing Tower_Truss
+帧号:84 | 内存:57.21M (峰值 57.22M) | 时间:00:00.08 | Syncing Tower_Lights
+帧号:84 | 内存:57.25M (峰值 57.25M) | 时间:00:00.08 | Syncing Crane_AFrame
+帧号:84 | 内存:57.30M (峰值 57.30M) | 时间:00:00.08 | Syncing Crane_Lights
+帧号:84 | 内存:57.31M (峰值 57.31M) | 时间:00:00.09 | Syncing Ring_Wall
+帧号:84 | 内存:57.42M (峰值 57.42M) | 时间:00:00.09 | Syncing Ring_Ribs
+帧号:84 | 内存:58.24M (峰值 58.28M) | 时间:00:00.09 | Syncing Ring_Crown
+帧号:84 | 内存:58.57M (峰值 58.59M) | 时间:00:00.09 | Syncing Ring_OuterWall
+帧号:84 | 内存:58.98M (峰值 59.00M) | 时间:00:00.09 | Syncing Ring_Lights
+帧号:84 | 内存:59.27M (峰值 59.33M) | 时间:00:00.09 | Syncing Ring_Towers
+帧号:84 | 内存:59.39M (峰值 59.39M) | 时间:00:00.09 | Syncing Ring_TowerLights
+帧号:84 | 内存:59.46M (峰值 59.46M) | 时间:00:00.09 | Syncing Vehicles
+帧号:84 | 内存:59.69M (峰值 59.70M) | 时间:00:00.09 | Syncing Roads
+帧号:84 | 内存:59.72M (峰值 59.72M) | 时间:00:00.09 | Syncing Crawlers
+帧号:84 | 内存:59.74M (峰值 59.74M) | 时间:00:00.09 | Syncing Aircraft_1
+帧号:84 | 内存:59.76M (峰值 59.76M) | 时间:00:00.09 | Syncing Aircraft_2
+帧号:84 | 内存:59.77M (峰值 59.78M) | 时间:00:00.09 | Syncing Aircraft_3
+帧号:84 | 内存:59.78M (峰值 59.79M) | 时间:00:00.09 | Syncing Aircraft_4
+帧号:84 | 内存:59.79M (峰值 59.80M) | 时间:00:00.09 | Syncing Aircraft_5
+帧号:84 | 内存:59.81M (峰值 59.81M) | 时间:00:00.09 | Syncing Aircraft_6
+帧号:84 | 内存:59.82M (峰值 59.83M) | 时间:00:00.09 | Syncing SnowField_1
+帧号:84 | 内存:59.89M (峰值 59.89M) | 时间:00:00.09 | Syncing SnowField_2
+帧号:84 | 内存:59.95M (峰值 59.96M) | 时间:00:00.09 | Syncing SnowField_3
+帧号:84 | 内存:60.01M (峰值 60.02M) | 时间:00:00.09 | Syncing SnowField_4
+帧号:84 | 内存:60.06M (峰值 60.06M) | 时间:00:00.09 | Syncing SnowField_5
+帧号:84 | 内存:60.13M (峰值 60.14M) | 时间:00:00.09 | Syncing SnowField_6
+帧号:84 | 内存:60.19M (峰值 60.20M) | 时间:00:00.09 | Syncing Mist_A1
+帧号:84 | 内存:60.21M (峰值 60.35M) | 时间:00:00.10 | Syncing Mist_A2
+帧号:84 | 内存:60.22M (峰值 60.36M) | 时间:00:00.10 | Syncing Mist_A3
+帧号:84 | 内存:60.23M (峰值 60.37M) | 时间:00:00.10 | Syncing Mist_A4
+帧号:84 | 内存:60.24M (峰值 60.38M) | 时间:00:00.10 | Syncing Mist_A5
+帧号:84 | 内存:60.25M (峰值 60.39M) | 时间:00:00.11 | Syncing Mist_A6
+帧号:84 | 内存:60.27M (峰值 60.40M) | 时间:00:00.11 | Syncing Mist_A7
+帧号:84 | 内存:60.28M (峰值 60.42M) | 时间:00:00.11 | Syncing Mist_B1
+帧号:84 | 内存:60.29M (峰值 60.43M) | 时间:00:00.11 | Syncing Mist_B2
+帧号:84 | 内存:60.30M (峰值 60.44M) | 时间:00:00.11 | Syncing Mist_B3
+帧号:84 | 内存:60.31M (峰值 60.45M) | 时间:00:00.12 | Syncing Mist_B4
+帧号:84 | 内存:60.32M (峰值 60.46M) | 时间:00:00.12 | Syncing Mist_B5
+帧号:84 | 内存:60.34M (峰值 60.48M) | 时间:00:00.12 | Syncing Mist_B6
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamA_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamB_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamOblique_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTop
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamDome_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamTower_Target
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater
+帧号:84 | 内存:60.37M (峰值 60.52M) | 时间:00:00.12 | Syncing CamCrater_Target
+帧号:84 | 内存:60.36M (峰值 60.52M) | 时间:00:00.12 | Rendering 1 / 8 samples
+帧号:84 | 内存:53.10M (峰值 60.52M) | 时间:00:00.70 | Rendering 8 / 8 samples
+帧号:84 | 内存:52.57M (峰值 60.52M) | 时间:00:00.78 | 合成处理
+帧号:84 | 内存:52.57M (峰值 60.52M) | 时间:00:00.78 | 合成中 | 确定分辨率
+帧号:84 | 内存:52.57M (峰值 60.52M) | 时间:00:00.78 | 合成中 | 执行初始化
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.79 | Compositing | Tile 1-6
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.79 | Compositing | Tile 2-6
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.79 | Compositing | Tile 3-6
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.80 | Compositing | Tile 4-6
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.80 | Compositing | Tile 5-6
+Fra:84 Mem:57.03M (Peak 60.52M) | Time:00:00.80 | Compositing | Tile 6-6
+帧号:84 | 内存:56.97M (峰值 60.52M) | 时间:00:00.80 | 合成 | 执行去初始化
+Saved: '/tmp/we3_test/t_CamCrater.jpg'
+ Time: 00:00.88 (Saving: 00:00.07)
+
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+WE3_RENDER t_000                      frame=  0 cam=CamA       20.99s 640x360 samples=8
+WE3_RENDER t_014                      frame= 14 cam=CamA       0.98s 640x360 samples=8
+WE3_RENDER t_024                      frame= 24 cam=CamA       0.73s 640x360 samples=8
+WE3_RENDER t_034                      frame= 34 cam=CamA       0.75s 640x360 samples=8
+WE3_RENDER t_044                      frame= 44 cam=CamA       0.82s 640x360 samples=8
+WE3_RENDER t_054                      frame= 54 cam=CamA       0.77s 640x360 samples=8
+WE3_RENDER t_064                      frame= 64 cam=CamA       0.79s 640x360 samples=8
+WE3_RENDER t_074                      frame= 74 cam=CamA       0.76s 640x360 samples=8
+WE3_RENDER t_083                      frame= 83 cam=CamA       0.75s 640x360 samples=8
+WE3_RENDER t_084                      frame= 84 cam=CamB       0.82s 640x360 samples=8
+WE3_RENDER t_110                      frame=110 cam=CamB       0.71s 640x360 samples=8
+WE3_RENDER t_143                      frame=143 cam=CamB       0.70s 640x360 samples=8
+WE3_RENDER t_CamOblique               frame= 84 cam=CamOblique 0.92s 640x360 samples=8
+WE3_RENDER t_CamTop                   frame= 84 cam=CamTop     0.97s 640x360 samples=8
+WE3_RENDER t_CamDome                  frame= 24 cam=CamDome    0.76s 640x360 samples=8
+WE3_RENDER t_CamTower                 frame= 44 cam=CamTower   0.70s 640x360 samples=8
+WE3_RENDER t_CamCrater                frame= 84 cam=CamCrater  0.92s 640x360 samples=8
+WE3_TEST_OK
+BlenderMCP addon unregistered

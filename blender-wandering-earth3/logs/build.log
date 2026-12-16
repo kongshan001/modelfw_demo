@@ -1,0 +1,50 @@
+Blender 3.4.1 (hash 55485cb379f7 built 2022-12-20 00:46:16)
+Read prefs: /Users/ks_128/Library/Application Support/Blender/3.4/config/userpref.blend
+信息: 文件总数 0 | 更改 0 项 | 失败 0 项
+Reloading external rigs...
+Reloading external metarigs...
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+信息: 已保存 "wandering_earth3.blend"
+04:46:31 | INFO: Draco mesh compression is available, use library at /Applications/Blender.app/Contents/Resources/3.4/python/lib/python3.10/site-packages/libextern_draco.dylib
+04:46:32 | INFO: Starting glTF 2.0 export
+04:46:32 | INFO: Extracting primitive: Terrain_Near
+04:46:33 | INFO: Primitives created: 1
+04:46:33 | INFO: Extracting primitive: Terrain_Far
+04:46:34 | INFO: Primitives created: 2
+04:46:34 | INFO: Extracting primitive: Dome_Panels
+04:46:34 | INFO: Primitives created: 1
+04:46:34 | INFO: Extracting primitive: Dome_Core
+04:46:34 | INFO: Primitives created: 1
+04:46:34 | INFO: Extracting primitive: Dome_Text
+04:46:34 | INFO: Primitives created: 1
+04:46:34 | INFO: Extracting primitive: Dome_Platform
+04:46:34 | INFO: Primitives created: 3
+04:46:34 | INFO: Extracting primitive: Tower_Truss
+04:46:34 | INFO: Primitives created: 3
+04:46:35 | INFO: Extracting primitive: Crane_AFrame
+04:46:35 | INFO: Primitives created: 3
+04:46:35 | INFO: Extracting primitive: Ring_Wall
+04:46:35 | INFO: Primitives created: 1
+04:46:35 | INFO: Extracting primitive: Ring_Ribs
+04:46:35 | INFO: Primitives created: 3
+04:46:35 | INFO: Extracting primitive: Ring_Crown
+04:46:35 | INFO: Primitives created: 3
+04:46:35 | INFO: Extracting primitive: Ring_OuterWall
+04:46:35 | INFO: Primitives created: 2
+04:46:35 | INFO: Extracting primitive: Ring_Towers
+04:46:35 | INFO: Primitives created: 2
+04:46:35 | INFO: Extracting primitive: Crater_Core
+04:46:35 | INFO: Primitives created: 2
+04:46:35 | INFO: Extracting primitive: Vehicles
+04:46:35 | INFO: Primitives created: 5
+04:46:35 | INFO: Extracting primitive: Roads
+04:46:35 | INFO: Primitives created: 1
+04:46:35 | INFO: Extracting primitive: Crawlers
+04:46:35 | INFO: Primitives created: 2
+04:46:36 | INFO: Finished glTF 2.0 export in 3.7290921211242676 s
+
+WE3_BUILD 62 objects, 155023 tris, 16.1s; glb=4004988 B blend=2730146 B
+WE3_REPLICA_OK checks=22 failures=0
+
+Blender quit
