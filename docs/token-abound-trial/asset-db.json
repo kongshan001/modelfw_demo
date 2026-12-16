@@ -1,0 +1,124 @@
+{
+  "schema": "token-abound-trial/asset-db@1",
+  "task": "T-20261216-006",
+  "shot": "S01 风车小营静帧",
+  "reference_frame": "reference/ref_1280x720.png",
+  "reference_origin": "原创帧：Godot 4.6 + game-assets 摆景（reference/godot_ref/build_reference.gd），无外部/电影素材",
+  "assets": [
+    {
+      "id": "ground",
+      "source": "new_procedural",
+      "reuse_asset_id": null,
+      "glb": "models/ground.glb",
+      "type": "plane",
+      "target_bbox_pct": {"x": [0, 100], "y": [52.1, 100]},
+      "dominant_color_hex": "#4e7a39",
+      "params": {"size_m": [60, 60], "albedo_hex": "#5c8a48", "roughness": 1.0, "z_m": 0.0},
+      "license": "Original (procedural, this task)",
+      "used_in": "S01"
+    },
+    {
+      "id": "path",
+      "source": "new_procedural",
+      "reuse_asset_id": null,
+      "glb": "models/path.glb",
+      "type": "plane_strip",
+      "target_bbox_pct": {"bottom_x": [46.9, 60.9], "top_y": 69.0},
+      "dominant_color_hex": "#ac8b56",
+      "params": {"size_m": [1.8, 9.0], "albedo_hex": "#c9a66b", "godot_pos": [0.6, 0.012, 2.2], "rot_y_deg": 12.0},
+      "license": "Original (procedural, this task)",
+      "used_in": "S01"
+    },
+    {
+      "id": "windmill",
+      "source": "new_procedural",
+      "reuse_asset_id": "tripo-windmill",
+      "reuse_note": "参考帧里的风车来自 game-assets/props/tripo-windmill（Original Tripo output）；重建为纯程序化低模，不复用其网格/贴图",
+      "glb": "models/windmill.glb",
+      "type": "tower_and_roof",
+      "target_bbox_pct": {"tower_x": [18.4, 39.5], "tower_y": [33.3, 80.3], "silhouette_y": [17.9, 83.2]},
+      "dominant_color_hex": "#cdbe92",
+      "secondary_colors_hex": ["#2a3544", "#813132"],
+      "params": {
+        "godot_pos": [-2.6, 2.1, 0.0], "rot_y_deg": 15.0,
+        "tower": {"sides": 8, "r_base_m": 1.22, "r_top_m": 0.92, "height_m": 2.85, "albedo_hex": "#e2d3a8"},
+        "roof": {"sides": 8, "r_m": 1.15, "height_m": 1.55, "albedo_hex": "#2b3448"},
+        "trim": {"ring_r_m": 1.17, "thickness_m": 0.09, "albedo_hex": "#9a3a38"}
+      },
+      "license": "Original (procedural rebuild, this task); ref scene asset reused under its own terms in reference/godot_ref only",
+      "used_in": "S01"
+    },
+    {
+      "id": "tree",
+      "source": "new_procedural",
+      "reuse_asset_id": "foliage-tree-chunju",
+      "reuse_note": "参考帧里的树来自 game-assets/nature/foliage-tree-chunju（Original project-owned）；重建为程序化低模树干+多色 icosphere 树冠",
+      "glb": "models/tree.glb",
+      "type": "trunk_and_canopy",
+      "target_bbox_pct": {"x": [62, 88], "y": [15, 72]},
+      "dominant_color_hex": "#547f36",
+      "params": {
+        "godot_pos": [3.3, 0.0, -1.2], "rot_y_deg": -20.0,
+        "trunk": {"r_m": 0.17, "height_m": 2.3, "albedo_hex": "#4a3524"},
+        "canopy": {"blobs": 18, "center_z_m": 3.2, "radius_m": 1.65, "colors_hex": ["#547f36", "#4f7a33", "#6b8f3c", "#7d9a45"]}
+      },
+      "license": "Original (procedural rebuild, this task)",
+      "used_in": "S01"
+    },
+    {
+      "id": "bush",
+      "source": "new_procedural",
+      "reuse_asset_id": "foliage-bush-xiuqiu",
+      "reuse_note": "参考帧灌木来自 game-assets/nature/foliage-bush-xiuqiu（Original project-owned）；重建为绿球簇+淡紫花点",
+      "glb": "models/bush.glb",
+      "type": "blob_cluster",
+      "target_bbox_pct": {"x": [30, 58], "y": [60, 88]},
+      "dominant_color_hex": "#467234",
+      "params": {
+        "instances": [
+          {"godot_pos": [1.7, 0.0, 1.2], "scale": 1.5, "rot_y_deg": 0.0},
+          {"godot_pos": [-1.0, 0.0, 2.4], "scale": 0.9, "rot_y_deg": 60.0}
+        ],
+        "blobs": 9, "radius_m": 0.58, "albedo_hex": "#4c7a3a", "flower_hex": "#8f9ad8", "flowers": 16
+      },
+      "license": "Original (procedural rebuild, this task)",
+      "used_in": "S01"
+    },
+    {
+      "id": "rock",
+      "source": "new_procedural",
+      "reuse_asset_id": "foliage-rock-taiyan",
+      "reuse_note": "参考帧岩石来自 game-assets/nature/foliage-rock-taiyan（Original project-owned）；重建为随机扰动 icosphere 低模",
+      "glb": "models/rock.glb",
+      "type": "lowpoly_rock",
+      "target_bbox_pct": {"x": [4.7, 15.9], "y": [69.2, 84.6]},
+      "dominant_color_hex": "#616561",
+      "params": {
+        "instances": [
+          {"godot_pos": [-4.4, 0.0, 1.2], "scale": 0.62, "rot_y_deg": 20.0},
+          {"godot_pos": [1.5, 0.0, 2.3], "scale": 0.36, "rot_y_deg": -35.0}
+        ],
+        "radius_m": 0.78, "subdiv": 1, "albedo_hex": "#7c7f79", "seed": 7
+      },
+      "license": "Original (procedural rebuild, this task)",
+      "used_in": "S01"
+    },
+    {
+      "id": "sky",
+      "source": "new_world",
+      "reuse_asset_id": null,
+      "glb": null,
+      "type": "world_background",
+      "dominant_color_hex": "#6f8fb0",
+      "params": {"bg_hex": "#6f8fb0", "ambient_hex": "#8ea6c4", "ambient_energy": 0.55},
+      "license": "Original",
+      "used_in": "S01"
+    }
+  ],
+  "reuse_gate": {
+    "active_skills": ["godot-gdscript (Godot 摆景脚本)", "game-feel 未用 / game-ui-ux 用于对照页排版（未作为强制）"],
+    "tech_refs": ["GT-S01 Tripo→Blender→GLB 资产管线（GLB 导出/校验口径）", "GT-T01 技能路由+任务交付门禁（README/审批口径）"],
+    "asset_ids": ["tripo-windmill", "foliage-tree-chunju", "foliage-bush-xiuqiu", "foliage-rock-taiyan"],
+    "new_made": ["ground", "path", "windmill（程序化重建）", "tree（程序化重建）", "bush（程序化重建）", "rock（程序化重建）", "sky/world", "compare.html", "measure_scene.py", "build_scene.py"]
+  }
+}

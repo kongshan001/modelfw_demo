@@ -1,0 +1,73 @@
+{
+  "url": "file:///Users/ks_128/Documents/modelfw_demo/docs/token-abound-trial/compare.html",
+  "generated": "2026-12-16T05:02:28.297Z",
+  "checks": {
+    "title": "Token 管够 · 最小试验｜同帧对照验收（S01 风车小营）",
+    "h1": "同帧对照验收：S01「风车小营」静帧",
+    "images": [
+      {
+        "src": "reference/ref_1280x720.png",
+        "complete": true,
+        "nw": 1280,
+        "nh": 720
+      },
+      {
+        "src": "renders/v2_1280x720.png",
+        "complete": true,
+        "nw": 1280,
+        "nh": 720
+      },
+      {
+        "src": "reference/ref_1280x720.png",
+        "complete": true,
+        "nw": 1280,
+        "nh": 720
+      },
+      {
+        "src": "renders/v2_1280x720.png",
+        "complete": true,
+        "nw": 1280,
+        "nh": 720
+      }
+    ],
+    "imagesAllLoaded": true,
+    "overflow_1440": {
+      "sw": 1440,
+      "iw": 1440,
+      "ok": true
+    },
+    "toggleV1": {
+      "state": {
+        "version": "v1",
+        "blend": 50
+      },
+      "renderSrc": "renders/v1_1280x720.png",
+      "layerSrc": "renders/v1_1280x720.png",
+      "verdict": "v1：未通过（主体宽误差 67.38%）",
+      "pressedV1": "true",
+      "pressedV2": "false"
+    },
+    "toggleV2AndBlend": {
+      "state": {
+        "version": "v2",
+        "blend": 35
+      },
+      "renderSrc": "renders/v2_1280x720.png",
+      "layerOpacity": "0.35",
+      "verdict": "v2：全部阈值 PASS（宽误差 4.79%）",
+      "pressedV2": "true"
+    },
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "requestCount": 4,
+    "consoleErrorSamples": [],
+    "overflow_390": {
+      "sw": 390,
+      "iw": 390,
+      "ok": true
+    }
+  },
+  "pass": true
+}

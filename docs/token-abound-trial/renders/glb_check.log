@@ -1,0 +1,9 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+GLB_OK bush.glb meshes=1 tris=500 mats=2
+GLB_OK ground.glb meshes=1 tris=2 mats=1
+GLB_OK path.glb meshes=1 tris=2 mats=1
+GLB_OK rock.glb meshes=1 tris=80 mats=1
+GLB_OK tree.glb meshes=1 tris=380 mats=5
+GLB_OK windmill.glb meshes=1 tris=70 mats=3
+GLB_CHECK_OK

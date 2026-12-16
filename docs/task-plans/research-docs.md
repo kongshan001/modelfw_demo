@@ -17,14 +17,18 @@
 - 关键 skills / 工具: 未调用 Skill（general-purpose worker）；yt-dlp + ffmpeg 抽帧 / 1080p HTTP seek、macOS Vision OCR、Pillow 读图裁切、Playwright 自检与截图、git
 
 ## T-20261216-006 · 按《Token 管够办公室》工作流做最小试验（T-20261216-005 依赖）
-- 来源: 飞书消息（2026-12-16，“沉淀和试验”）；依赖: T-20261216-005（工作流文档）
+- 来源: 飞书消息（2026-12-16，“沉淀和试验”）；依赖: T-20261216-005（工作流文档）；线程: T-20261216-005
 - 类型: docs-research（工作流试验 / 最小原型 / 效果报告）
 - 目标: 按 `docs/workflows/token-abound-office.md` 的试验方案做一次最小端到端试验：选视频里代表性的员工场景/任务，用我们的工具链按工作流真实执行并产出可演示成果；记录实际步骤/耗时/成本/效果与视频差距，给工作流可复用结论
 - 交付: `docs/token-abound-trial/`（README 试验报告 + 可运行产出物 + 截图/GIF/MP4 + 验证日志）；更新计划文件；媒体
 - 约束: 原创产出（不复制视频素材/品牌）；不付费/不绕过；无外部 CDN；中文；所有数字实测
 - 指派: general-purpose worker（dispatcher）
-- 状态: queued
-- 产出: （待填）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261216-006/result.md
+- 结论: 按工作流 §5 真实跑通一次「一镜 1:1 复刻 + 同帧对照 + 可复用 GLB」最小端到端试验：原创参考帧（Godot 4.6 GL Compatibility + game-assets 4 项原创/CC0 GLB 摆景「风车小营」1280×720）→ 1 镜镜头表 + 资产数据库 → Blender 3.4.1 headless 程序化重建 6 个独立 GLB（ground/path/windmill/tree/bush/rock，1,034 tris，导出后重新导入摆位渲染）→ 同机位渲染 → compare.html 同帧对照页 → 1 轮迭代 v1→v2（一句反馈译成受光/反照率/塔身比例/dither 参数）→ 8.0s/1280×720/24fps 运镜 MP4+GIF → verification.json。v2 全过阈值：主体 bbox 宽误差 4.79%（v1 67.38%）、高误差 12.09%（v1 5.90%）、平均 L* 差 2.51、全图主色 ΔE2000 0.00 / 地面 2.05（v1 37.43/5.06）、bbox IoU 0.794（v1 0.320）。6/6 GLB Godot 4.6 headless 导入 0 ERROR；compare.html Playwright 0 console error/0 pageerror/0 外部请求/1440 与 390 无横向溢出。成本 ¥0 / 0 Tripo credits / 0 付费 API / 0 下载 / 1 worker / 1 轮迭代；墙钟约 16–20 min（预算 90 min）。可复用结论：先量测后建模、Asset-first+重导入渲染、同帧对照页+叠加、光照模型反解反照率有效；需改：量化 mask 防受光脆弱、Blender 默认 dither 拆主色 bin、一句反馈要译成参数；不适用：贴图/雕刻级细节、10h 精修/4K60 档、无预算长跑。
+- 验证: 参考帧 Godot 4.6 GL 实拍 1280×720；`Blender 3.4.1 -b -P build_scene.py -- --version v2`（渲染 9.80s，总 10.85s，末行 TRIAL_BUILD_OK）；`models/*.glb` 6 个（117,132 B，1,034 tris）Godot 4.6.stable headless `--import` 0 ERROR + GLB_CHECK_OK（`renders/glb_check.log`）；`measure_scene.py compare` v1/v2a/v2 指标（`renders/*_metrics.json`）；`node tools/verify_compare.js` PASS（COMPARE_VERIFY_OK，`shots/compare-verification.json`）；运镜 192 帧 93.96s → shot.mp4 8.0s 1280×720 24fps 解码 0 错误 + shot.gif 640×360 96 帧 1.99MB；`python3 tools/write_verification.py` overall_pass=True；`verification.json` 记录 wall_clock/usage/文件清单。
+- 已知限制: 单 worker 一人多角（自查，无独立 QA/美术复评）；参考帧为自摆的原创简化场景（非电影素材，复杂度远低于视频太空电梯）；程序化低模只能对齐构图/色调/块面，树/灌木/屋顶通风口等细节对不上；主体颜色 mask 对受光敏感（v1 宽误差 67% 根因是右面自阴影被 mask 排除）；运镜做 8.0s（方案写 10s，≥8s 口径）；v2 内含 2 次渲染校准（v2a 保留）；所有数字为单次实测、无多机/多轮复现。
+- 关键 skills / 工具: 未调用 Skill（general-purpose worker）；Godot 4.6 headless/GL Compatibility 摆景与 GLB 导入校验、Blender 3.4.1 程序化建模+EEVEE 渲染、Python PIL/NumPy 量测（CIEDE2000）、Playwright 自检截图、ffmpeg/ffprobe、git
 
 ## T-20261216-003 · 拆解《和 GPT-6.3 Astra 做游戏的一天》并沉淀可复用工作流
 - 来源: 飞书消息（2026-12-16，https://b23.tv/NqmsIED → https://www.bilibili.com/video/BV1aEUczfE2z，123s，UP Adairf；简介：《巨神星髓》第一层 3D 美术原型：三套概念图选 B 方案→五个模型+绑骨（Tripo ¥23.45）→UE 5.9 vs Godot 4.8 同场景实测→六套手绘贴图+透明叶卡→GPT-6.3 Astra 持续模式对照原画改六轮；用户要求“沉淀工作流，并试验一下效果”）

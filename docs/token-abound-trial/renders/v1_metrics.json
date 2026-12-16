@@ -1,0 +1,130 @@
+{
+  "ref": {
+    "path": "reference/ref_1280x720.png",
+    "size": [
+      1280,
+      720
+    ],
+    "dominant_overall": {
+      "rgb": [
+        111.0,
+        143.0,
+        176.0
+      ],
+      "hex": "#6f8fb0",
+      "share_pct": 44.73
+    },
+    "dominant_lower": {
+      "rgb": [
+        73.4,
+        116.5,
+        54.3
+      ],
+      "hex": "#497436",
+      "share_pct": 52.7
+    },
+    "mean_lstar_overall": 53.84,
+    "mean_rgb_overall": [
+      106.7,
+      134.3,
+      118.8
+    ]
+  },
+  "render": {
+    "path": "renders/v1_1280x720.png",
+    "size": [
+      1280,
+      720
+    ],
+    "dominant_overall": {
+      "rgb": [
+        85.1,
+        129.8,
+        68.1
+      ],
+      "hex": "#558244",
+      "share_pct": 29.18
+    },
+    "dominant_lower": {
+      "rgb": [
+        85.1,
+        129.8,
+        68.1
+      ],
+      "hex": "#558244",
+      "share_pct": 60.89
+    },
+    "mean_lstar_overall": 53.02,
+    "mean_rgb_overall": [
+      103.1,
+      132.9,
+      116.7
+    ]
+  },
+  "subject": {
+    "ref": {
+      "x0_pct": 18.44,
+      "x1_pct": 39.53,
+      "y0_pct": 33.33,
+      "y1_pct": 80.42,
+      "w_pct": 21.09,
+      "h_pct": 47.08,
+      "area_pct": 7.323,
+      "n_px": 67493,
+      "mean_rgb": [
+        205.5,
+        190.3,
+        145.6
+      ],
+      "mean_lab": [
+        77.33,
+        -1.48,
+        24.56
+      ]
+    },
+    "render": {
+      "x0_pct": 20.7,
+      "x1_pct": 27.58,
+      "y0_pct": 30.56,
+      "y1_pct": 80.42,
+      "w_pct": 6.88,
+      "h_pct": 49.86,
+      "area_pct": 2.891,
+      "n_px": 26639,
+      "mean_rgb": [
+        209.5,
+        198.5,
+        159.1
+      ],
+      "mean_lab": [
+        80.03,
+        -2.39,
+        21.16
+      ]
+    },
+    "bbox_w_rel_err_pct": 67.38,
+    "bbox_h_rel_err_pct": 5.9,
+    "bbox_center_offset_pct_pts": [
+      -4.84,
+      -1.38
+    ],
+    "bbox_iou": 0.32,
+    "mean_lstar_diff": 2.7,
+    "subject_delta_e2000": 2.76
+  },
+  "dominant_delta_e2000_overall": 37.43,
+  "dominant_delta_e2000_lower": 5.06,
+  "thresholds": {
+    "bbox_rel_err_pct": 15.0,
+    "subject_mean_lstar_diff": 10.0,
+    "dominant_delta_e2000": 15.0
+  },
+  "checks": {
+    "bbox_w_err_le_15pct": false,
+    "bbox_h_err_le_15pct": true,
+    "mean_lstar_diff_le_10": true,
+    "dominant_de2000_overall_le_15": false,
+    "dominant_de2000_lower_le_15": true
+  },
+  "pass": false
+}

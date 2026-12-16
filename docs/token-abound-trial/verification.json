@@ -1,0 +1,938 @@
+{
+  "task": "T-20261216-006",
+  "trial": "token-abound-trial · 一镜 1:1 复刻 + 同帧对照 + 可复用 GLB",
+  "generated": "2026-12-16 13:07:36 +0800",
+  "wall_clock": {
+    "start_local": "2026-12-16 12:50:29 +0800",
+    "start_epoch": 1797396629,
+    "end_epoch": 1797397656,
+    "elapsed_min": 17.1,
+    "budget_min": 90
+  },
+  "cost": {
+    "cash_cny": 0,
+    "tripo_credits_used": 0,
+    "paid_api_calls": 0,
+    "downloads": 0,
+    "worker_count": 1,
+    "iteration_rounds": 1,
+    "still_renders": 4,
+    "note": "Blender/Godot/Playwright/ffmpeg 均为本机免费工具；模型成本见 usage"
+  },
+  "usage": {
+    "session_jsonl": "/Users/ks_128/.claude/projects/-Users-ks-128-Documents-modelfw-demo/6dffb0be-d3a0-449f-8b7f-19b040e5b229.jsonl",
+    "note": "worker 会话 transcript 的 usage 汇总（deepseek-flash；cache_read 占绝对多数），生成时快照，之后还有少量收尾 turn",
+    "assistant_turns_with_usage": 153,
+    "usage_totals": {
+      "input_tokens": 1109126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 25497216,
+      "output_tokens": 282676
+    },
+    "tool_calls": {
+      "Read": 13,
+      "Bash": 51,
+      "Write": 13,
+      "Edit": 7
+    },
+    "tool_calls_total": 84,
+    "first_timestamp": "2026-12-16T04:49:59.856Z",
+    "last_timestamp": "2026-12-16T05:07:35.763Z"
+  },
+  "reference": {
+    "frame": "reference/ref_1280x720.png",
+    "origin": "原创帧：Godot 4.6.stable GL Compatibility 摆景（reference/godot_ref/build_reference.gd），资产来自 game-assets 原创/CC0 条目；无电影/第三方素材",
+    "godot_asset_ids": [
+      "tripo-windmill",
+      "foliage-tree-chunju",
+      "foliage-bush-xiuqiu",
+      "foliage-rock-taiyan"
+    ]
+  },
+  "metrics": {
+    "v1": {
+      "subject": {
+        "ref": {
+          "x0_pct": 18.44,
+          "x1_pct": 39.53,
+          "y0_pct": 33.33,
+          "y1_pct": 80.42,
+          "w_pct": 21.09,
+          "h_pct": 47.08,
+          "area_pct": 7.323,
+          "n_px": 67493,
+          "mean_rgb": [
+            205.5,
+            190.3,
+            145.6
+          ],
+          "mean_lab": [
+            77.33,
+            -1.48,
+            24.56
+          ]
+        },
+        "render": {
+          "x0_pct": 20.7,
+          "x1_pct": 27.58,
+          "y0_pct": 30.56,
+          "y1_pct": 80.42,
+          "w_pct": 6.88,
+          "h_pct": 49.86,
+          "area_pct": 2.891,
+          "n_px": 26639,
+          "mean_rgb": [
+            209.5,
+            198.5,
+            159.1
+          ],
+          "mean_lab": [
+            80.03,
+            -2.39,
+            21.16
+          ]
+        }
+      },
+      "bbox_w_rel_err_pct": 67.38,
+      "bbox_h_rel_err_pct": 5.9,
+      "bbox_center_offset_pct_pts": [
+        -4.84,
+        -1.38
+      ],
+      "bbox_iou": 0.32,
+      "mean_lstar_diff": 2.7,
+      "subject_delta_e2000": 2.76,
+      "dominant_delta_e2000_overall": 37.43,
+      "dominant_delta_e2000_lower": 5.06,
+      "dominant_overall": {
+        "ref": {
+          "rgb": [
+            111.0,
+            143.0,
+            176.0
+          ],
+          "hex": "#6f8fb0",
+          "share_pct": 44.73
+        },
+        "render": {
+          "rgb": [
+            85.1,
+            129.8,
+            68.1
+          ],
+          "hex": "#558244",
+          "share_pct": 29.18
+        }
+      },
+      "dominant_lower": {
+        "ref": {
+          "rgb": [
+            73.4,
+            116.5,
+            54.3
+          ],
+          "hex": "#497436",
+          "share_pct": 52.7
+        },
+        "render": {
+          "rgb": [
+            85.1,
+            129.8,
+            68.1
+          ],
+          "hex": "#558244",
+          "share_pct": 60.89
+        }
+      },
+      "checks": {
+        "bbox_w_err_le_15pct": false,
+        "bbox_h_err_le_15pct": true,
+        "mean_lstar_diff_le_10": true,
+        "dominant_de2000_overall_le_15": false,
+        "dominant_de2000_lower_le_15": true
+      },
+      "pass": false
+    },
+    "v2_calibration": {
+      "subject": {
+        "ref": {
+          "x0_pct": 18.44,
+          "x1_pct": 39.53,
+          "y0_pct": 33.33,
+          "y1_pct": 80.42,
+          "w_pct": 21.09,
+          "h_pct": 47.08,
+          "area_pct": 7.323,
+          "n_px": 67493,
+          "mean_rgb": [
+            205.5,
+            190.3,
+            145.6
+          ],
+          "mean_lab": [
+            77.33,
+            -1.48,
+            24.56
+          ]
+        },
+        "render": {
+          "x0_pct": 19.53,
+          "x1_pct": 35.94,
+          "y0_pct": 37.78,
+          "y1_pct": 81.25,
+          "w_pct": 16.41,
+          "h_pct": 43.47,
+          "area_pct": 5.845,
+          "n_px": 53864,
+          "mean_rgb": [
+            190.5,
+            178.6,
+            137.7
+          ],
+          "mean_lab": [
+            72.84,
+            -2.19,
+            22.45
+          ]
+        }
+      },
+      "bbox_w_rel_err_pct": 22.19,
+      "bbox_h_rel_err_pct": 7.67,
+      "bbox_center_offset_pct_pts": [
+        -1.25,
+        2.64
+      ],
+      "bbox_iou": 0.695,
+      "mean_lstar_diff": 4.49,
+      "subject_delta_e2000": 3.51,
+      "dominant_delta_e2000_overall": 0.0,
+      "dominant_delta_e2000_lower": 1.97,
+      "dominant_overall": {
+        "ref": {
+          "rgb": [
+            111.0,
+            143.0,
+            176.0
+          ],
+          "hex": "#6f8fb0",
+          "share_pct": 44.73
+        },
+        "render": {
+          "rgb": [
+            111.0,
+            143.0,
+            176.0
+          ],
+          "hex": "#6f8fb0",
+          "share_pct": 41.31
+        }
+      },
+      "dominant_lower": {
+        "ref": {
+          "rgb": [
+            73.4,
+            116.5,
+            54.3
+          ],
+          "hex": "#497436",
+          "share_pct": 52.7
+        },
+        "render": {
+          "rgb": [
+            76.9,
+            121.9,
+            56.9
+          ],
+          "hex": "#4d7a39",
+          "share_pct": 65.58
+        }
+      },
+      "checks": {
+        "bbox_w_err_le_15pct": false,
+        "bbox_h_err_le_15pct": true,
+        "mean_lstar_diff_le_10": true,
+        "dominant_de2000_overall_le_15": true,
+        "dominant_de2000_lower_le_15": true
+      },
+      "pass": false
+    },
+    "v2_final": {
+      "subject": {
+        "ref": {
+          "x0_pct": 18.44,
+          "x1_pct": 39.53,
+          "y0_pct": 33.33,
+          "y1_pct": 80.42,
+          "w_pct": 21.09,
+          "h_pct": 47.08,
+          "area_pct": 7.323,
+          "n_px": 67493,
+          "mean_rgb": [
+            205.5,
+            190.3,
+            145.6
+          ],
+          "mean_lab": [
+            77.33,
+            -1.48,
+            24.56
+          ]
+        },
+        "render": {
+          "x0_pct": 19.77,
+          "x1_pct": 39.84,
+          "y0_pct": 39.58,
+          "y1_pct": 80.97,
+          "w_pct": 20.08,
+          "h_pct": 41.39,
+          "area_pct": 6.359,
+          "n_px": 58602,
+          "mean_rgb": [
+            213.5,
+            197.1,
+            149.7
+          ],
+          "mean_lab": [
+            79.84,
+            -1.4,
+            25.88
+          ]
+        }
+      },
+      "bbox_w_rel_err_pct": 4.79,
+      "bbox_h_rel_err_pct": 12.09,
+      "bbox_center_offset_pct_pts": [
+        0.82,
+        3.4
+      ],
+      "bbox_iou": 0.794,
+      "mean_lstar_diff": 2.51,
+      "subject_delta_e2000": 1.88,
+      "dominant_delta_e2000_overall": 0.0,
+      "dominant_delta_e2000_lower": 2.05,
+      "dominant_overall": {
+        "ref": {
+          "rgb": [
+            111.0,
+            143.0,
+            176.0
+          ],
+          "hex": "#6f8fb0",
+          "share_pct": 44.73
+        },
+        "render": {
+          "rgb": [
+            111.0,
+            143.0,
+            176.0
+          ],
+          "hex": "#6f8fb0",
+          "share_pct": 41.56
+        }
+      },
+      "dominant_lower": {
+        "ref": {
+          "rgb": [
+            73.4,
+            116.5,
+            54.3
+          ],
+          "hex": "#497436",
+          "share_pct": 52.7
+        },
+        "render": {
+          "rgb": [
+            78.0,
+            122.0,
+            57.0
+          ],
+          "hex": "#4e7a39",
+          "share_pct": 65.71
+        }
+      },
+      "checks": {
+        "bbox_w_err_le_15pct": true,
+        "bbox_h_err_le_15pct": true,
+        "mean_lstar_diff_le_10": true,
+        "dominant_de2000_overall_le_15": true,
+        "dominant_de2000_lower_le_15": true
+      },
+      "pass": true
+    }
+  },
+  "thresholds": {
+    "bbox_rel_err_pct": 15.0,
+    "subject_mean_lstar_diff": 10.0,
+    "dominant_delta_e2000": 15.0
+  },
+  "palette": {
+    "sky": {
+      "ref": [
+        111,
+        143,
+        176
+      ],
+      "v1": [
+        111,
+        143,
+        176
+      ],
+      "v2": [
+        111,
+        143,
+        176
+      ],
+      "note": "背景色，应逐像素一致"
+    },
+    "ground_mid": {
+      "ref": [
+        78,
+        122,
+        57
+      ],
+      "v1": [
+        85,
+        129,
+        68
+      ],
+      "v2": [
+        78,
+        122,
+        57
+      ],
+      "note": "几何未改/光照改"
+    },
+    "path": {
+      "ref": [
+        171,
+        138,
+        86
+      ],
+      "v1": [
+        187,
+        156,
+        101
+      ],
+      "v2": [
+        172,
+        139,
+        86
+      ],
+      "note": "几何未改/光照改"
+    },
+    "tower_left": {
+      "ref": [
+        204,
+        190,
+        145
+      ],
+      "v1": [
+        210,
+        199,
+        159
+      ],
+      "v2": [
+        222,
+        204,
+        154
+      ],
+      "note": "塔身左面"
+    },
+    "tower_right": {
+      "ref": [
+        204,
+        189,
+        145
+      ],
+      "v1": [
+        169,
+        167,
+        140
+      ],
+      "v2": [
+        222,
+        204,
+        154
+      ],
+      "note": "塔身右面"
+    },
+    "roof": {
+      "ref": [
+        46,
+        54,
+        67
+      ],
+      "v1": [
+        65,
+        54,
+        68
+      ],
+      "v2": [
+        44,
+        53,
+        68
+      ],
+      "note": "屋顶深蓝面"
+    },
+    "tree_canopy": {
+      "ref": [
+        84,
+        127,
+        55
+      ],
+      "v1": [
+        80,
+        119,
+        52
+      ],
+      "v2": [
+        32,
+        69,
+        36
+      ],
+      "note": "树冠"
+    },
+    "rock_left": {
+      "ref": [
+        94,
+        113,
+        57
+      ],
+      "v1": [
+        97,
+        110,
+        103
+      ],
+      "v2": [
+        106,
+        109,
+        103
+      ],
+      "note": "左侧岩石"
+    },
+    "mask_medians": {
+      "ref": {
+        "tree_green_median_rgb": [
+          84,
+          127,
+          54
+        ],
+        "rock_gray_median_rgb": [
+          97,
+          101,
+          97
+        ]
+      },
+      "v1": {
+        "tree_green_median_rgb": [
+          79,
+          117,
+          52
+        ],
+        "rock_gray_median_rgb": [
+          107,
+          113,
+          110
+        ]
+      },
+      "v2": {
+        "tree_green_median_rgb": [
+          81,
+          125,
+          55
+        ],
+        "rock_gray_median_rgb": [
+          114,
+          116,
+          108
+        ]
+      }
+    }
+  },
+  "glb": {
+    "count": 6,
+    "total_bytes": 117132,
+    "total_tris": 1034,
+    "files": {
+      "ground": {
+        "bytes": 1408,
+        "meshes": 1,
+        "materials": 1,
+        "nodes": 1,
+        "tris": 2
+      },
+      "path": {
+        "bytes": 1436,
+        "meshes": 1,
+        "materials": 1,
+        "nodes": 1,
+        "tris": 2
+      },
+      "windmill": {
+        "bytes": 7836,
+        "meshes": 1,
+        "materials": 3,
+        "nodes": 1,
+        "tris": 70
+      },
+      "tree": {
+        "bytes": 43488,
+        "meshes": 1,
+        "materials": 5,
+        "nodes": 1,
+        "tris": 380
+      },
+      "bush": {
+        "bytes": 53444,
+        "meshes": 1,
+        "materials": 2,
+        "nodes": 1,
+        "tris": 500
+      },
+      "rock": {
+        "bytes": 9520,
+        "meshes": 1,
+        "materials": 1,
+        "nodes": 1,
+        "tris": 80
+      }
+    },
+    "godot_headless_import": {
+      "version": "4.6.stable.official.89cea1439",
+      "import_log_error_lines": 0,
+      "check_log_ok_lines": [
+        "GLB_OK bush.glb meshes=1 tris=500 mats=2",
+        "GLB_OK ground.glb meshes=1 tris=2 mats=1",
+        "GLB_OK path.glb meshes=1 tris=2 mats=1",
+        "GLB_OK rock.glb meshes=1 tris=80 mats=1",
+        "GLB_OK tree.glb meshes=1 tris=380 mats=5",
+        "GLB_OK windmill.glb meshes=1 tris=70 mats=3"
+      ],
+      "check_log_tail": "GLB_CHECK_OK",
+      "pass": true
+    }
+  },
+  "compare_page": {
+    "file": "compare.html",
+    "verification": "shots/compare-verification.json",
+    "pass": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "overflow_1440": {
+      "sw": 1440,
+      "iw": 1440,
+      "ok": true
+    },
+    "overflow_390": {
+      "sw": 390,
+      "iw": 390,
+      "ok": true
+    },
+    "imagesAllLoaded": true,
+    "toggleV1": {
+      "state": {
+        "version": "v1",
+        "blend": 50
+      },
+      "renderSrc": "renders/v1_1280x720.png",
+      "layerSrc": "renders/v1_1280x720.png",
+      "verdict": "v1：未通过（主体宽误差 67.38%）",
+      "pressedV1": "true",
+      "pressedV2": "false"
+    },
+    "toggleV2AndBlend": {
+      "state": {
+        "version": "v2",
+        "blend": 35
+      },
+      "renderSrc": "renders/v2_1280x720.png",
+      "layerOpacity": "0.35",
+      "verdict": "v2：全部阈值 PASS（宽误差 4.79%）",
+      "pressedV2": "true"
+    },
+    "screenshots": [
+      "compare_mobile_390.png",
+      "compare_overlay_1440.png",
+      "compare_v1.png",
+      "compare_v1_1440.png",
+      "compare_v2.png",
+      "compare_v2_1440.png"
+    ]
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": "24/1",
+    "frames": 192,
+    "duration_s": 8.0,
+    "decode_errors": 0,
+    "decode_ok": true,
+    "bytes": 643821,
+    "gif": {
+      "width": 640,
+      "height": 360,
+      "frames": 96,
+      "bytes": 1989267
+    }
+  },
+  "files": {
+    "count": 50,
+    "total_bytes": 7243960,
+    "list": [
+      {
+        "path": "CHANGELOG.md",
+        "bytes": 4967
+      },
+      {
+        "path": "CREDITS.md",
+        "bytes": 3319
+      },
+      {
+        "path": "README.md",
+        "bytes": 23443
+      },
+      {
+        "path": "asset-db.json",
+        "bytes": 5678
+      },
+      {
+        "path": "build_scene.py",
+        "bytes": 18137
+      },
+      {
+        "path": "compare.html",
+        "bytes": 20153
+      },
+      {
+        "path": "models/bush.glb",
+        "bytes": 53444
+      },
+      {
+        "path": "models/ground.glb",
+        "bytes": 1408
+      },
+      {
+        "path": "models/path.glb",
+        "bytes": 1436
+      },
+      {
+        "path": "models/rock.glb",
+        "bytes": 9520
+      },
+      {
+        "path": "models/tree.glb",
+        "bytes": 43488
+      },
+      {
+        "path": "models/v1/bush.glb",
+        "bytes": 53440
+      },
+      {
+        "path": "models/v1/ground.glb",
+        "bytes": 1408
+      },
+      {
+        "path": "models/v1/path.glb",
+        "bytes": 1436
+      },
+      {
+        "path": "models/v1/rock.glb",
+        "bytes": 9520
+      },
+      {
+        "path": "models/v1/tree.glb",
+        "bytes": 43492
+      },
+      {
+        "path": "models/v1/windmill.glb",
+        "bytes": 7884
+      },
+      {
+        "path": "models/v2/bush.glb",
+        "bytes": 53444
+      },
+      {
+        "path": "models/v2/ground.glb",
+        "bytes": 1408
+      },
+      {
+        "path": "models/v2/path.glb",
+        "bytes": 1436
+      },
+      {
+        "path": "models/v2/rock.glb",
+        "bytes": 9520
+      },
+      {
+        "path": "models/v2/tree.glb",
+        "bytes": 43488
+      },
+      {
+        "path": "models/v2/windmill.glb",
+        "bytes": 7836
+      },
+      {
+        "path": "models/windmill.glb",
+        "bytes": 7836
+      },
+      {
+        "path": "reference/godot_ref/build_reference.gd",
+        "bytes": 3300
+      },
+      {
+        "path": "reference/godot_ref/project.godot",
+        "bytes": 301
+      },
+      {
+        "path": "reference/ref_1280x720.png",
+        "bytes": 158235
+      },
+      {
+        "path": "renders/glb_check.log",
+        "bytes": 330
+      },
+      {
+        "path": "renders/glb_import.log",
+        "bytes": 4699
+      },
+      {
+        "path": "renders/orbit_first_frame.png",
+        "bytes": 85195
+      },
+      {
+        "path": "renders/palette_ref_v1_v2.json",
+        "bytes": 1280
+      },
+      {
+        "path": "renders/v1_1280x720.png",
+        "bytes": 687821
+      },
+      {
+        "path": "renders/v1_metrics.json",
+        "bytes": 2353
+      },
+      {
+        "path": "renders/v2_1280x720.png",
+        "bytes": 108781
+      },
+      {
+        "path": "renders/v2_metrics.json",
+        "bytes": 2351
+      },
+      {
+        "path": "renders/v2a_1280x720.png",
+        "bytes": 107930
+      },
+      {
+        "path": "renders/v2a_metrics.json",
+        "bytes": 2356
+      },
+      {
+        "path": "shot-breakdown.md",
+        "bytes": 4752
+      },
+      {
+        "path": "shots/compare_mobile_390.png",
+        "bytes": 609192
+      },
+      {
+        "path": "shots/compare_overlay_1440.png",
+        "bytes": 287576
+      },
+      {
+        "path": "shots/compare_v1.png",
+        "bytes": 492396
+      },
+      {
+        "path": "shots/compare_v1_1440.png",
+        "bytes": 388590
+      },
+      {
+        "path": "shots/compare_v2.png",
+        "bytes": 355905
+      },
+      {
+        "path": "shots/compare_v2_1440.png",
+        "bytes": 848034
+      },
+      {
+        "path": "tools/measure_scene.py",
+        "bytes": 10564
+      },
+      {
+        "path": "tools/render_orbit.py",
+        "bytes": 3425
+      },
+      {
+        "path": "tools/verify_compare.js",
+        "bytes": 5622
+      },
+      {
+        "path": "tools/write_verification.py",
+        "bytes": 12743
+      },
+      {
+        "path": "video/shot.gif",
+        "bytes": 1989267
+      },
+      {
+        "path": "video/shot.mp4",
+        "bytes": 643821
+      }
+    ]
+  },
+  "gap_vs_video": [
+    {
+      "dim": "镜头数",
+      "video": "21 镜（S01–S21）+ 121 组同帧对照静帧",
+      "trial": "1 镜静帧；compare 页 3 组（ref-v1 / ref-v2 / 叠加）"
+    },
+    {
+      "dim": "可复用 3D 资产",
+      "video": "12 个独立 GLB + Blender 工程 + 渲染脚本",
+      "trial": "6 个独立 GLB（1,034 tris）+ build_scene.py + 渲染脚本"
+    },
+    {
+      "dim": "渲染规格",
+      "video": "4K 60fps 成片 + 1080p 预览；F1 15s 1080p 24fps",
+      "trial": "1280×720 静帧 ×4 + 8.0s 1280×720 24fps 运镜 MP4/GIF"
+    },
+    {
+      "dim": "建模耗时",
+      "video": "【视频自报】40 分钟→70% 模型，10 小时精修（F1 一轮 1h10m17s）",
+      "trial": "单 worker 全流程约 17.1 分钟（含报告，verification 生成时点）；静帧渲染 6.7–16.5s；运镜 192 帧 94s"
+    },
+    {
+      "dim": "迭代方式",
+      "video": "一句风格反馈 + 参考图 → 重渲染前 4.46s + 回归",
+      "trial": "一句反馈 → 参数化重渲染 v2（4 次静帧渲染含 2 次 v2 校准）+ 未改项回归表"
+    },
+    {
+      "dim": "资产来源",
+      "video": "《流浪地球》官方设定素材库（授权未验证）+ 自制模型",
+      "trial": "仅原创/CC0：game-assets 4 项摆参考帧 + 程序化重建 6 个 GLB（不复制网格/贴图）"
+    },
+    {
+      "dim": "量化验收",
+      "video": "只有「同帧对照 / 六处重点复核 / 已完整解码检查」，无帧级误差",
+      "trial": "bbox 误差 / 平均 L* 差 / 主色 ΔE2000 / bbox IoU，全部脚本可复算"
+    },
+    {
+      "dim": "成本透明度",
+      "video": "未披露 token/费用",
+      "trial": "¥0；worker usage 快照见 usage 字段"
+    }
+  ],
+  "repro_commands": [
+    "godot --path /tmp/token_trial_ref_godot --import && godot --path /tmp/token_trial_ref_godot --resolution 1280x720 -s build_reference.gd",
+    "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_scene.py -- --version v2 --out-dir .",
+    "python3 tools/measure_scene.py compare --ref reference/ref_1280x720.png --render renders/v2_1280x720.png --out renders/v2_metrics.json",
+    "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P tools/render_orbit.py -- --frames-dir /tmp/trial_orbit --frames 192 --samples 4",
+    "ffmpeg -y -framerate 24 -i /tmp/trial_orbit/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 video/shot.mp4",
+    "node tools/verify_compare.js",
+    "python3 tools/write_verification.py"
+  ],
+  "overall_pass": true
+}

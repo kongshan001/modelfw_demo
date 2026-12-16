@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token 管够 · 最小试验｜同帧对照验收（S01 风车小营）</title>
+<style>
+:root{
+  --bg:#0f1418; --panel:#161d24; --panel2:#1c252e; --line:#2a3540;
+  --ink:#e9eef2; --muted:#93a4b3; --dim:#6d7f8e;
+  --accent:#e8b85a; --accent2:#7fc8a9; --bad:#e06c6c; --good:#6fd08c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 64px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;max-width:980px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);white-space:nowrap}
+.chip b{color:var(--accent2);font-weight:600}
+.chip.bad b{color:var(--bad)}
+section{margin-top:30px}
+h2{font-size:18px;margin:0 0 4px;font-weight:650}
+h2 .idx{font-family:var(--mono);color:var(--accent);font-size:13px;margin-right:8px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+/* 同帧对照 */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1a1306;font-weight:650}
+.seg button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.verdict{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+.verdict.pass{color:var(--good);border-color:#2c5a3d;background:#12241a}
+.verdict.fail{color:var(--bad);border-color:#5c2c2c;background:#261416}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.frame{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frame .cap{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:12px;color:var(--muted);font-family:var(--mono);border-bottom:1px solid var(--line)}
+.frame .cap b{color:var(--ink)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.overlayRow{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;margin-top:14px;align-items:start}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.stage .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.ctl label{display:block;font-size:12px;color:var(--muted);font-family:var(--mono);margin-bottom:6px}
+.ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.metatable{width:100%;border-collapse:collapse;font-size:13px}
+.metatable th,.metatable td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.metatable th{color:var(--muted);font-weight:600;font-size:12px;font-family:var(--mono)}
+.metatable td.num{font-family:var(--mono);white-space:nowrap}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.note{font-size:12px;color:var(--dim);margin-top:8px}
+code{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:#0b1014;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.55;overflow-x:auto;color:#cfdbe5}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
+.sw .dot{height:34px;border-radius:7px;border:1px solid rgba(255,255,255,.12)}
+.sw .lbl{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:6px;overflow-wrap:anywhere}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+.step h3{margin:0 0 4px;font-size:13px;color:var(--accent);font-family:var(--mono);letter-spacing:.02em}
+.step p{margin:0;color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.timeline li:last-child{border-bottom:0}
+.timeline .t{font-family:var(--mono);color:var(--accent);font-size:12px}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+@media (max-width:900px){
+  .overlayRow{grid-template-columns:minmax(0,1fr)}
+  .cols3{grid-template-columns:minmax(0,1fr)}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{padding:18px 12px 44px}
+  h1{font-size:22px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .timeline li{grid-template-columns:84px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">T-20261216-006 · Token 管够工作流最小试验 · v1 → v2</div>
+    <h1>同帧对照验收：S01「风车小营」静帧</h1>
+    <p class="sub">参考帧为原创帧（Godot 4.6 + game-assets 摆景）→ 用 Blender 3.4.1 从 0 程序化重建 6 个独立 GLB → 同机位 1280×720 渲染 → 量化对照 + 1 轮迭代。本页为<a href="README.md">README</a> 配套的本地验收页：无外部 CDN、无外部请求，所有图片均为本目录相对路径。</p>
+    <div class="chips">
+      <span class="chip">主体 bbox 宽误差 <b id="chip-w">4.79%</b></span>
+      <span class="chip">高误差 <b id="chip-h">12.09%</b></span>
+      <span class="chip">平均 L* 差 <b id="chip-l">2.51</b></span>
+      <span class="chip">主色 ΔE2000 <b id="chip-de">0.00</b></span>
+      <span class="chip">地面主色 ΔE2000 <b id="chip-del">2.05</b></span>
+      <span class="chip">GLB <b>6 个</b> · <b>1,034 tris</b> · Godot 导入 <b>0 ERROR</b></span>
+    </div>
+  </header>
+
+  <section id="compare">
+    <h2><span class="idx">01</span>同帧对照</h2>
+    <p class="lead">左参考帧固定；右侧成片可在 v1 / v2 间切换。下方叠加滑块把当前成片半透明盖在参考帧上，便于检查入画、比例与遮挡（对应视频里的「同帧对照 验收模式」）。</p>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="选择成片版本">
+        <button type="button" id="btn-v1" data-ver="v1" aria-pressed="false">v1（首版）</button>
+        <button type="button" id="btn-v2" data-ver="v2" aria-pressed="true">v2（迭代后）</button>
+      </div>
+      <span class="verdict fail" id="verdict">v1：未通过（主体宽误差 67.38%）</span>
+      <span class="chip" id="tower-mean">主体均值 rgb(213.5,197.1,149.7)</span>
+    </div>
+
+    <div class="grid2">
+      <figure class="frame" style="margin:0">
+        <div class="cap"><b>参考帧 · reference/ref_1280x720.png</b><span>Godot 4.6 · 原创帧 · 1280×720</span></div>
+        <img id="img-ref" src="reference/ref_1280x720.png" width="1280" height="720" alt="参考帧：Godot 摆景的风车小营静帧">
+      </figure>
+      <figure class="frame" style="margin:0">
+        <div class="cap"><b id="cap-render">成片 · renders/v2_1280x720.png</b><span>Blender 3.4.1 EEVEE · 1280×720</span></div>
+        <img id="img-render" src="renders/v2_1280x720.png" width="1280" height="720" alt="Blender 程序化重建的渲染静帧">
+      </figure>
+    </div>
+
+    <div class="overlayRow">
+      <div class="stage" aria-label="叠加对比">
+        <img src="reference/ref_1280x720.png" alt="叠加底图：参考帧">
+        <img class="layer" id="img-layer" src="renders/v2_1280x720.png" alt="叠加层：当前成片" style="opacity:.5">
+      </div>
+      <div class="panel ctl">
+        <label for="blend">叠加透明度（0 = 只看参考，100 = 只看成片）</label>
+        <input id="blend" type="range" min="0" max="100" value="50">
+        <div class="metatable" style="margin-top:10px">
+          <table class="metatable" id="verdict-table">
+            <thead><tr><th>指标</th><th>v1</th><th>v2</th></tr></thead>
+            <tbody>
+              <tr><td>主体 bbox 宽误差</td><td class="num no">67.38%</td><td class="num ok">4.79%</td></tr>
+              <tr><td>主体 bbox 高误差</td><td class="num ok">5.90%</td><td class="num ok">12.09%</td></tr>
+              <tr><td>平均 L* 差</td><td class="num ok">2.70</td><td class="num ok">2.51</td></tr>
+              <tr><td>主色 ΔE2000（全图）</td><td class="num no">37.43</td><td class="num ok">0.00</td></tr>
+              <tr><td>地面主色 ΔE2000</td><td class="num ok">5.06</td><td class="num ok">2.05</td></tr>
+              <tr><td>总判定（阈值：≤15% / ≤10 / ≤15）</td><td class="num no">FAIL</td><td class="num ok">PASS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2><span class="idx">02</span>量化验收（E2 · 数字来自 renders/v1_metrics.json 与 v2_metrics.json）</h2>
+    <p class="lead">主体 = 风车奶油色塔身颜色 mask（ROI x 18–40.7%、y 15–86%；R&gt;170,G&gt;145,B&lt;190,G−B&gt;20,0&lt;R−G&lt;40）。同一套规则同时用于参考帧与渲染帧；阈值来自工作流文档 §5.4。</p>
+    <div class="panel" style="overflow-x:auto">
+      <table class="metatable">
+        <thead><tr><th>指标</th><th>参考帧</th><th>v1</th><th>v2（最终）</th><th>阈值</th><th>v2 判定</th></tr></thead>
+        <tbody>
+          <tr><td>主体 bbox 宽 / 高（% 画面）</td><td class="num">21.09 / 47.08</td><td class="num">6.88 / 49.86</td><td class="num">20.08 / 41.39</td><td class="num">相对误差 ≤15%</td><td class="ok">宽 4.79% · 高 12.09% PASS</td></tr>
+          <tr><td>主体 bbox 中心偏移（x, y 百分点）</td><td class="num">—</td><td class="num">−4.84, −1.38</td><td class="num">+0.82, +3.40</td><td class="num">—</td><td class="num">参考项</td></tr>
+          <tr><td>主体 bbox IoU</td><td class="num">1.000</td><td class="num">0.320</td><td class="num">0.794</td><td class="num">—</td><td class="num">0.320 → 0.794</td></tr>
+          <tr><td>主体区域平均 RGB</td><td class="num">205.5, 190.3, 145.6</td><td class="num">209.5, 198.5, 159.1</td><td class="num">213.5, 197.1, 149.7</td><td class="num">—</td><td class="num">ΔE2000 1.88</td></tr>
+          <tr><td>主体区域平均 L* 差</td><td class="num">77.33</td><td class="num">2.70</td><td class="num">2.51</td><td class="num">≤10</td><td class="ok">PASS</td></tr>
+          <tr><td>全图主色 ΔE2000（天空 #6f8fb0）</td><td class="num">#6f8fb0 44.7%</td><td class="num">#558244（地面）</td><td class="num">#6f8fb0 41.3%</td><td class="num">≤15</td><td class="ok">0.00 PASS</td></tr>
+          <tr><td>下半画面主色 ΔE2000（地面）</td><td class="num">#497436 52.7%</td><td class="num">#558244</td><td class="num">#4d7a39 65.6%</td><td class="num">≤15</td><td class="ok">2.05 PASS</td></tr>
+          <tr><td>主体面积占比（% 画面）</td><td class="num">7.323</td><td class="num">2.891</td><td class="num">6.359</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">口径说明：主体 mask 对亮度/饱和度阈值敏感；v1 因塔身右侧面落入自阴影（rgb 169,167,140）被 mask 排除，所以宽误差 67% 被放大——这也是把「受光不均」列为 v1 首要差距的原因。v2 两面受光一致（222,204,154），mask 覆盖整塔。</p>
+  </section>
+
+  <section id="palette">
+    <h2><span class="idx">03</span>色板对照（固定区域中位色，renders/palette_ref_v1_v2.json）</h2>
+    <div class="swatches">
+      <div class="sw"><div class="dot" style="background:#6f8fb0"></div><div class="lbl">天空 ref/v1/v2<br>111,143,176 完全一致</div></div>
+      <div class="sw"><div class="dot" style="background:#4e7a39"></div><div class="lbl">地面 ref 78,122,57<br>v2 78,122,57</div></div>
+      <div class="sw"><div class="dot" style="background:#ac8b56"></div><div class="lbl">土路 ref 171,138,86<br>v2 172,139,86</div></div>
+      <div class="sw"><div class="dot" style="background:#cdbe92"></div><div class="lbl">塔身 ref 204,190,145<br>v2 222,204,154</div></div>
+      <div class="sw"><div class="dot" style="background:#2c3644"></div><div class="lbl">屋顶 ref 46,54,67<br>v2 44,53,68</div></div>
+      <div class="sw"><div class="dot" style="background:#547f36"></div><div class="lbl">树冠 ref 84,127,54<br>v2 81,125,55</div></div>
+      <div class="sw"><div class="dot" style="background:#813132"></div><div class="lbl">红檐 ref 129,49,50<br>v2 重建 #9d3e41 albedo</div></div>
+      <div class="sw"><div class="dot" style="background:#616561"></div><div class="lbl">岩石 ref 97,101,97<br>v2 114,116,108</div></div>
+      <div class="sw"><div class="dot" style="background:#467234"></div><div class="lbl">灌木叶 ref 70,114,52<br>v2 albedo #568c43</div></div>
+      <div class="sw"><div class="dot" style="background:#8f9ad8"></div><div class="lbl">花 ref 淡紫<br>v2 #a7b2ea</div></div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <h2><span class="idx">04</span>按工作流 7 步执行（详见 shot-breakdown.md / asset-db.json / CHANGELOG.md）</h2>
+    <div class="cols3">
+      <div class="step"><h3>① 参考帧</h3><p>Godot 4.6 + game-assets（tripo-windmill、foliage-tree-chunju / bush-xiuqiu / rock-taiyan）摆 1280×720 风车小营；原创/CC0。</p></div>
+      <div class="step"><h3>② 镜头拆解</h3><p>1 镜 S01 静帧：机位、地平线 y=375（52.1%）、主体 bbox、10 个区域中位色 + L*、光源参数。</p></div>
+      <div class="step"><h3>③ 资产数据库</h3><p>asset-db.json：6 个重建资产 + 4 个 game-assets 复用 id + 许可 + 目标 bbox/主色/参数。</p></div>
+      <div class="step"><h3>④ 程序化建模 + 导出</h3><p>build_scene.py（Blender 3.4.1 headless）：6 个部件 → models/*.glb（1,034 tris）→ 重新导入 GLB 摆位渲染。</p></div>
+      <div class="step"><h3>⑤ 同帧对照页</h3><p>本页：参考 | 成片并排、v1/v2 切换、叠加滑块；Playwright 自检 0 console error / 0 外部请求。</p></div>
+      <div class="step"><h3>⑥ 一句话迭代 v1→v2</h3><p>「让塔身受光像参考一样均匀、整体色值靠向参考、天空别被抖散」→ 改受光/反照率/塔身比例 → 回归检查。</p></div>
+      <div class="step"><h3>⑦ 验收与交付</h3><p>verification.json（数字）+ README 效果展示 + 媒体 → 写回 docs/task-plans/research-docs.md。</p></div>
+    </div>
+  </section>
+
+  <section id="iteration">
+    <h2><span class="idx">05</span>迭代记录（v1 → v2）</h2>
+    <ul class="timeline">
+      <li><span class="t">v1 量测</span><div>主体宽误差 67.38% FAIL、全图主色 ΔE 37.43 FAIL；亮点：L* 差 2.70、高误差 5.90%、地面 ΔE 5.06 已过。3 条根因：塔身右面自阴影；整体偏亮偏冷；dither 把纯天空抖成两个量化 bin。</div></li>
+      <li><span class="t">v2 改动</span><div>主光移到相机正前上方 (0,−6,8) 能量 3.2、环境光 0.55（Light Path 解耦背景色）；风车转 7.5° 对称受光；反照率按光照模型反解（ground #528341 / tower #f8e8b6 / roof #2b3649 …）；塔高 3.5→3.0、下摆 1.24→1.36、上口 0.95→0.82；dither=0。</div></li>
+      <li><span class="t">v2 回归</span><div>机位（pos/target/FOV）、地平线 y=375、地面 60×60、土路 1.8×9.0 @ (0.6, 2.2) 12°、树/灌木/岩石位姿与数量、GLB 数 6、分辨率 1280×720 均未改；天空像素 111,143,176 与参考逐像素一致。</div></li>
+      <li><span class="t">v2 结果</span><div>宽误差 67.38% → 4.79%，高误差 5.90% → 12.09%（仍 ≤15%），L* 差 2.70 → 2.51，主色 ΔE 37.43 → 0.00，地面 ΔE 5.06 → 2.05，bbox IoU 0.32 → 0.79。全部阈值 PASS。</div></li>
+    </ul>
+  </section>
+
+  <section id="repro">
+    <h2><span class="idx">06</span>复现命令</h2>
+    <pre># 1) 参考帧（Godot 4.6 GL Compatibility，资产从 game-assets 拷到临时项目）
+godot --path /tmp/token_trial_ref_godot --import
+godot --path /tmp/token_trial_ref_godot --resolution 1280x720 -s build_reference.gd
+
+# 2) 程序化建模 + 导出 GLB + 同机位渲染（Blender 3.4.1）
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
+  -P build_scene.py -- --version v2 --out-dir .
+
+# 3) 量化对照 / 色板
+python3 tools/measure_scene.py compare --ref reference/ref_1280x720.png \
+  --render renders/v2_1280x720.png --out renders/v2_metrics.json
+
+# 4) 本页自检（Playwright，file:// 本地打开）
+node tools/verify_compare.js</pre>
+  </section>
+
+  <footer>
+    T-20261216-006 · token-abound-trial · 参考帧为本任务原创（Godot + game-assets 原创/CC0），不含任何电影/第三方素材；本页无外链、无 CDN、无网络请求。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var META = {
+    v1: {file:"renders/v1_1280x720.png", verdict:"v1：未通过（主体宽误差 67.38%）", cls:"fail",
+         tower:"主体均值 rgb(209.5,198.5,159.1)", w:"67.38%", h:"5.90%", l:"2.70", de:"37.43", del:"5.06"},
+    v2: {file:"renders/v2_1280x720.png", verdict:"v2：全部阈值 PASS（宽误差 4.79%）", cls:"pass",
+         tower:"主体均值 rgb(213.5,197.1,149.7)", w:"4.79%", h:"12.09%", l:"2.51", de:"0.00", del:"2.05"}
+  };
+  var cur = "v2";
+  var imgRender = document.getElementById("img-render");
+  var imgLayer = document.getElementById("img-layer");
+  var capRender = document.getElementById("cap-render");
+  var verdict = document.getElementById("verdict");
+  var blend = document.getElementById("blend");
+  function setVersion(v){
+    cur = v; var m = META[v];
+    imgRender.src = m.file; imgLayer.src = m.file;
+    capRender.textContent = "成片 · " + m.file;
+    verdict.textContent = m.verdict;
+    verdict.className = "verdict " + m.cls;
+    document.getElementById("tower-mean").textContent = m.tower;
+    document.getElementById("chip-w").textContent = m.w;
+    document.getElementById("chip-h").textContent = m.h;
+    document.getElementById("chip-l").textContent = m.l;
+    document.getElementById("chip-de").textContent = m.de;
+    document.getElementById("chip-del").textContent = m.del;
+    var b1 = document.getElementById("btn-v1"), b2 = document.getElementById("btn-v2");
+    b1.setAttribute("aria-pressed", v === "v1" ? "true" : "false");
+    b2.setAttribute("aria-pressed", v === "v2" ? "true" : "false");
+    window.__trialState = {version: cur, blend: Number(blend.value)};
+  }
+  document.getElementById("btn-v1").addEventListener("click", function(){ setVersion("v1"); });
+  document.getElementById("btn-v2").addEventListener("click", function(){ setVersion("v2"); });
+  blend.addEventListener("input", function(){
+    imgLayer.style.opacity = (Number(blend.value) / 100).toFixed(2);
+    window.__trialState.blend = Number(blend.value);
+  });
+  setVersion("v2");
+})();
+</script>
+</body>
+</html>
