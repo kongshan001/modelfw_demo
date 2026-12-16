@@ -1,0 +1,53 @@
+{
+  "url": "file:///Users/ks_128/Documents/modelfw_demo/docs/workflows/token-abound-office.html",
+  "generated": "2026-12-16T04:41:56.320Z",
+  "checks": {
+    "title": "Token 管够 × AI 办公室工作流｜拆解《太离谱了，Token管够办公室人人都成大师了》",
+    "h1": "Token 管够 × AI\n办公室工作流",
+    "overflow_1440": {
+      "sw": 1440,
+      "iw": 1440,
+      "ok": true
+    },
+    "filter": {
+      "f1Visible": 1,
+      "countText": "1 / 8 段",
+      "allVisible": 8
+    },
+    "localLinks": [
+      "token-abound-office.md",
+      "token-abound-office.md",
+      "gpt63-astra-game-day.md",
+      "game-replication-playbook.md",
+      "../cost-analysis/2026-12-deepseek-usage.md",
+      "../experience/2026-12-16-token-abound-office.md",
+      "token-abound-office.md",
+      "game-replication-playbook.md"
+    ],
+    "themeToggle": {
+      "before": "dark",
+      "after": "light",
+      "reverted": "dark"
+    },
+    "overflow_390": {
+      "sw": 390,
+      "iw": 390,
+      "ok": true
+    },
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "console": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "/Users/ks_128/Documents/modelfw_demo/docs/shots/token-abound-office-01-hero-1440.png",
+    "/Users/ks_128/Documents/modelfw_demo/docs/shots/token-abound-office-02-timeline-1440.png",
+    "/Users/ks_128/Documents/modelfw_demo/docs/shots/token-abound-office-03-workflow-1440.png",
+    "/Users/ks_128/Documents/modelfw_demo/docs/shots/token-abound-office-04-trial-1440.png",
+    "/Users/ks_128/Documents/modelfw_demo/docs/shots/token-abound-office-05-mobile-390.png"
+  ],
+  "pass": true
+}
