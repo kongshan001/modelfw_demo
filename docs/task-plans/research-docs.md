@@ -2,6 +2,44 @@
 
 ## 进行中 / 最近完成
 
+## T-20261216-005 · 拆解《太离谱了，Token管够办公室人人都成大师了》并沉淀可复用工作流
+- 来源: 飞书消息（2026-12-16，https://b23.tv/aG5ucV9 → https://www.bilibili.com/video/BV1eUCRzgEhW，243s 竖屏 1080×1920，UP 赛文乔伊，简介“有了 Astra6.3，办公室员工能力+999”；用户要求“沉淀和试验”）
+- 类型: docs-research（视频拆解 / 工作流沉淀 / 全员 AI 应用）
+- 目标: 拆解视频内容（办公室场景 + Token 管够 + Astra 6.3 下员工如何做应用/作品：工具链/skill/流程、产出什么、怎么协作、成本/token、注意点），沉淀可复用工作流文档 `docs/workflows/token-abound-office.md`，并给出我们可执行的最小试验方案
+- 交付: `docs/workflows/token-abound-office.md`（结论先行 + 流程/步骤 + 工具栈/成本 + 可复用模板/checklist + 我们环境适配 + 试验方案）+ `docs/experience/` 日期条目 + 更新 playbook 链接；可选 HTML/截图；媒体
+- 约束: 参考帧只本地不入库；不复制视频素材/品牌；区分事实/推断；不编造数字；中文
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: `docs/workflows/token-abound-office.md`（结论先行 + 视频拆解时间线 + 7 环工作流/SOP + 角色分工 + 模板/checklist + 我们环境映射 + T-20261216-006 最小试验方案）+ 交互一页 `docs/workflows/token-abound-office.html` + `docs/shots/token-abound-office-*.png`（截图 5 张 + `token-abound-office-verification.json`）+ `docs/experience/2026-12-16-token-abound-office.md` + `docs/workflows/game-replication-playbook.md`（+1 行链接）；result: ~/.cc-connect/tasks/done/T-20261216-005/result.md
+- 结论: 视频（BV1eUCRzgEhW，242.8s 竖屏 1080×1920，UP 赛文乔伊，2026-12-14）是一套「Token 管够 × AI」办公室工作流：① 办公室用 GPT-6.3 Astra（Codex，标签「持续」）自主调用本地 Blender「1:1 复刻《流浪地球》太空电梯片段」——21 个镜头卡片（起止秒/帧号/切点/主次要素/差异）、官方设定素材库 F00–F48 + 自制模型→数据库、12 个独立 GLB、4K 成片/1080p 预览、121 组同帧对照静帧页、V17/V18/V19、口播 40 分钟→70% 模型 + 10 小时精修；② 结构工程师用 Astra 做 F1——交互 viewer（06 DUSK 转向联动：方向盘→前轮转向 -4.40°/车身侧倾 0.91°）+ 15 秒 1080p 24fps 视频（chat 用时 1h10m17s；一句反馈「视频开头向这个风格靠近一些」→只重渲染前 4.46 秒）。全片未披露 token/费用（「Token 管够」= 时间/轮次换质量）。核心可复用：镜头表+资产数据库+同帧对照页+可复用 3D 资产+局部重渲染+版本化；映射我们：task_dispatcher worker/角色链/Blender 3.4.1/game-assets/game-tech/README 媒体门禁；给 T-20261216-006 的最小试验：1 worker、≤90 min、¥0、≤1 轮、「一镜 1:1 复刻 + 同帧对照 + 可复用 GLB≥5」（原创/CC0 参考帧，不碰电影素材，不调 Tripo）。
+- 验证: yt-dlp 元数据（242.8 s / 1080×1920 / 无 CC 字幕）；720p HEVC 17,392,363 B 下载；ffmpeg 1 fps 243 帧 + macOS Vision OCR 243 帧 + 1080p HTTP seek 7 张关键帧（86.5/104.5/118.5/136.5/165.5/195.5/224.5 s）；交互 HTML Playwright 自检 PASS：console error 0 / pageerror 0 / 外部请求 0 / 1440 与 390px 无横向溢出；筛选 all 8 / f1 1；主题 dark→light→dark；截图 5 张 + `docs/shots/token-abound-office-verification.json`；md 相对链接 0 缺失。
+- 已知限制: 口播由画面烧录字幕 OCR 重建（无 CC 字幕、未做 ASR；时间码 ±1–2 s，OCR 误字按上下文校正并标【推断】）；屏幕小字用 1080p 静帧读图（局部不确定）；「40 分钟/10 小时」「1h10m17s」「21 镜头/121 组静帧/12 GLB/4K 60fps」均为视频自报/画面文字，未独立复现；token/费用/prompt 原文/官方素材库链接与许可未披露；单 worker 自测无独立 QA；参考帧/OCR/视频只在 `/tmp/token_abound_ref/` 未入库；T-20261216-006 尚未执行（queued）。
+- 关键 skills / 工具: 未调用 Skill（general-purpose worker）；yt-dlp + ffmpeg 抽帧 / 1080p HTTP seek、macOS Vision OCR、Pillow 读图裁切、Playwright 自检与截图、git
+
+## T-20261216-006 · 按《Token 管够办公室》工作流做最小试验（T-20261216-005 依赖）
+- 来源: 飞书消息（2026-12-16，“沉淀和试验”）；依赖: T-20261216-005（工作流文档）
+- 类型: docs-research（工作流试验 / 最小原型 / 效果报告）
+- 目标: 按 `docs/workflows/token-abound-office.md` 的试验方案做一次最小端到端试验：选视频里代表性的员工场景/任务，用我们的工具链按工作流真实执行并产出可演示成果；记录实际步骤/耗时/成本/效果与视频差距，给工作流可复用结论
+- 交付: `docs/token-abound-trial/`（README 试验报告 + 可运行产出物 + 截图/GIF/MP4 + 验证日志）；更新计划文件；媒体
+- 约束: 原创产出（不复制视频素材/品牌）；不付费/不绕过；无外部 CDN；中文；所有数字实测
+- 指派: general-purpose worker（dispatcher）
+- 状态: queued
+- 产出: （待填）
+
+## T-20261216-003 · 拆解《和 GPT-6.3 Astra 做游戏的一天》并沉淀可复用工作流
+- 来源: 飞书消息（2026-12-16，https://b23.tv/NqmsIED → https://www.bilibili.com/video/BV1aEUczfE2z，123s，UP Adairf；简介：《巨神星髓》第一层 3D 美术原型：三套概念图选 B 方案→五个模型+绑骨（Tripo ¥23.45）→UE 5.9 vs Godot 4.8 同场景实测→六套手绘贴图+透明叶卡→GPT-6.3 Astra 持续模式对照原画改六轮；用户要求“沉淀工作流，并试验一下效果”）
+- 类型: docs-research（视频拆解 / 工作流沉淀 / AI 游戏制作管线）
+- 目标: 拆解视频完整流程（概念→模型+绑骨→引擎选型实测→贴图/材质→持续模式 6 轮迭代→出片），沉淀可复用工作流文档：步骤/工具/成本/耗时/关键参数/提示词模式/验收门槛/坑；并映射到我们环境（Godot 4.6、deepseek-flash worker、Tripo CLI 0.11.6、game-assets）给出最小试验方案
+- 交付: `docs/workflows/gpt63-astra-game-day.md`（结论先行 + 流程图/步骤表 + 成本 + 可复用 checklist/模板 + 我们适配 + 试验方案）+ `docs/experience/` 日期经验条目 + 更新 playbook 链接；可选交互 HTML/截图；媒体
+- 约束: 参考帧只本地不入库；不复制视频素材/品牌；区分事实/推断；不编造数字；中文
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261216-003/result.md
+- 结论: 视频（BV1aEUczfE2z，122.8s，UP Adairf，2026-12-14）是一套「一个人+AI 一天做出能跑图 3D 美术原型」的四步工作流：① 概念三选一（A 晴昼 / B 手绘奇幻 / C 暮色 → 锁定 B）② 5 个关键资产（主角/幼鳞/巨兽肋骨/部落帐篷/挂灯）→ Tripo 图生 3D + 自动绑骨 + 待机/走/跑，**¥23.45 只含 3D 模型与绑骨**（API 中转与 2D 出图另计）③ 同一场景两引擎实测：UE 5.9(-game) Lumen 71.6 FPS / 机械盘初始化 330s vs Godot 4.8(独立导出包) Ultra 125–152 FPS / 几乎秒开 → 定 Godot 4.8 ④ 6 套同风格手绘贴图/叶卡（4 无缝 + 2 透明叶卡）翻新占屏 70% 环境 ⑤ 持续模式 6 轮对照原画精修（01/06…06/06；Blender 雕刻 → Godot 全局光+体积雾 → 自拍 1080p → 挑毛病）→ 1080p 60fps 成片（旁白 MiniMax）。反模式: 纯代码硬捏人物山川=彩泥/死路。成本口径: ¥23.45÷¥0.07≈335 credits【推断，按本机 Tripo CN 单价】。映射本机: Godot 4.6 GL Compatibility、Blender 3.4.1、Tripo CLI 0.11.6 profile cn **余额 25 credits≈¥1.75**（2026-12-16 查）→ T-004 上限 0 credits、复用 game-assets（15 个）+ 程序化；没有 GPT-6.3 Astra → deepseek-flash worker 拆轮次；没有 UE → 跳过两引擎对比。给 T-004 的最小试验方案（1280×720、2 固定机位、4 无缝贴图+2 叶卡、≥2 轮迭代、10–12s MP4+GIF、avg ≥30 FPS、原创命名、Tripo 0 credits）。
+- 验证: yt-dlp 720p AV1（9.3 MB）+1080p AVC（44 MB）下载；ffmpeg 1 fps 123 帧 + 2 fps 246 帧；macOS Vision OCR 0.5 s 粒度字幕（±0.5–1 s，已校正"石轮→6 轮"等误字）；关键帧读图核对 3 概念/5 资产/引擎双栏/6 贴图/6 轮；`tripo balance --profile cn --json` = 25 credits（frozen 0）；`tripo-cli --version` 0.11.6、`anim rig/retarget --help` 命令存在；Godot 4.6.stable / Blender 3.4.1 实查；交互 HTML Playwright 自检 PASS：console error 0 / pageerror 0 / 外部请求 0 / 1440 与 390px 无横向溢出；交互通过：主题 dark→light→dark、时间线筛选 all 10 / v1 3 / v2 2 / v3 1 / v4 2 / v5 2、展开 10 / 收起 0、步骤 tab 8 次切换单一激活、TOC 高亮 #mapping；截图 10 张 + demo.gif（880×611，8 帧，1.15 MB）；md 相对链接 0 缺失。
+- 已知限制: 口播由画面烧录字幕 OCR 重建（无 CC 字幕、未做 ASR；OCR 误字按上下文校正；时间码 ±0.5–1 s）；GPT-6.3 Astra / 2D 出图 / API 中转 / MiniMax 费用与"持续模式"实现未披露；"¥23.45≈335 credits"为按本机 Tripo CN 单价推断非视频账单；"一天"仅有口播/简介与"上午十点"锚点；各步耗时、模型面数、贴图分辨率未披露；单 worker 自测无独立 QA；参考帧/OCR/视频只在 `/tmp/gpt63_game_day_ref/` 未入库；T-20261216-004 尚未执行（queued）。
+- 关键 skills / 工具: 未调用 Skill（general-purpose worker）；yt-dlp + ffmpeg 抽帧 + macOS Vision OCR、关键帧读图、Tripo CLI 0.11.6（balance/whoami/usage 只读查询）、Godot 4.6 / Blender 3.4.1 版本实查、Playwright 自检与截图、Pillow 合 GIF、git
+
 ## T-20261216-001 · 调研拆解《不到2MB，我们给AI重做Blender》开源项目（今日头条视频 7719499566390723115）
 - 来源: 飞书消息（2026-12-16，用户转发今日头条分享卡片 https://m.toutiao.com/is/pS3p5d5jZjU/ → https://m.toutiao.com/video/7719499566390723115/，2m50s，作者：Linux运维实训营；标题“不到2MB，我们给AI重做Blender #blender #开源…”；用户选 A：调研拆解）；前序: inbox T-20261215-015
 - 类型: docs-research（开源项目调研 / 视频拆解 / AI+3D 工具评估）

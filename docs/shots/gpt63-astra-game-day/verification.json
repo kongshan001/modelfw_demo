@@ -1,0 +1,158 @@
+{
+  "html": "/Users/ks_128/Documents/modelfw_demo/docs/workflows/gpt63-astra-game-day.html",
+  "url": "file:///Users/ks_128/Documents/modelfw_demo/docs/workflows/gpt63-astra-game-day.html",
+  "bugdet": {},
+  "checks": {
+    "external_requests": [],
+    "file_requests_outside_docs_workflows": [],
+    "request_count": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "request_failed": [],
+    "desktop_overflow": {
+      "sw": 1440,
+      "iw": 1440,
+      "bodySw": 1440
+    },
+    "timeline_counts": [
+      {
+        "f": "all",
+        "n": "10"
+      },
+      {
+        "f": "v1",
+        "n": "3"
+      },
+      {
+        "f": "v2",
+        "n": "2"
+      },
+      {
+        "f": "v3",
+        "n": "1"
+      },
+      {
+        "f": "v4",
+        "n": "2"
+      },
+      {
+        "f": "v5",
+        "n": "2"
+      }
+    ],
+    "timeline_filter": [
+      {
+        "filter": "v1",
+        "visible_details": 3,
+        "visible_labels": 1
+      },
+      {
+        "filter": "v2",
+        "visible_details": 2,
+        "visible_labels": 1
+      },
+      {
+        "filter": "v3",
+        "visible_details": 1,
+        "visible_labels": 1
+      },
+      {
+        "filter": "v4",
+        "visible_details": 2,
+        "visible_labels": 1
+      },
+      {
+        "filter": "v5",
+        "visible_details": 2,
+        "visible_labels": 1
+      },
+      {
+        "filter": "all",
+        "visible_details": 10,
+        "visible_labels": 5
+      }
+    ],
+    "expand_all_open": 10,
+    "collapse_all_open": 0,
+    "step_tabs": [
+      {
+        "clicked": "s1",
+        "active": [
+          "s1"
+        ]
+      },
+      {
+        "clicked": "s2",
+        "active": [
+          "s2"
+        ]
+      },
+      {
+        "clicked": "s3",
+        "active": [
+          "s3"
+        ]
+      },
+      {
+        "clicked": "s4",
+        "active": [
+          "s4"
+        ]
+      },
+      {
+        "clicked": "s5",
+        "active": [
+          "s5"
+        ]
+      },
+      {
+        "clicked": "s6",
+        "active": [
+          "s6"
+        ]
+      },
+      {
+        "clicked": "s0",
+        "active": [
+          "s0"
+        ]
+      },
+      {
+        "clicked": "s1",
+        "active": [
+          "s1"
+        ]
+      }
+    ],
+    "theme_sequence": [
+      "dark",
+      "light",
+      "dark"
+    ],
+    "toc_active_at_mapping": "#mapping",
+    "gif_frames": 8,
+    "mobile_overflow": {
+      "sw": 390,
+      "iw": 390,
+      "bodySw": 390
+    },
+    "mobile_console_errors": [],
+    "mobile_page_errors": [],
+    "mobile_external_requests": [],
+    "mobile_filter_v3_visible": 1
+  },
+  "screenshots": [
+    "01-hero-1440.png",
+    "02-timeline-1440.png",
+    "03-pipeline-1440.png",
+    "04-cost-1440.png",
+    "05-methods-1440.png",
+    "06-mapping-1440.png",
+    "07-trial-1440.png",
+    "08-hero-light-1440.png",
+    "09-mobile-390.png",
+    "10-mobile-trial-390.png"
+  ],
+  "errors": [],
+  "pass": true
+}
