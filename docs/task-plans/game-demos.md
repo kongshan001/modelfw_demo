@@ -2,6 +2,19 @@
 
 ## 进行中
 
+## T-20261216-004 · 按新沉淀工作流做最小试验：Godot 3D 美术原型（T-20261216-003 依赖）
+- 来源: 飞书消息（2026-12-16，“沉淀工作流，并试验一下效果”）；依赖: T-20261216-003（工作流文档）
+- 类型: game-demo（3D 美术原型 / 工作流试验 / Godot）
+- 目标: 按 `docs/workflows/gpt63-astra-game-day.md` 做一次最小端到端试验（原创“巨神背上/星髓峡谷”方向 3D 美术原型）：概念→1–2 个模型（Tripo CLI 小额度或复用 game-assets/程序化）→ Godot 4.6 GL Compatibility 可跑图 3D 场景（篝火起点、可移动角色、巨神体表峡谷/山/树/水）→ 贴图/材质对照概念改 ≥2 轮 → 真实 GPU 出图/视频；写试验报告（时间、成本、效果、与视频差距、工作流可复用结论）
+- 交付: `godot-giant-back-trial/` 可运行项目；`docs/TRIAL_REPORT.md`（步骤/耗时/成本/迭代前后对照/结论）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥6 + 10–12s MP4/GIF + perf
+- 约束: 原创名称/美术（不直接用《巨神星髓》名称/素材）；Godot 4.6 GL Compatibility（本机）；1280×720；Intel 30fps+；Tripo 调用需节制（记录实际 credits，≤小额；不可用则用 game-assets/程序化替代并说明）；参考帧不入库；不改其他项目
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261216-004/result.md
+- 验证: headless 600 帧 0 ERROR；smoke `GIANT_BACK_SMOKE_OK checks=125 failures=0`；`GIANT_BACK_SHOTS_OK count=12`；perf `PERF_GIANT_BACK_OK`（Intel HD 6000 1280×720 GL：r02_follow 67.0 / fire 64.3 / ribs 70.5 / ledge 72.6 FPS，P95 17.57–18.73ms，dc 58–212）；12.0s MP4 15.8MB + GIF 5.7MB；`bash tools/verify.sh` → ALL_PASS
+- 结论: 方法层可复用且单 worker ~35–40 分钟跑通；成本 ¥0（Tripo 余额 25 credits ¥1.75 < 单次 40 → 0 调用；复用 kaykit-rogue-hooded CC0 + foliage-tree/rock/bush + PIL/NumPy 程序化贴图 v1/v2 + 程序化几何）；概念三选一选 B，r01→r02 两轮对照概念整改（贴图 v2、骨廊提亮、雾/光比、叶卡 44/34→64/56、星点 110→150）；自评 6/10 原型级（无 Blender 雕刻/6 轮/独立美术复评/2D 出图/Tripo 资产，已知风险与既有问题已记）；相对父任务新增可运行工程+实测证据+可复现工具链
+- 关键 skills / 工具: gamedev-router、godot-3d-essentials、godot-shaders、performance-optimization；agent=game-engineer；Godot 4.6 headless/真实 GPU、PIL/NumPy、ffmpeg、Tripo CLI 余额查询
+
 ## T-20261215-014 · 独立美术复评 + 整改 brief：2D 水面 Lab（T-20261215-010 重试，T-20261215-008 follow-up）
 - 线程: T-20261215-008；父任务: T-20261215-008（done）；重试: T-20261215-010（failed：worker API ECONNRESET，无产出）
 - 类型: game-demo（独立美术复评 / 参考对比 / 整改 brief）

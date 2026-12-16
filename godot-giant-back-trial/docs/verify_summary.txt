@@ -1,0 +1,16 @@
+== import ==
+== headless 600 ==
+== smoke ==
+checks=125 failures=0
+GIANT_BACK_SMOKE_OK checks=125 failures=0
+== perf (real GPU) ==
+r02_follow fps=67.0 avg=14.92ms p95=17.57ms p99=20.79ms max=30.14ms dc=212 tris=126175 objs=474
+r02_fire fps=64.3 avg=15.54ms p95=18.57ms p99=26.19ms max=75.38ms dc=177 tris=112183 objs=445
+r02_ribs fps=70.5 avg=14.19ms p95=18.73ms p99=21.03ms max=27.36ms dc=97 tris=71001 objs=365
+r02_ledge fps=72.6 avg=13.78ms p95=17.93ms p99=26.08ms max=81.92ms dc=58 tris=41865 objs=326
+r01_follow fps=59.1 avg=16.91ms p95=19.63ms p99=27.35ms max=36.63ms dc=212 tris=124087 objs=474
+PERF_GIANT_BACK_OK
+== screenshots (real GPU) ==
+GIANT_BACK_SHOTS_OK count=12
+== media files ==
+ALL_PASS

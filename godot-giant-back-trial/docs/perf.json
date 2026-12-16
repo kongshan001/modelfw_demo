@@ -1,0 +1,85 @@
+{
+  "engine": "4.6-stable (official)",
+  "engine_max_fps": 0,
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "{ 2.14 3.35 5.20 }",
+  "method": "gl_compatibility",
+  "note": "Godot 4.6 GL Compatibility / Intel HD 6000；vsync off；SubViewport 1280×720（含 HUD 与后处理层）。r01_follow 为迭代前参考，不计入通过线。截图里的瞬时 FPS 不作为性能依据。",
+  "results": {
+    "r01_follow": {
+      "avg_ms": 16.91,
+      "camera": "follow",
+      "dc": 212,
+      "fps": 59.1,
+      "iteration": 1,
+      "max_ms": 36.63,
+      "objects": 474,
+      "p95_ms": 19.63,
+      "p99_ms": 27.35,
+      "required": false,
+      "tris": 124087
+    },
+    "r02_fire": {
+      "avg_ms": 15.54,
+      "camera": "fire",
+      "dc": 177,
+      "fps": 64.3,
+      "iteration": 2,
+      "max_ms": 75.38,
+      "objects": 445,
+      "p95_ms": 18.57,
+      "p99_ms": 26.19,
+      "required": true,
+      "tris": 112183
+    },
+    "r02_follow": {
+      "avg_ms": 14.92,
+      "camera": "follow",
+      "dc": 212,
+      "fps": 67.0,
+      "iteration": 2,
+      "max_ms": 30.14,
+      "objects": 474,
+      "p95_ms": 17.57,
+      "p99_ms": 20.79,
+      "required": true,
+      "tris": 126175
+    },
+    "r02_ledge": {
+      "avg_ms": 13.78,
+      "camera": "ledge",
+      "dc": 58,
+      "fps": 72.6,
+      "iteration": 2,
+      "max_ms": 81.92,
+      "objects": 326,
+      "p95_ms": 17.93,
+      "p99_ms": 26.08,
+      "required": true,
+      "tris": 41865
+    },
+    "r02_ribs": {
+      "avg_ms": 14.19,
+      "camera": "ribs",
+      "dc": 97,
+      "fps": 70.5,
+      "iteration": 2,
+      "max_ms": 27.37,
+      "objects": 365,
+      "p95_ms": 18.73,
+      "p99_ms": 21.03,
+      "required": true,
+      "tris": 71001
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "thresholds": {
+    "max_p95_ms": 33.3,
+    "min_avg_fps": 30.0
+  },
+  "vendor": "Intel Inc.",
+  "viewport": "SubViewport 1280x720 (own_world_3d)",
+  "vsync": "off",
+  "warmup_frames": 60
+}
