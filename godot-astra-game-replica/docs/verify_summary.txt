@@ -1,0 +1,31 @@
+== verify 2026-12-17 12:53:42 ==
+loadavg: { 3.42 3.30 3.29 }
+== 1. import (headless --editor --quit) ==
+import clean
+== 2. headless 600 frames ==
+headless 600 frames: 0 ERROR
+== 2b. shader compile (headless) ==
+ASTRA_GAME_SHADERS_OK
+== 3. smoke (pure GameSim) ==
+checks=166 failures=0
+ASTRA_GAME_SMOKE_OK checks=166 failures=0
+== 4. real GPU boot (600 frames, no autoplay) ==
+GPU: OpenGL API 4.1 INTEL-18.8.16 - Compatibility - Using Device: Intel Inc. - Intel(R) HD Graphics 6000
+== 5. real GPU perf probe ==
+GPU=Intel(R) HD Graphics 6000 vendor=Intel Inc.
+method=gl_compatibility loadavg={ 3.71 3.59 3.41 }
+title fps=152.4 avg=6.56ms p95=9.90ms p99=10.71ms max=11.56ms dc=128 tris=9217 objs=333
+overworld fps=138.9 avg=7.20ms p95=9.93ms p99=10.50ms max=11.64ms dc=129 tris=10239 objs=172
+fire_blow fps=135.7 avg=7.37ms p95=10.20ms p99=12.55ms max=19.59ms dc=107 tris=9047 objs=146
+fishing fps=127.8 avg=7.82ms p95=11.27ms p99=17.25ms max=18.54ms dc=92 tris=7592 objs=136
+build_mid fps=96.8 avg=10.33ms p95=13.89ms p99=15.64ms max=22.39ms dc=163 tris=11349 objs=213
+win fps=106.2 avg=9.41ms p95=13.20ms p99=15.68ms max=15.71ms dc=209 tris=10583 objs=304
+PERF_ASTRA_GAME_OK
+== 6. real GPU screenshots (12 x 1280x720) ==
+SHOT_NAMES=01_title,02_overworld,12_pause_help,03_fire_drill,04_fire_blow_37,05_fire_scatter_6,06_fire_lit,07_fish_nibble,08_fish_bite,09_build_wall,10_build_done,11_win
+ASTRA_GAME_SHOTS_OK count=12
+== 7. media self-check ==
+mp4: 4820183 bytes, 14.733333s; gif: 5969978 bytes
+README media links ok
+VERIFY_SUMMARY_OK
+ALL_PASS

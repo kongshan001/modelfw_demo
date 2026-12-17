@@ -1,0 +1,50 @@
+; 《星火暖屿》· 3D 荒岛生火手记 —— T-20261217-001 视频复刻 vertical slice（原创名称/美术/文案）
+; Godot 4.6 / GL Compatibility / 1280x720 / 全程序化几何 + 代码合成音效（零外部素材）。
+; 光照走 GT-R17 fallback：本机 GL 直射光不可靠 → 全部 unshaded 自算色 + 玩家顶点色烘焙明暗 + 假阴影。
+
+config_version=5
+
+[application]
+
+config/name="星火暖屿 · 荒岛生火手记"
+config/description="原创程序化 3D 荒岛小游戏 slice：5 步钻木取火（吹火风力节奏）/ 试探-咬钩钓鱼 / 81 件木屋搭建。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=0
+window/dpi/allow_hidpi=false
+window/energy_saving/keep_screen_on=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.09, 0.48, 0.6, 1)
+environment/glow/upscale_mode=0
+environment/defaults/default_environment=""
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+
+[debug]
+
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+gdscript/warnings/unsafe_cast=0
+gdscript/warnings/return_value_discarded=0
+gdscript/warnings/integer_division=0

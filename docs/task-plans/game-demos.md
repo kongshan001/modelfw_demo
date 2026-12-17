@@ -2,6 +2,19 @@
 
 ## 进行中
 
+## T-20261217-001 · 复刻「GPT 6.3 astra 以后想玩什么游戏自己做就行了」视频里的游戏（今日头条 7719951555369157156）
+- 来源: 飞书消息（2026-12-17，https://m.toutiao.com/is/1bqWHsMXQAY/ → https://m.toutiao.com/video/7719951555369157156/，82s，UP 越野狂飙模拟营；描述：“GPT 重回王座 6.3 astra…以后想玩什么游戏自己做就行了，游戏行业迎来了自己的红果时代。连这个视频也是我一句话让他剪辑的，配音和音乐也是他自己用 browser use 用 tts 和 google flow music 做的”；用户要求“复刻游戏”）
+- 类型: game-demo（视频→Godot 游戏复刻 / 视频拆解）
+- 目标: 拆解视频里展示的游戏（类型/玩法/画面/操作/UI/机制/美术/音乐线索），用 Godot 4.6 复刻一个原创可玩的同款玩法 vertical slice（原创名称/美术/素材，不复制原游戏素材/品牌）
+- 交付: `godot-astra-game-replica/` 可运行 Godot 4.6 GL Compatibility 项目；`docs/参考拆解.md`（时间码/玩法/画面，参考帧只存本地）；README 效果展示（截图 + GIF/MP4）；TECH/迭代/CREDITS/复刻来源与效果对照；headless 600 帧 0 ERROR + smoke + 真实 GPU 截图 ≥8 + 12–15s MP4/GIF + perf
+- 约束: 原创资产与名称（不复制视频/游戏素材/角色/品牌）；Godot 4.6 GL Compatibility；1280×720；Intel 30fps+；参考帧不入库；不引入外部 CDN/付费素材
+- 指派: game-engineer worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261217-001/result.md
+- 验证: headless 600 帧 0 ERROR；smoke `ASTRA_GAME_SMOKE_OK checks=166 failures=0`；`ASTRA_GAME_SHOTS_OK count=12`（真实 GPU 1280×720）；perf `PERF_ASTRA_GAME_OK`（Intel HD 6000 1280×720 GL：title 152.4 / overworld 138.9 / fire_blow 135.7 / fishing 127.8 / build_mid 96.8 / win 106.2 FPS，P95 9.90–13.89ms，dc 92–209；真实窗口 36.4–39.4 FPS）；14.73s MP4 4.6MB + GIF 5.7MB；`bash godot-astra-game-replica/tools/verify.sh` → ALL_PASS
+- 结论: 视频里是「ASTRA / 荒岛求生」Q 版 3D 荒岛生存沙盒（无敌人）：5 步钻木取火+吹火风力/火候（37%→6%）、…→! 试探/咬钩钓鱼+张力收线、81 件 6 阶段搭屋+4 色屋顶+烟囱烟、室内壁炉（未覆盖）；原创新名《星火暖屿》+ 原创程序化 low-poly 3D（无外部素材，asset_ids=[]）+ 代码合成 18 条音效；覆盖 5 步取火（含吹散 37%→6%）、钓鱼三段、81 件搭屋、采集、计分/胜利/失败/重开/暂停参数面板；未覆盖室内剖面/家具/壁炉、拖拽手势、BGM/旁白；单 worker 无独立美术/QA 签字（已记迭代记录）；相对父任务新增可玩工程 + 12 图 + 14.73s 录屏 + 166 项 smoke + perf + 5 份文档
+- 关键 skills / 工具: gamedev-router、godot-shaders、godot-3d-essentials；agent=game-engineer；yt-dlp/ffmpeg 抽帧、Godot 4.6 headless/真实 GPU/Movie Maker、ffmpeg、PIL 取色
+
 ## T-20261216-004 · 按新沉淀工作流做最小试验：Godot 3D 美术原型（T-20261216-003 依赖）
 - 来源: 飞书消息（2026-12-16，“沉淀工作流，并试验一下效果”）；依赖: T-20261216-003（工作流文档）
 - 类型: game-demo（3D 美术原型 / 工作流试验 / Godot）

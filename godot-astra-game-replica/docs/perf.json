@@ -1,0 +1,86 @@
+{
+  "engine": "4.6-stable (official)",
+  "engine_max_fps": 0,
+  "gpu": "Intel(R) HD Graphics 6000",
+  "loadavg": "{ 3.71 3.59 3.41 }",
+  "method": "gl_compatibility",
+  "note": "Godot 4.6 GL Compatibility / Intel HD 6000；vsync off；SubViewport 1280×720。fire_blow/fishing 每帧 pin 在代表状态（37% 吹火 / 收线 62%）以测稳定帧时间；截图里的瞬时 FPS 不作为性能依据。",
+  "results": {
+    "build_mid": {
+      "avg_ms": 10.33,
+      "dc": 163,
+      "fps": 96.8,
+      "max_ms": 22.4,
+      "objects": 213,
+      "p95_ms": 13.89,
+      "p99_ms": 15.65,
+      "required": true,
+      "tris": 11349
+    },
+    "fire_blow": {
+      "avg_ms": 7.37,
+      "dc": 107,
+      "fps": 135.7,
+      "max_ms": 19.59,
+      "objects": 146,
+      "p95_ms": 10.2,
+      "p99_ms": 12.55,
+      "required": true,
+      "tris": 9047
+    },
+    "fishing": {
+      "avg_ms": 7.82,
+      "dc": 92,
+      "fps": 127.8,
+      "max_ms": 18.54,
+      "objects": 136,
+      "p95_ms": 11.27,
+      "p99_ms": 17.25,
+      "required": true,
+      "tris": 7592
+    },
+    "overworld": {
+      "avg_ms": 7.2,
+      "dc": 129,
+      "fps": 138.9,
+      "max_ms": 11.64,
+      "objects": 172,
+      "p95_ms": 9.93,
+      "p99_ms": 10.5,
+      "required": true,
+      "tris": 10239
+    },
+    "title": {
+      "avg_ms": 6.56,
+      "dc": 128,
+      "fps": 152.4,
+      "max_ms": 11.57,
+      "objects": 333,
+      "p95_ms": 9.9,
+      "p99_ms": 10.71,
+      "required": true,
+      "tris": 9217
+    },
+    "win": {
+      "avg_ms": 9.41,
+      "dc": 209,
+      "fps": 106.2,
+      "max_ms": 15.72,
+      "objects": 304,
+      "p95_ms": 13.2,
+      "p99_ms": 15.68,
+      "required": true,
+      "tris": 10583
+    }
+  },
+  "sample_frames": 300,
+  "size": "1280x720",
+  "thresholds": {
+    "max_p95_ms": 33.3,
+    "min_avg_fps": 30.0
+  },
+  "vendor": "Intel Inc.",
+  "viewport": "SubViewport 1280x720 (own_world_3d, 含 HUD 与程序化 3D)",
+  "vsync": "off",
+  "warmup_frames": 60
+}
