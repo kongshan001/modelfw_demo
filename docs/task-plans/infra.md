@@ -2,6 +2,23 @@
 
 ## 进行中
 
+## T-20261217-002 · 补同步 game_task 最终归档（12 月任务）+ 自动同步机制排查
+- 来源: 飞书消息（2026-12-17，用户问“为什么不是同一提交到 https://github.com/kongshan001/game_task”）
+- 类型: infra（最终归档同步 / 工具链）
+- 目标: 用 `tools/sync_game_task.py` 把 modelfw_demo 当前 HEAD（feat/ai-slice，含 12 月新增：godot-character-ui/ T-20261214-005、godot-extraction-raid/、godot-astra-vfx/、godot-creek-water-lab/、godot-mecha-infinite/、godot-giant-back-trial/、godot-astra-game-replica/、docs/workflows/ 等）同步到 `~/Documents/game_task` 并 commit+push；远端核对包含；排查 11-30 后未同步原因（git_publisher 未接 sync），给低风险自动化建议
+- 交付: game_task 新 sync commit（远端 main 验证）+ 同步结果/文件数/大小/commit sha + 机制说明与建议（更新 infra 计划）
+- 约束: 只同步 HEAD 已跟踪文件（不带未提交/未跟踪/私有资产）；不 force push；先 --dry-run 再 --commit --push；真实核对 ls-remote；中文
+- 指派: general-purpose worker（dispatcher）
+- 状态: done
+- 产出: /Users/ks_128/.cc-connect/tasks/done/T-20261217-002/result.md
+- 验证: 12 月路径抽查 12/12 在树（godot-character-ui、godot-extraction-raid、godot-astra-vfx、godot-creek-water-lab、godot-mecha-infinite、godot-giant-back-trial、godot-astra-game-replica、docs/workflows/gpt63-astra-game-day.md、docs/workflows/token-abound-office.md、docs/ai-blender-2mb/README.md、docs/video-to-game-eval/README.md）；`docs/podcast-summaries` 9 文件、`docs/experience` 19 文件；vs 上次 `6caaa4a`：3506 files changed（+658802/−79）、新增 33 个顶层目录、0 删除
+- 耗时: dry-run 7:29（449s）；正式 `--commit --push` 47:34（archive+validate ~7.5 min；其余为解压/提交 + 经本机代理 ~0.9 MB/s 上传 1.77GB pack 的 push）
+- 阻塞与处理: 首次 dry-run 因磁盘满失败（`git archive` exit 128，APFS 可用仅 261–495 MB）。清理 11-30 遗留 `~/Documents/game_task_sync_p7zvqzci.tar`（1.6GB，同工具临时归档）+ `pip cache purge`（~2.9GB）+ `~/Library/Caches/vscode-cpptools`（~3.7GB，可再生 ipch 缓存）→ 空闲 8.7GB 后重跑成功
+- 根因: `tools/git_publisher.py` 只按 `commit_paths` commit+push 到 modelfw_demo origin（feat/ai-slice），无 game_task hook；`tools/` 无其他脚本调用 `sync_game_task.py`；sync 是手动步骤（上次 2026-11-30 12:59 `6caaa4a` 由 T-20261130-007 worker 手动顺带执行）→ 2026-11-30→12-17 共 90 个提交（68 个 12 月）未同步
+- 未归档: 3 个新顶层目录不在白名单（`harmonyos-revenue-share-app/`、`web-pixel-breath/`、`wechat-selfuse-app/`）；工作区 34 项未提交改动（含本任务 infra.md 更新、12-16/17 工作流文档修改）按设计未进 HEAD/归档
+- 自动化建议（未擅自加 cron / 改 CLAUDE.md）: ① 轻量落后检查（只读 MANIFEST/README 的「来源 commit」vs modelfw_demo HEAD，落后则 cc-connect 提醒，成本≈0）；② 挂进 `task_monitor.py` 巡检项；③ 可选 `git_publisher daemon` 在距上次 sync >24h 或每 N 次 publish 后 detached 触发 sync（需加锁 + 磁盘 ≥8GB 预检；本次实测 47 分钟 / 峰值约 6.5GB / 上传 1.77GB，不建议默认开）；④ runner 收尾 prompt 提醒
+- 已知风险: 磁盘仅余 ~5.9GB 空闲（sync 峰值需 ~6.5GB）；push 走代理 ~0.9MB/s 需 ~40 分钟；`git rm -r .` 全量快照使 game_task `.git` 增至 2.3GB（总 5.0GB）；sync 脚本磁盘满时仅抛 traceback、无友好提示
+
 ## T-20261212-002 · 私有备忘录/任务甘特总览与定期总结（MVP）
 - 来源: 飞书消息（2026-12-12，用户要求备忘录转任务 + 甘特图/进度/里程碑总览 + 定期总结；隐私数据放独立私有仓库）
 - 类型: infra（任务管理仪表盘 / 私有）
